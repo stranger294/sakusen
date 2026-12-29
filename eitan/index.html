@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>中1英単語 30日ドリル</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="中1英単語">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#ff9d1f">
+<style>:root{--c:#ff9d1f;--cd:#c96a00;--ct:#a35200;--cl:#ffb85c;--cs:#fff0d9;--on:#2b1a00}
+@font-face{font-family:"M PLUS Rounded 1c";font-weight:500;font-display:swap;src:url(fonts/round-500.woff2) format("woff2")}
+@font-face{font-family:"M PLUS Rounded 1c";font-weight:800;font-display:swap;src:url(fonts/round-800.woff2) format("woff2")}
+@font-face{font-family:"Andika";font-weight:400;font-display:swap;src:url(fonts/latin-400.woff2) format("woff2")}
+@font-face{font-family:"Andika";font-weight:700;font-display:swap;src:url(fonts/latin-700.woff2) format("woff2")}
+/* 4教科共通のデザイン：教科ごとに色ちがいのノート。
+   書体は丸ゴシック（M PLUS Rounded 1c）。英文は手で書く形に近い Andika。漢字のお手本は Klee One。
+   教科で変わるのは --c（表紙）--cd（濃い色）--ct（文字用）--cs（うすい色）--on（表紙の上の文字）だけ。 */
+:root{color-scheme:light dark;--bg:light-dark(var(--cs),#15171d);--card:light-dark(#fff,#20232c);--ink:light-dark(#2b2540,#eef0f6);--sub:light-dark(#665f7a,#a9adbd);--line:light-dark(#e4e1ec,#353a48);--ed:light-dark(#d3cfde,#12141a);
+--t:light-dark(var(--ct),var(--cl));--soft:light-dark(var(--cs),#2a2f3b);--st:light-dark(var(--ct),var(--cl));--red:light-dark(#dd3b2f,#ff8478);--redbg:light-dark(#fff0ee,#3b2023);--ng:light-dark(#5b6b8c,#a9b8d8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:var(--c);-webkit-text-size-adjust:100%;scroll-padding-top:90px}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:500 17px/1.7 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4,b,strong{font-weight:800}h1,h2,h3,h4{line-height:1.3;margin:0}p{margin:0}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,summary:focus-visible,label:focus-within{outline:3px solid var(--t);outline-offset:3px}
+.wrap{max-width:900px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+.en{font-family:Andika,"M PLUS Rounded 1c",system-ui,sans-serif;font-weight:400}.en b,b.en{font-weight:700}
+.kt{font-family:"Klee One","Hiragino Mincho ProN",serif;font-weight:600}
+a{color:var(--t)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* 表紙 */
+.cover{position:relative;background:var(--c);color:var(--on);padding:calc(env(safe-area-inset-top) + 26px) 0 58px;overflow:hidden}
+.cover::before{content:"";position:absolute;inset:0 auto 0 0;width:clamp(18px,4vw,34px);background:var(--cd)}
+.cover .deco{position:absolute;right:-.06em;top:50%;transform:translateY(-54%) rotate(-8deg);font:800 clamp(210px,46vw,430px)/1 "M PLUS Rounded 1c",sans-serif;color:var(--cd);opacity:.28;white-space:nowrap;pointer-events:none}
+.cover .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) clamp(130px,25vw,210px);gap:16px;align-items:end;padding-left:max(clamp(34px,7vw,56px),env(safe-area-inset-left))}
+.label{background:#fff;color:#2b2540;border-radius:14px;padding:14px 20px 12px;border:3px solid var(--cd);justify-self:start;max-width:100%}
+.label p{font-size:15px;color:#665f7a;border-bottom:2px solid #e4e1ec;padding-bottom:2px}
+.label h1{font-size:clamp(30px,6.6vw,50px);line-height:1.2;padding:6px 0 4px;border-bottom:2px solid #e4e1ec;white-space:nowrap}
+.label p+h1+p{border:0;padding:4px 0 0}
+.say1{position:relative;margin-top:16px;justify-self:start;background:var(--cd);color:#fff;border-radius:18px;padding:10px 18px;font-weight:800;font-size:16px;line-height:1.5}
+.say1::after{content:"";position:absolute;right:-13px;bottom:14px;border:8px solid transparent;border-left-color:var(--cd)}
+.mas{display:block;width:100%;height:auto;overflow:visible}
+.cover .mas{animation:bob 3.2s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-6px)}}
+
+/* ボタン */
+.btn,.tb button,.done,.pill,.rs{border:2px solid var(--line);border-bottom:5px solid var(--ed);background:var(--card);border-radius:16px;min-height:48px;padding:6px 18px;font-weight:800;font-size:16px;line-height:1.4;transition:transform .06s}
+.btn:active,.tb button:active,.pill:active,.rs:active,.done:active,.opt:active,.tile:active{transform:translateY(3px);border-bottom-width:2px;margin-bottom:3px}
+.go{background:var(--c);color:var(--on);border:0;border-bottom:6px solid var(--cd);border-radius:18px;min-height:60px;padding:8px 28px;font-weight:800;font-size:20px;line-height:1.3}
+.go:active{transform:translateY(4px);border-bottom-width:2px;margin-bottom:4px}
+.go.arm,.rs.arm{background:var(--red);border-color:var(--red);color:light-dark(#fff,#15171d)}
+button:disabled{opacity:.35;pointer-events:none}
+
+/* ホーム */
+.next{position:relative;margin-top:-34px;background:var(--card);border-radius:24px;padding:20px 22px;display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;justify-content:space-between;border:2px solid var(--line);border-bottom-width:6px}
+.next h2{font-size:clamp(20px,3.8vw,26px)}.next .pre{font-size:15px}
+.box{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:20px 22px;margin:16px 0}
+.box h3{font-size:20px;color:var(--t);margin-bottom:10px}
+.pre{display:block;color:var(--sub);font-size:15px}
+.cardh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}.cardh b{font-size:28px;color:var(--t);line-height:1}.cardh small{font-size:15px;color:var(--sub);font-weight:500}
+.wk{margin-top:14px}.wk>span{display:block;font-size:14px;color:var(--sub);margin-bottom:6px}.wk>span b{color:var(--ink);margin-right:8px}
+.cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(52px,8.2vw,70px),1fr));gap:8px}
+.cell{position:relative;aspect-ratio:1;width:100%;padding:0;background:none;border:0;display:grid;place-items:center;font-weight:800;font-size:clamp(18px,2.8vw,23px);color:var(--sub)}
+.cell::before{content:"";position:absolute;inset:3px;border:2.5px dashed light-dark(#c9c4d6,#4a5062);border-radius:50%}
+.cell.t::before{border-style:solid;border-color:var(--t);border-radius:30%;transform:rotate(45deg) scale(.78)}
+.cell span{position:relative;line-height:1.1}.cell small{display:block;font-size:11px;font-weight:800;color:var(--t);line-height:1.2}
+.cell.nx{color:var(--on)}.cell.nx::before{background:var(--c);border:0;box-shadow:0 4px 0 var(--cd)}.cell.nx small{color:inherit}
+.cell.nx{animation:pop 1.8s ease-in-out infinite}@keyframes pop{50%{transform:scale(1.06)}}
+.cell.cl::before{display:none}.cell.cl .stp{position:absolute;inset:0;width:100%;height:100%;transform:rotate(var(--r))}
+.cell.cl i{position:absolute;left:0;top:-2px;font-style:normal;font-size:13px;background:var(--card);border-radius:8px;padding:0 4px;color:var(--sub);line-height:1.3}
+details.how{background:var(--card);border:2px solid var(--line);border-radius:24px;margin:16px 0}
+details.how summary{padding:14px 22px;min-height:52px;font-weight:800;cursor:pointer}
+details.how>div{padding:0 22px 18px;font-size:16px}details.how ol{margin:0;padding-left:1.4em}details.how p{margin:.7em 0 0;font-size:14px;color:var(--sub)}
+.fg{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--sub);min-height:44px}.fg input{width:24px;height:24px;accent-color:var(--c);flex:none}
+.inst0{background:var(--card);border:3px solid var(--c);border-radius:24px;padding:18px 22px;margin:16px 0 0}
+.inst0 h2{font-size:20px;color:var(--t)}.inst0 p{margin:4px 0;font-size:16px}.inst0 ol{margin:6px 0;padding-left:1.4em}
+.warn{background:var(--red);color:light-dark(#fff,#15171d);border-radius:14px;padding:10px 16px;margin:14px 0 0;font-weight:800}
+
+/* 下のタブ・上のバー */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--card);border-top:2px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:6px}
+.tabs button{position:relative;flex:1;max-width:190px;border:0;background:none;border-radius:16px;min-height:56px;display:grid;place-items:center;gap:0;font-size:13px;font-weight:800;color:var(--sub);padding:4px}
+.tabs svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.tabs button.on{background:var(--soft);color:var(--t)}
+.tabs em{position:absolute;top:2px;left:calc(50% + 8px);font-style:normal;background:var(--red);color:light-dark(#fff,#15171d);border-radius:999px;min-width:22px;padding:0 6px;font-size:13px;line-height:22px}
+body.tabbed{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+.topb{position:sticky;top:0;z-index:4;background:var(--c);color:var(--on);padding:calc(env(safe-area-inset-top) + 8px) 0 10px}
+.topb .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center}
+.topb button{border:0;background:var(--cd);color:#fff;border-radius:14px;width:48px;height:48px;padding:0;display:grid;place-items:center}
+.topb svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.topb .bar{height:16px;border-radius:999px;background:var(--cd);overflow:hidden}.topb .bar i{display:block;height:100%;width:0;border-radius:999px;background:#fff;transition:width .35s}
+.topb b{font-size:17px;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* その日のページ */
+main{display:block;padding-bottom:36px}
+.dh{margin:22px 0 4px;display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap}
+.dn{font-weight:800;color:var(--on);background:var(--c);border-radius:12px;padding:3px 14px;font-size:17px;white-space:nowrap}
+.dh h2{font-size:clamp(23px,4.6vw,32px);text-wrap:balance}
+.goal{margin:4px 0 12px;font-size:17px}
+.plan{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px;padding:0;list-style:none;font-size:14px}
+.plan li{background:var(--card);color:var(--sub);border-radius:999px;padding:3px 13px;white-space:nowrap}
+.pts p{margin:0 0 12px}.pts p:last-child{margin:0}.pts b{color:var(--t)}
+.tip{background:light-dark(#fff3c4,#3a3320);border-color:light-dark(#f3dd86,#5a5030);display:grid;grid-template-columns:70px minmax(0,1fr);gap:16px;align-items:center}
+.tip h3{color:light-dark(#8a5a00,#ffd977);margin-bottom:2px}
+.q{border-top:2px solid var(--line);padding:18px 0 10px}.q.f{border-top:0;padding-top:4px}
+.qh{display:flex;gap:12px;align-items:flex-start}.qn{flex:none;font-weight:800;color:var(--on);background:var(--c);min-width:34px;height:34px;padding:0 6px;border-radius:12px;display:grid;place-items:center;font-size:16px}
+.qb{flex:1;padding-top:1px}.qen2{font-size:22px;line-height:1.5;font-weight:700}
+.bl{display:inline-block;min-width:3.2em;border-bottom:3px solid var(--t);text-align:center;color:var(--t)}.bl.f{color:var(--red);border-color:var(--red)}
+.qj{display:block;font-size:16px;color:var(--sub)}.qj.big{font-size:20px;color:var(--ink);font-weight:800;line-height:1.5}
+.inst{display:inline-block;font-size:14px;font-weight:800;color:var(--t);background:var(--soft);border-radius:8px;padding:1px 10px}
+.cue{font-size:16px;color:var(--sub);white-space:nowrap;font-weight:400}
+.pos{font-size:13px;border:2px solid var(--line);color:var(--sub);border-radius:8px;padding:0 7px;white-space:nowrap;vertical-align:middle}
+.ansbox{margin:12px 0 0}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt,.tile,.ch{border:2px solid var(--line);border-bottom:5px solid var(--ed);background:var(--card);border-radius:16px;min-height:56px;padding:4px 22px;font-size:22px;font-weight:400}
+.opt.on,.ch.on{background:var(--soft);border-color:var(--t);color:var(--t);font-weight:700}
+.opt.right{border-color:var(--red);background:var(--redbg);color:var(--red);font-weight:700}
+.opt.wrong,.ch.wrong{color:var(--sub);text-decoration:line-through;background:transparent}
+.ch{font-size:18px;font-weight:800;padding:4px 18px}
+.line{min-height:70px;border-bottom:3px solid var(--t);display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:6px 2px;font-size:24px}.line .ph{font-size:16px;color:var(--sub);font-family:"M PLUS Rounded 1c",sans-serif;font-weight:500}
+.pool{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;min-height:56px}.tile{min-height:52px;min-width:52px;padding:2px 16px}.line .tile{border-color:var(--t);color:var(--t)}
+.af input,.af textarea,.ans{font:400 26px/1.3 Andika,"M PLUS Rounded 1c",system-ui,sans-serif;border:2.5px solid light-dark(#c9c4d6,#4a5062);border-radius:16px;background:#fff;color:#2b2540;padding:8px 16px}
+.af input{width:min(380px,100%);min-height:64px}.af textarea{display:block;width:100%;min-height:104px;resize:vertical}
+.af input:focus,.af textarea:focus,.ans:focus{outline:4px solid light-dark(var(--cs),var(--cd));border-color:var(--c)}
+.af ::placeholder,.ans::placeholder{color:#a39db3;font-size:18px;font-family:"M PLUS Rounded 1c",sans-serif}
+.af .wrong{border-color:var(--ng)}.af .right{border-color:var(--red)}
+.ans-in{display:flex;flex-wrap:wrap;gap:10px 20px}.ans-in .af{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.ans-in .af input{width:min(230px,60vw)}.al,.au{font-weight:800;white-space:nowrap}
+.tb{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.tb .gr{background:var(--c);color:var(--on);border-color:var(--c);border-bottom-color:var(--cd);padding:6px 26px}
+.tb .ha{color:var(--t)}.tb .ky{min-width:52px;font-size:22px;line-height:1;padding:4px 10px}.tb .rs{color:var(--sub)}.tb .rs.arm{color:light-dark(#fff,#15171d)}
+.tb button.on{background:var(--soft);border-color:var(--t);color:var(--t)}
+.res{margin:14px 0 0;padding:14px 18px;border-radius:20px;display:grid;grid-template-columns:60px minmax(0,1fr);gap:16px;align-items:center;background:var(--soft)}
+.res.ok{background:var(--redbg)}.res .vd{font-weight:800;font-size:21px;line-height:1.3}.res.ok .vd{color:var(--red)}.res p{font-size:16px}
+.maru{width:60px;height:60px}.maru path{fill:none;stroke:var(--red);stroke-width:8;stroke-linecap:round;stroke-dasharray:100;animation:dr .5s ease-out}@keyframes dr{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.note{color:var(--red);font-weight:800}
+.hintb{margin:14px 0 0;display:grid;grid-template-columns:60px minmax(0,1fr);gap:16px;align-items:end}
+.hintb>div{position:relative;background:light-dark(#fff3c4,#3a3320);border-radius:20px;padding:12px 18px}
+.hintb>div::before{content:"";position:absolute;left:-14px;bottom:16px;border:9px solid transparent;border-right-color:light-dark(#fff3c4,#3a3320)}
+.hintb p{padding:5px 0}.hintb p+p{border-top:2px dashed light-dark(#ecd37a,#5a5030)}
+.lab{display:inline-block;font-size:13px;font-weight:800;color:light-dark(#8a5a00,#ffd977);margin-right:10px}
+.pat{font-family:Andika,monospace;font-size:24px;letter-spacing:.18em;font-weight:700}
+.sol{margin:14px 0 0;padding:14px 18px;border-radius:20px;border:2.5px solid var(--red);background:var(--card)}
+.sol .lab{color:var(--red)}.sol .big{font-size:24px;line-height:1.45;font-weight:700;color:var(--red)}.sol p{margin:4px 0 0}
+.exj,.yours{color:var(--sub);font-size:15px}.exj b{color:var(--ink)}.yours .en{font-size:18px;color:var(--ink)}
+.ov{margin-top:12px;border:2px solid var(--red);border-bottom-width:4px;color:var(--red);background:var(--card);border-radius:14px;min-height:46px;padding:4px 16px;font-size:15px;font-weight:800}
+.steps{list-style:none;margin:0;padding:0}.steps li{padding:4px 0;overflow-x:auto;overflow-y:hidden}.nt{display:block;font-size:15px;color:var(--sub)}
+.m{display:block;font-size:1.14em;overflow-x:auto;overflow-y:hidden;padding:2px 0}.su{margin-bottom:6px}
+.anl{margin-top:8px;font-weight:800;color:var(--red)}.trap{margin-top:10px;font-size:15px;background:var(--redbg);border-radius:12px;padding:8px 14px}
+.say{width:46px;height:46px;border-radius:50%;border:0;background:var(--soft);color:var(--t);padding:0;flex:none;display:inline-grid;place-items:center;vertical-align:middle}
+.say svg{width:24px;height:24px;fill:currentColor;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.say.s{width:38px;height:38px}.nosay .say{display:none}
+.exs,.wl,.units,.recs{list-style:none;margin:0;padding:0}
+.exs li{display:grid;grid-template-columns:7.2em minmax(0,1fr) 46px;gap:2px 14px;align-items:center;border-top:2px solid var(--line);padding:12px 0}.exs li:first-child,.wl li:first-child,.units li:first-child,.recs li:first-child{border-top:0}
+.exs .lb{font-size:14px;color:var(--sub);font-weight:800}.exs .en{font-size:22px;line-height:1.4}.exs .en b{color:var(--t)}.exs .exj{display:block}
+.wl li{border-top:2px solid var(--line);padding:12px 0}.wr{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.wr .w{font-size:28px;font-weight:700;line-height:1.2}.wr .ja{font-weight:800;font-size:18px}
+.exl{margin-top:4px;font-size:16px}.exl .en{font-size:18px}.exl .en b{color:var(--t)}
+.hideE .w,.hideE .exl .en,.hideJ .ja,.hideJ .exj{filter:blur(8px);transition:filter .2s}.hideE li:active .w,.hideJ li:active .ja{filter:none}
+
+/* 書く欄 */
+.padw{position:relative;margin:12px 0 0;border:2.5px solid light-dark(#c9c4d6,#4a5062);border-radius:18px;overflow:hidden;background-color:#fff}
+.padw.l4{background-image:repeating-linear-gradient(to bottom,transparent 0 14px,#cfd5e4 14px 15px,transparent 15px 30px,#cfd5e4 30px 31px,transparent 31px 46px,#e69a93 46px 48px,transparent 48px 62px,#cfd5e4 62px 63px,transparent 63px 78px)}
+.padw.gd{background-image:linear-gradient(#e6e9f3 1.5px,transparent 1.5px),linear-gradient(90deg,#e6e9f3 1.5px,transparent 1.5px);background-size:24px 24px}
+.padw canvas{position:relative;display:block;width:100%;height:100%;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:crosshair}
+body.finger .padw canvas{touch-action:none}.padw .hint{position:absolute;right:14px;bottom:8px;font-size:14px;color:#8d87a0;pointer-events:none}
+
+/* 結果・記録 */
+.sum{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between}
+.score{font-weight:800;font-size:clamp(36px,8vw,54px);color:var(--red);line-height:1.1}.score small{font-size:16px;color:var(--sub);font-weight:500}
+.resh{display:grid;grid-template-columns:minmax(0,1fr) clamp(96px,18vw,140px);gap:16px;align-items:end;margin-bottom:12px}
+#doneBtn.is{background:var(--card);color:var(--t);border:2px solid var(--line);border-bottom:5px solid var(--ed)}
+.units li{display:grid;grid-template-columns:minmax(0,1fr) 5.5em 4em;gap:12px;align-items:center;border-top:2px solid var(--line);padding:10px 0;font-size:16px}
+.ub{height:12px;border-radius:999px;background:var(--soft);overflow:hidden}.ub i{display:block;height:100%;background:var(--c);border-radius:999px}.units .r{text-align:right;font-weight:800}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:18px 0}.pn button{flex:1}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.nums b{display:block;font-size:clamp(32px,8vw,50px);line-height:1.1;color:var(--t)}.nums span{font-size:14px;color:var(--sub)}
+.recs li{display:grid;grid-template-columns:minmax(0,1fr) auto 8em;gap:2px 16px;align-items:center;border-top:2px solid var(--line);padding:11px 0;font-size:16px}.recs .pre{text-align:right;font-size:14px}
+.bkt{display:block;width:100%;margin:12px 0 0;font:16px/1.5 system-ui,sans-serif;padding:12px;border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink)}
+.filel{display:inline-grid;place-items:center;position:relative;cursor:pointer}.filel input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.pick{display:grid;gap:2px;margin:6px 0 18px}.pick label{display:flex;gap:12px;align-items:center;min-height:48px;border-radius:12px}.pick input{width:26px;height:26px;flex:none;accent-color:var(--c)}
+.rv h4{margin:20px 0 0;font-size:16px}
+.empty{display:grid;grid-template-columns:110px minmax(0,1fr);gap:20px;align-items:center}
+footer{color:var(--sub);font-size:13px;line-height:1.7;padding:6px 0 30px}footer p{margin:0 0 8px}
+
+/* スタンプを押す画面 */
+.fin{position:fixed;inset:0;z-index:20;background:var(--c);color:var(--on);display:grid;place-items:center;text-align:center;padding:24px;overflow:auto}
+.fin .paper{position:relative;width:min(64vw,300px);aspect-ratio:1;margin:0 auto 6px;background:#fff;border-radius:50%;padding:14px;--st:var(--ct)}
+.fin .stp{width:100%;height:100%;animation:stp .5s cubic-bezier(.3,1.5,.5,1) both}@keyframes stp{from{transform:scale(2.4) rotate(12deg);opacity:0}60%{opacity:1}to{transform:rotate(var(--r))}}
+.fin .mas{width:min(32vw,150px);margin:14px auto 4px}
+.fin h2{font-size:clamp(28px,6vw,42px)}.fin p{font-size:18px;margin:4px 0 20px}
+.fin .rowc{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.fin .go{background:#fff;color:var(--ct);border-bottom-color:var(--cd)}.fin .go.g2{background:var(--cd);color:#fff;border-bottom-color:rgba(0,0,0,.35)}
+@media(max-width:560px){.box,.next{padding:16px;border-radius:20px}.exs li{grid-template-columns:minmax(0,1fr) 46px}.exs .lb{grid-column:1/-1}.recs li{grid-template-columns:minmax(0,1fr) auto}.recs a{grid-column:1/-1}.next .go{width:100%}.cover .wrap{gap:8px}.label{padding:10px 12px}.label p{font-size:13px}.label h1{font-size:clamp(23px,7vw,30px)}.say1{font-size:14px;padding:8px 14px}.tip{grid-template-columns:52px minmax(0,1fr)}.res,.hintb{grid-template-columns:46px minmax(0,1fr);gap:14px}.maru{width:46px;height:46px}.opt{padding:4px 16px}}
+body::before{content:"";position:fixed;inset:0 0 auto 0;height:env(safe-area-inset-top);background:var(--c);z-index:6}
+body.plain main{padding-top:env(safe-area-inset-top)}
+.sol.ex{border:0;background:var(--soft)}
+</style>
+</head>
+<body>
+<header class="cover" id="cover" hidden><span class="deco" aria-hidden="true">Aa</span><div class="wrap"><div><div class="label"><p>中学1年　英語</p><h1>英単語</h1><p>30日ドリル</p></div><div class="say1" id="say1"></div></div><div id="cmas"></div></div></header>
+<div class="topb" id="topb" hidden><div class="wrap"><button data-tab="home" aria-label="ホームへ戻る"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="bar"><i id="pbar"></i></div><b id="ptext"></b></div></div>
+<main class="wrap"><p class="warn" id="saveNG" hidden>記録を保存できませんでした。iPadの空き容量を確かめて、「記録」からひかえを取ってください。</p>
+<div id="view"></div>
+<div id="hinfo" hidden>
+<section class="inst0" id="install" hidden><h2>ホーム画面に追加しよう</h2><p>Safariで開いたままだと、7日間使わないときに記録が消えることがあります。追加したアイコンから開くと、記録が残ります。</p>
+<ol><li>Safariの共有ボタン（□に↑）をタップする</li><li>「表示を増やす」→「ホーム画面に追加」をタップする</li><li>「ウェブアプリとして開く」をオンにして「追加」をタップする</li><li><b>これからは、いつもホーム画面のアイコンから開く</b></li></ol>
+<p class="pre">Safariで解いた記録は、アイコン側には自動で移りません。移すときは「記録」でひかえをコピーします。</p></section>
+<details class="how"><summary>使い方</summary><div><ol><li>「ポイント」と単語リストで、意味・例文・発音を確かめます。</li><li>「書いて覚える」の4線の欄に、1語を3回ずつ書きます。</li><li>練習Aは日本語を見て英語を、練習Bは英語を見て日本語を書きます。</li><li>答え欄に Apple Pencil で書くと、iPad のスクリブル機能で文字に変わります。うまく変わらないときは、欄をタップしてキーボードで入力してください。</li><li>「判定」を押すと、○か、直すところが出ます。わからないときは「ヒント」を押します。1回押すごとに、くわしいヒントが増えます。</li>
+<li>「答えを見る」は、何か答えたあとか、ヒントを最後まで見たあとに出ます。</li>
+<li>終わったら「この日を完了にする」を押すと、スタンプがつきます。</li>
+<li>四角いマスはテストの日です。最後に「採点する」を押すと、100点満点の点数が出ます。</li><li>意味の問題は、言い方がちがうだけで×になることがあります。「答えを見る」で意味が合っていれば、○に直せます。</li></ol><label class="fg"><input type="checkbox" id="fingerT"> 手書きの欄に、指でも書けるようにする</label><p>記録は自動で保存され、このiPadの中だけに残ります。外には送られません。答え欄にペンで書けないときは、iPad の「設定」→「Apple Pencil」→「スクリブル」がオンか確認してください。</p></div></details>
+<footer><p>語数の目安は、文部科学省「中学校学習指導要領（平成29年告示）」外国語にある「小学校で学習した語に1600〜1800語程度の新語を加えた語」に基づいています。この30日分の384語は、小学校で音声に慣れ親しんだ語と、中1の教科書で一般的に扱う基本語から選んでいます。教科書によって出てくる語や日本語訳が少しちがうので、学校の教科書を優先してください。</p>
+<p>○×の判定は、このページの中だけで行います（AIは使いません）。つづりは完全に一致したときだけ○です（曜日・月・言語名は最初の文字が大文字で○）。</p>
+<p>参考：<a href="https://www.mext.go.jp/content/20210531-mxt_kyoiku01-100002608_010.pdf">文部科学省「中学校学習指導要領（平成29年告示）解説 外国語編」</a></p></footer></div></main>
+<nav class="tabs" id="tabs" aria-label="画面の切りかえ" hidden></nav>
+<div class="fin" id="fin" hidden></div>
+<script>
+{
+const W={
+"school":{"e": "school", "pos": "名", "ja": "学校", "acc": ["学校", "がっこう"], "ex": "I go to school by bike.", "exj": "私は自転車で[学校]に行きます。", "d": 1},
+"class":{"e": "class", "pos": "名", "ja": "クラス、授業", "acc": ["クラス", "授業", "じゅぎょう", "組", "くみ", "学級", "がっきゅう"], "ex": "There are 35 students in our class.", "exj": "私たちの[クラス]には35人の生徒がいます。", "d": 1},
+"classroom":{"e": "classroom", "pos": "名", "ja": "教室", "acc": ["教室", "きょうしつ"], "ex": "Our classroom is on the third floor.", "exj": "私たちの[教室]は3階にあります。", "d": 1},
+"teacher":{"e": "teacher", "pos": "名", "ja": "先生、教師", "acc": ["先生", "せんせい", "教師", "きょうし", "教員"], "ex": "Ms. Sato is our English teacher.", "exj": "佐藤先生は私たちの英語の[先生]です。", "d": 1},
+"student":{"e": "student", "pos": "名", "ja": "生徒、学生", "acc": ["生徒", "せいと", "学生", "がくせい"], "ex": "I am a junior high school student.", "exj": "私は中学校の[生徒]です。", "d": 1},
+"friend":{"e": "friend", "pos": "名", "ja": "友だち", "acc": ["友だち", "友達", "ともだち", "友人", "ゆうじん"], "ex": "Ken is my good friend.", "exj": "健は私の仲のよい[友だち]です。", "d": 1},
+"desk":{"e": "desk", "pos": "名", "ja": "机", "acc": ["机", "つくえ", "デスク"], "ex": "My pen is on the desk.", "exj": "私のペンは[机]の上にあります。", "d": 1},
+"chair":{"e": "chair", "pos": "名", "ja": "いす", "acc": ["いす", "椅子", "チェア"], "ex": "Please sit on the chair.", "exj": "どうぞ[いす]に座ってください。", "d": 1},
+"book":{"e": "book", "pos": "名", "ja": "本", "acc": ["本", "ほん", "書籍", "書物"], "ex": "This book is interesting.", "exj": "この[本]はおもしろいです。", "d": 1},
+"notebook":{"e": "notebook", "pos": "名", "ja": "ノート", "acc": ["ノート", "帳面", "ノートブック"], "ex": "Open your notebook.", "exj": "[ノート]を開きなさい。", "d": 1},
+"pen":{"e": "pen", "pos": "名", "ja": "ペン", "acc": ["ペン"], "ex": "Can I use your pen?", "exj": "あなたの[ペン]を使ってもいいですか。", "d": 1},
+"pencil":{"e": "pencil", "pos": "名", "ja": "鉛筆", "acc": ["鉛筆", "えんぴつ"], "ex": "This pencil is short.", "exj": "この[鉛筆]は短いです。", "d": 1},
+"eraser":{"e": "eraser", "pos": "名", "ja": "消しゴム", "acc": ["消しゴム", "けしごむ", "黒板消し", "黒板ふき"], "ex": "I need an eraser.", "exj": "私は[消しゴム]が必要です。", "d": 1},
+"bag":{"e": "bag", "pos": "名", "ja": "かばん、袋", "acc": ["かばん", "鞄", "袋", "ふくろ", "バッグ"], "ex": "My bag is very heavy.", "exj": "私の[かばん]はとても重いです。", "d": 1},
+"room":{"e": "room", "pos": "名", "ja": "部屋", "acc": ["部屋", "へや", "ルーム", "室"], "ex": "This is my room.", "exj": "これは私の[部屋]です。", "d": 1},
+"window":{"e": "window", "pos": "名", "ja": "窓", "acc": ["窓", "まど", "ウィンドウ", "窓口"], "ex": "Please open the window.", "exj": "[窓]を開けてください。", "d": 1},
+"family":{"e": "family", "pos": "名", "ja": "家族", "acc": ["家族", "かぞく", "一家", "ファミリー"], "ex": "There are four people in my family.", "exj": "私の[家族]は4人です。", "d": 2},
+"father":{"e": "father", "pos": "名", "ja": "父、お父さん", "acc": ["父", "ちち", "お父さん", "おとうさん", "父親", "ちちおや"], "ex": "My father is a cook.", "exj": "私の[父]は料理人です。", "d": 2},
+"mother":{"e": "mother", "pos": "名", "ja": "母、お母さん", "acc": ["母", "はは", "お母さん", "おかあさん", "母親", "ははおや"], "ex": "My mother likes flowers.", "exj": "私の[母]は花が好きです。", "d": 2},
+"brother":{"e": "brother", "pos": "名", "ja": "兄、弟", "acc": ["兄", "あに", "弟", "おとうと", "兄弟", "きょうだい", "お兄さん", "おにいさん"], "ex": "My brother plays soccer.", "exj": "私の[兄]はサッカーをします。", "d": 2},
+"sister":{"e": "sister", "pos": "名", "ja": "姉、妹", "acc": ["姉", "あね", "妹", "いもうと", "姉妹", "しまい", "お姉さん", "おねえさん"], "ex": "My sister is ten years old.", "exj": "私の[妹]は10歳です。", "d": 2},
+"grandfather":{"e": "grandfather", "pos": "名", "ja": "祖父、おじいさん", "acc": ["祖父", "そふ", "おじいさん", "おじいちゃん", "お祖父さん"], "ex": "My grandfather lives in Kyoto.", "exj": "私の[祖父]は京都に住んでいます。", "d": 2},
+"grandmother":{"e": "grandmother", "pos": "名", "ja": "祖母、おばあさん", "acc": ["祖母", "そぼ", "おばあさん", "おばあちゃん", "お祖母さん"], "ex": "My grandmother makes cookies.", "exj": "私の[祖母]はクッキーを作ります。", "d": 2},
+"uncle":{"e": "uncle", "pos": "名", "ja": "おじ", "acc": ["おじ", "叔父", "伯父", "おじさん"], "ex": "My uncle is a doctor.", "exj": "私の[おじ]は医者です。", "d": 2},
+"aunt":{"e": "aunt", "pos": "名", "ja": "おば", "acc": ["おば", "叔母", "伯母", "おばさん"], "ex": "My aunt lives in Tokyo.", "exj": "私の[おば]は東京に住んでいます。", "d": 2},
+"baby":{"e": "baby", "pos": "名", "ja": "赤ちゃん", "acc": ["赤ちゃん", "あかちゃん", "赤ん坊", "あかんぼう", "赤子", "あかご", "ベビー"], "ex": "The baby is sleeping.", "exj": "その[赤ちゃん]は眠っています。", "d": 2},
+"boy":{"e": "boy", "pos": "名", "ja": "男の子、少年", "acc": ["男の子", "おとこのこ", "少年", "しょうねん", "男子", "だんし"], "ex": "That boy is my brother.", "exj": "あの[男の子]は私の弟です。", "d": 2},
+"girl":{"e": "girl", "pos": "名", "ja": "女の子、少女", "acc": ["女の子", "おんなのこ", "少女", "しょうじょ", "女子", "じょし"], "ex": "The girl is from Canada.", "exj": "その[女の子]はカナダ出身です。", "d": 2},
+"man":{"e": "man", "pos": "名", "ja": "男の人、男性", "acc": ["男の人", "おとこのひと", "男性", "だんせい", "男", "おとこ", "人", "ひと"], "ex": "Who is that man?", "exj": "あの[男の人]はだれですか。", "d": 2},
+"woman":{"e": "woman", "pos": "名", "ja": "女の人、女性", "acc": ["女の人", "おんなのひと", "女性", "じょせい", "女", "おんな"], "ex": "That woman is a singer.", "exj": "あの[女の人]は歌手です。", "d": 2},
+"child":{"e": "child", "pos": "名", "ja": "子ども", "acc": ["子ども", "子供", "こども", "子", "こ", "児童", "じどう"], "ex": "The child is five years old.", "exj": "その[子ども]は5歳です。", "d": 2},
+"name":{"e": "name", "pos": "名", "ja": "名前", "acc": ["名前", "なまえ", "名", "な", "氏名", "しめい", "名づける"], "ex": "What is your name?", "exj": "あなたの[名前]は何ですか。", "d": 2},
+"one":{"e": "one", "pos": "数", "ja": "1（いち）", "acc": ["1", "一", "いち", "ひとつ", "一つ", "1つ"], "ex": "I have one sister.", "exj": "私には姉妹が[1]人います。", "d": 3},
+"two":{"e": "two", "pos": "数", "ja": "2（に）", "acc": ["2", "二", "に", "ふたつ", "二つ", "2つ"], "ex": "I have two cats.", "exj": "私はねこを[2]匹飼っています。", "d": 3},
+"three":{"e": "three", "pos": "数", "ja": "3（さん）", "acc": ["3", "三", "さん", "みっつ", "三つ", "3つ"], "ex": "It's three o'clock now.", "exj": "今[3]時です。", "d": 3},
+"four":{"e": "four", "pos": "数", "ja": "4（よん）", "acc": ["4", "四", "よん", "し", "よっつ", "四つ", "4つ"], "ex": "There are four seasons in Japan.", "exj": "日本には[4]つの季節があります。", "d": 3},
+"five":{"e": "five", "pos": "数", "ja": "5（ご）", "acc": ["5", "五", "ご", "いつつ", "五つ", "5つ"], "ex": "My sister is five years old.", "exj": "私の妹は[5]歳です。", "d": 3},
+"six":{"e": "six", "pos": "数", "ja": "6（ろく）", "acc": ["6", "六", "ろく", "むっつ", "六つ", "6つ"], "ex": "We have six classes on Monday.", "exj": "月曜日は授業が[6]時間あります。", "d": 3},
+"seven":{"e": "seven", "pos": "数", "ja": "7（なな）", "acc": ["7", "七", "なな", "しち", "ななつ", "七つ", "7つ"], "ex": "There are seven days in a week.", "exj": "1週間は[7]日あります。", "d": 3},
+"eight":{"e": "eight", "pos": "数", "ja": "8（はち）", "acc": ["8", "八", "はち", "やっつ", "八つ", "8つ"], "ex": "I get up at eight on Sunday.", "exj": "日曜日は[8]時に起きます。", "d": 3},
+"nine":{"e": "nine", "pos": "数", "ja": "9（きゅう）", "acc": ["9", "九", "きゅう", "く", "ここのつ", "九つ", "9つ"], "ex": "The shop opens at nine.", "exj": "その店は[9]時に開きます。", "d": 3},
+"ten":{"e": "ten", "pos": "数", "ja": "10（じゅう）", "acc": ["10", "十", "じゅう", "とお"], "ex": "I have ten pencils.", "exj": "私は鉛筆を[10]本持っています。", "d": 3},
+"eleven":{"e": "eleven", "pos": "数", "ja": "11（じゅういち）", "acc": ["11", "十一", "じゅういち"], "ex": "There are eleven players on a soccer team.", "exj": "サッカーのチームには[11]人の選手がいます。", "d": 3},
+"twelve":{"e": "twelve", "pos": "数", "ja": "12（じゅうに）", "acc": ["12", "十二", "じゅうに"], "ex": "There are twelve months in a year.", "exj": "1年は[12]か月あります。", "d": 3},
+"thirteen":{"e": "thirteen", "pos": "数", "ja": "13（じゅうさん）", "acc": ["13", "十三", "じゅうさん"], "ex": "My brother is thirteen years old.", "exj": "私の兄は[13]歳です。", "d": 3},
+"fifteen":{"e": "fifteen", "pos": "数", "ja": "15（じゅうご）", "acc": ["15", "十五", "じゅうご"], "ex": "It takes fifteen minutes.", "exj": "[15]分かかります。", "d": 3},
+"twenty":{"e": "twenty", "pos": "数", "ja": "20（にじゅう）", "acc": ["20", "二十", "にじゅう"], "ex": "There are twenty students in the room.", "exj": "部屋に[20]人の生徒がいます。", "d": 3},
+"hundred":{"e": "hundred", "pos": "数", "ja": "100（ひゃく）", "acc": ["100", "百", "ひゃく", "1百", "一百"], "ex": "This tree is one hundred years old.", "exj": "この木は樹齢[100]年です。", "d": 3},
+"Sunday":{"e": "Sunday", "pos": "名", "ja": "日曜日", "acc": ["日曜日", "にちようび", "日曜", "にちよう"], "ex": "I play soccer on Sunday.", "exj": "私は[日曜日]にサッカーをします。", "d": 4},
+"Monday":{"e": "Monday", "pos": "名", "ja": "月曜日", "acc": ["月曜日", "げつようび", "月曜", "げつよう"], "ex": "We have English on Monday.", "exj": "[月曜日]に英語の授業があります。", "d": 4},
+"Tuesday":{"e": "Tuesday", "pos": "名", "ja": "火曜日", "acc": ["火曜日", "かようび", "火曜", "かよう"], "ex": "I have a piano lesson on Tuesday.", "exj": "[火曜日]にピアノのレッスンがあります。", "d": 4},
+"Wednesday":{"e": "Wednesday", "pos": "名", "ja": "水曜日", "acc": ["水曜日", "すいようび", "水曜", "すいよう"], "ex": "Wednesday is a busy day for me.", "exj": "私にとって[水曜日]は忙しい日です。", "d": 4},
+"Thursday":{"e": "Thursday", "pos": "名", "ja": "木曜日", "acc": ["木曜日", "もくようび", "木曜", "もくよう"], "ex": "Our club meets on Thursday.", "exj": "私たちの部は[木曜日]に集まります。", "d": 4},
+"Friday":{"e": "Friday", "pos": "名", "ja": "金曜日", "acc": ["金曜日", "きんようび", "金曜", "きんよう"], "ex": "See you on Friday.", "exj": "[金曜日]に会いましょう。", "d": 4},
+"Saturday":{"e": "Saturday", "pos": "名", "ja": "土曜日", "acc": ["土曜日", "どようび", "土曜", "どよう"], "ex": "I go shopping on Saturday.", "exj": "私は[土曜日]に買い物に行きます。", "d": 4},
+"day":{"e": "day", "pos": "名", "ja": "日、1日", "acc": ["日", "ひ", "1日", "一日", "いちにち", "昼", "ひる", "日中", "にっちゅう"], "ex": "Have a nice day!", "exj": "よい[1日]を！", "d": 4},
+"week":{"e": "week", "pos": "名", "ja": "週", "acc": ["週", "しゅう", "1週間", "一週間", "いっしゅうかん", "週間"], "ex": "I study English every week.", "exj": "私は毎[週]英語を勉強します。", "d": 4},
+"today":{"e": "today", "pos": "副", "ja": "今日", "acc": ["今日", "きょう", "本日", "ほんじつ", "今日は", "現在"], "ex": "It is sunny today.", "exj": "[今日]は晴れています。", "d": 4},
+"tomorrow":{"e": "tomorrow", "pos": "副", "ja": "明日", "acc": ["明日", "あした", "あす", "みょうにち"], "ex": "See you tomorrow.", "exj": "また[明日]。", "d": 4},
+"yesterday":{"e": "yesterday", "pos": "副", "ja": "昨日", "acc": ["昨日", "きのう", "さくじつ"], "ex": "It was rainy yesterday.", "exj": "[昨日]は雨でした。", "d": 4},
+"morning":{"e": "morning", "pos": "名", "ja": "朝、午前", "acc": ["朝", "あさ", "午前", "ごぜん", "午前中"], "ex": "I get up at six in the morning.", "exj": "私は[朝]6時に起きます。", "d": 4},
+"afternoon":{"e": "afternoon", "pos": "名", "ja": "午後", "acc": ["午後", "ごご"], "ex": "I play tennis in the afternoon.", "exj": "私は[午後]にテニスをします。", "d": 4},
+"evening":{"e": "evening", "pos": "名", "ja": "夕方、晩", "acc": ["夕方", "ゆうがた", "晩", "ばん", "夕べ", "ゆうべ", "夜", "よる", "夕刻"], "ex": "I watch TV in the evening.", "exj": "私は[夕方]テレビを見ます。", "d": 4},
+"night":{"e": "night", "pos": "名", "ja": "夜", "acc": ["夜", "よる", "晩", "ばん", "夜間", "やかん"], "ex": "I read books at night.", "exj": "私は[夜]に本を読みます。", "d": 4},
+"January":{"e": "January", "pos": "名", "ja": "1月", "acc": ["1月", "一月", "いちがつ"], "ex": "My birthday is in January.", "exj": "私の誕生日は[1月]です。", "d": 5},
+"February":{"e": "February", "pos": "名", "ja": "2月", "acc": ["2月", "二月", "にがつ"], "ex": "February is a cold month.", "exj": "[2月]は寒い月です。", "d": 5},
+"March":{"e": "March", "pos": "名", "ja": "3月", "acc": ["3月", "三月", "さんがつ", "行進", "こうしん", "行進する"], "ex": "School ends in March.", "exj": "学校は[3月]に終わります。", "d": 5},
+"April":{"e": "April", "pos": "名", "ja": "4月", "acc": ["4月", "四月", "しがつ"], "ex": "School starts in April in Japan.", "exj": "日本では学校は[4月]に始まります。", "d": 5},
+"May":{"e": "May", "pos": "名", "ja": "5月", "acc": ["5月", "五月", "ごがつ"], "ex": "We have a school trip in May.", "exj": "[5月]に修学旅行があります。", "d": 5},
+"June":{"e": "June", "pos": "名", "ja": "6月", "acc": ["6月", "六月", "ろくがつ"], "ex": "It rains a lot in June.", "exj": "[6月]は雨がたくさん降ります。", "d": 5},
+"July":{"e": "July", "pos": "名", "ja": "7月", "acc": ["7月", "七月", "しちがつ"], "ex": "Summer vacation starts in July.", "exj": "夏休みは[7月]に始まります。", "d": 5},
+"August":{"e": "August", "pos": "名", "ja": "8月", "acc": ["8月", "八月", "はちがつ"], "ex": "It is very hot in August.", "exj": "[8月]はとても暑いです。", "d": 5},
+"September":{"e": "September", "pos": "名", "ja": "9月", "acc": ["9月", "九月", "くがつ"], "ex": "We have a sports day in September.", "exj": "[9月]に運動会があります。", "d": 5},
+"October":{"e": "October", "pos": "名", "ja": "10月", "acc": ["10月", "十月", "じゅうがつ"], "ex": "Halloween is in October.", "exj": "ハロウィーンは[10月]です。", "d": 5},
+"November":{"e": "November", "pos": "名", "ja": "11月", "acc": ["11月", "十一月", "じゅういちがつ"], "ex": "It is cool in November.", "exj": "[11月]は涼しいです。", "d": 5},
+"December":{"e": "December", "pos": "名", "ja": "12月", "acc": ["12月", "十二月", "じゅうにがつ"], "ex": "Christmas is in December.", "exj": "クリスマスは[12月]です。", "d": 5},
+"spring":{"e": "spring", "pos": "名", "ja": "春", "acc": ["春", "はる", "ばね", "泉", "いずみ"], "ex": "I like spring very much.", "exj": "私は[春]が大好きです。", "d": 5},
+"summer":{"e": "summer", "pos": "名", "ja": "夏", "acc": ["夏", "なつ"], "ex": "We swim in the sea in summer.", "exj": "私たちは[夏]に海で泳ぎます。", "d": 5},
+"fall":{"e": "fall", "pos": "名", "ja": "秋", "acc": ["秋", "あき", "落ちる", "おちる"], "ex": "The leaves turn red in fall.", "exj": "[秋]には葉が赤くなります。", "d": 5},
+"winter":{"e": "winter", "pos": "名", "ja": "冬", "acc": ["冬", "ふゆ"], "ex": "It snows a lot in winter.", "exj": "[冬]には雪がたくさん降ります。", "d": 5},
+"English":{"e": "English", "pos": "名", "ja": "英語", "acc": ["英語", "えいご", "イギリスの", "英国の", "英語の"], "ex": "I like English.", "exj": "私は[英語]が好きです。", "d": 6},
+"Japanese":{"e": "Japanese", "pos": "名", "ja": "日本語、国語", "acc": ["日本語", "にほんご", "国語", "こくご", "日本人", "にほんじん", "日本の", "にほんの"], "ex": "We have Japanese every day.", "exj": "毎日[国語]の授業があります。", "d": 6},
+"math":{"e": "math", "pos": "名", "ja": "数学", "acc": ["数学", "すうがく", "算数", "さんすう"], "ex": "Math is my favorite subject.", "exj": "[数学]は私のいちばん好きな教科です。", "d": 6},
+"science":{"e": "science", "pos": "名", "ja": "理科、科学", "acc": ["理科", "りか", "科学", "かがく"], "ex": "We do experiments in science class.", "exj": "私たちは[理科]の授業で実験をします。", "d": 6},
+"music":{"e": "music", "pos": "名", "ja": "音楽", "acc": ["音楽", "おんがく", "ミュージック"], "ex": "I often listen to music.", "exj": "私はよく[音楽]を聞きます。", "d": 6},
+"art":{"e": "art", "pos": "名", "ja": "美術、芸術", "acc": ["美術", "びじゅつ", "芸術", "げいじゅつ", "図工", "ずこう", "アート"], "ex": "I like drawing in art class.", "exj": "私は[美術]の授業で絵をかくのが好きです。", "d": 6},
+"history":{"e": "history", "pos": "名", "ja": "歴史", "acc": ["歴史", "れきし", "社会", "しゃかい"], "ex": "We study Japanese history.", "exj": "私たちは日本の[歴史]を勉強します。", "d": 6},
+"subject":{"e": "subject", "pos": "名", "ja": "教科、科目", "acc": ["教科", "きょうか", "科目", "かもく", "話題", "わだい", "主題", "しゅだい", "主語", "しゅご"], "ex": "What subject do you like?", "exj": "あなたは何の[教科]が好きですか。", "d": 6},
+"club":{"e": "club", "pos": "名", "ja": "部、クラブ", "acc": ["部", "ぶ", "クラブ", "部活", "ぶかつ", "部活動", "ぶかつどう", "同好会"], "ex": "I am in the tennis club.", "exj": "私はテニス[部]に入っています。", "d": 6},
+"team":{"e": "team", "pos": "名", "ja": "チーム", "acc": ["チーム", "団", "だん", "組", "くみ"], "ex": "Our team is strong.", "exj": "私たちの[チーム]は強いです。", "d": 6},
+"homework":{"e": "homework", "pos": "名", "ja": "宿題", "acc": ["宿題", "しゅくだい", "課題", "かだい"], "ex": "I do my homework after dinner.", "exj": "私は夕食後に[宿題]をします。", "d": 6},
+"test":{"e": "test", "pos": "名", "ja": "テスト、試験", "acc": ["テスト", "試験", "しけん", "検査", "けんさ", "小テスト"], "ex": "We have a math test today.", "exj": "今日は数学の[テスト]があります。", "d": 6},
+"lunch":{"e": "lunch", "pos": "名", "ja": "昼食", "acc": ["昼食", "ちゅうしょく", "昼ごはん", "昼ご飯", "ひるごはん", "お昼", "おひる", "ランチ", "給食", "きゅうしょく", "昼飯", "ひるめし"], "ex": "Let's eat lunch together.", "exj": "いっしょに[昼食]を食べましょう。", "d": 6},
+"library":{"e": "library", "pos": "名", "ja": "図書館、図書室", "acc": ["図書館", "としょかん", "図書室", "としょしつ", "ライブラリー"], "ex": "I read books in the library.", "exj": "私は[図書館]で本を読みます。", "d": 6},
+"gym":{"e": "gym", "pos": "名", "ja": "体育館", "acc": ["体育館", "たいいくかん", "ジム"], "ex": "We play basketball in the gym.", "exj": "私たちは[体育館]でバスケットボールをします。", "d": 6},
+"story":{"e": "story", "pos": "名", "ja": "物語、話", "acc": ["物語", "ものがたり", "話", "はなし", "お話", "おはなし", "ストーリー", "階", "かい"], "ex": "This story is very interesting.", "exj": "この[物語]はとてもおもしろいです。", "d": 6},
+"sport":{"e": "sport", "pos": "名", "ja": "スポーツ", "acc": ["スポーツ", "運動", "うんどう", "競技", "きょうぎ"], "ex": "What sport do you like?", "exj": "あなたは何の[スポーツ]が好きですか。", "d": 8},
+"tennis":{"e": "tennis", "pos": "名", "ja": "テニス", "acc": ["テニス", "庭球", "ていきゅう"], "ex": "I play tennis on Sunday.", "exj": "私は日曜日に[テニス]をします。", "d": 8},
+"baseball":{"e": "baseball", "pos": "名", "ja": "野球", "acc": ["野球", "やきゅう", "ベースボール"], "ex": "Baseball is popular in Japan.", "exj": "日本では[野球]は人気があります。", "d": 8},
+"soccer":{"e": "soccer", "pos": "名", "ja": "サッカー", "acc": ["サッカー", "蹴球"], "ex": "Let's play soccer after school.", "exj": "放課後に[サッカー]をしましょう。", "d": 8},
+"basketball":{"e": "basketball", "pos": "名", "ja": "バスケットボール", "acc": ["バスケットボール", "バスケ", "バスケット", "籠球"], "ex": "My brother is on the basketball team.", "exj": "兄は[バスケットボール]部に入っています。", "d": 8},
+"volleyball":{"e": "volleyball", "pos": "名", "ja": "バレーボール", "acc": ["バレーボール", "バレー", "排球"], "ex": "We play volleyball in P.E. class.", "exj": "体育の授業で[バレーボール]をします。", "d": 8},
+"game":{"e": "game", "pos": "名", "ja": "試合、ゲーム", "acc": ["試合", "しあい", "ゲーム", "遊び", "あそび", "競技", "きょうぎ"], "ex": "We have a game tomorrow.", "exj": "明日[試合]があります。", "d": 8},
+"ball":{"e": "ball", "pos": "名", "ja": "ボール", "acc": ["ボール", "球", "たま", "まり"], "ex": "Throw the ball to me.", "exj": "私に[ボール]を投げて。", "d": 8},
+"swim":{"e": "swim", "pos": "動", "ja": "泳ぐ", "acc": ["泳ぐ", "およぐ", "水泳", "すいえい", "泳ぎ", "およぎ"], "ex": "I can swim fast.", "exj": "私は速く[泳ぐ]ことができます。", "d": 8},
+"run":{"e": "run", "pos": "動", "ja": "走る", "acc": ["走る", "はしる", "経営する", "けいえいする"], "ex": "I run in the park every morning.", "exj": "私は毎朝公園で[走ります]。", "d": 8},
+"play":{"e": "play", "pos": "動", "ja": "（スポーツを）する、（楽器を）演奏する、遊ぶ", "acc": ["する", "演奏する", "えんそうする", "遊ぶ", "あそぶ", "弾く", "ひく", "やる", "劇", "げき", "演じる"], "ex": "I play the piano.", "exj": "私はピアノを[弾きます]。", "d": 8},
+"practice":{"e": "practice", "pos": "動", "ja": "練習する、練習", "acc": ["練習する", "れんしゅうする", "練習", "れんしゅう", "実践", "じっせん"], "ex": "We practice soccer every day.", "exj": "私たちは毎日サッカーを[練習します]。", "d": 8},
+"win":{"e": "win", "pos": "動", "ja": "勝つ", "acc": ["勝つ", "かつ", "勝利する", "しょうりする", "勝ち取る", "かちとる", "獲得する", "勝利"], "ex": "I want to win the game.", "exj": "私はその試合に[勝ち]たいです。", "d": 8},
+"lose":{"e": "lose", "pos": "動", "ja": "負ける、失う", "acc": ["負ける", "まける", "失う", "うしなう", "なくす", "無くす"], "ex": "We don't want to lose.", "exj": "私たちは[負け]たくありません。", "d": 8},
+"favorite":{"e": "favorite", "pos": "形", "ja": "いちばん好きな、お気に入りの", "acc": ["いちばん好きな", "一番好きな", "いちばん好き", "一番好き", "お気に入りの", "お気に入り", "おきにいり", "大好きな", "だいすきな", "好きな", "すきな", "好物"], "ex": "Tennis is my favorite sport.", "exj": "テニスは私の[いちばん好きな]スポーツです。", "d": 8},
+"player":{"e": "player", "pos": "名", "ja": "選手", "acc": ["選手", "せんしゅ", "プレーヤー", "プレイヤー", "演奏者", "えんそうしゃ"], "ex": "He is a good tennis player.", "exj": "彼はテニスのよい[選手]です。", "d": 8},
+"like":{"e": "like", "pos": "動", "ja": "好きだ、好む", "acc": ["好き", "すき", "好きだ", "すきだ", "好む", "このむ", "好きである", "のような", "ような", "似た"], "ex": "I like cats.", "exj": "私はねこが[好きです]。", "d": 9},
+"have":{"e": "have", "pos": "動", "ja": "持っている、飼っている、食べる", "acc": ["持っている", "もっている", "持つ", "もつ", "飼っている", "かっている", "飼う", "かう", "食べる", "たべる", "ある", "いる"], "ex": "I have a dog.", "exj": "私は犬を[飼っています]。", "d": 9},
+"want":{"e": "want", "pos": "動", "ja": "ほしい、望む", "acc": ["ほしい", "欲しい", "ほしがる", "欲しがる", "望む", "のぞむ"], "ex": "I want a new bike.", "exj": "私は新しい自転車が[ほしい]です。", "d": 9},
+"go":{"e": "go", "pos": "動", "ja": "行く", "acc": ["行く", "いく", "ゆく"], "ex": "I go to school by bus.", "exj": "私はバスで学校へ[行きます]。", "d": 9},
+"come":{"e": "come", "pos": "動", "ja": "来る", "acc": ["来る", "くる"], "ex": "Come here, please.", "exj": "ここに[来て]ください。", "d": 9},
+"eat":{"e": "eat", "pos": "動", "ja": "食べる", "acc": ["食べる", "たべる"], "ex": "I eat rice every morning.", "exj": "私は毎朝ご飯を[食べます]。", "d": 9},
+"drink":{"e": "drink", "pos": "動", "ja": "飲む、飲み物", "acc": ["飲む", "のむ", "飲み物", "のみもの"], "ex": "I drink milk every day.", "exj": "私は毎日牛乳を[飲みます]。", "d": 9},
+"see":{"e": "see", "pos": "動", "ja": "見る、見える、会う", "acc": ["見る", "みる", "見える", "みえる", "会う", "あう", "わかる", "分かる"], "ex": "I can see Mt. Fuji from here.", "exj": "ここから富士山が[見えます]。", "d": 9},
+"look":{"e": "look", "pos": "動", "ja": "見る、〜に見える", "acc": ["見る", "みる", "見える", "みえる", "に見える", "眺める", "ながめる"], "ex": "Look at this picture.", "exj": "この写真を[見て]。", "d": 9},
+"watch":{"e": "watch", "pos": "動", "ja": "（じっと）見る、腕時計", "acc": ["見る", "みる", "観る", "じっと見る", "見物する", "観察する", "見守る", "腕時計", "うでどけい", "時計", "とけい"], "ex": "I watch TV after dinner.", "exj": "私は夕食後にテレビを[見ます]。", "d": 9},
+"read":{"e": "read", "pos": "動", "ja": "読む", "acc": ["読む", "よむ", "読書する", "どくしょする"], "ex": "I read a book every night.", "exj": "私は毎晩本を[読みます]。", "d": 9},
+"write":{"e": "write", "pos": "動", "ja": "書く", "acc": ["書く", "かく"], "ex": "Write your name here.", "exj": "ここにあなたの名前を[書いて]ください。", "d": 9},
+"speak":{"e": "speak", "pos": "動", "ja": "話す", "acc": ["話す", "はなす", "しゃべる", "喋る", "言う", "いう"], "ex": "Can you speak English?", "exj": "あなたは英語を[話せ]ますか。", "d": 9},
+"listen":{"e": "listen", "pos": "動", "ja": "聞く", "acc": ["聞く", "きく", "聴く", "耳を傾ける"], "ex": "Listen to me, please.", "exj": "私の話を[聞いて]ください。", "d": 9},
+"study":{"e": "study", "pos": "動", "ja": "勉強する", "acc": ["勉強する", "べんきょうする", "勉強", "べんきょう", "学ぶ", "まなぶ", "研究する", "けんきゅうする", "学習する"], "ex": "I study math at home.", "exj": "私は家で数学を[勉強します]。", "d": 9},
+"know":{"e": "know", "pos": "動", "ja": "知っている", "acc": ["知っている", "しっている", "知る", "しる", "わかる", "分かる", "わかっている"], "ex": "I know that boy.", "exj": "私はあの男の子を[知っています]。", "d": 9},
+"make":{"e": "make", "pos": "動", "ja": "作る", "acc": ["作る", "つくる", "造る", "させる"], "ex": "I make lunch on Sunday.", "exj": "私は日曜日に昼食を[作ります]。", "d": 10},
+"use":{"e": "use", "pos": "動", "ja": "使う", "acc": ["使う", "つかう", "利用する", "りようする", "使用する", "しようする", "利用", "使用"], "ex": "Can I use this computer?", "exj": "このコンピューターを[使っ]てもいいですか。", "d": 10},
+"live":{"e": "live", "pos": "動", "ja": "住む、生きる", "acc": ["住む", "すむ", "住んでいる", "すんでいる", "生きる", "いきる", "暮らす", "くらす"], "ex": "I live in Kyoto.", "exj": "私は京都に[住んでいます]。", "d": 10},
+"help":{"e": "help", "pos": "動", "ja": "助ける、手伝う", "acc": ["助ける", "たすける", "手伝う", "てつだう", "助け", "たすけ", "手伝い", "てつだい", "救う", "すくう"], "ex": "Can you help me?", "exj": "私を[手伝って]くれますか。", "d": 10},
+"walk":{"e": "walk", "pos": "動", "ja": "歩く、散歩", "acc": ["歩く", "あるく", "散歩する", "さんぽする", "散歩", "さんぽ"], "ex": "I walk to school.", "exj": "私は学校へ[歩いて]行きます。", "d": 10},
+"cook":{"e": "cook", "pos": "動", "ja": "料理する、料理人", "acc": ["料理する", "りょうりする", "料理", "りょうり", "料理人", "りょうりにん", "コック", "調理する", "ちょうりする"], "ex": "My father can cook well.", "exj": "父は上手に[料理する]ことができます。", "d": 10},
+"clean":{"e": "clean", "pos": "動", "ja": "掃除する、きれいな", "acc": ["掃除する", "そうじする", "掃除", "そうじ", "きれいな", "きれい", "清潔な", "せいけつな", "片付ける", "かたづける"], "ex": "I clean my room on Saturday.", "exj": "私は土曜日に自分の部屋を[掃除します]。", "d": 10},
+"wash":{"e": "wash", "pos": "動", "ja": "洗う", "acc": ["洗う", "あらう"], "ex": "Wash your hands before lunch.", "exj": "昼食の前に手を[洗い]なさい。", "d": 10},
+"open":{"e": "open", "pos": "動", "ja": "開ける、開いている", "acc": ["開ける", "あける", "開く", "ひらく", "あく", "開いている", "あいている", "ひらいている"], "ex": "Open your textbook to page 10.", "exj": "教科書の10ページを[開き]なさい。", "d": 10},
+"close":{"e": "close", "pos": "動", "ja": "閉める、閉じる", "acc": ["閉める", "しめる", "閉じる", "とじる", "閉まる", "しまる", "近い", "ちかい"], "ex": "Please close the door.", "exj": "ドアを[閉めて]ください。", "d": 10},
+"sing":{"e": "sing", "pos": "動", "ja": "歌う", "acc": ["歌う", "うたう"], "ex": "Let's sing a song together.", "exj": "いっしょに歌を[歌い]ましょう。", "d": 10},
+"dance":{"e": "dance", "pos": "動", "ja": "踊る、ダンス", "acc": ["踊る", "おどる", "ダンス", "ダンスする", "踊り", "おどり"], "ex": "We dance at the festival.", "exj": "私たちはお祭りで[踊ります]。", "d": 10},
+"sleep":{"e": "sleep", "pos": "動", "ja": "眠る、睡眠", "acc": ["眠る", "ねむる", "寝る", "ねる", "睡眠", "すいみん", "眠り", "ねむり"], "ex": "I sleep eight hours every night.", "exj": "私は毎晩8時間[眠ります]。", "d": 10},
+"get":{"e": "get", "pos": "動", "ja": "手に入れる、受け取る、着く", "acc": ["手に入れる", "てにいれる", "得る", "える", "受け取る", "うけとる", "もらう", "着く", "つく", "取る", "とる", "なる"], "ex": "I want to get a new bike.", "exj": "私は新しい自転車を[手に入れ]たいです。", "d": 10},
+"take":{"e": "take", "pos": "動", "ja": "取る、持っていく、（乗り物に）乗る", "acc": ["取る", "とる", "持っていく", "もっていく", "持って行く", "連れていく", "つれていく", "連れて行く", "乗る", "のる", "撮る", "かかる", "受ける", "うける"], "ex": "I take a bus to school.", "exj": "私はバスに[乗って]学校へ行きます。", "d": 10},
+"buy":{"e": "buy", "pos": "動", "ja": "買う", "acc": ["買う", "かう", "購入する", "こうにゅうする"], "ex": "I want to buy a new bag.", "exj": "私は新しいかばんを[買い]たいです。", "d": 10},
+"food":{"e": "food", "pos": "名", "ja": "食べ物", "acc": ["食べ物", "たべもの", "食物", "しょくもつ", "食料", "しょくりょう", "食品", "しょくひん", "料理", "りょうり", "フード"], "ex": "I like Japanese food.", "exj": "私は日本の[食べ物]が好きです。", "d": 11},
+"breakfast":{"e": "breakfast", "pos": "名", "ja": "朝食", "acc": ["朝食", "ちょうしょく", "朝ごはん", "朝ご飯", "あさごはん", "朝飯", "あさめし"], "ex": "I eat breakfast at seven.", "exj": "私は7時に[朝食]を食べます。", "d": 11},
+"dinner":{"e": "dinner", "pos": "名", "ja": "夕食", "acc": ["夕食", "ゆうしょく", "夕ごはん", "夕ご飯", "ゆうごはん", "晩ごはん", "晩ご飯", "ばんごはん", "夕飯", "ゆうはん", "晩飯", "ばんめし", "ディナー"], "ex": "We eat dinner together.", "exj": "私たちはいっしょに[夕食]を食べます。", "d": 11},
+"rice":{"e": "rice", "pos": "名", "ja": "米、ご飯", "acc": ["米", "こめ", "お米", "おこめ", "ご飯", "ごはん", "御飯", "ライス", "稲", "いね"], "ex": "I eat rice every day.", "exj": "私は毎日[ご飯]を食べます。", "d": 11},
+"bread":{"e": "bread", "pos": "名", "ja": "パン", "acc": ["パン"], "ex": "I have bread for breakfast.", "exj": "私は朝食に[パン]を食べます。", "d": 11},
+"milk":{"e": "milk", "pos": "名", "ja": "牛乳", "acc": ["牛乳", "ぎゅうにゅう", "ミルク", "乳", "ちち"], "ex": "I drink milk every morning.", "exj": "私は毎朝[牛乳]を飲みます。", "d": 11},
+"water":{"e": "water", "pos": "名", "ja": "水", "acc": ["水", "みず", "お水", "おみず", "水をやる"], "ex": "Can I have some water?", "exj": "[水]をもらえますか。", "d": 11},
+"tea":{"e": "tea", "pos": "名", "ja": "茶、紅茶", "acc": ["茶", "ちゃ", "お茶", "おちゃ", "紅茶", "こうちゃ", "ティー"], "ex": "My mother likes tea.", "exj": "母は[紅茶]が好きです。", "d": 11},
+"coffee":{"e": "coffee", "pos": "名", "ja": "コーヒー", "acc": ["コーヒー", "珈琲"], "ex": "My father drinks coffee every morning.", "exj": "父は毎朝[コーヒー]を飲みます。", "d": 11},
+"juice":{"e": "juice", "pos": "名", "ja": "ジュース", "acc": ["ジュース", "果汁", "かじゅう"], "ex": "I like orange juice.", "exj": "私はオレンジ[ジュース]が好きです。", "d": 11},
+"apple":{"e": "apple", "pos": "名", "ja": "りんご", "acc": ["りんご", "リンゴ", "林檎"], "ex": "This apple is sweet.", "exj": "この[りんご]は甘いです。", "d": 11},
+"orange":{"e": "orange", "pos": "名", "ja": "オレンジ", "acc": ["オレンジ", "オレンジ色", "だいだい", "みかん"], "ex": "I eat an orange every day.", "exj": "私は毎日[オレンジ]を食べます。", "d": 11},
+"banana":{"e": "banana", "pos": "名", "ja": "バナナ", "acc": ["バナナ"], "ex": "This banana is yellow.", "exj": "この[バナナ]は黄色いです。", "d": 11},
+"egg":{"e": "egg", "pos": "名", "ja": "卵", "acc": ["卵", "たまご", "玉子"], "ex": "I eat an egg for breakfast.", "exj": "私は朝食に[卵]を食べます。", "d": 11},
+"fish":{"e": "fish", "pos": "名", "ja": "魚", "acc": ["魚", "さかな", "うお", "釣りをする", "つりをする", "釣る", "つる"], "ex": "We eat fish on Friday.", "exj": "私たちは金曜日に[魚]を食べます。", "d": 11},
+"meat":{"e": "meat", "pos": "名", "ja": "肉", "acc": ["肉", "にく", "お肉", "おにく"], "ex": "I don't eat much meat.", "exj": "私はあまり[肉]を食べません。", "d": 11},
+"big":{"e": "big", "pos": "形", "ja": "大きい", "acc": ["大きい", "おおきい", "大きな", "おおきな", "巨大な"], "ex": "That dog is big.", "exj": "あの犬は[大きい]です。", "d": 12},
+"small":{"e": "small", "pos": "形", "ja": "小さい", "acc": ["小さい", "ちいさい", "小さな", "ちいさな"], "ex": "My room is small.", "exj": "私の部屋は[小さい]です。", "d": 12},
+"long":{"e": "long", "pos": "形", "ja": "長い", "acc": ["長い", "ながい", "長く", "ながく"], "ex": "She has long hair.", "exj": "彼女は[長い]髪をしています。", "d": 12},
+"short":{"e": "short", "pos": "形", "ja": "短い、背が低い", "acc": ["短い", "みじかい", "背が低い", "せがひくい", "低い", "ひくい"], "ex": "My hair is short.", "exj": "私の髪は[短い]です。", "d": 12},
+"new":{"e": "new", "pos": "形", "ja": "新しい", "acc": ["新しい", "あたらしい", "新たな", "あらたな", "新品の"], "ex": "I have a new bike.", "exj": "私は[新しい]自転車を持っています。", "d": 12},
+"old":{"e": "old", "pos": "形", "ja": "古い、年をとった", "acc": ["古い", "ふるい", "年をとった", "としをとった", "年取った", "としとった", "年老いた", "歳の", "年上の", "昔の"], "ex": "This temple is very old.", "exj": "このお寺はとても[古い]です。", "d": 12},
+"young":{"e": "young", "pos": "形", "ja": "若い", "acc": ["若い", "わかい", "幼い", "おさない"], "ex": "My aunt is young.", "exj": "私のおばは[若い]です。", "d": 12},
+"tall":{"e": "tall", "pos": "形", "ja": "背が高い、高い", "acc": ["背が高い", "せがたかい", "高い", "たかい"], "ex": "Ken is tall.", "exj": "健は[背が高い]です。", "d": 12},
+"good":{"e": "good", "pos": "形", "ja": "よい、上手な", "acc": ["よい", "良い", "いい", "上手な", "じょうずな", "上手", "じょうず", "おいしい", "すばらしい", "素晴らしい", "得意な", "優れた"], "ex": "You are a good singer.", "exj": "あなたは歌が[上手]ですね。", "d": 12},
+"bad":{"e": "bad", "pos": "形", "ja": "悪い", "acc": ["悪い", "わるい", "下手な", "へたな", "ひどい", "嫌な", "いやな", "まずい"], "ex": "The weather is bad today.", "exj": "今日は天気が[悪い]です。", "d": 12},
+"nice":{"e": "nice", "pos": "形", "ja": "すてきな、よい", "acc": ["すてきな", "素敵な", "すてき", "素敵", "よい", "良い", "いい", "親切な", "しんせつな", "楽しい", "たのしい"], "ex": "That is a nice bag.", "exj": "それは[すてきな]かばんですね。", "d": 12},
+"beautiful":{"e": "beautiful", "pos": "形", "ja": "美しい", "acc": ["美しい", "うつくしい", "きれいな", "きれい", "綺麗な", "綺麗"], "ex": "The flowers are beautiful.", "exj": "その花は[美しい]です。", "d": 12},
+"cute":{"e": "cute", "pos": "形", "ja": "かわいい", "acc": ["かわいい", "可愛い", "かわいらしい", "可愛らしい"], "ex": "Your cat is cute.", "exj": "あなたのねこは[かわいい]ですね。", "d": 12},
+"cool":{"e": "cool", "pos": "形", "ja": "すずしい、かっこいい", "acc": ["涼しい", "すずしい", "かっこいい", "格好いい", "かっこよい", "冷たい", "つめたい", "冷静な", "クール"], "ex": "It is cool today.", "exj": "今日は[涼しい]です。", "d": 12},
+"hot":{"e": "hot", "pos": "形", "ja": "暑い、熱い、辛い", "acc": ["暑い", "あつい", "熱い", "辛い", "からい", "ホット"], "ex": "It is very hot in summer.", "exj": "夏はとても[暑い]です。", "d": 12},
+"cold":{"e": "cold", "pos": "形", "ja": "寒い、冷たい", "acc": ["寒い", "さむい", "冷たい", "つめたい", "かぜ", "風邪"], "ex": "It is cold in winter.", "exj": "冬は[寒い]です。", "d": 12},
+"happy":{"e": "happy", "pos": "形", "ja": "幸せな、うれしい", "acc": ["幸せな", "しあわせな", "幸せ", "しあわせ", "うれしい", "嬉しい", "幸福な", "こうふくな", "楽しい", "たのしい"], "ex": "I am happy today.", "exj": "私は今日[うれしい]です。", "d": 13},
+"sad":{"e": "sad", "pos": "形", "ja": "悲しい", "acc": ["悲しい", "かなしい"], "ex": "The story is sad.", "exj": "その物語は[悲しい]です。", "d": 13},
+"hungry":{"e": "hungry", "pos": "形", "ja": "おなかがすいた", "acc": ["おなかがすいた", "お腹がすいた", "お腹が空いた", "おなかがすいている", "お腹がすいている", "お腹が空いている", "空腹な", "くうふくな", "空腹の", "空腹", "くうふく", "はらぺこ", "腹ぺこ", "腹ペコ"], "ex": "I am hungry.", "exj": "私は[おなかがすいています]。", "d": 13},
+"tired":{"e": "tired", "pos": "形", "ja": "疲れた", "acc": ["疲れた", "つかれた", "疲れている", "つかれている", "あきた", "飽きた"], "ex": "I am tired after practice.", "exj": "練習のあと私は[疲れています]。", "d": 13},
+"busy":{"e": "busy", "pos": "形", "ja": "忙しい", "acc": ["忙しい", "いそがしい"], "ex": "My father is busy every day.", "exj": "父は毎日[忙しい]です。", "d": 13},
+"free":{"e": "free", "pos": "形", "ja": "ひまな、自由な、無料の", "acc": ["ひまな", "暇な", "ひま", "暇", "自由な", "じゆうな", "自由", "じゆう", "無料の", "むりょうの", "無料", "むりょう", "ただの"], "ex": "Are you free tomorrow?", "exj": "あなたは明日[ひま]ですか。", "d": 13},
+"fine":{"e": "fine", "pos": "形", "ja": "元気な、晴れた、よい", "acc": ["元気な", "げんきな", "元気", "げんき", "晴れた", "はれた", "晴れ", "はれ", "よい", "良い", "いい", "結構な", "けっこうな", "すばらしい", "立派な"], "ex": "I'm fine, thank you.", "exj": "[元気]です、ありがとう。", "d": 13},
+"sleepy":{"e": "sleepy", "pos": "形", "ja": "眠い", "acc": ["眠い", "ねむい", "眠たい", "ねむたい"], "ex": "I am sleepy in the morning.", "exj": "私は朝は[眠い]です。", "d": 13},
+"interesting":{"e": "interesting", "pos": "形", "ja": "おもしろい、興味深い", "acc": ["おもしろい", "面白い", "興味深い", "きょうみぶかい", "興味のある"], "ex": "This movie is interesting.", "exj": "この映画は[おもしろい]です。", "d": 13},
+"easy":{"e": "easy", "pos": "形", "ja": "簡単な", "acc": ["簡単な", "かんたんな", "簡単", "かんたん", "やさしい", "易しい", "容易な", "よういな", "楽な", "らくな"], "ex": "This test is easy.", "exj": "このテストは[簡単]です。", "d": 13},
+"difficult":{"e": "difficult", "pos": "形", "ja": "難しい", "acc": ["難しい", "むずかしい", "むつかしい", "困難な", "こんなんな"], "ex": "Math is difficult for me.", "exj": "私にとって数学は[難しい]です。", "d": 13},
+"important":{"e": "important", "pos": "形", "ja": "大切な、重要な", "acc": ["大切な", "たいせつな", "大切", "たいせつ", "重要な", "じゅうような", "重要", "じゅうよう", "大事な", "だいじな", "大事", "だいじ"], "ex": "Family is important to me.", "exj": "家族は私にとって[大切]です。", "d": 13},
+"popular":{"e": "popular", "pos": "形", "ja": "人気のある", "acc": ["人気のある", "にんきのある", "人気がある", "にんきがある", "人気の", "にんきの", "人気", "にんき", "評判のよい", "大衆的な"], "ex": "Soccer is popular in Brazil.", "exj": "ブラジルではサッカーは[人気があります]。", "d": 13},
+"famous":{"e": "famous", "pos": "形", "ja": "有名な", "acc": ["有名な", "ゆうめいな", "有名", "ゆうめい", "名高い", "なだかい"], "ex": "Kyoto is famous for its temples.", "exj": "京都はお寺で[有名]です。", "d": 13},
+"great":{"e": "great", "pos": "形", "ja": "すばらしい、偉大な", "acc": ["すばらしい", "素晴らしい", "偉大な", "いだいな", "すごい", "大きな", "おおきな", "大きい", "最高", "さいこう"], "ex": "That's a great idea!", "exj": "それは[すばらしい]考えですね。", "d": 13},
+"kind":{"e": "kind", "pos": "形", "ja": "親切な、優しい", "acc": ["親切な", "しんせつな", "親切", "しんせつ", "優しい", "やさしい", "種類", "しゅるい"], "ex": "She is kind to everyone.", "exj": "彼女はみんなに[親切]です。", "d": 13},
+"house":{"e": "house", "pos": "名", "ja": "家", "acc": ["家", "いえ", "うち", "住宅", "じゅうたく", "家屋", "かおく", "ハウス"], "ex": "My house is near the station.", "exj": "私の[家]は駅の近くです。", "d": 14},
+"home":{"e": "home", "pos": "名", "ja": "家、家庭", "acc": ["家", "いえ", "うち", "家庭", "かてい", "家に", "うちに", "いえに", "家へ", "自宅", "じたく", "故郷", "こきょう", "ふるさと", "ホーム"], "ex": "I study at home.", "exj": "私は[家]で勉強します。", "d": 14},
+"kitchen":{"e": "kitchen", "pos": "名", "ja": "台所", "acc": ["台所", "だいどころ", "キッチン", "調理場", "ちょうりば"], "ex": "My mother is in the kitchen.", "exj": "母は[台所]にいます。", "d": 14},
+"bed":{"e": "bed", "pos": "名", "ja": "ベッド", "acc": ["ベッド", "寝台", "しんだい", "寝床", "ねどこ"], "ex": "This bed is big.", "exj": "この[ベッド]は大きいです。", "d": 14},
+"door":{"e": "door", "pos": "名", "ja": "ドア、戸", "acc": ["ドア", "戸", "と", "扉", "とびら", "玄関", "げんかん"], "ex": "Open the door, please.", "exj": "[ドア]を開けてください。", "d": 14},
+"table":{"e": "table", "pos": "名", "ja": "テーブル、食卓", "acc": ["テーブル", "食卓", "しょくたく", "台", "だい", "表", "ひょう"], "ex": "The cake is on the table.", "exj": "ケーキは[テーブル]の上にあります。", "d": 14},
+"box":{"e": "box", "pos": "名", "ja": "箱", "acc": ["箱", "はこ", "ボックス"], "ex": "What is in the box?", "exj": "[箱]の中に何がありますか。", "d": 14},
+"picture":{"e": "picture", "pos": "名", "ja": "写真、絵", "acc": ["写真", "しゃしん", "絵", "え", "画像", "がぞう"], "ex": "This is a picture of my family.", "exj": "これは私の家族の[写真]です。", "d": 14},
+"cup":{"e": "cup", "pos": "名", "ja": "カップ、茶わん", "acc": ["カップ", "茶わん", "茶碗", "ちゃわん", "湯のみ", "湯呑み", "ゆのみ", "コップ", "杯", "はい"], "ex": "This cup is mine.", "exj": "この[カップ]は私のものです。", "d": 14},
+"clock":{"e": "clock", "pos": "名", "ja": "時計", "acc": ["時計", "とけい", "置き時計", "おきどけい", "掛け時計", "かけどけい"], "ex": "The clock on the wall is new.", "exj": "壁の[時計]は新しいです。", "d": 14},
+"phone":{"e": "phone", "pos": "名", "ja": "電話", "acc": ["電話", "でんわ", "スマホ", "スマートフォン", "携帯電話", "けいたいでんわ", "携帯", "けいたい", "電話機"], "ex": "My phone is in my bag.", "exj": "私の[電話]はかばんの中にあります。", "d": 14},
+"computer":{"e": "computer", "pos": "名", "ja": "コンピューター", "acc": ["コンピューター", "コンピュータ", "パソコン", "電子計算機"], "ex": "I use a computer at school.", "exj": "私は学校で[コンピューター]を使います。", "d": 14},
+"car":{"e": "car", "pos": "名", "ja": "車", "acc": ["車", "くるま", "自動車", "じどうしゃ", "乗用車"], "ex": "My father has a red car.", "exj": "父は赤い[車]を持っています。", "d": 14},
+"bike":{"e": "bike", "pos": "名", "ja": "自転車", "acc": ["自転車", "じてんしゃ", "バイク"], "ex": "My bike is blue.", "exj": "私の[自転車]は青色です。", "d": 14},
+"bus":{"e": "bus", "pos": "名", "ja": "バス", "acc": ["バス"], "ex": "The bus is late today.", "exj": "今日は[バス]が遅れています。", "d": 14},
+"train":{"e": "train", "pos": "名", "ja": "電車、列車", "acc": ["電車", "でんしゃ", "列車", "れっしゃ", "汽車", "きしゃ", "訓練する", "くんれんする", "鍛える", "きたえる"], "ex": "I go to Osaka by train.", "exj": "私は[電車]で大阪へ行きます。", "d": 14},
+"town":{"e": "town", "pos": "名", "ja": "町", "acc": ["町", "まち", "街", "町内"], "ex": "I live in a small town.", "exj": "私は小さな[町]に住んでいます。", "d": 16},
+"city":{"e": "city", "pos": "名", "ja": "市、都市", "acc": ["市", "し", "都市", "とし", "都会", "とかい", "街", "まち"], "ex": "Kyoto is a beautiful city.", "exj": "京都は美しい[都市]です。", "d": 16},
+"country":{"e": "country", "pos": "名", "ja": "国、いなか", "acc": ["国", "くに", "いなか", "田舎", "国家", "こっか", "地方", "ちほう"], "ex": "Japan is a small country.", "exj": "日本は小さな[国]です。", "d": 16},
+"park":{"e": "park", "pos": "名", "ja": "公園", "acc": ["公園", "こうえん", "駐車する", "ちゅうしゃする"], "ex": "Let's go to the park.", "exj": "[公園]に行きましょう。", "d": 16},
+"station":{"e": "station", "pos": "名", "ja": "駅", "acc": ["駅", "えき", "署", "しょ", "局", "きょく", "ステーション"], "ex": "Where is the station?", "exj": "[駅]はどこですか。", "d": 16},
+"store":{"e": "store", "pos": "名", "ja": "店", "acc": ["店", "みせ", "お店", "おみせ", "商店", "しょうてん", "ストア", "蓄える", "たくわえる", "保存する"], "ex": "That store is open now.", "exj": "あの[店]は今開いています。", "d": 16},
+"hospital":{"e": "hospital", "pos": "名", "ja": "病院", "acc": ["病院", "びょういん"], "ex": "My aunt works at a hospital.", "exj": "私のおばは[病院]で働いています。", "d": 16},
+"restaurant":{"e": "restaurant", "pos": "名", "ja": "レストラン", "acc": ["レストラン", "料理店", "りょうりてん", "飲食店", "いんしょくてん", "食堂", "しょくどう"], "ex": "Let's eat at that restaurant.", "exj": "あの[レストラン]で食べましょう。", "d": 16},
+"museum":{"e": "museum", "pos": "名", "ja": "博物館、美術館", "acc": ["博物館", "はくぶつかん", "美術館", "びじゅつかん", "資料館", "しりょうかん"], "ex": "There is a big museum in this city.", "exj": "この市には大きな[博物館]があります。", "d": 16},
+"zoo":{"e": "zoo", "pos": "名", "ja": "動物園", "acc": ["動物園", "どうぶつえん"], "ex": "We can see pandas at the zoo.", "exj": "[動物園]でパンダを見ることができます。", "d": 16},
+"street":{"e": "street", "pos": "名", "ja": "通り", "acc": ["通り", "とおり", "道", "みち", "道路", "どうろ", "街路", "がいろ", "ストリート"], "ex": "There are many shops on this street.", "exj": "この[通り]にはたくさんの店があります。", "d": 16},
+"river":{"e": "river", "pos": "名", "ja": "川", "acc": ["川", "かわ", "河", "河川", "かせん"], "ex": "We swim in the river in summer.", "exj": "私たちは夏に[川]で泳ぎます。", "d": 16},
+"mountain":{"e": "mountain", "pos": "名", "ja": "山", "acc": ["山", "やま", "山脈", "さんみゃく"], "ex": "Mt. Fuji is a famous mountain.", "exj": "富士山は有名な[山]です。", "d": 16},
+"sea":{"e": "sea", "pos": "名", "ja": "海", "acc": ["海", "うみ", "海洋", "かいよう"], "ex": "I like to swim in the sea.", "exj": "私は[海]で泳ぐのが好きです。", "d": 16},
+"lake":{"e": "lake", "pos": "名", "ja": "湖", "acc": ["湖", "みずうみ", "池", "いけ"], "ex": "This lake is very beautiful.", "exj": "この[湖]はとても美しいです。", "d": 16},
+"world":{"e": "world", "pos": "名", "ja": "世界", "acc": ["世界", "せかい", "世の中", "よのなか", "地球", "ちきゅう"], "ex": "I want to travel around the world.", "exj": "私は[世界]中を旅行したいです。", "d": 16},
+"weather":{"e": "weather", "pos": "名", "ja": "天気", "acc": ["天気", "てんき", "天候", "てんこう", "気象", "きしょう"], "ex": "How is the weather today?", "exj": "今日の[天気]はどうですか。", "d": 17},
+"sunny":{"e": "sunny", "pos": "形", "ja": "晴れた", "acc": ["晴れた", "はれた", "晴れの", "はれの", "晴れ", "はれ", "晴れている", "はれている", "日当たりのよい", "陽気な"], "ex": "It is sunny in Kyoto.", "exj": "京都は[晴れています]。", "d": 17},
+"rainy":{"e": "rainy", "pos": "形", "ja": "雨の", "acc": ["雨の", "あめの", "雨", "あめ", "雨降りの", "雨降り", "雨が降っている", "あめがふっている"], "ex": "It is rainy today.", "exj": "今日は[雨]です。", "d": 17},
+"cloudy":{"e": "cloudy", "pos": "形", "ja": "くもりの", "acc": ["くもりの", "曇りの", "くもり", "曇り", "曇った", "くもった", "曇っている", "くもっている"], "ex": "It is cloudy this morning.", "exj": "今朝は[くもり]です。", "d": 17},
+"snow":{"e": "snow", "pos": "名", "ja": "雪、雪が降る", "acc": ["雪", "ゆき", "雪が降る", "ゆきがふる", "降雪", "こうせつ"], "ex": "We have a lot of snow in winter.", "exj": "冬には[雪]がたくさん降ります。", "d": 17},
+"rain":{"e": "rain", "pos": "名", "ja": "雨、雨が降る", "acc": ["雨", "あめ", "雨が降る", "あめがふる", "降雨", "こうう"], "ex": "I don't like rain.", "exj": "私は[雨]が好きではありません。", "d": 17},
+"sky":{"e": "sky", "pos": "名", "ja": "空", "acc": ["空", "そら", "天", "てん", "上空", "じょうくう"], "ex": "The sky is blue.", "exj": "[空]は青いです。", "d": 17},
+"sun":{"e": "sun", "pos": "名", "ja": "太陽", "acc": ["太陽", "たいよう", "日", "ひ", "お日さま", "おひさま", "日光", "にっこう", "日差し", "ひざし"], "ex": "The sun rises in the east.", "exj": "[太陽]は東からのぼります。", "d": 17},
+"flower":{"e": "flower", "pos": "名", "ja": "花", "acc": ["花", "はな", "草花", "くさばな"], "ex": "This flower is pretty.", "exj": "この[花]はきれいです。", "d": 17},
+"tree":{"e": "tree", "pos": "名", "ja": "木", "acc": ["木", "き", "樹木", "じゅもく", "樹"], "ex": "There is a big tree in the park.", "exj": "公園に大きな[木]があります。", "d": 17},
+"animal":{"e": "animal", "pos": "名", "ja": "動物", "acc": ["動物", "どうぶつ", "生き物", "いきもの", "けもの", "獣"], "ex": "What animal do you like?", "exj": "あなたは何の[動物]が好きですか。", "d": 17},
+"dog":{"e": "dog", "pos": "名", "ja": "犬", "acc": ["犬", "いぬ"], "ex": "My dog is white.", "exj": "私の[犬]は白いです。", "d": 17},
+"cat":{"e": "cat", "pos": "名", "ja": "ねこ", "acc": ["ねこ", "猫"], "ex": "The cat is under the table.", "exj": "[ねこ]はテーブルの下にいます。", "d": 17},
+"bird":{"e": "bird", "pos": "名", "ja": "鳥", "acc": ["鳥", "とり", "小鳥", "ことり"], "ex": "A bird is singing.", "exj": "[鳥]が鳴いています。", "d": 17},
+"horse":{"e": "horse", "pos": "名", "ja": "馬", "acc": ["馬", "うま"], "ex": "I want to ride a horse.", "exj": "私は[馬]に乗りたいです。", "d": 17},
+"rabbit":{"e": "rabbit", "pos": "名", "ja": "うさぎ", "acc": ["うさぎ", "兎"], "ex": "The rabbit has long ears.", "exj": "その[うさぎ]は長い耳をしています。", "d": 17},
+"color":{"e": "color", "pos": "名", "ja": "色", "acc": ["色", "いろ", "色彩", "しきさい", "カラー"], "ex": "What color do you like?", "exj": "あなたは何[色]が好きですか。", "d": 18},
+"red":{"e": "red", "pos": "形", "ja": "赤、赤い", "acc": ["赤", "あか", "赤い", "あかい", "赤色", "あかいろ", "レッド"], "ex": "I have a red bag.", "exj": "私は[赤い]かばんを持っています。", "d": 18},
+"blue":{"e": "blue", "pos": "形", "ja": "青、青い", "acc": ["青", "あお", "青い", "あおい", "青色", "あおいろ", "水色", "みずいろ", "ブルー"], "ex": "My favorite color is blue.", "exj": "私のいちばん好きな色は[青]です。", "d": 18},
+"yellow":{"e": "yellow", "pos": "形", "ja": "黄色、黄色い", "acc": ["黄色", "きいろ", "黄色い", "きいろい", "黄", "き", "イエロー"], "ex": "Bananas are yellow.", "exj": "バナナは[黄色]です。", "d": 18},
+"green":{"e": "green", "pos": "形", "ja": "緑、緑の", "acc": ["緑", "みどり", "緑色", "みどりいろ", "緑の", "みどりの", "グリーン"], "ex": "The leaves are green.", "exj": "葉は[緑色]です。", "d": 18},
+"white":{"e": "white", "pos": "形", "ja": "白、白い", "acc": ["白", "しろ", "白い", "しろい", "白色", "しろいろ", "ホワイト"], "ex": "Snow is white.", "exj": "雪は[白い]です。", "d": 18},
+"black":{"e": "black", "pos": "形", "ja": "黒、黒い", "acc": ["黒", "くろ", "黒い", "くろい", "黒色", "くろいろ", "ブラック"], "ex": "My cat is black.", "exj": "私のねこは[黒い]です。", "d": 18},
+"head":{"e": "head", "pos": "名", "ja": "頭", "acc": ["頭", "あたま", "頭部", "とうぶ"], "ex": "Put your hand on your head.", "exj": "[頭]の上に手をのせて。", "d": 18},
+"face":{"e": "face", "pos": "名", "ja": "顔", "acc": ["顔", "かお", "顔面", "がんめん", "面", "直面する"], "ex": "Wash your face.", "exj": "[顔]を洗いなさい。", "d": 18},
+"eye":{"e": "eye", "pos": "名", "ja": "目", "acc": ["目", "め", "眼", "まなこ"], "ex": "I have something in my eye.", "exj": "[目]に何か入っています。", "d": 18},
+"ear":{"e": "ear", "pos": "名", "ja": "耳", "acc": ["耳", "みみ"], "ex": "Touch your ear.", "exj": "[耳]をさわって。", "d": 18},
+"nose":{"e": "nose", "pos": "名", "ja": "鼻", "acc": ["鼻", "はな"], "ex": "An elephant has a long nose.", "exj": "ゾウは長い[鼻]をしています。", "d": 18},
+"mouth":{"e": "mouth", "pos": "名", "ja": "口", "acc": ["口", "くち"], "ex": "Open your mouth, please.", "exj": "[口]を開けてください。", "d": 18},
+"hand":{"e": "hand", "pos": "名", "ja": "手", "acc": ["手", "て"], "ex": "Raise your hand.", "exj": "[手]をあげなさい。", "d": 18},
+"hair":{"e": "hair", "pos": "名", "ja": "髪、毛", "acc": ["髪", "かみ", "髪の毛", "かみのけ", "毛", "け", "頭髪", "とうはつ"], "ex": "My hair is black.", "exj": "私の[髪]は黒いです。", "d": 18},
+"leg":{"e": "leg", "pos": "名", "ja": "脚、足", "acc": ["脚", "あし", "足"], "ex": "Stand on one leg.", "exj": "片[足]で立って。", "d": 18},
+"what":{"e": "what", "pos": "疑", "ja": "何", "acc": ["何", "なに", "なん", "何の", "なんの", "どんな", "何を", "なにを"], "ex": "What is this?", "exj": "これは[何]ですか。", "d": 19},
+"who":{"e": "who", "pos": "疑", "ja": "だれ", "acc": ["だれ", "誰", "どなた", "どの人"], "ex": "Who is that girl?", "exj": "あの女の子は[だれ]ですか。", "d": 19},
+"where":{"e": "where", "pos": "疑", "ja": "どこ", "acc": ["どこ", "何処", "どこに", "どこで", "どこへ", "どちら", "場所"], "ex": "Where do you live?", "exj": "あなたは[どこに]住んでいますか。", "d": 19},
+"when":{"e": "when", "pos": "疑", "ja": "いつ", "acc": ["いつ", "何時", "いつに", "とき", "時", "するとき"], "ex": "When is your birthday?", "exj": "あなたの誕生日は[いつ]ですか。", "d": 19},
+"why":{"e": "why", "pos": "疑", "ja": "なぜ", "acc": ["なぜ", "何故", "どうして", "なんで"], "ex": "Why do you like dogs?", "exj": "あなたは[なぜ]犬が好きなのですか。", "d": 19},
+"how":{"e": "how", "pos": "疑", "ja": "どのように、どう", "acc": ["どのように", "どうやって", "どう", "どれくらい", "どのくらい", "いかが", "どんなふうに", "どんな", "どの程度"], "ex": "How do you come to school?", "exj": "あなたは[どうやって]学校に来ますか。", "d": 19},
+"which":{"e": "which", "pos": "疑", "ja": "どちら、どれ", "acc": ["どちら", "どっち", "どれ", "どの", "どちらの"], "ex": "Which is your bag?", "exj": "[どちら]があなたのかばんですか。", "d": 19},
+"whose":{"e": "whose", "pos": "疑", "ja": "だれの", "acc": ["だれの", "誰の", "だれのもの", "誰のもの", "どなたの"], "ex": "Whose pen is this?", "exj": "これは[だれの]ペンですか。", "d": 19},
+"this":{"e": "this", "pos": "代", "ja": "これ、この", "acc": ["これ", "この", "こちら", "こっち"], "ex": "This is my bike.", "exj": "[これ]は私の自転車です。", "d": 19},
+"that":{"e": "that", "pos": "代", "ja": "あれ、あの、それ", "acc": ["あれ", "あの", "それ", "その", "あちら", "あっち"], "ex": "That is my school.", "exj": "[あれ]は私の学校です。", "d": 19},
+"these":{"e": "these", "pos": "代", "ja": "これら、これらの", "acc": ["これら", "これらの", "この"], "ex": "These are my books.", "exj": "[これら]は私の本です。", "d": 19},
+"those":{"e": "those", "pos": "代", "ja": "あれら、あれらの", "acc": ["あれら", "あれらの", "それら", "それらの", "あの", "その"], "ex": "Those are Ken's shoes.", "exj": "[あれら]は健のくつです。", "d": 19},
+"he":{"e": "he", "pos": "代", "ja": "彼は、彼が", "acc": ["彼は", "かれは", "彼が", "かれが", "彼", "かれ"], "ex": "He is my brother.", "exj": "[彼は]私の兄です。", "d": 19},
+"she":{"e": "she", "pos": "代", "ja": "彼女は、彼女が", "acc": ["彼女は", "かのじょは", "彼女が", "かのじょが", "彼女", "かのじょ"], "ex": "She is a nurse.", "exj": "[彼女は]看護師です。", "d": 19},
+"they":{"e": "they", "pos": "代", "ja": "彼らは、それらは", "acc": ["彼らは", "かれらは", "彼らが", "かれらが", "彼ら", "かれら", "それらは", "それらが", "それら", "彼女らは", "彼女たちは", "彼女たち", "あの人たちは", "その人たちは"], "ex": "They are my classmates.", "exj": "[彼らは]私のクラスメートです。", "d": 19},
+"we":{"e": "we", "pos": "代", "ja": "私たちは、私たちが", "acc": ["私たちは", "わたしたちは", "私たちが", "わたしたちが", "私たち", "わたしたち", "私達は", "私達", "我々", "われわれ", "僕たち", "ぼくたち"], "ex": "We are good friends.", "exj": "[私たちは]仲のよい友だちです。", "d": 19},
+"in":{"e": "in", "pos": "前", "ja": "〜の中に、〜で", "acc": ["中に", "なかに", "中で", "なかで", "中", "なか", "に", "で", "内側に"], "ex": "The cat is in the box.", "exj": "ねこは箱の[中に]います。", "d": 20},
+"on":{"e": "on", "pos": "前", "ja": "〜の上に、（日）に", "acc": ["上に", "うえに", "上で", "うえで", "上", "うえ", "に", "接して"], "ex": "The book is on the desk.", "exj": "本は机の[上に]あります。", "d": 20},
+"under":{"e": "under", "pos": "前", "ja": "〜の下に", "acc": ["下に", "したに", "下で", "したで", "下", "した", "未満", "みまん"], "ex": "The dog is under the table.", "exj": "犬はテーブルの[下に]います。", "d": 20},
+"near":{"e": "near", "pos": "前", "ja": "〜の近くに", "acc": ["近くに", "ちかくに", "近くの", "ちかくの", "近く", "ちかく", "近い", "ちかい", "そばに"], "ex": "I live near the station.", "exj": "私は駅の[近くに]住んでいます。", "d": 20},
+"with":{"e": "with", "pos": "前", "ja": "〜といっしょに、〜で", "acc": ["といっしょに", "と一緒に", "いっしょに", "一緒に", "と", "ともに", "共に", "で", "を使って", "をつかって", "を持った"], "ex": "I play tennis with my friends.", "exj": "私は友だち[といっしょに]テニスをします。", "d": 20},
+"from":{"e": "from", "pos": "前", "ja": "〜から、〜出身の", "acc": ["から", "出身", "しゅっしん", "出身の", "しゅっしんの", "より"], "ex": "I am from Kyoto.", "exj": "私は京都[出身]です。", "d": 20},
+"to":{"e": "to", "pos": "前", "ja": "〜へ、〜に、〜まで", "acc": ["へ", "に", "まで", "に向かって", "のほうへ", "の方へ"], "ex": "I go to the library.", "exj": "私は図書館[へ]行きます。", "d": 20},
+"at":{"e": "at", "pos": "前", "ja": "（場所・時刻）〜で、〜に", "acc": ["で", "に", "において", "にて"], "ex": "I get up at six.", "exj": "私は6時[に]起きます。", "d": 20},
+"for":{"e": "for", "pos": "前", "ja": "〜のために、〜の間", "acc": ["ために", "のために", "ための", "のための", "の間", "間", "あいだ", "にとって", "向けの", "として", "へ", "への"], "ex": "This present is for you.", "exj": "このプレゼントはあなた[のため]のものです。", "d": 20},
+"about":{"e": "about", "pos": "前", "ja": "〜について、約", "acc": ["について", "に関して", "にかんして", "に関する", "約", "やく", "およそ", "だいたい", "くらい", "ぐらい", "ほど"], "ex": "Tell me about your family.", "exj": "あなたの家族[について]教えて。", "d": 20},
+"before":{"e": "before", "pos": "前", "ja": "〜の前に", "acc": ["前に", "まえに", "前", "まえ", "以前", "いぜん", "より前に", "先に", "さきに"], "ex": "I do my homework before dinner.", "exj": "私は夕食の[前に]宿題をします。", "d": 20},
+"after":{"e": "after", "pos": "前", "ja": "〜のあとで", "acc": ["あとで", "後で", "あとに", "後に", "のあとで", "の後で", "後", "あと", "のちに", "以降", "いこう"], "ex": "I play soccer after school.", "exj": "私は学校の[あとで]サッカーをします。", "d": 20},
+"behind":{"e": "behind", "pos": "前", "ja": "〜の後ろに", "acc": ["後ろに", "うしろに", "後ろで", "うしろで", "後ろ", "うしろ", "裏に", "うらに", "遅れて"], "ex": "The park is behind the school.", "exj": "公園は学校の[後ろに]あります。", "d": 20},
+"around":{"e": "around", "pos": "前", "ja": "〜のまわりに、〜ごろ", "acc": ["まわりに", "周りに", "まわり", "周り", "あちこち", "ごろ", "頃", "約", "およそ", "あたり", "辺り", "周辺", "しゅうへん"], "ex": "I get up around six.", "exj": "私は6時[ごろ]起きます。", "d": 20},
+"into":{"e": "into", "pos": "前", "ja": "〜の中へ", "acc": ["中へ", "なかへ", "中に", "なかに", "へ", "に", "になる"], "ex": "Come into the room.", "exj": "部屋の[中へ]入って。", "d": 20},
+"between":{"e": "between", "pos": "前", "ja": "〜の間に", "acc": ["間に", "あいだに", "間", "あいだ", "間で", "あいだで"], "ex": "The bank is between the park and the station.", "exj": "銀行は公園と駅の[間に]あります。", "d": 20},
+"always":{"e": "always", "pos": "副", "ja": "いつも", "acc": ["いつも", "常に", "つねに", "いつでも", "必ず", "かならず", "絶えず"], "ex": "I always get up at six.", "exj": "私は[いつも]6時に起きます。", "d": 21},
+"usually":{"e": "usually", "pos": "副", "ja": "ふつう、たいてい", "acc": ["ふつう", "普通", "ふつうは", "普通は", "たいてい", "大抵", "通常", "つうじょう", "いつもは", "ふだん", "普段", "ふだんは", "普段は"], "ex": "I usually walk to school.", "exj": "私は[ふだん]歩いて学校に行きます。", "d": 21},
+"often":{"e": "often", "pos": "副", "ja": "よく、しばしば", "acc": ["よく", "しばしば", "たびたび", "度々", "しょっちゅう", "頻繁に", "ひんぱんに"], "ex": "I often play video games.", "exj": "私は[よく]テレビゲームをします。", "d": 21},
+"sometimes":{"e": "sometimes", "pos": "副", "ja": "ときどき", "acc": ["ときどき", "時々", "時折", "ときおり", "たまに", "時には", "ときには"], "ex": "I sometimes cook dinner.", "exj": "私は[ときどき]夕食を作ります。", "d": 21},
+"never":{"e": "never", "pos": "副", "ja": "決して〜ない、一度も〜ない", "acc": ["決してない", "けっしてない", "決して", "けっして", "一度もない", "いちどもない", "一度も", "いちども", "まったくない", "全くない"], "ex": "I never give up.", "exj": "私は[決して]あきらめません。", "d": 21},
+"now":{"e": "now", "pos": "副", "ja": "今", "acc": ["今", "いま", "現在", "げんざい", "今では", "今すぐ", "さあ", "ただいま"], "ex": "What are you doing now?", "exj": "あなたは[今]何をしていますか。", "d": 21},
+"then":{"e": "then", "pos": "副", "ja": "そのとき、それから", "acc": ["そのとき", "その時", "それから", "そして", "では", "それでは", "じゃあ", "それなら", "当時", "とうじ", "次に", "つぎに", "その後", "そのあと"], "ex": "See you then.", "exj": "では、[そのとき]に会いましょう。", "d": 21},
+"very":{"e": "very", "pos": "副", "ja": "とても", "acc": ["とても", "非常に", "ひじょうに", "たいへん", "大変", "すごく", "かなり"], "ex": "This curry is very hot.", "exj": "このカレーは[とても]辛いです。", "d": 21},
+"too":{"e": "too", "pos": "副", "ja": "〜も、〜すぎる", "acc": ["も", "また", "もまた", "あまりに", "あまりにも", "すぎる", "過ぎる"], "ex": "I like cats, too.", "exj": "私[も]ねこが好きです。", "d": 21},
+"also":{"e": "also", "pos": "副", "ja": "〜もまた", "acc": ["も", "また", "もまた", "同様に", "どうように", "さらに", "そのうえ"], "ex": "I also like dogs.", "exj": "私は犬[も]好きです。", "d": 21},
+"well":{"e": "well", "pos": "副", "ja": "上手に、よく", "acc": ["上手に", "じょうずに", "上手", "じょうず", "よく", "十分に", "うまく", "えーと", "ええと", "さて", "井戸", "いど", "元気な", "元気"], "ex": "She sings very well.", "exj": "彼女はとても[上手に]歌います。", "d": 21},
+"here":{"e": "here", "pos": "副", "ja": "ここに、ここで", "acc": ["ここに", "ここで", "ここへ", "ここ", "こちらに", "こちら", "ほら"], "ex": "Come here.", "exj": "[ここに]来て。", "d": 21},
+"there":{"e": "there", "pos": "副", "ja": "そこに、そこで", "acc": ["そこに", "そこで", "そこへ", "そこ", "あそこに", "あそこで", "あそこ", "そちらに", "そちら", "あちら", "ほら"], "ex": "I go there every day.", "exj": "私は毎日[そこに]行きます。", "d": 21},
+"together":{"e": "together", "pos": "副", "ja": "いっしょに", "acc": ["いっしょに", "一緒に", "ともに", "共に", "一緒", "いっしょ", "合わせて", "協力して"], "ex": "Let's study together.", "exj": "[いっしょに]勉強しましょう。", "d": 21},
+"again":{"e": "again", "pos": "副", "ja": "もう一度、また", "acc": ["もう一度", "もういちど", "また", "再び", "ふたたび", "再度", "さいど", "もう一回", "もういっかい"], "ex": "Please say it again.", "exj": "[もう一度]言ってください。", "d": 21},
+"every":{"e": "every", "pos": "形", "ja": "毎〜、すべての", "acc": ["毎", "まい", "すべての", "全ての", "どの", "毎回", "各", "かく", "それぞれの", "ごとに", "みんな", "毎日"], "ex": "I play the piano every day.", "exj": "私は[毎]日ピアノを弾きます。", "d": 21},
+"start":{"e": "start", "pos": "動", "ja": "始める、始まる", "acc": ["始める", "はじめる", "始まる", "はじまる", "出発する", "しゅっぱつする", "開始する", "かいしする", "開始", "かいし", "スタート"], "ex": "Let's start the class.", "exj": "授業を[始め]ましょう。", "d": 22},
+"begin":{"e": "begin", "pos": "動", "ja": "始める、始まる", "acc": ["始める", "はじめる", "始まる", "はじまる", "開始する", "かいしする", "開始", "かいし"], "ex": "Let's begin the game.", "exj": "試合を[始め]ましょう。", "d": 22},
+"finish":{"e": "finish", "pos": "動", "ja": "終える、終わる", "acc": ["終える", "おえる", "終わる", "おわる", "済ませる", "すませる", "完了する", "かんりょうする", "仕上げる", "しあげる", "終わらせる", "おわらせる", "終わり", "終了"], "ex": "I finish my homework before dinner.", "exj": "私は夕食前に宿題を[終えます]。", "d": 22},
+"stay":{"e": "stay", "pos": "動", "ja": "滞在する、とどまる", "acc": ["滞在する", "たいざいする", "泊まる", "とまる", "とどまる", "留まる", "いる", "居る", "残る", "のこる", "滞在", "ままでいる"], "ex": "I stay at my grandmother's house in summer.", "exj": "私は夏に祖母の家に[滞在します]。", "d": 22},
+"visit":{"e": "visit", "pos": "動", "ja": "訪れる、訪問する", "acc": ["訪れる", "おとずれる", "訪問する", "ほうもんする", "訪ねる", "たずねる", "見物する", "けんぶつする", "行く", "訪問", "ほうもん", "見舞う", "みまう"], "ex": "I want to visit Australia.", "exj": "私はオーストラリアを[訪れ]たいです。", "d": 22},
+"enjoy":{"e": "enjoy", "pos": "動", "ja": "楽しむ", "acc": ["楽しむ", "たのしむ", "満喫する", "まんきつする", "味わう", "あじわう", "エンジョイする"], "ex": "Enjoy your trip!", "exj": "旅行を[楽しんで]ね！", "d": 22},
+"need":{"e": "need", "pos": "動", "ja": "必要とする", "acc": ["必要とする", "ひつようとする", "必要だ", "ひつようだ", "必要である", "必要", "ひつよう", "要る", "いる", "必要がある", "ほしい"], "ex": "I need your help.", "exj": "私はあなたの助けが[必要です]。", "d": 22},
+"think":{"e": "think", "pos": "動", "ja": "思う、考える", "acc": ["思う", "おもう", "考える", "かんがえる", "考え", "思考する"], "ex": "I think so, too.", "exj": "私もそう[思います]。", "d": 22},
+"call":{"e": "call", "pos": "動", "ja": "呼ぶ、電話する", "acc": ["呼ぶ", "よぶ", "電話する", "でんわする", "電話をかける", "でんわをかける", "電話", "叫ぶ", "さけぶ", "名付ける", "なづける"], "ex": "Please call me Yuki.", "exj": "私のことをユキと[呼んで]ください。", "d": 22},
+"teach":{"e": "teach", "pos": "動", "ja": "教える", "acc": ["教える", "おしえる", "指導する", "しどうする", "教授する"], "ex": "Can you teach me English?", "exj": "私に英語を[教えて]くれますか。", "d": 22},
+"learn":{"e": "learn", "pos": "動", "ja": "学ぶ、覚える", "acc": ["学ぶ", "まなぶ", "習う", "ならう", "覚える", "おぼえる", "身につける", "知る", "しる", "習得する", "しゅうとくする", "学習する", "がくしゅうする"], "ex": "I want to learn Chinese.", "exj": "私は中国語を[学び]たいです。", "d": 22},
+"try":{"e": "try", "pos": "動", "ja": "やってみる、試す", "acc": ["やってみる", "試す", "ためす", "試みる", "こころみる", "挑戦する", "ちょうせんする", "努力する", "どりょくする", "がんばる", "頑張る"], "ex": "Let's try again.", "exj": "もう一度[やってみ]ましょう。", "d": 22},
+"wait":{"e": "wait", "pos": "動", "ja": "待つ", "acc": ["待つ", "まつ"], "ex": "Please wait here.", "exj": "ここで[待って]ください。", "d": 22},
+"ask":{"e": "ask", "pos": "動", "ja": "たずねる、頼む", "acc": ["たずねる", "尋ねる", "聞く", "きく", "質問する", "しつもんする", "頼む", "たのむ", "求める", "もとめる", "問う", "とう"], "ex": "Can I ask a question?", "exj": "質問を[して]もいいですか。", "d": 22},
+"answer":{"e": "answer", "pos": "動", "ja": "答える、答え", "acc": ["答える", "こたえる", "答え", "こたえ", "返事をする", "へんじをする", "返事", "へんじ", "回答", "かいとう", "解答"], "ex": "Please answer the question.", "exj": "その質問に[答えて]ください。", "d": 22},
+"show":{"e": "show", "pos": "動", "ja": "見せる、示す", "acc": ["見せる", "みせる", "示す", "しめす", "案内する", "あんないする", "ショー", "番組", "ばんぐみ", "教える"], "ex": "Please show me your notebook.", "exj": "あなたのノートを私に[見せて]ください。", "d": 22},
+"went":{"e": "went", "pos": "動（過去形）", "ja": "行った", "acc": ["行った", "いった", "行きました", "いきました"], "ex": "I went to Tokyo last week.", "exj": "私は先週東京へ[行きました]。", "d": 23, "base": "go"},
+"came":{"e": "came", "pos": "動（過去形）", "ja": "来た", "acc": ["来た", "きた", "来ました", "きました"], "ex": "My friend came to my house yesterday.", "exj": "昨日友だちが私の家に[来ました]。", "d": 23, "base": "come"},
+"saw":{"e": "saw", "pos": "動（過去形）", "ja": "見た、会った", "acc": ["見た", "みた", "見ました", "みました", "会った", "あった", "会いました", "あいました", "見えた", "みえた"], "ex": "I saw a koala at the zoo.", "exj": "私は動物園でコアラを[見ました]。", "d": 23, "base": "see"},
+"ate":{"e": "ate", "pos": "動（過去形）", "ja": "食べた", "acc": ["食べた", "たべた", "食べました", "たべました"], "ex": "I ate sushi last night.", "exj": "私は昨夜すしを[食べました]。", "d": 23, "base": "eat"},
+"drank":{"e": "drank", "pos": "動（過去形）", "ja": "飲んだ", "acc": ["飲んだ", "のんだ", "飲みました", "のみました"], "ex": "I drank orange juice this morning.", "exj": "私は今朝オレンジジュースを[飲みました]。", "d": 23, "base": "drink"},
+"had":{"e": "had", "pos": "動（過去形）", "ja": "持っていた、食べた、過ごした", "acc": ["持っていた", "もっていた", "持っていました", "持った", "もった", "飼っていた", "かっていた", "飼っていました", "食べた", "たべた", "食べました", "過ごした", "すごした", "過ごしました", "あった", "いた"], "ex": "I had a good time.", "exj": "私は楽しい時を[過ごしました]。", "d": 23, "base": "have"},
+"made":{"e": "made", "pos": "動（過去形）", "ja": "作った", "acc": ["作った", "つくった", "作りました", "つくりました", "させた"], "ex": "I made a cake for my mother.", "exj": "私は母にケーキを[作りました]。", "d": 23, "base": "make"},
+"got":{"e": "got", "pos": "動（過去形）", "ja": "手に入れた、もらった", "acc": ["手に入れた", "てにいれた", "手に入れました", "得た", "えた", "もらった", "もらいました", "受け取った", "うけとった", "着いた", "ついた", "取った", "とった", "なった", "買った", "かった"], "ex": "I got a letter from Emma.", "exj": "私はエマから手紙を[もらいました]。", "d": 23, "base": "get"},
+"took":{"e": "took", "pos": "動（過去形）", "ja": "取った、撮った、乗った", "acc": ["取った", "とった", "取りました", "撮った", "撮りました", "持っていった", "もっていった", "持って行った", "連れていった", "つれていった", "連れて行った", "乗った", "のった", "乗りました", "かかった", "受けた", "うけた"], "ex": "I took many pictures in Nara.", "exj": "私は奈良でたくさんの写真を[撮りました]。", "d": 23, "base": "take"},
+"did":{"e": "did", "pos": "動（過去形）", "ja": "した", "acc": ["した", "しました", "やった", "やりました", "行った", "おこなった"], "ex": "I did my homework last night.", "exj": "私は昨夜宿題を[しました]。", "d": 23, "base": "do"},
+"was":{"e": "was", "pos": "動（過去形）", "ja": "〜だった、（〜に）いた", "acc": ["だった", "でした", "いた", "いました", "あった", "ありました", "であった"], "ex": "I was in the library.", "exj": "私は図書館に[いました]。", "d": 23, "base": "am, is"},
+"were":{"e": "were", "pos": "動（過去形）", "ja": "〜だった、（〜に）いた", "acc": ["だった", "でした", "いた", "いました", "あった", "ありました", "であった"], "ex": "We were in the gym after school.", "exj": "私たちは放課後、体育館に[いました]。", "d": 23, "base": "are"},
+"said":{"e": "said", "pos": "動（過去形）", "ja": "言った", "acc": ["言った", "いった", "言いました", "いいました", "述べた", "のべた", "話した", "はなした"], "ex": "She said, \"Good morning.\"", "exj": "彼女は「おはよう」と[言いました]。", "d": 23, "base": "say"},
+"bought":{"e": "bought", "pos": "動（過去形）", "ja": "買った", "acc": ["買った", "かった", "買いました", "かいました", "購入した", "こうにゅうした"], "ex": "I bought a new bag.", "exj": "私は新しいかばんを[買いました]。", "d": 23, "base": "buy"},
+"wrote":{"e": "wrote", "pos": "動（過去形）", "ja": "書いた", "acc": ["書いた", "かいた", "書きました", "かきました"], "ex": "I wrote a letter to my grandmother.", "exj": "私は祖母に手紙を[書きました]。", "d": 23, "base": "write"},
+"ran":{"e": "ran", "pos": "動（過去形）", "ja": "走った", "acc": ["走った", "はしった", "走りました", "はしりました", "経営した"], "ex": "I ran to the station.", "exj": "私は駅まで[走りました]。", "d": 23, "base": "run"},
+"job":{"e": "job", "pos": "名", "ja": "仕事", "acc": ["仕事", "しごと", "職", "しょく", "職業", "しょくぎょう", "勤め", "つとめ", "作業", "さぎょう"], "ex": "My father likes his job.", "exj": "父は自分の[仕事]が好きです。", "d": 25},
+"dream":{"e": "dream", "pos": "名", "ja": "夢", "acc": ["夢", "ゆめ", "夢を見る", "ゆめをみる", "夢見る", "ゆめみる", "願望", "がんぼう"], "ex": "My dream is to be a doctor.", "exj": "私の[夢]は医者になることです。", "d": 25},
+"future":{"e": "future", "pos": "名", "ja": "未来、将来", "acc": ["未来", "みらい", "将来", "しょうらい", "将来の", "未来の", "今後", "こんご"], "ex": "I want to be a teacher in the future.", "exj": "私は[将来]、先生になりたいです。", "d": 25},
+"doctor":{"e": "doctor", "pos": "名", "ja": "医者", "acc": ["医者", "いしゃ", "医師", "いし", "お医者さん", "おいしゃさん", "博士", "はかせ", "はくし", "ドクター"], "ex": "The doctor is very kind.", "exj": "その[医者]はとても親切です。", "d": 25},
+"nurse":{"e": "nurse", "pos": "名", "ja": "看護師", "acc": ["看護師", "かんごし", "看護婦", "かんごふ", "ナース"], "ex": "My aunt is a nurse.", "exj": "私のおばは[看護師]です。", "d": 25},
+"singer":{"e": "singer", "pos": "名", "ja": "歌手", "acc": ["歌手", "かしゅ", "歌う人", "うたうひと", "シンガー"], "ex": "She is a famous singer.", "exj": "彼女は有名な[歌手]です。", "d": 25},
+"artist":{"e": "artist", "pos": "名", "ja": "芸術家、画家", "acc": ["芸術家", "げいじゅつか", "画家", "がか", "アーティスト", "美術家", "びじゅつか"], "ex": "Picasso is a great artist.", "exj": "ピカソは偉大な[芸術家]です。", "d": 25},
+"scientist":{"e": "scientist", "pos": "名", "ja": "科学者", "acc": ["科学者", "かがくしゃ", "研究者", "けんきゅうしゃ", "学者", "がくしゃ"], "ex": "I want to be a scientist.", "exj": "私は[科学者]になりたいです。", "d": 25},
+"farmer":{"e": "farmer", "pos": "名", "ja": "農家の人、農場主", "acc": ["農家の人", "のうかのひと", "農家", "のうか", "農場主", "のうじょうぬし", "農民", "のうみん", "農業をする人", "農夫", "のうふ"], "ex": "My grandfather is a farmer.", "exj": "私の祖父は[農家]です。", "d": 25},
+"pilot":{"e": "pilot", "pos": "名", "ja": "パイロット", "acc": ["パイロット", "操縦士", "そうじゅうし"], "ex": "He wants to be a pilot.", "exj": "彼は[パイロット]になりたいと思っています。", "d": 25},
+"writer":{"e": "writer", "pos": "名", "ja": "作家", "acc": ["作家", "さっか", "書く人", "かくひと", "筆者", "ひっしゃ", "著者", "ちょしゃ", "ライター", "小説家", "しょうせつか"], "ex": "He is a famous writer.", "exj": "彼は有名な[作家]です。", "d": 25},
+"driver":{"e": "driver", "pos": "名", "ja": "運転手", "acc": ["運転手", "うんてんしゅ", "運転する人", "うんてんするひと", "ドライバー", "運転者", "うんてんしゃ"], "ex": "My uncle is a bus driver.", "exj": "私のおじはバスの[運転手]です。", "d": 25},
+"member":{"e": "member", "pos": "名", "ja": "一員、メンバー", "acc": ["一員", "いちいん", "メンバー", "会員", "かいいん", "部員", "ぶいん", "構成員"], "ex": "I am a member of the brass band.", "exj": "私は吹奏楽部の[一員]です。", "d": 25},
+"people":{"e": "people", "pos": "名", "ja": "人々", "acc": ["人々", "ひとびと", "人びと", "人たち", "ひとたち", "人", "ひと", "国民", "こくみん", "民族", "みんぞく"], "ex": "Many people visit Kyoto.", "exj": "たくさんの[人々]が京都を訪れます。", "d": 25},
+"everyone":{"e": "everyone", "pos": "代", "ja": "みんな、だれでも", "acc": ["みんな", "皆", "みな", "皆さん", "みなさん", "だれでも", "誰でも", "全員", "ぜんいん", "だれも", "誰も"], "ex": "Hello, everyone!", "exj": "[みなさん]、こんにちは！", "d": 25},
+"someone":{"e": "someone", "pos": "代", "ja": "だれか", "acc": ["だれか", "誰か", "ある人", "あるひと"], "ex": "Someone is at the door.", "exj": "[だれか]が玄関にいます。", "d": 25},
+"time":{"e": "time", "pos": "名", "ja": "時間、時刻、〜回", "acc": ["時間", "じかん", "時刻", "じこく", "時", "とき", "じ", "回", "かい", "度", "ど", "倍", "ばい", "時代", "じだい"], "ex": "What time is it now?", "exj": "今何[時]ですか。", "d": 26},
+"hour":{"e": "hour", "pos": "名", "ja": "1時間、時間", "acc": ["1時間", "一時間", "いちじかん", "時間", "じかん", "時", "じ", "時刻"], "ex": "I study for an hour every day.", "exj": "私は毎日[1時間]勉強します。", "d": 26},
+"minute":{"e": "minute", "pos": "名", "ja": "分", "acc": ["分", "ふん", "ぷん", "ちょっとの間", "瞬間", "しゅんかん", "一瞬", "いっしゅん"], "ex": "One minute has sixty seconds.", "exj": "1[分]は60秒です。", "d": 26},
+"o'clock":{"e": "o'clock", "pos": "副", "ja": "〜時（ちょうど）", "acc": ["時", "じ", "ちょうど", "時ちょうど"], "ex": "It's seven o'clock.", "exj": "7[時]です。", "d": 26},
+"first":{"e": "first", "pos": "形", "ja": "1番目の、最初の", "acc": ["1番目の", "一番目の", "いちばんめの", "1番目", "一番目", "最初の", "さいしょの", "最初", "さいしょ", "最初に", "さいしょに", "第一の", "だいいちの", "初めての", "はじめての", "初めて", "はじめて", "まず", "一日", "ついたち"], "ex": "This is my first trip to Tokyo.", "exj": "これが私の[初めての]東京旅行です。", "d": 26},
+"second":{"e": "second", "pos": "形", "ja": "2番目の、秒", "acc": ["2番目の", "二番目の", "にばんめの", "2番目", "二番目", "第二の", "第2の", "秒", "びょう", "二日", "ふつか"], "ex": "My sister is in the second grade.", "exj": "私の妹は[2]年生です。", "d": 26},
+"third":{"e": "third", "pos": "形", "ja": "3番目の", "acc": ["3番目の", "三番目の", "さんばんめの", "3番目", "三番目", "第三の", "第3の", "3分の1", "三分の一", "三日", "みっか"], "ex": "My room is on the third floor.", "exj": "私の部屋は[3]階にあります。", "d": 26},
+"last":{"e": "last", "pos": "形", "ja": "最後の、この前の", "acc": ["最後の", "さいごの", "最後", "さいご", "この前の", "このまえの", "前の", "まえの", "先", "せん", "昨", "最終の", "最終", "続く", "つづく"], "ex": "I went to Nara last Sunday.", "exj": "私は[この前の]日曜日に奈良へ行きました。", "d": 26},
+"next":{"e": "next", "pos": "形", "ja": "次の", "acc": ["次の", "つぎの", "次", "つぎ", "今度の", "こんどの", "来", "らい", "となりの", "隣の", "次に", "つぎに", "翌", "よく"], "ex": "See you next week.", "exj": "また[来]週会いましょう。", "d": 26},
+"many":{"e": "many", "pos": "形", "ja": "たくさんの（数えられるもの）", "acc": ["たくさんの", "沢山の", "多くの", "おおくの", "多数の", "たすうの", "多い", "おおい", "たくさん", "沢山", "多く"], "ex": "I have many friends.", "exj": "私には[たくさんの]友だちがいます。", "d": 26},
+"much":{"e": "much", "pos": "形", "ja": "たくさんの（数えられないもの）", "acc": ["たくさんの", "沢山の", "多くの", "おおくの", "大量の", "多い", "おおい", "たくさん", "沢山", "多く", "とても", "大いに", "ずっと", "はるかに", "あまり"], "ex": "I don't have much money.", "exj": "私は[あまり]お金を持っていません。", "d": 26},
+"some":{"e": "some", "pos": "形", "ja": "いくつかの、いくらかの", "acc": ["いくつかの", "いくらかの", "いくつか", "いくらか", "少しの", "すこしの", "少し", "すこし", "何人かの", "なんにんかの", "何本かの", "なんぼんかの", "ある", "多少の", "一部の", "何か", "なにか"], "ex": "I have some pens.", "exj": "私はペンを[何本か]持っています。", "d": 26},
+"any":{"e": "any", "pos": "形", "ja": "いくつかの、何か、少しも", "acc": ["いくつかの", "いくらかの", "何か", "なにか", "何も", "なにも", "少しも", "すこしも", "どんな", "どれでも", "いくつか", "少しの", "一つも", "ひとつも", "どの", "何でも", "なんでも", "だれでも"], "ex": "Do you have any pets?", "exj": "あなたは[何か]ペットを飼っていますか。", "d": 26},
+"all":{"e": "all", "pos": "形", "ja": "すべて、すべての、全部", "acc": ["すべて", "全て", "すべての", "全ての", "全部", "ぜんぶ", "全部の", "ぜんぶの", "みんな", "皆", "みな", "全員", "ぜんいん", "全体", "ぜんたい", "あらゆる", "じゅう", "中"], "ex": "All the students are here.", "exj": "[すべての]生徒がここにいます。", "d": 26},
+"half":{"e": "half", "pos": "名", "ja": "半分", "acc": ["半分", "はんぶん", "半", "はん", "半分の", "はんぶんの", "2分の1", "二分の一", "半ば", "なかば"], "ex": "It's half past seven.", "exj": "7時[半]です。", "d": 26},
+"only":{"e": "only", "pos": "副", "ja": "ただ〜だけ、唯一の", "acc": ["だけ", "ただ", "唯一の", "ゆいいつの", "唯一", "ゆいいつ", "たった", "ほんの", "しか", "のみ", "たった一つの", "ただ一人の"], "ex": "I have only one brother.", "exj": "私には兄弟が1人[だけ]います。", "d": 26},
+"birthday":{"e": "birthday", "pos": "名", "ja": "誕生日", "acc": ["誕生日", "たんじょうび", "バースデー", "生年月日"], "ex": "Happy birthday!", "exj": "お[誕生日]おめでとう！", "d": 27},
+"party":{"e": "party", "pos": "名", "ja": "パーティー", "acc": ["パーティー", "パーティ", "会", "かい", "集まり", "あつまり", "政党", "せいとう", "一行", "いっこう", "宴会", "えんかい"], "ex": "Let's have a party.", "exj": "[パーティー]をしましょう。", "d": 27},
+"present":{"e": "present", "pos": "名", "ja": "プレゼント、贈り物", "acc": ["プレゼント", "贈り物", "おくりもの", "贈物", "ギフト", "現在", "げんざい", "現在の", "げんざいの", "出席している", "しゅっせきしている", "お土産", "おみやげ", "みやげ"], "ex": "This is a present for you.", "exj": "これはあなたへの[プレゼント]です。", "d": 27},
+"card":{"e": "card", "pos": "名", "ja": "カード、はがき", "acc": ["カード", "はがき", "葉書", "トランプ", "札", "ふだ", "名刺", "めいし", "券", "けん"], "ex": "I make a birthday card.", "exj": "私は誕生日[カード]を作ります。", "d": 27},
+"letter":{"e": "letter", "pos": "名", "ja": "手紙、文字", "acc": ["手紙", "てがみ", "文字", "もじ", "字", "じ", "レター"], "ex": "I write a letter to my friend.", "exj": "私は友だちに[手紙]を書きます。", "d": 27},
+"festival":{"e": "festival", "pos": "名", "ja": "祭り", "acc": ["祭り", "まつり", "お祭り", "おまつり", "祭", "祝祭", "祭典", "さいてん", "フェスティバル", "文化祭", "ぶんかさい"], "ex": "We have a school festival in October.", "exj": "10月に[文化祭]があります。", "d": 27},
+"holiday":{"e": "holiday", "pos": "名", "ja": "休日、祝日", "acc": ["休日", "きゅうじつ", "祝日", "しゅくじつ", "休み", "やすみ", "休暇", "きゅうか", "祭日", "さいじつ", "ホリデー"], "ex": "Tomorrow is a holiday.", "exj": "明日は[休日]です。", "d": 27},
+"vacation":{"e": "vacation", "pos": "名", "ja": "休暇、休み", "acc": ["休暇", "きゅうか", "休み", "やすみ", "長期休暇", "休日", "きゅうじつ", "バカンス", "夏休み", "なつやすみ", "バケーション"], "ex": "Have a nice vacation!", "exj": "よい[休暇]を！", "d": 27},
+"trip":{"e": "trip", "pos": "名", "ja": "旅行", "acc": ["旅行", "りょこう", "旅", "たび", "小旅行", "遠足", "えんそく", "出張", "しゅっちょう"], "ex": "How was your trip?", "exj": "あなたの[旅行]はどうでしたか。", "d": 27},
+"concert":{"e": "concert", "pos": "名", "ja": "コンサート、演奏会", "acc": ["コンサート", "演奏会", "えんそうかい", "音楽会", "おんがくかい", "ライブ"], "ex": "We have a concert next Sunday.", "exj": "次の日曜日に[コンサート]があります。", "d": 27},
+"movie":{"e": "movie", "pos": "名", "ja": "映画", "acc": ["映画", "えいが", "ムービー", "動画", "どうが"], "ex": "Let's watch a movie tonight.", "exj": "今夜[映画]を見ましょう。", "d": 27},
+"song":{"e": "song", "pos": "名", "ja": "歌", "acc": ["歌", "うた", "曲", "きょく", "歌曲", "ソング"], "ex": "This is my favorite song.", "exj": "これは私のいちばん好きな[歌]です。", "d": 27},
+"culture":{"e": "culture", "pos": "名", "ja": "文化", "acc": ["文化", "ぶんか", "教養", "きょうよう", "カルチャー"], "ex": "I am interested in Japanese culture.", "exj": "私は日本の[文化]に興味があります。", "d": 27},
+"language":{"e": "language", "pos": "名", "ja": "言語、ことば", "acc": ["言語", "げんご", "ことば", "言葉", "語", "ご", "国語"], "ex": "What language do you speak?", "exj": "あなたは何[語]を話しますか。", "d": 27},
+"idea":{"e": "idea", "pos": "名", "ja": "考え、アイデア", "acc": ["考え", "かんがえ", "アイデア", "アイディア", "案", "あん", "思いつき", "おもいつき", "意見", "いけん", "発想", "はっそう"], "ex": "That's a good idea.", "exj": "それはよい[考え]ですね。", "d": 27},
+"question":{"e": "question", "pos": "名", "ja": "質問、問題", "acc": ["質問", "しつもん", "問題", "もんだい", "問い", "とい", "疑問", "ぎもん", "設問", "せつもん", "質問する", "しつもんする"], "ex": "I have a question.", "exj": "私は[質問]があります。", "d": 27}
+};
+const D=[
+{"d": 1, "kind": "learn", "t": "学校・教室のことば", "g": "学校や教室にあるものを、英語で書けるようになろう。", "p": ["数えられるものが1つのときは **a** をつけます（a pen, a desk）。", "a, i, u, e, o の音で始まる語には **an** をつけます（an eraser）。", "2つ以上のときは語の終わりに **s** をつけます（two books, three pencils）。"], "tip": "classroom は class（クラス）＋ room（部屋）、notebook は note ＋ book。2つの語がくっついた語は、分けて覚えると書きやすくなります。", "words": ["school", "class", "classroom", "teacher", "student", "friend", "desk", "chair", "book", "notebook", "pen", "pencil", "eraser", "bag", "room", "window"], "A": ["teacher", "notebook", "room", "class", "eraser", "student", "book", "pencil", "bag", "pen", "school", "desk", "chair", "friend", "classroom", "window"], "B": ["teacher", "notebook", "bag", "desk", "chair", "room", "classroom", "school", "student", "class", "pen", "pencil", "book", "friend", "window", "eraser"]},
+{"d": 2, "kind": "learn", "t": "家族・人のことば", "g": "家族や身のまわりの人を、英語で書けるようになろう。", "p": ["兄も弟も **brother**、姉も妹も **sister** です。英語ではふつう年上・年下を区別しません。", "grandfather は grand ＋ father、grandmother は grand ＋ mother です。", "father, mother, brother の **-ther** は th（舌を歯にあてる音）。"], "tip": "man の複数形は men、woman は women、child は children。s をつけずに形が変わる語です。", "words": ["family", "father", "mother", "brother", "sister", "grandfather", "grandmother", "uncle", "aunt", "baby", "boy", "girl", "man", "woman", "child", "name"], "A": ["grandfather", "family", "name", "uncle", "girl", "grandmother", "man", "father", "mother", "brother", "child", "baby", "boy", "woman", "aunt", "sister"], "B": ["mother", "uncle", "aunt", "girl", "grandfather", "boy", "grandmother", "father", "name", "man", "baby", "child", "sister", "family", "woman", "brother"]},
+{"d": 3, "kind": "learn", "t": "数のことば", "g": "1〜20と100を、英語のつづりで書けるようになろう。", "p": ["13〜19は **-teen** で終わります（thirteen, fifteen）。", "fifteen は five ではなく **fif-**、thirteen は three ではなく **thir-** です。", "eight の **gh** は読みません。twelve の **v** も忘れずに。"], "tip": "fourteen（14）には u がありますが、forty（40）には u がありません。中1の後半でよく出るまちがいです。", "words": ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fifteen", "twenty", "hundred"], "A": ["seven", "ten", "four", "six", "five", "one", "eight", "two", "fifteen", "nine", "eleven", "hundred", "twelve", "three", "thirteen", "twenty"], "B": ["one", "eight", "nine", "twenty", "ten", "fifteen", "three", "thirteen", "seven", "hundred", "five", "two", "four", "twelve", "six", "eleven"]},
+{"d": 4, "kind": "learn", "t": "曜日・時のことば", "g": "曜日と「今日・明日・朝・夜」などを書けるようになろう。", "p": ["曜日は **大文字** で書き始めます（Sunday）。「〜曜日に」は **on** をつけて on Sunday。", "**Wednesday** の d は読みません（ウェンズデイ）。Wed-nes-day と区切って覚えよう。", "「朝に・午後に・夕方に」は in the morning / in the afternoon / in the evening、「夜に」は at night です。"], "tip": "Tuesday（火）と Thursday（木）はまちがえやすい組み合わせです。Tue は「トゥー（チュー）」、Thu は th（舌を歯にあてる音）で始まります。", "words": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "day", "week", "today", "tomorrow", "yesterday", "morning", "afternoon", "evening", "night"], "A": ["tomorrow", "Tuesday", "today", "afternoon", "evening", "Monday", "Sunday", "Saturday", "Friday", "Wednesday", "week", "night", "yesterday", "Thursday", "day", "morning"], "B": ["evening", "night", "Tuesday", "Sunday", "day", "Saturday", "week", "morning", "today", "yesterday", "Thursday", "Friday", "Monday", "Wednesday", "afternoon", "tomorrow"]},
+{"d": 5, "kind": "learn", "t": "月・季節のことば", "g": "12か月と四季を、英語のつづりで書けるようになろう。", "p": ["月の名前も **大文字** で書き始めます。「〜月に」は **in** をつけて in April。", "**February** は r を忘れやすい語です。Feb-ru-ar-y と区切って覚えよう。", "季節は **小文字** で書きます（spring）。秋はアメリカ英語で **fall**、イギリス英語で autumn です。"], "tip": "September・October・November・December は、どれも -ber で終わります。", "words": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December", "spring", "summer", "fall", "winter"], "A": ["December", "summer", "January", "May", "April", "August", "winter", "spring", "February", "September", "November", "July", "June", "March", "fall", "October"], "B": ["June", "August", "July", "March", "December", "summer", "November", "fall", "January", "spring", "February", "October", "winter", "September", "April", "May"]},
+{"d": 6, "kind": "learn", "t": "教科・学校生活のことば", "g": "教科の名前や学校生活のことばを書けるようになろう。", "p": ["**English**（英語）・**Japanese**（日本語、国語）は言語の名前なので大文字。math や science などの教科は小文字です。", "**science** は sc で始まります（c は読まない）。**library** は r が2つ（li-brar-y）。", "**homework** は数えられない名詞です。a をつけず、s もつけません（I have a lot of homework.）。"], "tip": "Japanese は「日本語」のほか「日本人」「日本の」の意味にもなります。", "words": ["English", "Japanese", "math", "science", "music", "art", "history", "subject", "club", "team", "homework", "test", "lunch", "library", "gym", "story"], "A": ["English", "lunch", "subject", "homework", "test", "club", "gym", "Japanese", "story", "art", "music", "library", "science", "team", "math", "history"], "B": ["English", "science", "Japanese", "gym", "team", "club", "history", "subject", "math", "story", "homework", "lunch", "music", "library", "test", "art"]},
+{"d": 7, "kind": "test", "rng": [1, 6], "A": ["six", "test", "winter", "thirteen", "morning", "Tuesday", "gym", "baby", "library", "tomorrow", "February", "evening"], "B": ["class", "notebook", "December", "spring", "September", "music", "Japanese", "ten", "science", "four", "five", "April"], "pool": 96, "t": "テスト（1〜6日目の単語）", "g": "1〜6日目の単語から出題します。まずは何も見ずに解いてみよう。"},
+{"d": 8, "kind": "learn", "t": "スポーツ・遊びのことば", "g": "スポーツや遊びについて書けるようになろう。", "p": ["スポーツの前には the をつけません（**play tennis**）。楽器には the をつけます（**play the piano**）。", "**swim** → swimming、**run** → running。-ing をつけるとき、最後の文字を重ねる語です。", "**favorite** は「いちばん好きな」。my favorite sport（私のいちばん好きなスポーツ）のように使います。"], "tip": "basketball, baseball, volleyball, football は、どれも ball で終わる1つの語です。間をあけずに書きます。", "words": ["sport", "tennis", "baseball", "soccer", "basketball", "volleyball", "game", "ball", "swim", "run", "play", "practice", "win", "lose", "favorite", "player"], "A": ["basketball", "win", "play", "baseball", "soccer", "practice", "sport", "volleyball", "favorite", "tennis", "ball", "game", "player", "swim", "run", "lose"], "B": ["baseball", "lose", "sport", "play", "volleyball", "run", "player", "game", "basketball", "favorite", "practice", "ball", "win", "swim", "soccer", "tennis"]},
+{"d": 9, "kind": "learn", "t": "よく使う動詞①", "g": "毎日の動作を表す動詞を書けるようになろう。", "p": ["主語が he / she / Ken など（3人称単数）で現在の文のときは、動詞に **s** をつけます（He likes cats.）。", "watch → **watches**（es）、study → **studies**（y を i にして es）、have → **has** と形が変わります。", "**know** の k、**write** の w、**listen** の t は読みません。書くときは忘れずに。"], "tip": "see は「見える・会う」、look は「（目を向けて）見る」、watch は「（動くものを）じっと見る」。日本語ではどれも「見る」です。", "words": ["like", "have", "want", "go", "come", "eat", "drink", "see", "look", "watch", "read", "write", "speak", "listen", "study", "know"], "A": ["watch", "like", "listen", "come", "want", "drink", "speak", "see", "write", "look", "know", "study", "go", "have", "eat", "read"], "B": ["want", "have", "watch", "listen", "come", "drink", "speak", "like", "go", "study", "read", "eat", "look", "know", "see", "write"]},
+{"d": 10, "kind": "learn", "t": "よく使う動詞②", "g": "家や学校での動作を表す動詞を書けるようになろう。", "p": ["-ing をつけるとき、e で終わる語は e をとります（make → **making**、use → **using**、dance → **dancing**）。", "wash → **washes**、buy → **buys**。主語が3人称単数のときの形も確かめよう。", "**buy** の u、**close** の s（ズ）、**sleep** の ee に注意。"], "tip": "close は「閉める」のときは「クロウズ」、「近い」のときは「クロウス」と発音が変わります。", "words": ["make", "use", "live", "help", "walk", "cook", "clean", "wash", "open", "close", "sing", "dance", "sleep", "get", "take", "buy"], "A": ["use", "get", "wash", "dance", "open", "sleep", "make", "cook", "close", "walk", "sing", "live", "buy", "clean", "help", "take"], "B": ["close", "sleep", "use", "take", "cook", "dance", "walk", "buy", "clean", "get", "wash", "help", "open", "make", "sing", "live"]},
+{"d": 11, "kind": "learn", "t": "食べ物・飲み物のことば", "g": "食べ物や飲み物を英語で書けるようになろう。", "p": ["water, milk, bread, rice, tea は **数えられない名詞** です。a をつけず、a glass of milk、a cup of tea のように数えます。", "apple, egg, orange は a, i, u, e, o の音で始まるので **an** をつけます（an apple）。", "**breakfast** は break ＋ fast。ea を「エ」と読む語です。"], "tip": "fish は1匹でも2匹でも fish のまま。two fish のように使います。", "words": ["food", "breakfast", "dinner", "rice", "bread", "milk", "water", "tea", "coffee", "juice", "apple", "orange", "banana", "egg", "fish", "meat"], "A": ["food", "meat", "dinner", "coffee", "egg", "fish", "bread", "tea", "apple", "orange", "milk", "juice", "water", "rice", "breakfast", "banana"], "B": ["breakfast", "banana", "water", "dinner", "milk", "apple", "meat", "juice", "egg", "coffee", "orange", "bread", "tea", "food", "rice", "fish"]},
+{"d": 12, "kind": "learn", "t": "ようすを表すことば①", "g": "大きさや新しさなど、ものの様子を書けるようになろう。", "p": ["形容詞は、名詞の前（**a big dog**）か、be動詞のあと（**The dog is big.**）に置きます。", "反対の意味のペアで覚えよう：big ⇔ small、long ⇔ short、new ⇔ old、hot ⇔ cold、good ⇔ bad。", "**beautiful** は beau-ti-ful。最後の ful の l は1つです。"], "tip": "old は「古い」のほか「年をとった」、short は「短い」のほか「背が低い」の意味もあります。", "words": ["big", "small", "long", "short", "new", "old", "young", "tall", "good", "bad", "nice", "beautiful", "cute", "cool", "hot", "cold"], "A": ["big", "young", "old", "cute", "good", "short", "cool", "small", "hot", "cold", "nice", "new", "tall", "bad", "beautiful", "long"], "B": ["long", "good", "tall", "bad", "short", "cool", "old", "beautiful", "big", "small", "nice", "new", "cold", "hot", "young", "cute"]},
+{"d": 13, "kind": "learn", "t": "ようすを表すことば②（気持ち）", "g": "気持ちや状態を表すことばを書けるようになろう。", "p": ["気持ちや状態は be動詞といっしょに使います（**I am hungry.** / **He is busy.**）。", "**difficult** は f が2つ（dif-fi-cult）。**busy** の u は「イ」と読みます（ビズィ）。", "**interesting** は「（話や本などが）おもしろい、興味深い」という意味です。"], "tip": "kind は「親切な」のほかに「種類」という意味もあります（What kind of music do you like?）。", "words": ["happy", "sad", "hungry", "tired", "busy", "free", "fine", "sleepy", "interesting", "easy", "difficult", "important", "popular", "famous", "great", "kind"], "A": ["busy", "great", "interesting", "free", "fine", "important", "famous", "sad", "hungry", "tired", "difficult", "kind", "happy", "sleepy", "popular", "easy"], "B": ["famous", "free", "great", "tired", "hungry", "happy", "difficult", "fine", "popular", "busy", "sleepy", "sad", "important", "easy", "interesting", "kind"]},
+{"d": 14, "kind": "learn", "t": "家・身の回りのもの", "g": "家の中のものや乗り物を英語で書けるようになろう。", "p": ["交通手段は **by** を使って by bus / by train / by bike と言います。a や the はつけません。", "**home** は「家庭・わが家」。go home（家に帰る）では to をつけません。", "**computer** の u、**kitchen** の t に注意。kit-chen と区切って覚えよう。"], "tip": "picture は「写真」と「絵」のどちらの意味にもなります。take a picture（写真を撮る）。", "words": ["house", "home", "kitchen", "bed", "door", "table", "box", "picture", "cup", "clock", "phone", "computer", "car", "bike", "bus", "train"], "A": ["box", "cup", "picture", "bus", "computer", "phone", "home", "kitchen", "bike", "house", "table", "car", "clock", "door", "bed", "train"], "B": ["home", "house", "door", "bike", "box", "cup", "picture", "computer", "phone", "clock", "train", "car", "table", "bed", "bus", "kitchen"]},
+{"d": 15, "kind": "test", "rng": [8, 14], "A": ["speak", "cute", "picture", "free", "close", "fish", "sleepy", "rice", "interesting", "popular", "walk", "have"], "B": ["nice", "know", "swim", "bad", "young", "kind", "old", "read", "win", "fine", "sad", "busy"], "pool": 112, "t": "テスト（8〜14日目の単語）", "g": "8〜14日目の単語から出題します。まずは何も見ずに解いてみよう。"},
+{"d": 16, "kind": "learn", "t": "町・場所のことば", "g": "町の中の場所や自然の場所を書けるようになろう。", "p": ["「〜へ行く」は go to the park のように **to** を使います。", "**restaurant** は res-tau-rant。tau の au をぬかしやすいので、区切って覚えよう。", "**hospital**、**museum**、**station** は、区切って読むと書きやすくなります（hos-pi-tal、mu-se-um、sta-tion）。"], "tip": "store と shop は、どちらも「店」という意味です。アメリカでは store がよく使われます。", "words": ["town", "city", "country", "park", "station", "store", "hospital", "restaurant", "museum", "zoo", "street", "river", "mountain", "sea", "lake", "world"], "A": ["station", "mountain", "town", "restaurant", "hospital", "zoo", "lake", "country", "city", "museum", "sea", "river", "park", "street", "store", "world"], "B": ["hospital", "restaurant", "lake", "park", "sea", "country", "city", "station", "world", "mountain", "town", "river", "store", "museum", "street", "zoo"]},
+{"d": 17, "kind": "learn", "t": "天気・自然・動物のことば", "g": "天気や自然、動物を英語で書けるようになろう。", "p": ["天気は **It is 〜.** で言います（It is sunny. / It is rainy.）。", "sun → **sunny**（n を重ねる）、rain → **rainy**、cloud → **cloudy**。名詞に y をつけると「〜の天気の」になります。", "**weather** の ea、**animal** の a-ni-mal に注意。"], "tip": "snow と rain は「雪が降る」「雨が降る」という動詞にもなります（It snows a lot here.）。", "words": ["weather", "sunny", "rainy", "cloudy", "snow", "rain", "sky", "sun", "flower", "tree", "animal", "dog", "cat", "bird", "horse", "rabbit"], "A": ["rabbit", "sky", "flower", "dog", "weather", "sunny", "snow", "cat", "sun", "horse", "animal", "tree", "bird", "cloudy", "rain", "rainy"], "B": ["dog", "cat", "rainy", "cloudy", "snow", "weather", "animal", "sunny", "rain", "horse", "sky", "sun", "flower", "rabbit", "bird", "tree"]},
+{"d": 18, "kind": "learn", "t": "色・体のことば", "g": "色の名前と体の部分を英語で書けるようになろう。", "p": ["色は名詞にも形容詞にもなります（I like **red**. / a **red** car）。", "体の部分で2つあるものは、複数形で言うことが多いです（eyes, ears, hands, legs）。", "**hair** は髪全体を言うときは s をつけません（She has long hair.）。"], "tip": "yellow は l が2つ、green は e が2つ、white の h、black の ck に注意しよう。", "words": ["color", "red", "blue", "yellow", "green", "white", "black", "head", "face", "eye", "ear", "nose", "mouth", "hand", "hair", "leg"], "A": ["mouth", "eye", "nose", "hair", "green", "blue", "yellow", "leg", "head", "ear", "black", "white", "color", "face", "red", "hand"], "B": ["leg", "green", "blue", "mouth", "color", "ear", "nose", "red", "hair", "face", "eye", "black", "head", "white", "yellow", "hand"]},
+{"d": 19, "kind": "learn", "t": "たずねることば・指すことば", "g": "疑問詞と、人やものを指すことばを書けるようになろう。", "p": ["疑問詞（what, who, where など）は文の最初に置きます。**how** 以外は **wh** で始まります。", "**who**、**whose** の w は読みません（フー、フーズ）。", "this の複数は **these**、that の複数は **those** です。he / she / they / we は文の主語になる形です。"], "tip": "where（どこ）と were（be動詞の過去形）、which（どちら）と witch（魔女）は、音やつづりが似ているので注意。", "words": ["what", "who", "where", "when", "why", "how", "which", "whose", "this", "that", "these", "those", "he", "she", "they", "we"], "A": ["those", "who", "which", "where", "he", "that", "how", "this", "whose", "we", "why", "when", "they", "what", "she", "these"], "B": ["we", "these", "when", "who", "what", "this", "she", "where", "he", "they", "whose", "how", "those", "why", "that", "which"]},
+{"d": 20, "kind": "learn", "t": "場所や時を表すことば（前置詞）", "g": "in, on, under など、位置や時を表すことばを書けるようになろう。", "p": ["**in** は「〜の中に」、**on** は「〜の上に（くっついて）」、**under** は「〜の下に」。", "時刻には **at**（at six）、曜日には **on**（on Sunday）、月や季節には **in**（in May）を使います。", "**between** は2つのものの「間」です（between A and B）。"], "tip": "前置詞は日本語の「に・で・へ」のように、名詞の前に置く小さなことばです。意味は文によって変わるので、例文といっしょに覚えよう。", "words": ["in", "on", "under", "near", "with", "from", "to", "at", "for", "about", "before", "after", "behind", "around", "into", "between"], "A": ["on", "in", "about", "under", "with", "before", "near", "after", "into", "to", "behind", "between", "around", "at", "for", "from"], "B": ["near", "on", "after", "around", "before", "for", "between", "about", "at", "from", "in", "into", "behind", "under", "with", "to"]},
+{"d": 21, "kind": "learn", "t": "回数・様子を表すことば（副詞）", "g": "いつも・ときどき・とても など、動作をくわしくすることばを書けるようになろう。", "p": ["回数を表す always / usually / often / sometimes / never は、ふつう **一般動詞の前**、**be動詞のあと** に置きます（I always get up at six. / He is always busy.）。", "「〜も」は **too**（文の最後）か **also**（動詞の前）で表します。", "**together** は to-geth-er。th のつづりに注意。"], "tip": "always（100%）→ usually → often → sometimes → never（0%）の順で回数が少なくなります。", "words": ["always", "usually", "often", "sometimes", "never", "now", "then", "very", "too", "also", "well", "here", "there", "together", "again", "every"], "A": ["well", "there", "sometimes", "again", "then", "here", "together", "also", "often", "now", "always", "never", "very", "usually", "too", "every"], "B": ["then", "always", "also", "very", "often", "sometimes", "never", "well", "every", "again", "too", "usually", "there", "now", "together", "here"]},
+{"d": 22, "kind": "learn", "t": "よく使う動詞③", "g": "始める・終える・訪れる など、少し長い動詞を書けるようになろう。", "p": ["**start** と **begin** はほぼ同じ「始める・始まる」の意味です。", "**visit** は前置詞なしで使います（visit Kyoto）。to はつけません。", "**enjoy** のあとに動作を続けるときは -ing の形にします（enjoy playing tennis）。"], "tip": "teach（教える）と learn（学ぶ）、ask（たずねる）と answer（答える）は、反対の立場のペアで覚えよう。", "words": ["start", "begin", "finish", "stay", "visit", "enjoy", "need", "think", "call", "teach", "learn", "try", "wait", "ask", "answer", "show"], "A": ["teach", "visit", "call", "show", "think", "begin", "ask", "learn", "try", "stay", "need", "wait", "answer", "start", "enjoy", "finish"], "B": ["start", "need", "enjoy", "answer", "learn", "visit", "begin", "stay", "finish", "show", "think", "ask", "teach", "wait", "call", "try"]},
+{"d": 23, "kind": "learn", "t": "形が変わる過去形", "g": "不規則に形が変わる過去形を書けるようになろう。", "p": ["過去のことを言うとき、多くの動詞は **-ed** をつけます（play → played）。今日の語は **形がまったく変わる** ものです。", "**was** は主語が I / he / she / it のとき、**were** は you / we / they のときに使います。", "**bought**（buy）と **brought**（bring）は似ているので注意。bought には r がありません。"], "tip": "read の過去形は read。つづりは同じですが、読み方が「レッド」に変わります。", "words": ["went", "came", "saw", "ate", "drank", "had", "made", "got", "took", "did", "was", "were", "said", "bought", "wrote", "ran"], "A": ["bought", "ran", "went", "came", "drank", "wrote", "said", "ate", "saw", "had", "made", "were", "took", "did", "got", "was"], "B": ["were", "made", "went", "had", "ate", "took", "bought", "drank", "was", "said", "ran", "came", "saw", "got", "wrote", "did"]},
+{"d": 24, "kind": "test", "rng": [16, 23], "A": ["bought", "were", "hospital", "got", "very", "mouth", "did", "lake", "bird", "who", "snow", "learn"], "B": ["we", "zoo", "green", "try", "finish", "ear", "where", "took", "ran", "whose", "museum", "came"], "pool": 128, "t": "テスト（16〜23日目の単語）", "g": "16〜23日目の単語から出題します。まずは何も見ずに解いてみよう。"},
+{"d": 25, "kind": "learn", "t": "仕事・将来のことば", "g": "仕事や将来の夢について書けるようになろう。", "p": ["**-er** や **-ist** で「〜する人」を表す語が多くあります（sing → singer、art → artist、science → scientist）。", "write → **writer** は e をとらずに r だけつけます（write＋r）。drive → driver も同じです。", "**people** は「人々」で、複数として扱います（People are kind.）。"], "tip": "「〜になりたい」は I want to be 〜. で表します（I want to be a doctor.）。", "words": ["job", "dream", "future", "doctor", "nurse", "singer", "artist", "scientist", "farmer", "pilot", "writer", "driver", "member", "people", "everyone", "someone"], "A": ["dream", "driver", "member", "people", "farmer", "artist", "job", "doctor", "scientist", "singer", "everyone", "writer", "future", "someone", "pilot", "nurse"], "B": ["writer", "pilot", "doctor", "people", "member", "someone", "future", "scientist", "driver", "singer", "nurse", "farmer", "dream", "artist", "everyone", "job"]},
+{"d": 26, "kind": "learn", "t": "時間・順番・数量のことば", "g": "時間・順番・数や量を表すことばを書けるようになろう。", "p": ["**first**（1番目）・**second**（2番目）・**third**（3番目）。4番目からは fourth のように -th をつけます。", "**many** は数えられる名詞（many books）、**much** は数えられない名詞（much water）に使います。", "**o'clock** は「'」（アポストロフィ）を忘れずに。「ちょうど〜時」のときに使います。"], "tip": "some はふつうの文、any は疑問文や否定文でよく使います（I have some pens. / Do you have any pens?）。", "words": ["time", "hour", "minute", "o'clock", "first", "second", "third", "last", "next", "many", "much", "some", "any", "all", "half", "only"], "A": ["last", "next", "second", "first", "all", "minute", "time", "half", "any", "much", "third", "o'clock", "hour", "many", "only", "some"], "B": ["next", "some", "first", "many", "all", "hour", "second", "third", "only", "much", "time", "o'clock", "minute", "last", "any", "half"]},
+{"d": 27, "kind": "learn", "t": "行事・交流のことば", "g": "行事や人との交流で使うことばを書けるようになろう。", "p": ["**present** は「贈り物」のほか、「現在の」「出席している」という意味もあります。", "**language** は lan-gu-age。u を忘れやすい語です。", "**question** の q のあとには、ほぼ必ず **u** が来ます（qu）。"], "tip": "birthday は birth（誕生）＋ day（日）。Happy birthday!（誕生日おめでとう）でよく使います。", "words": ["birthday", "party", "present", "card", "letter", "festival", "holiday", "vacation", "trip", "concert", "movie", "song", "culture", "language", "idea", "question"], "A": ["idea", "question", "festival", "language", "birthday", "letter", "holiday", "party", "song", "culture", "present", "concert", "trip", "movie", "vacation", "card"], "B": ["festival", "song", "present", "vacation", "language", "culture", "letter", "holiday", "birthday", "party", "question", "trip", "card", "movie", "idea", "concert"]},
+{"d": 28, "kind": "learn", "special": true, "t": "まちがえやすいつづり特集", "g": "これまでに出た語のうち、つづりをまちがえやすい16語を確実に書けるようにしよう。", "p": ["**読まない文字**：Wednesday の d、eight の gh、listen の t、write の w、which の h。", "**重なる文字**：difficult（ff）、tomorrow（rr）、February（r が2か所）、beautiful（e・a・u の3つが並ぶ）。", "**区切って覚える**：res-tau-rant、li-brar-y、in-ter-est-ing、break-fast。"], "tip": "つづりは、目で見る → 声に出して読む → 3回書く → かくして書く、の順でくり返すと覚えやすくなります。", "words": ["Wednesday", "February", "beautiful", "interesting", "library", "breakfast", "friend", "favorite", "difficult", "restaurant", "tomorrow", "science", "listen", "write", "which", "eight"], "A": ["science", "beautiful", "February", "difficult", "write", "which", "favorite", "breakfast", "restaurant", "friend", "listen", "library", "eight", "Wednesday", "tomorrow", "interesting"], "B": ["breakfast", "February", "science", "library", "which", "Wednesday", "tomorrow", "friend", "eight", "write", "listen", "interesting", "favorite", "difficult", "restaurant", "beautiful"]},
+{"d": 29, "kind": "test", "rng": [25, 28], "A": ["vacation", "idea", "time", "second", "party", "which", "eight", "interesting", "doctor", "next", "writer", "dream"], "B": ["some", "language", "beautiful", "nurse", "third", "many", "half", "people", "friend", "pilot", "any", "movie"], "pool": 64, "t": "テスト（25〜28日目の単語）", "g": "25〜28日目の単語から出題します。まずは何も見ずに解いてみよう。"},
+{"d": 30, "kind": "test", "rng": [1, 28], "A": ["nine", "evening", "door", "farmer", "club", "park", "happy", "river", "team", "white", "live", "spring", "snow", "subject", "eleven"], "B": ["saw", "water", "September", "sun", "flower", "doctor", "sky", "idea", "tree", "only", "third", "made", "short", "make", "ten"], "pool": 384, "t": "総まとめテスト", "g": "これまでの全範囲から出題します。時間をはかって、30分以内に解いてみよう。"}
+];
+const APP={key:'eitan30-v1',idb:'eitan30ink',bk:'eitan30',file:'中1英単語',body:'card',
+  weeks:[['第1週','学校・家族・数・曜日・月・教科',1,7],['第2週','スポーツ・動詞・食べ物・ようす・家',8,15],['第3週','町・自然・体・疑問詞・前置詞・過去形',16,24],['第4週','仕事・数量・行事・仕上げ',25,30]],
+  plan:['単語を見る・聞く 7分','書いて覚える 8分','練習A つづり 8分','練習B 意味 5分','解き直し 2分'],counts:[10,20],time:n=>Math.max(6,Math.round(n*.9)),
+  fresh:()=>({m:{},f:{},in:{},hint:{},d:{},t:{},ov:{},big:{},log:{},mini:null,last:1,finger:false,at:0,bk:0})};
+
+/* ---------- 表紙のキャラクター（教科ごとに体だけがちがう） ---------- */
+const INK='#2b2540';
+const BODY={
+  tri:{dy:14,back:`<path d="M68 27q12-19 24 0l58 98q10 18-11 18H21q-21 0-11-18z" fill="#ffd84d"/><path d="M150 125q10 18-11 18H21q-9 0-12-5h112q12 0 8-12L88 24q2 1 4 3z" fill="#f5b72a"/><circle cx="80" cy="58" r="8" fill="var(--c)"/><path d="M34 143v-9M50 143v-6M66 143v-9M82 143v-6M98 143v-9M114 143v-6M130 143v-9" stroke="#a86f00" stroke-width="3" stroke-linecap="round"/>`},
+  card:{dy:4,back:`<rect x="30" y="34" width="108" height="104" rx="14" fill="#e5533d" transform="rotate(9 84 86)"/><rect x="28" y="34" width="108" height="104" rx="14" fill="#ffdf9e" transform="rotate(4 82 86)"/><rect x="24" y="36" width="110" height="106" rx="14" fill="#fff"/><path d="M134 116v12q0 14-14 14H38q-10 0-13-8h85q24 0 24-18z" fill="#f1e3cc"/><circle cx="42" cy="52" r="6" fill="var(--c)"/><path d="M42 50q-16-4-14-19t18-13 12 17q-2 10-12 15" fill="none" stroke="#7b8494" stroke-width="5" stroke-linecap="round"/><g fill="none" stroke="var(--cd)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M76 68l8-22 8 22M79 61h10"/><circle cx="106" cy="61" r="6.5"/><path d="M112.500 54v14"/></g>`},
+  bub:{dy:-2,back:`<path d="M42 28h76q26 0 26 26v52q0 26-26 26H76l-26 20q-5 3-5-3v-17h-3q-26 0-26-26V54q0-26 26-26z" fill="#fff"/><path d="M144 74v32q0 26-26 26H76l-26 20q-5 3-5-3v-17h-3q-18 0-24-14h94q32 0 32-44z" fill="#d6efea"/><g fill="var(--c)"><path d="M40 58q0-14 12-17l2 5q-6 3-6 8h6v13H40zM60 58q0-14 12-17l2 5q-6 3-6 8h6v13H60z"/></g>`},
+  cell:{dy:2,back:`<rect x="20" y="26" width="118" height="116" rx="14" fill="#fff"/><path d="M138 112v16q0 14-14 14H34q-10 0-13-8h95q22 0 22-22z" fill="#fbdce6"/><path d="M79 32v104M26 84h106" stroke="#f2a7bf" stroke-width="3" stroke-dasharray="6 7" stroke-linecap="round"/><rect x="28" y="34" width="102" height="100" rx="8" fill="none" stroke="var(--c)" stroke-width="4"/>`}
+};
+const face=(m,dy,c=INK,plain)=>{
+  const e=(x)=>m==='yay'?`<path d="M${x-8} ${94+dy}q8-10 16 0" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round"/>`
+    :m==='wink'&&x>80?`<path d="M${x-7} ${92+dy}h14" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round"/>`
+    :m==='think'?`<circle cx="${x+2}" cy="${88+dy}" r="5.500" fill="${c}"/>`:`<ellipse cx="${x}" cy="${91+dy}" rx="5.500" ry="7" fill="${c}"/>${plain?'':`<circle cx="${x+2}" cy="${88+dy}" r="2" fill="#fff"/>`}`;
+  const mo={hi:`M71 ${103+dy}q9 9 18 0`,wink:`M71 ${103+dy}q9 9 18 0`,think:`M75 ${108+dy}h10`}[m];
+  return `${plain?'':`<g fill="#ff9f96"><ellipse cx="46" cy="${104+dy}" rx="8" ry="5"/><ellipse cx="114" cy="${104+dy}" rx="8" ry="5"/></g>`}${e(62)}${e(98)}${m==='yay'?`<path d="M69 ${101+dy}h22q-2 14-11 14t-11-14z" fill="${plain?'none':'#d9463b'}" stroke="${c}" stroke-width="4" stroke-linejoin="round"/>`:`<path d="${mo}" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round"/>`}`;
+};
+function mascot(m='hi',cls=''){
+  const b=BODY[APP.body],arms={hi:'M18 104q-12 4-12 18M142 98q14-8 12-30',wink:'M18 104q-12 4-12 18M142 98q14-8 12-30',yay:'M18 98Q2 88 6 64M142 98q16-10 12-34',think:'M18 104q-12 4-12 18M142 108q8 14-6 18-16 4-24-6'}[m];
+  return `<svg class="mas ${cls}" viewBox="0 0 160 176" aria-hidden="true"><ellipse cx="80" cy="169" rx="50" ry="6" fill="#000" opacity=".16"/><path d="M62 138v26h-10M98 138v26h10" fill="none" stroke="${INK}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="${arms.split('M142')[0]}${m==='think'?'':'M142'+arms.split('M142')[1]}" fill="none" stroke="${INK}" stroke-width="7" stroke-linecap="round"/>${b.back}${face(m,b.dy)}${m==='think'?`<path d="M142${arms.split('M142')[1]}" fill="none" stroke="${INK}" stroke-width="7" stroke-linecap="round"/>`:''}${APP.body==='cell'&&m!=='think'?`<g transform="rotate(18 152 60)"><rect x="147" y="38" width="10" height="46" rx="5" fill="#ffd84d"/><path d="M145 40h14q1-14-7-26-8 12-7 26z" fill="${INK}"/></g>`:''}${m==='yay'?`<g><rect x="12" y="22" width="10" height="10" rx="2" fill="#fff" transform="rotate(20 17 27)"/><circle cx="142" cy="20" r="5" fill="#ffd84d"/><circle cx="34" cy="8" r="4" fill="#ffd84d"/><rect x="118" y="4" width="9" height="9" rx="2" fill="#fff" transform="rotate(35 122 8)"/></g>`:''}</svg>`;
+}
+/* 完了した日に押すスタンプ：1色のインクで、顔は3種類 */
+const SHAPE={tri:'M68 27q12-19 24 0l58 98q10 18-11 18H21q-21 0-11-18z',card:'M38 32h84q16 0 16 16v78q0 16-16 16H38q-16 0-16-16V48q0-16 16-16z',bub:'M42 28h76q26 0 26 26v52q0 26-26 26H76l-26 20q-5 3-5-3v-17h-3q-26 0-26-26V54q0-26 26-26z',cell:'M34 28h92q12 0 12 12v92q0 12-12 12H34q-12 0-12-12V40q0-12 12-12z'};
+function stamp(n,score){
+  const m=['hi','yay','wink'][n%3],r=[-11,7,-5,12,-8,4,9][n%7],b=BODY[APP.body];
+  return `<svg class="stp" viewBox="0 0 200 200" style="--r:${r}deg" aria-hidden="true"><g fill="none" stroke="var(--st)"><circle cx="100" cy="100" r="92" stroke-width="9"/><circle cx="100" cy="100" r="79" stroke-width="3"/></g>${score==null
+    ?`<g transform="translate(37 32) scale(.79)"><path d="${SHAPE[APP.body]}" fill="none" stroke="var(--st)" stroke-width="9" stroke-linejoin="round"/><g transform="translate(80 ${APP.body==='tri'?104:88}) scale(${APP.body==='tri'?1.15:1.6}) translate(-80 ${APP.body==='tri'?-110:-98-b.dy})">${face(m,b.dy,'var(--st)',true)}</g></g>`
+    :`<text x="100" y="${score===100?122:126}" text-anchor="middle" font-size="${score===100?62:76}" font-weight="800" fill="var(--st)">${+score}</text><path d="M60 146h80" stroke="var(--st)" stroke-width="6" stroke-linecap="round"/>`}</svg>`;
+}
+const maru=()=>'<svg class="maru" viewBox="0 0 80 80" aria-hidden="true"><path pathLength="100" d="M44 8C20 4 6 22 8 42s22 32 40 28 28-24 22-42S46 4 32 12"/></svg>';
+
+/* ========== 4教科共通の部品 ========== */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const R=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const N=D.length;
+const ICON={home:'M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',review:'M20 11a8 8 0 1 0-2.300 6.300M20 4v7h-7',random:'M3 7h4l10 10h4M3 17h4l3-3M14 10l3-3h4M18 4l3 3-3 3M18 14l3 3-3 3',record:'M4 20V10M10 20V4M16 20v-8M21 20H3',back:'M15 5l-7 7 7 7'};
+const icon=n=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[n]}"/></svg>`;
+
+/* ---------- 保存 ----------
+   記録は localStorage と IndexedDB の2か所に置く。片方が消えても、もう片方から戻る */
+const KEY=APP.key,fresh=APP.fresh;
+let st=fresh();
+const load=s=>{const o=Object.assign(fresh(),s);for(const k in fresh())if(o[k]==null&&fresh()[k]!=null)o[k]=fresh()[k];o.at=o.at||o.updated||0;return o};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)st=load(s)}catch(e){}
+const idb=new Promise(res=>{try{const q=indexedDB.open(APP.idb,1);q.onupgradeneeded=()=>q.result.createObjectStore('ink');q.onsuccess=()=>res(q.result);q.onerror=()=>res(null)}catch(e){res(null)}});
+const inkGet=async id=>{const db=await idb;if(!db)return null;return new Promise(r=>{try{const t=db.transaction('ink').objectStore('ink').get(id);t.onsuccess=()=>r(t.result||null);t.onerror=()=>r(null)}catch(e){r(null)}})};
+const inkPut=async(id,v)=>{const db=await idb;if(!db)return;try{db.transaction('ink','readwrite',{durability:'strict'}).objectStore('ink').put(v,id)}catch(e){}};
+let mirrorT=0,saveNG=false;
+const mirror=()=>{clearTimeout(mirrorT);mirrorT=0;inkPut('__state',JSON.stringify(st))};
+const save=()=>{st.at=st.updated=Date.now();
+  try{localStorage.setItem(KEY,JSON.stringify(st));saveNG=false}catch(e){saveNG=true}
+  $('saveNG').hidden=!saveNG;if(!mirrorT)mirrorT=setTimeout(mirror,250)};
+
+/* ---------- 音声 ---------- */
+const canSay='speechSynthesis' in window;
+if(!canSay)document.body.classList.add('nosay');
+let enVoice=null;
+function pickVoice(){try{const vs=speechSynthesis.getVoices();enVoice=vs.find(v=>/^en[-_]US/i.test(v.lang)&&v.localService)||vs.find(v=>/^en/i.test(v.lang))||null}catch(e){}}
+if(canSay){pickVoice();try{speechSynthesis.addEventListener('voiceschanged',pickVoice)}catch(e){}}
+function say(t,keep){if(!canSay)return;try{if(!keep)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/\*\*/g,'').replace(/[→—\/]/g,'. '));u.lang='en-US';u.rate=.85;if(enVoice)u.voice=enVoice;speechSynthesis.speak(u)}catch(e){}}
+const sayBtn=(t,s='')=>`<button class="say ${s}" data-say="${esc(t)}" aria-label="英語を聞く"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l5 4V6L7 10z"/><path d="M16 9q2 3 0 6M19 6q4 6 0 12" fill="none"/></svg></button>`;
+
+/* ---------- 2回押しで実行 ---------- */
+const armed={};
+function twoStep(btn,msg,fn){
+  if(armed.b===btn){clearTimeout(armed.t);armed.b=null;btn.classList.remove('arm');btn.textContent=btn.dataset.lab;fn();return}
+  if(armed.b){clearTimeout(armed.t);armed.b.classList.remove('arm');armed.b.textContent=armed.b.dataset.lab}
+  btn.dataset.lab=btn.textContent;btn.classList.add('arm');btn.textContent=msg;armed.b=btn;
+  armed.t=setTimeout(()=>{btn.classList.remove('arm');btn.textContent=btn.dataset.lab;armed.b=null},3500);
+}
+
+/* ---------- 画面の枠 ---------- */
+const STANDALONE=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+const TABS=[['home','ホーム'],['review','まちがい直し'],['random','ランダム'],['record','記録']];
+function frame(tab){ /* tab があれば下のタブ、なければ上のバー */
+  $('tabs').hidden=!tab;$('topb').hidden=!!tab;document.body.classList.toggle('tabbed',!!tab);document.body.classList.toggle('plain',!!tab&&tab!=='home');
+  $('cover').hidden=tab!=='home';$('hinfo').hidden=tab!=='home';$('install').hidden=STANDALONE||tab!=='home';
+  if(tab){const w=APP.wrong();$('tabs').innerHTML=TABS.map(([k,l])=>`<button data-tab="${k}" class="${k===tab?'on':''}"${k===tab?' aria-current="page"':''}>${icon(k)}<span>${l}</span>${k==='review'&&w?`<em>${w}</em>`:''}</button>`).join('')}
+}
+function bar(n,all){$('pbar').style.width=(all?n/all*100:0)+'%';$('ptext').textContent=`${n} / ${all}`}
+const doneN=()=>D.filter(d=>APP.isDone(d.d)).length;
+const nextDay=()=>{const d=D.find(d=>!APP.isDone(d.d));return d?d.d:0};
+const plain=s=>String(s).replace(/\*\*|\{\{|\}\}/g,'');
+function homeView(){
+  frame('home');const n=doneN(),nx=nextDay(),d=nx&&D[nx-1],started=nx&&APP.started(nx);
+  $('say1').textContent=n===0&&!started?'1日1ページ、いっしょに進もう。':!nx?`${N}日ぜんぶ、やりきった！`:started?`${nx}日目のつづきが待ってるよ。`:n>=N/2?`もう半分こえたよ。あと${N-n}日！`:`スタンプ${n}こ。いい調子！`;
+  $('cmas').innerHTML=mascot(nx?'hi':'yay');
+  $('view').innerHTML=`<section class="next">${d?`<div><span class="pre">つぎにやるページ</span><h2>${nx}日目　${esc(plain(d.t))}</h2></div><button class="go" data-go="${nx}">${started?'つづきから':'はじめる'}</button>`:`<div><h2>おつかれさま！</h2><span class="pre">まちがい直しとランダムテストで仕上げよう。</span></div><button class="go" data-tab="random">ランダムテスト</button>`}</section>
+  <section class="box"><div class="cardh"><h3>スタンプカード</h3><span><b>${n}</b><small> / ${N}日</small></span></div>${APP.weeks.map(([w,s,a,b])=>`<div class="wk"><span><b>${w}</b>${esc(s)}</span><div class="cells">${D.slice(a-1,b).map(d=>{const dn=APP.isDone(d.d),t=d.kind==='test',sc=dn&&t?APP.scoreOf(d.d):null;
+    return `<button class="cell${t?' t':''}${dn?' cl':d.d===nx?' nx':''}" data-go="${d.d}" aria-label="${d.d}日目 ${esc(plain(d.t))}${dn?' 完了':''}">${dn?stamp(d.d,sc)+`<i>${d.d}</i>`:`<span>${d.d}${t?`<small>${APP.testWord||'テスト'}</small>`:''}</span>`}</button>`}).join('')}</div></div>`).join('')}</section>`;
+}
+/* 完了：スタンプを押す */
+function finish(n,score){
+  const b=$('fin'),left=N-doneN();b.hidden=false;
+  b.innerHTML=`<div role="dialog" aria-modal="true" aria-label="${n}日目 クリア"><div class="paper">${stamp(n,score)}</div>${mascot('yay')}<h2>${n}日目 クリア！</h2><p>${left?`スタンプ ${N-left}こ。のこり ${left}日`:`${N}日ぜんぶ終わりました！`}</p><div class="rowc"><button class="go" data-tab="home">スタンプカードを見る</button>${score==null?'':'<button class="go g2" id="finX">結果を見る</button>'}</div></div>`;
+  b.querySelector('button').focus();
+}
+const closeFin=()=>{$('fin').hidden=true;$('fin').innerHTML=''};
+
+/* ---------- 学習の記録とひかえ ---------- */
+const dstr=t=>{if(!t||t===true)return '';const d=new Date(t);return `${d.getMonth()+1}月${d.getDate()}日`};
+const stampD=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`};
+const backup=()=>JSON.stringify({app:APP.bk,v:1,date:stampD(),st});
+const obj=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{},num=x=>Number.isFinite(+x)?+x:0;
+let pending=null;
+const hasPrev=()=>{try{return !!localStorage.getItem(KEY+'-prev')}catch(e){return false}};
+function recordView(){
+  frame('record');pending=null;const s=APP.stats(st);
+  const rows=D.map(d=>{const r=APP.row(d);return r?`<li><a href="#day-${d.d}">${d.d}日目　${esc(plain(d.t))}</a><span>${esc(r[0])}</span><span class="pre">${esc(r[1])}</span></li>`:''}).join('');
+  $('view').innerHTML=`<div class="dh"><h2>学習の記録</h2></div>
+  <section class="box nums"><div><b>${doneN()}</b><span>/ ${N}日 完了</span></div><div><b>${s.n}</b><span>問 解いた</span></div><div><b>${s.n?Math.round(s.o*100/s.n):0}</b><span>% ${s.lab}</span></div></section>
+  <section class="box"><h3>日ごとの記録</h3>${rows?`<ul class="recs">${rows}</ul>`:`<div class="empty">${mascot('hi')}<p>まだ記録はありません。<br>1日目から始めよう。</p></div>`}</section>
+  <section class="box"><h3>ひかえを取る</h3><p>記録はこのiPadの中だけにあります。アイコンを消したときや、故障・初期化のときは消えるので、テストの日ごとにひかえを取っておくと安心です。</p>
+  <p class="pre" id="bkAt">${st.bk?`最後に取った日：${dstr(st.bk)}`:'まだ取っていません。'}（手書きの線は、ひかえに入りません）</p>
+  <div class="tb"><button class="gr" id="bkFile">ファイルに保存</button><button id="bkCopy">コピー</button></div><p class="note" id="bkMsg" role="status"></p>
+  <textarea class="bkt" id="bkText" readonly hidden aria-label="ひかえの文字"></textarea></section>
+  <section class="box"><h3>ひかえから戻す</h3><p>保存したファイルを選ぶか、コピーしたひかえを下に貼ります。今の記録は、ひかえの内容に置きかわります。</p>
+  <div class="tb"><label class="btn filel">ファイルを選ぶ<input type="file" id="rsFile" accept=".json,.txt,application/json,text/plain"></label></div>
+  <textarea class="bkt" id="rsText" rows="3" placeholder="ここにひかえを貼る" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="ひかえを貼る欄"></textarea>
+  <p class="note" id="rsMsg" role="status"></p><div class="tb"><button class="gr" id="rsGo" hidden>この記録に戻す</button>${hasPrev()?'<button class="rs" id="rsUndo">1つ前の記録に戻す</button>':''}</div></section>`;
+}
+/* ひかえは外から来る文字なので、APP.clean が知っている形のものだけを取り出す */
+function readBackup(txt){
+  let o;try{o=JSON.parse(String(txt).trim())}catch(e){return null}
+  if(!o||o.app!==APP.bk||!o.st||typeof o.st!=='object')return null;
+  try{return {st:APP.clean(o.st),date:/^\d{4}-\d\d-\d\d$/.test(o.date)?o.date:''}}catch(e){return null}
+}
+function checkRestore(txt){
+  pending=txt.trim()?readBackup(txt):null;$('rsGo').hidden=!pending;
+  $('rsMsg').textContent=pending?`${pending.date?pending.date+' の':''}ひかえです（解いた問題 ${APP.stats(pending.st).n}問）。`:txt.trim()?'ひかえとして読めませんでした。このアプリのひかえか、最初から最後まで全部貼れているか確かめてください。':'';
+}
+function applyState(s){
+  try{localStorage.setItem(KEY+'-prev',JSON.stringify(st))}catch(e){}
+  st=load(s);save();mirror();if(APP.onState)APP.onState();recordView();$('rsMsg').textContent='記録を戻しました。';
+}
+const marked=()=>{st.bk=Date.now();save();$('bkAt').textContent='最後に取った日：'+dstr(st.bk)};
+async function recordClick(t){
+  if(t.id==='bkFile'){
+    const name=`${APP.file}の記録_${stampD()}.json`,txt=backup();
+    try{const f=new File([txt],name,{type:'application/json'});
+      if(navigator.canShare&&navigator.canShare({files:[f]})&&navigator.maxTouchPoints>0){await navigator.share({files:[f]});marked();$('bkMsg').textContent='「“ファイル”に保存」を選んだら、ひかえは完了です。';return}
+    }catch(e){if(e&&e.name==='AbortError'){$('bkMsg').textContent='保存をやめました。';return}}
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+    marked();$('bkMsg').textContent='ダウンロードに保存しました。';
+  }
+  if(t.id==='bkCopy'){const txt=backup();
+    try{await navigator.clipboard.writeText(txt);marked();$('bkMsg').textContent='コピーしました。メモなどに貼って残してください。'}
+    catch(e){const b=$('bkText');b.hidden=false;b.value=txt;b.focus();b.select();$('bkMsg').textContent='下の文字を全部選んで、コピーしてください。'}}
+  if(t.id==='rsGo'&&pending)twoStep(t,'もう一度押すと置きかえます',()=>applyState(pending.st));
+  if(t.id==='rsUndo')twoStep(t,'もう一度押すと戻します',()=>{try{const s=JSON.parse(localStorage.getItem(KEY+'-prev'));if(s)applyState(s)}catch(e){}});
+}
+
+/* ---------- 移動と起動 ---------- */
+const top_=()=>scrollTo(0,0);
+function goHash(h){closeFin();if(location.hash==='#'+h)route();else location.hash=h}
+function route(){
+  const h=location.hash,m=h.match(/^#day-(\d+)$/);if(APP.leave)APP.leave();
+  if(m&&+m[1]>=1&&+m[1]<=N)APP.day(+m[1]);else if(h==='#review')APP.review();else if(h==='#random')APP.random();else if(h==='#record')recordView();else homeView();
+  top_();
+}
+addEventListener('hashchange',route);
+document.addEventListener('click',e=>{
+  const on=a=>e.target.closest(`[data-${a}]`);let b;
+  if(b=on('say')){say(b.dataset.say);return}
+  if(b=on('go')){goHash('day-'+b.dataset.go);return}
+  if(b=on('tab')){goHash(b.dataset.tab);return}
+  if(e.target.id==='finX'){closeFin();return}
+  recordClick(e.target);APP.click(e,on);
+});
+document.addEventListener('input',e=>{if(e.target.id==='rsText')checkRestore(e.target.value)});
+document.addEventListener('change',async e=>{if(e.target.id!=='rsFile'||!e.target.files[0])return;const f=e.target.files[0];if(f.size>3e6){$('rsMsg').textContent='このファイルは大きすぎます。';return}checkRestore(await f.text())});
+/* 画面を閉じる前に、まだ保存していない分を書き出す */
+const flushAll=()=>{if(mirrorT)mirror();if(APP.flush)APP.flush()};
+addEventListener('pagehide',flushAll);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flushAll()});
+async function boot(){
+  const c=await Promise.race([inkGet('__state'),new Promise(r=>setTimeout(r,1500,null))]);
+  if(c)try{const s=load(JSON.parse(c));if(s.at>(st.at||0)){st=s;save()}}catch(e){}
+  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){}
+  if(APP.onState)APP.onState();route();
+}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{scope:'./',updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});
+
+/* ---------- text helpers ---------- */
+const wre=w=>new RegExp("(^|[^A-Za-z'])("+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+")(?![A-Za-z'])",'gi');
+const exHTML=(w,blank)=>esc(w.ex).replace(wre(w.e),(m,a,b)=>a+(blank?'<b>'+'＿'.repeat(Math.max(3,Math.ceil(b.length/1.4)))+'</b>':'<b>'+b+'</b>'));
+const exjHTML=(w,mode)=>esc(w.exj).replace(/\[([^\]]+)\]/,(m,t)=>mode==='blank'?'<b>（　　　）</b>':'<b>'+t+'</b>');
+const exjTarget=w=>(w.exj.match(/\[([^\]]+)\]/)||[])[1]||'';
+const isProper=w=>/^[A-Z]/.test(w.e);
+const spPrompt=w=>w.base?`${w.base} の過去形（${w.ja}）`:w.ja;
+
+/* ---------- judging (no AI) ---------- */
+function normEn(s){return String(s||'').normalize('NFKC').replace(/[’‘`´′]/g,"'").replace(/\s+/g,' ').trim().replace(/[.。!！]+$/,'')}
+function lev(a,b){const m=a.length,n=b.length;const d=Array.from({length:m+1},(_,i)=>[i]);for(let j=1;j<=n;j++)d[0][j]=j;
+  for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]}
+function judgeSp(w,raw){
+  const s=normEn(raw);if(!s)return{r:'empty'};
+  if(s===w.e)return{r:'o'};
+  if(s.toLowerCase()===w.e.toLowerCase()){
+    if(isProper(w)&&s[0]!==w.e[0])return{r:'x',msg:`つづりは合っています。でも ${w.e} は最初の文字を大文字で書きます。`};
+    if(isProper(w)&&s!==w.e)return{r:'x',msg:`つづりは合っています。大文字は最初の1文字だけにしよう（${w.e}）。`};
+    return{r:'o'};
+  }
+  const twin=Object.values(W).find(v=>v!==w&&v.e.toLowerCase()===s.toLowerCase()&&v.ja===w.ja&&v.base===w.base);
+  if(twin)return{r:'o',msg:`${twin.e} も同じ意味なので正解です。${w.e} も書けるようにしておこう。`};
+  if(!/^[A-Za-z' ]+$/.test(s))return{r:'x',msg:'英語のアルファベットで書いてね。日本語や数字が入っていないか確かめよう。'};
+  const L=lev(s.toLowerCase(),w.e.toLowerCase());
+  return{r:'x',msg:L===1?'おしい！1文字だけちがいます。':s.length!==w.e.length?`文字の数がちがいます（正しくは ${w.e.length} 文字）。`:''};
+}
+function kata2hira(s){return s.replace(/[\u30A1-\u30F6]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60))}
+function normJa(s){
+  s=kata2hira(String(s||'').normalize('NFKC')).replace(/[\s〜~～…・。、,.!?「」『』()（）【】\[\]"'“”‘’:：;；\/／]/g,'');
+  s=s.replace(/です$/,'');
+  return s;
+}
+const cands=s=>{const a=[s];if(s.length>1&&s[0]==='の')a.push(s.slice(1));return a};
+function judgeMn(w,raw){
+  const s=normJa(raw);if(!s)return{r:'empty'};
+  const mine=cands(s);
+  for(let i=0;i<s.length-2;i++)if('をにがでとは'.includes(s[i]))mine.push(s.slice(i+1));
+  const ok=w.acc.some(a=>{const c=cands(normJa(a));return c.some(x=>x&&mine.includes(x))});
+  if(ok)return{r:'o'};
+  if(/^[A-Za-z' ]+$/.test(s))return{r:'x',msg:'日本語で答えてね。'};
+  return{r:'x',msg:'答えを見て、意味が合っていたら下のボタンで○にしてOKです。',ovable:true};
+}
+
+D.forEach(d=>{d.A=d.A.map(w=>({k:'sp',w}));d.B=d.B.map(w=>({k:'mn',w}));
+  if(d.kind==='test'){d.t=d.t.replace(/^テスト/,'テスト ');}else d.kind='day'});
+const J2=j=>({r:j.r,msg:j.msg&&j.r!=='o'?[j.msg]:[],note:[]});
+const exBlock=(w,blE,blJ)=>`例文：<span class="en">${exHTML(w,blE)}</span><br><span class="exj">${exjHTML(w,blJ)}</span>`;
+const inA=(id,l,ph)=>`<label class="af"><input type="text" data-in="${id}" id="i-${id}" value="${esc(st.in[id]||'')}" lang="${l}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="${ph}" aria-label="答え"></label>`;
+const KIND={
+  sp:{why:q=>exBlock(W[q.w]),keys:[],judge:(q,v)=>J2(judgeSp(W[q.w],v)),
+    body:q=>`<span class="qj big">${esc(spPrompt(W[q.w]))} <span class="pos">${esc(W[q.w].pos)}</span></span>`,ctrl:(q,id)=>inA(id,'en','英語で書く'),
+    hints(q){const w=W[q.w],L=[...w.e];return [`最初の文字は <b class="en">${esc(w.e[0])}</b>、全部で <b>${w.e.length}文字</b>です。${isProper(w)?'（大文字で始まる語）':''}`,exBlock(w,true),`<span class="pat">${esc(L.map((c,i)=>i%2===0||c==="'"?c:'_').join(' '))}</span>`]},
+    sol(q,id){const w=W[q.w],m=normEn(st.in[id]);return `<p><span class="lab">答え</span></p><div class="big en">${esc(w.e)} ${sayBtn(w.e,'s')}</div><p>${esc(spPrompt(w))}（${esc(w.pos)}）</p>${m&&m!==w.e?`<p class="yours">あなたの答え：<span class="en">${esc(m)}</span></p>`:''}<p>${exBlock(w)}</p>`}},
+  mn:{ov:'意味は合っていた（○にする）',why:q=>exBlock(W[q.w]),judge:(q,v)=>[W[q.w].ja,...W[q.w].ja.split('、')].some(a=>normJa(a)===normJa(v)||normJa(a.replace(/（[^）]*）/g,''))===normJa(v))?{r:'o',note:[]}:J2(judgeMn(W[q.w],v)),
+    body:q=>`<span class="qen2 en" style="font-size:28px">${esc(W[q.w].e)}</span> ${sayBtn(W[q.w].e,'s')} <span class="pos">${esc(W[q.w].pos)}</span>`,ctrl:(q,id)=>inA(id,'ja','日本語で書く'),
+    hints(q){const w=W[q.w],t=exjTarget(w);return [exBlock(w,false,'blank'),...(t?[`（　　　）には「<b>${esc(t[0])}</b>」で始まることばが入ります（${t.length}文字）。`]:[])]},
+    sol:q=>{const w=W[q.w];return `<p><span class="lab">答え</span></p><div class="big">${esc(w.ja)}</div><p><b class="en" style="font-size:20px">${esc(w.e)}</b>（${esc(w.pos)}${w.base?'・'+esc(w.base)+' の過去形':''}）</p><p>${exBlock(w)}</p>`}}
+};
+Object.assign(APP,{rich:R,
+  lesson:d=>`<section class="box" id="wlbox"><h3>今日の単語（${d.words.length}語）</h3><div class="tb" style="margin:0 0 8px"><button data-hide="E">英語をかくす</button><button data-hide="J">日本語をかくす</button>${canSay?'<button data-sayall="1">ぜんぶ聞く</button>':''}</div>
+  <ul class="wl">${d.words.map(k=>{const w=W[k];return `<li><div class="wr"><span class="w en">${esc(w.e)}</span>${sayBtn(w.e,'s')}<span class="pos">${esc(w.pos)}</span><span class="ja">${esc(w.base?w.base+' の過去形 → '+w.ja:w.ja)}</span></div><p class="exl"><span class="en">${exHTML(w)}</span> ${sayBtn(w.ex,'s')}<br><span class="exj">${exjHTML(w)}</span></p></li>`}).join('')}</ul></section>
+  <section class="box"><h3>書いて覚える</h3><p class="pre">1語を3回ずつ書こう。赤い線の上に文字をのせます。書けたら「英語をかくす」を押して、見ないで書けるか試そう。</p>${padBox(`d${d.d}-pad`,312,'l4','Apple Pencil で書く')}</section>`,
+  sections:(items,test)=>[['A','sp','つづり','日本語の意味に合う英語を書こう。'],['B','mn','意味','英語の意味を日本語で書こう。']].map(([g,k,l,p],i)=>({h:(test?`問題${i+1}　`:`練習${g}　`)+l,p,items:items.filter(x=>x.q.k===k)})).filter(s=>s.items.length),
+  unit(x){const u=W[x.q.w].d;return {k:u,o:u,d:u,l:`${u}日目　${plain(D[u-1].t)}`}},
+  pick:(pool,n,sh)=>['sp','mn'].flatMap((k,i)=>sh(pool.filter(x=>x.q.k===k)).filter((x,_,a)=>a.findIndex(y=>y.q.w===x.q.w)===_).slice(0,n/2)),
+  click2(e,on){let b;if(b=on('hide')){const c='hide'+b.dataset.hide,x=$('wlbox');x.classList.toggle(c);b.classList.toggle('on',x.classList.contains(c))}
+    if(b=on('sayall')){const d=D[st.last-1];speechSynthesis.cancel();d.words.forEach(k=>say(W[k].e,true))}}
+});
+window.__drill={judge:(q,v)=>judge(q,v),D,W,KIND};
+
+/* ---------- 書く欄（Apple Pencil） ---------- */
+const PADS={};let padRO=null;
+function initPads(){
+  if(padRO)padRO.disconnect();for(const k in PADS)delete PADS[k];
+  padRO=new ResizeObserver(es=>es.forEach(e=>{const P=PADS[e.target.dataset.pad];if(P)sizePad(P)}));
+  document.querySelectorAll('.padw').forEach(w=>{const id=w.dataset.pad,cv=w.querySelector('canvas');
+    const P={id,w,cv,ctx:cv.getContext('2d'),S:[],U:[],tool:'pen',cur:null,W:1};PADS[id]=P;padRO.observe(w);bindPad(P);
+    inkGet(id).then(v=>{if(v&&Array.isArray(v.s)){P.S=v.s;redraw(P)}})});
+}
+function sizePad(P){const r=P.w.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);P.W=r.width;P.cv.width=Math.round(r.width*d);P.cv.height=Math.round(r.height*d);P.ctx.setTransform(d,0,0,d,0,0);redraw(P)}
+function seg(c,a,b,W){c.lineWidth=1.2+2.2*(b[2]||.5);c.beginPath();c.moveTo(a[0]*W,a[1]*W);c.lineTo(b[0]*W,b[1]*W);c.stroke()}
+function drawStroke(c,s,W){c.strokeStyle='#1b2333';c.lineCap='round';c.lineJoin='round';
+  if(s.length===1){c.fillStyle='#1b2333';c.beginPath();c.arc(s[0][0]*W,s[0][1]*W,1.8,0,7);c.fill();return}
+  for(let i=1;i<s.length;i++)seg(c,s[i-1],s[i],W)}
+function redraw(P){const c=P.ctx;c.clearRect(0,0,P.cv.width,P.cv.height);P.S.forEach(s=>drawStroke(c,s,P.W));P.w.querySelector('.hint').style.display=P.S.length?'none':''}
+function pt(P,e){const r=P.cv.getBoundingClientRect();const pr=e.pointerType==='pen'?e.pressure:.5;return[+((e.clientX-r.left)/P.W).toFixed(4),+((e.clientY-r.top)/P.W).toFixed(4),+(pr||.5).toFixed(2)]}
+function snap(P){P.U.push(P.S.slice());if(P.U.length>40)P.U.shift()}
+const saveT={};
+function persist(P){clearTimeout(saveT[P.id]);saveT[P.id]=setTimeout(()=>flushPad(P),120)}
+const flushPad=P=>{clearTimeout(saveT[P.id]);saveT[P.id]=0;return inkPut(P.id,{s:P.S,t:Date.now()})};
+function eraseAt(P,p){const R=14/P.W;const keep=P.S.filter(s=>!s.some(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<R));if(keep.length!==P.S.length){P.S=keep;redraw(P);P.dirty=true}}
+const canDraw=e=>e.pointerType==='pen'||e.pointerType==='mouse'||(e.pointerType==='touch'&&st.finger);
+function bindPad(P){
+  const cv=P.cv;
+  const stopStylus=e=>{for(const t of e.touches||[])if(t.touchType==='stylus'||st.finger){e.preventDefault();return}};
+  cv.addEventListener('touchstart',stopStylus,{passive:false});cv.addEventListener('touchmove',stopStylus,{passive:false});
+  cv.addEventListener('pointerdown',e=>{if(!canDraw(e))return;e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}
+    snap(P);P.dirty=false;const p=pt(P,e);
+    if(P.tool==='eraser'){P.cur='erase';eraseAt(P,p);return}
+    P.cur=[p];P.S.push(P.cur);drawStroke(P.ctx,P.cur,P.W);P.w.querySelector('.hint').style.display='none'});
+  cv.addEventListener('pointermove',e=>{if(!P.cur)return;e.preventDefault();
+    const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];
+    for(const ev of(evs.length?evs:[e])){const p=pt(P,ev);
+      if(P.cur==='erase'){eraseAt(P,p);continue}
+      const l=P.cur[P.cur.length-1];if(Math.hypot(p[0]-l[0],p[1]-l[1])*P.W<.8)continue;
+      P.cur.push(p);P.ctx.strokeStyle='#1b2333';P.ctx.lineCap='round';seg(P.ctx,l,p,P.W)}});
+  const end=()=>{if(!P.cur)return;if(P.cur==='erase'&&!P.dirty)P.U.pop();P.cur=null;persist(P)};
+  cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+}
+
+
+/* ========== 1日1ページ型のドリル（英文法・英単語・数学で共通） ==========
+   KIND[種類] = {body,ctrl,judge,hints,sol,...} を教科ごとに用意する */
+const MAPS=['m','f','in','hint','d','t','ov','big','log'];
+const PROB={};let IDS=[],TEST=null;
+const parse=id=>{const m=id.match(/^d(\d+)-([AB])(\d+)$/);return m&&{n:+m[1],g:m[2],i:m[3]-1}};
+const qOf=id=>{const p=parse(id);return p&&D[p.n-1]&&D[p.n-1][p.g][p.i]};
+const itemsOf=d=>[...d.A.map((q,i)=>({q,g:'A',id:`d${d.d}-A${i+1}`})),...d.B.map((q,i)=>({q,g:'B',id:`d${d.d}-B${i+1}`}))].map((x,i)=>({...x,no:i+1}));
+const wrongIds=()=>Object.keys(st.m).filter(i=>st.m[i]==='x'&&qOf(i)).sort((a,b)=>{const x=parse(a),y=parse(b);return x.n-y.n||x.g.localeCompare(y.g)||x.i-y.i});
+const has=v=>Array.isArray(v)?v.some(x=>String(x??'').trim()!==''):!!String(v??'').trim();
+const filled=id=>has(st.in[id]);
+const locked=id=>PROB[id].mode==='test'; /* 採点前のテスト */
+const padBox=(pid,h,cls,hint,clear)=>`<div class="padw ${cls}" data-pad="${pid}" data-h="${h}" style="height:${st.big[pid]?h*2:h}px"><canvas></canvas><span class="hint">${hint}</span></div>
+  <div class="tb"><button class="on" data-tool="pen" data-id="${pid}">ペン</button><button data-tool="eraser" data-id="${pid}">消しゴム</button><button data-undo="${pid}">戻す</button><button data-clear="${pid}">${clear||'全部消す'}</button><button data-big="${pid}">${st.big[pid]?'欄をせまく':'欄を広げる'}</button></div>`;
+function probHTML(x,num,mode,lead){
+  const {q,id}=x,K=KIND[q.k];PROB[id]={q,mode};
+  return `<div class="q${num===1||x.first?' f':''}" id="${id}"><div class="qh"><span class="qn">${num}</span><div class="qb">${lead?`<span class="pre">${lead}</span>`:''}${K.body(q)}</div></div>
+  ${K.pad?padBox(id,K.pad(q),'gd','ここに途中式を書く','クリア'):''}
+  <div class="ansbox">${K.ctrl(q,id)}
+  <div class="tb"><button class="gr" data-judge="${id}">判定</button><button class="ha" data-hint="${id}">ヒント</button><button class="ha" data-ans="${id}">答えを見る</button>${(K.keys||[]).map(k=>`<button class="ky en" data-key="${esc(k)}" data-id="${id}" aria-label="${k==="'"?'アポストロフィ':k==='.'?'ピリオド':'クエスチョンマーク'}を入れる">${esc(k)}</button>`).join('')}<button class="rs" data-reset="${id}">リセット</button></div>
+  <div class="res" id="r-${id}" hidden></div><div class="hintb" id="h-${id}" hidden></div><div class="sol" id="s-${id}" hidden></div></div></div>`;
+}
+function paint(id){
+  const box=$(id);if(!box)return;const {q}=PROB[id],K=KIND[q.k],t=locked(id),r=st.m[id];
+  if(K.paint)K.paint(q,id,box,t,r);
+  if(!K.own)box.querySelectorAll('[data-in]').forEach(i=>{i.classList.toggle('wrong',!t&&r==='x');i.classList.toggle('right',!t&&r==='o')});
+  const H=K.hints(q),lv=Math.min(st.hint[id]||0,H.length),hb=$('h-'+id);
+  hb.hidden=!lv;if(lv)hb.innerHTML=mascot('think')+`<div>${H.slice(0,lv).map((x,i)=>`<p><span class="lab">ヒント${i+1}</span>${x}</p>`).join('')}</div>`;
+  box.querySelector('[data-hint]').textContent=lv===0?'ヒント':lv<H.length?`次のヒント（${lv}/${H.length}）`:'ヒントをとじる';
+  box.querySelector('[data-judge]').hidden=t||!!K.tap;
+  const ab=box.querySelector('[data-ans]'),sol=$('s-'+id);
+  ab.hidden=t||!(filled(id)||lv>=H.length||r);if(ab.hidden)sol.hidden=true;ab.textContent=sol.hidden?'答えを見る':'答えをとじる';
+}
+function showRes(id,j){
+  const b=$('r-'+id);if(!b)return;const {q}=PROB[id],K=KIND[q.k];
+  const box=(cls,left,h)=>{b.className='res '+cls;b.innerHTML=left+`<div>${h}</div>`;b.hidden=false};
+  if(j.r==='empty'||j.r==='bad')box('',mascot('think'),`<div class="vd">${esc(j.msg?j.msg[0]:'答えを入れてから「判定」を押してね。')}</div>`);
+  else if(j.r==='o')box('ok',maru(),`<div class="vd">${j.note&&j.note.length?'正解！（あと少し）':'正解！'}</div>${(j.note||[]).map(n=>`<p class="note">${esc(n)}</p>`).join('')}${j.self?'<p>答えを確かめて、自分で○にしました。</p>':K.why&&K.why(q)?`<p>${K.why(q)}</p>`:''}`);
+  else box('ng',mascot('think'),`<div class="vd">${j.blank?'答えが入っていません':'おしい、もう一度！'}</div>${(j.msg||[]).map(n=>`<p>${esc(n)}</p>`).join('')}<p class="pre">ヒントを見て、答え直してみよう。</p>`);
+  if(K.mark)K.mark(q,id,j);
+}
+const judge=(q,v)=>has(v)?KIND[q.k].judge(q,v):{r:'empty'};
+function doJudge(id){
+  const j=judge(PROB[id].q,st.in[id]);delete st.ov[id];
+  if((j.r==='o'||j.r==='x')&&!j.part)setMark(id,j.r);
+  showRes(id,j);paint(id);
+}
+function restore(id){
+  if(!locked(id)&&st.m[id]){const j=st.ov[id]?{r:'o',self:1}:judge(PROB[id].q,st.in[id]);showRes(id,j.r===st.m[id]?j:{r:st.m[id],blank:j.r==='empty',msg:[],note:[]})}
+  paint(id);
+}
+function setMark(id,v){st.m[id]=v;if(!st.f[id])st.f[id]=v;const p=parse(id);if(p)st.log[p.n]=Date.now();save();drawScore()}
+function resetProb(id){
+  for(const k of ['in','hint','ov','m','f'])delete st[k][id];
+  const box=$(id);if(box){box.querySelectorAll('[data-in]').forEach(i=>{i.value='';i.classList.remove('wrong')});for(const p of ['r-','s-'])$(p+id).hidden=true}
+  const P=PADS[id];if(P){P.S=[];P.U=[];redraw(P);persist(P)}else if(PROB[id]&&KIND[PROB[id].q.k].pad)inkPut(id,{s:[],t:0});
+  save();if(box)paint(id);
+}
+function drawScore(){
+  const o=IDS.filter(i=>st.m[i]==='o').length,x=IDS.filter(i=>st.m[i]==='x').length;
+  if(!$('score')){if($('topb').hidden===false&&!TEST&&IDS.length)bar(o,IDS.length);return}
+  const f=IDS.filter(i=>st.f[i]==='o').length;bar(o+x,IDS.length);
+  $('score').innerHTML=`${o}<small> / ${IDS.length} 問 正解</small>`;
+  $('left').textContent=`1回目で正解：${f}問　`+(IDS.length-o-x?`まだの問題：${IDS.length-o-x}問`:'全問判定ずみ');
+}
+const pager=n=>`<div class="pn"><button class="pill" data-go="${n-1}" ${n<2?'disabled':''}>← ${n>1?n-1+'日目':''}</button><button class="pill" data-go="${n+1}" ${n>=N?'disabled':''}>${n<N?n+1+'日目':''} →</button></div>`;
+const sections=(items,mode,test)=>APP.sections(items,test).map(s=>`<section class="box"><h3>${esc(s.h)}</h3>${s.p?`<p class="pre">${esc(s.p)}</p>`:''}${s.items.map((x,i)=>probHTML({...x,first:!i},x.no,mode,x.lead||'')).join('')}</section>`).join('');
+const doneBtn=n=>`<button class="go${st.d[n]?' is':''}" id="doneBtn" data-n="${n}">${st.d[n]?'完了を取り消す':'この日を完了にする'}</button>`;
+function dayView(n){
+  const d=D[n-1];st.last=n;save();frame('');
+  if(d.kind==='test'){testView('d'+n,itemsOf(d),d);return}
+  TEST=null;const items=itemsOf(d);IDS=items.map(x=>x.id);
+  $('view').innerHTML=`<div class="dh"><span class="dn">${n}日目</span><h2>${APP.rich(d.t)}</h2></div><p class="goal">${APP.rich(d.g)}${APP.dayNote?APP.dayNote(n):''}</p>
+  <ul class="plan">${APP.plan.map(x=>`<li>${x}</li>`).join('')}</ul>
+  <section class="box pts"><h3>ポイント</h3>${d.p.map(p=>`<p>${APP.rich(p)}</p>`).join('')}</section>${APP.lesson(d)}
+  ${sections(items,'day',false)}
+  ${d.tip?`<section class="box tip">${mascot('wink')}<div><h3>ワンポイント</h3><p>${APP.rich(d.tip)}</p></div></section>`:''}
+  <section class="box sum"><div><div class="score" id="score"></div><div class="pre" id="left"></div></div><button class="rs" id="dayReset">この日をすべてリセット</button>${doneBtn(n)}</section>${pager(n)}`;
+  IDS.forEach(restore);drawScore();initPads();
+}
+function testView(key,items,d){
+  const T=st.t[key]=st.t[key]||{hist:[]},g=!!T.done;TEST={key,items,d};IDS=items.map(x=>x.id);frame('');
+  let head='';
+  if(g){
+    const by=new Map();items.forEach(x=>{const u=APP.unit(x);if(!by.has(u.k))by.set(u.k,{...u,a:[]});by.get(u.k).a.push(T.res[x.id]==='o')});
+    head=`<section class="box"><div class="resh"><div><h3>結果</h3><div class="score">${T.score}<small> 点 ／ 100点</small></div><p class="pre">${T.ok} / ${items.length} 問正解${T.hint?`・ヒントを使った問題 ${T.hint}問`:''}</p></div>${mascot(T.score>=80?'yay':'hi')}</div>
+    <p>${T.score>=80?'よくできました。×の問題だけ解き直せば仕上がりです。':T.score>=60?'あと少し。下の表で、正解が少ないところを見直そう。':'だいじょうぶ。下の表で、正解が少ないところにもどって、練習Aからやり直そう。'}</p>
+    <ul class="units">${[...by.values()].sort((a,b)=>a.o-b.o).map(u=>{const c=u.a.filter(Boolean).length;return `<li>${u.d?`<a href="#day-${u.d}">${esc(u.l)}</a>`:`<span>${esc(u.l)}</span>`}<span class="ub"><i style="width:${c/u.a.length*100}%"></i></span><span class="r">${c} / ${u.a.length}</span></li>`}).join('')}</ul>
+    ${T.hist.length?`<p class="pre">これまでの点数：${T.hist.map(h=>+h+'点').join(' → ')} → ${T.score}点</p>`:''}
+    <div class="tb"><button class="gr" id="retake">もう一度テストを受ける</button></div></section>`;
+  }else head=`<section class="box pts"><h3>テストの受け方</h3><p>教科書や前の日のページを見ないで解こう。目安は${APP.time(items.length)}分、全部で100点です。</p><p>全部答えたら、最後の「採点する」を押します。○×はそれまで出ません。</p><p>わからないときは「ヒント」を使えます。ヒントを使った問題の数は結果に出ます。</p></section>`;
+  $('view').innerHTML=`<div class="dh"><span class="dn">${d?d.d+'日目':'ランダム'}</span><h2>${d?APP.rich(d.t):'ランダムテスト'}</h2></div><p class="goal">${d?APP.rich(d.g):'練習問題から'+items.length+'問を選びました。'}</p>${head}
+  ${sections(items,g?'graded':'test',true)}
+  ${g?'':`<section class="box sum"><div class="pre" id="tleft"></div><button class="go" id="gradeBtn">採点する</button></section>`}
+  ${d?pager(d.d):'<div class="pn"><button class="pill" id="newMini">範囲を選んで新しく作る</button></div>'}`;
+  IDS.forEach(restore);tleft();initPads();
+}
+function tleft(){if(!TEST)return;const n=IDS.filter(i=>!filled(i)).length,g=st.t[TEST.key].done;bar(g?st.t[TEST.key].ok:IDS.length-n,IDS.length);const e=$('tleft');if(e)e.textContent=n?`まだ答えていない問題：${n}問`:'全部答えました。見直しができたら採点しよう。'}
+function grade(){
+  const {key,items,d}=TEST,T=st.t[key];T.res={};let ok=0;
+  items.forEach(x=>{const j=judge(x.q,st.in[x.id]),r=j.r==='o'?'o':'x';T.res[x.id]=r;st.m[x.id]=r;st.f[x.id]=r;if(r==='o')ok++});
+  T.ok=ok;T.score=Math.round(ok*100/items.length);T.hint=items.filter(x=>st.hint[x.id]).length;T.done=1;T.at=Date.now();items.forEach(x=>delete st.hint[x.id]);
+  if(d){st.log[d.d]=T.at;if(!st.d[d.d])st.d[d.d]=T.at}
+  save();testView(key,items,d);top_();if(d)finish(d.d,T.score);
+}
+function retake(){
+  const {key,items,d}=TEST,T=st.t[key];T.hist=[...T.hist,T.score].slice(-8);T.done=0;T.res={};items.forEach(x=>resetProb(x.id));save();testView(key,items,d);top_();
+}
+const RANGES=APP.weeks.map(([,,a,b])=>{const l=D.slice(a-1,b).filter(d=>d.kind!=='test');return [l[0].d,l[l.length-1].d]});
+function randomView(){
+  if(st.mini){const it=st.mini.refs.map((r,i)=>({q:qOf(r),g:parse(r).g,id:'m-'+(i+1),no:i+1,ref:parse(r).n})).filter(x=>x.q);testView('mini',it,null);return}
+  frame('random');IDS=[];TEST=null;
+  $('view').innerHTML=`<div class="dh"><h2>ランダムテスト</h2></div><p class="goal">選んだ範囲の練習問題から、毎回ちがう組み合わせで出題します。定期テストの前の確認に使えます。</p>
+  <section class="box"><h3>範囲</h3><div class="pick">${APP.weeks.map((w,i)=>`<label><input type="checkbox" class="rg" id="rg${i}" value="${i}" ${i===0?'checked':''}><span><b>${w[0]}</b>　${esc(w[1])}（${RANGES[i][0]}〜${RANGES[i][1]}日目）</span></label>`).join('')}</div>
+  <h3>問題数</h3><div class="pick">${APP.counts.map((c,i)=>`<label><input type="radio" name="cnt" id="c${i}" value="${c}" ${i?'':'checked'}><span>${c}問（約${APP.time(c)}分）</span></label>`).join('')}</div>
+  <button class="go" id="makeMini">テストを作る</button><p class="note" id="miniMsg"></p></section>`;
+}
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function makeMini(){
+  const rg=[...document.querySelectorAll('.rg:checked')].map(e=>RANGES[e.value]);if(!rg.length){$('miniMsg').textContent='範囲を1つ以上選んでね。';return}
+  const n=+document.querySelector('[name=cnt]:checked').value;
+  const pool=D.filter(d=>d.kind!=='test'&&rg.some(([a,b])=>d.d>=a&&d.d<=b)).flatMap(itemsOf);
+  const refs=APP.pick(pool,n,shuf).map(x=>x.id);clearMini();st.mini={refs};save();route();
+}
+function clearMini(){for(const k of ['in','m','f','hint','ov'])for(const i in st[k])if(/^m-/.test(i))delete st[k][i];if(st.mini)st.mini.refs.forEach((_,i)=>inkPut('m-'+(i+1),{s:[],t:0}));delete st.t.mini;st.mini=null}
+function reviewView(){
+  const ids=wrongIds();IDS=ids;TEST=null;frame(ids.length?'':'review');
+  let h=`<div class="dh"><h2>まちがい直し</h2></div><p class="goal">×になった問題だけを集めました。もう一度答えて正解すると、次に開いたときにここから消えます。</p>`;
+  if(!ids.length)h+=`<section class="box empty">${mascot('yay')}<p><b>直す問題はありません。</b><br>×になった問題があると、ここに集まります。</p></section>`;
+  else{let cur=0;h+='<section class="box rv">';ids.forEach((id,i)=>{const n=parse(id).n;if(n!==cur){cur=n;h+=`<h4><a href="#day-${n}">${n}日目　${esc(plain(D[n-1].t))}</a></h4>`}
+    h+=probHTML({q:qOf(id),id,first:1},i+1,'day',APP.leadOf?APP.leadOf(qOf(id)):'')});h+='</section>'}
+  $('view').innerHTML=h;ids.forEach(restore);drawScore();initPads();
+}
+function setIn(id,v){
+  const had=st.m[id];if(has(v))st.in[id]=v;else delete st.in[id];
+  if(!locked(id)&&had){delete st.ov[id];$('r-'+id).hidden=true;$('s-'+id).hidden=true;if(had!=='x')delete st.m[id]} /* ×は、正解するまで復習リストに残す */
+  save();if(locked(id))tleft();
+}
+Object.assign(APP,{
+  fresh:APP.fresh,isDone:n=>!!st.d[n],started:n=>itemsOf(D[n-1]).some(x=>st.m[x.id]||filled(x.id)),scoreOf:n=>st.t['d'+n]&&st.t['d'+n].done?st.t['d'+n].score:null,
+  wrong:()=>wrongIds().length,day:dayView,review:reviewView,random:randomView,
+  stats:s=>{const ids=Object.keys(s.m).filter(i=>qOf(i));return {n:ids.length,o:ids.filter(i=>s.f[i]?s.f[i]==='o':s.m[i]==='o').length,lab:'1回目で正解'}},
+  row(d){const it=itemsOf(d).map(x=>x.id),n=it.filter(i=>st.m[i]).length,o=it.filter(i=>st.m[i]==='o').length,T=st.t['d'+d.d];if(!n&&!st.d[d.d]&&!(T&&T.hist.length))return null;
+    const sc=T?[...T.hist,...(T.done?[T.score]:[])]:[];return [d.kind==='test'?(sc.length?sc.map(x=>+x+'点').join(' → '):'採点前'):`正解 ${o} / ${it.length}`,dstr(st.log[d.d]||st.d[d.d])+(st.d[d.d]?'　完了':'')]},
+  clean(s){
+    const out=fresh(),refs=s.mini&&Array.isArray(s.mini.refs)?s.mini.refs.filter(r=>typeof r==='string'&&qOf(r)).slice(0,30):null;
+    const q=id=>qOf(id)||(refs&&/^m-\d+$/.test(id)&&refs[id.slice(2)-1]&&qOf(refs[id.slice(2)-1]))||null;
+    const each=(k,fn)=>{for(const [i,v] of Object.entries(obj(s[k]))){const r=fn(i,v);if(r!==undefined)out[k][i]=r}};
+    const ox=(i,v)=>q(i)&&(v==='o'||v==='x')?v:undefined,day=i=>+i>=1&&+i<=N;
+    each('m',ox);each('f',ox);each('ov',i=>q(i)?1:undefined);
+    each('hint',(i,v)=>q(i)&&num(v)>0?Math.min(KIND[q(i).k].hints(q(i)).length,num(v)):undefined);
+    each('in',(i,v)=>{const x=q(i);if(!x)return;const c=KIND[x.k].cleanIn;return c?c(x,v):typeof v==='string'?v.slice(0,400):undefined});
+    each('d',(i,v)=>day(i)&&v?(num(v)||true):undefined);each('log',(i,v)=>day(i)&&num(v)?num(v):undefined);
+    each('big',(i,v)=>/^(d\d+-(pad|[AB]\d+)|m-\d+)$/.test(i)&&v?true:undefined);
+    each('t',(i,v)=>{if(!/^(d\d+|mini)$/.test(i)||!v)return;const t={hist:(Array.isArray(v.hist)?v.hist:[]).map(num).slice(-8)};
+      if(v.done){t.done=1;t.score=num(v.score);t.ok=num(v.ok);t.hint=num(v.hint);t.at=num(v.at);t.res={};for(const [a,b] of Object.entries(obj(v.res)))if(q(a)&&(b==='o'||b==='x'))t.res[a]=b}return t});
+    if(refs&&refs.length)out.mini={refs};
+    out.last=day(s.last)?+s.last:1;out.finger=!!s.finger;out.bk=num(s.bk);return out;
+  },
+  onState(){document.body.classList.toggle('finger',!!st.finger);$('fingerT').checked=!!st.finger},
+  flush(){for(const k in PADS)if(saveT[k])flushPad(PADS[k])},
+  click(e,on){let b;
+    if(b=on('opt')){const id=b.dataset.opt,o=PROB[id].q.o[b.dataset.i];if(locked(id)){setIn(id,st.in[id]===o?'':o);paint(id)}else{setIn(id,o);doJudge(id)}return}
+    if(b=on('ch')){const id=b.dataset.ch,a=[...(st.in[id]||[])];a[b.dataset.i]=b.dataset.j;setIn(id,a);paint(id);return}
+    if(b=on('add')){const id=b.dataset.add;setIn(id,[...(st.in[id]||[]),+b.dataset.i]);paint(id);return}
+    if(b=on('back')){const id=b.dataset.back,a=[...st.in[id]];a.splice(+b.dataset.p,1);setIn(id,a);paint(id);return}
+    if(b=on('judge')){doJudge(b.dataset.judge);return}
+    if(b=on('hint')){const id=b.dataset.hint,lv=st.hint[id]||0,n=KIND[PROB[id].q.k].hints(PROB[id].q).length;st.hint[id]=lv>=n?(locked(id)?1:0):lv+1;save();paint(id);return}
+    if(b=on('ans')){const id=b.dataset.ans,s=$('s-'+id),{q}=PROB[id],K=KIND[q.k];if(s.hidden){s.innerHTML=K.sol(q,id)+(K.ov&&st.m[id]==='x'&&filled(id)?`<button class="ov" data-ov="${id}">${K.ov}</button>`:'');s.hidden=false}else s.hidden=true;paint(id);return}
+    if(b=on('ov')){const id=b.dataset.ov;st.ov[id]=1;setMark(id,'o');b.remove();showRes(id,{r:'o',self:1});paint(id);return}
+    if(b=on('key')){const t=$('i-'+b.dataset.id),k=b.dataset.key,p=t.selectionStart??t.value.length,q=t.selectionEnd??p;t.value=t.value.slice(0,p)+k+t.value.slice(q);t.focus();t.setSelectionRange(p+1,p+1);t.dispatchEvent(new Event('input',{bubbles:true}));return}
+    if(b=on('reset')){const id=b.dataset.reset;twoStep(b,'もう一度押すとリセット',()=>{resetProb(id);drawScore();tleft()});return}
+    if(b=on('tool')){const P=PADS[b.dataset.id];if(P){P.tool=b.dataset.tool;b.parentNode.querySelectorAll('[data-tool]').forEach(x=>x.classList.toggle('on',x===b))}return}
+    if(b=on('undo')){const P=PADS[b.dataset.undo];if(P&&P.U.length){P.S=P.U.pop();redraw(P);persist(P)}return}
+    if(b=on('clear')){const id=b.dataset.clear,P=PADS[id];if(P&&P.S.length){snap(P);P.S=[];redraw(P);persist(P)}
+      if(PROB[id]&&filled(id)){setIn(id,'');$(id).querySelectorAll('[data-in]').forEach(i=>i.value='');$('r-'+id).hidden=true;paint(id)}return}
+    if(b=on('big')){const k=b.dataset.big,w=PADS[k].w;st.big[k]=!st.big[k];if(!st.big[k])delete st.big[k];save();w.style.height=w.dataset.h*(st.big[k]?2:1)+'px';b.textContent=st.big[k]?'欄をせまく':'欄を広げる';return}
+    const t=e.target;
+    if(t.id==='fingerT'){st.finger=t.checked;save();APP.onState()}
+    if(t.id==='doneBtn'){const n=+t.dataset.n;st.d[n]=st.d[n]?false:Date.now();save();t.classList.toggle('is',!!st.d[n]);t.textContent=st.d[n]?'完了を取り消す':'この日を完了にする';if(st.d[n])finish(n)}
+    if(t.id==='dayReset')twoStep(t,'もう一度押すとリセット',()=>{IDS.forEach(resetProb);drawScore()});
+    if(t.id==='gradeBtn'){const n=IDS.filter(i=>!filled(i)).length;if(n)twoStep(t,`空らんが${n}問。もう一度押すと採点`,grade);else grade()}
+    if(t.id==='retake')twoStep(t,'もう一度押すと始めます',retake);
+    if(t.id==='makeMini')makeMini();
+    if(t.id==='newMini')twoStep(t,'もう一度押すと今のテストを消します',()=>{clearMini();save();route()});
+    if(APP.click2)APP.click2(e,on);
+  }
+});
+document.addEventListener('input',e=>{const t=e.target,id=t.dataset&&t.dataset.in;if(!id)return;
+  if(t.dataset.i!=null){const a=[...(st.in[id]||[])];a[+t.dataset.i]=t.value;setIn(id,a)}else setIn(id,t.value.trim()?t.value:'');paint(id);$(id).querySelectorAll('[data-in]').forEach(x=>x.classList.remove('wrong','right'))});
+document.addEventListener('keydown',e=>{const id=e.target.dataset&&e.target.dataset.in;if(e.key==='Enter'&&!e.isComposing&&id){e.preventDefault();if(!locked(id))doJudge(id)}});
+
+boot();
+}
+</script>
+</body>
+</html>

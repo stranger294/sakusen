@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>中1数学 一次方程式 30日ドリル</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="一次方程式">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#2f6fed">
+<link rel="stylesheet" href="katex/katex.min.css">
+<style>:root{--c:#2f6fed;--cd:#1f4fb5;--ct:#1f55c4;--cl:#8fb4ff;--cs:#e3ecff;--on:#ffffff}
+@font-face{font-family:"M PLUS Rounded 1c";font-weight:500;font-display:swap;src:url(fonts/round-500.woff2) format("woff2")}
+@font-face{font-family:"M PLUS Rounded 1c";font-weight:800;font-display:swap;src:url(fonts/round-800.woff2) format("woff2")}
+@font-face{font-family:"Andika";font-weight:400;font-display:swap;src:url(fonts/latin-400.woff2) format("woff2")}
+@font-face{font-family:"Andika";font-weight:700;font-display:swap;src:url(fonts/latin-700.woff2) format("woff2")}
+/* 4教科共通のデザイン：教科ごとに色ちがいのノート。
+   書体は丸ゴシック（M PLUS Rounded 1c）。英文は手で書く形に近い Andika。漢字のお手本は Klee One。
+   教科で変わるのは --c（表紙）--cd（濃い色）--ct（文字用）--cs（うすい色）--on（表紙の上の文字）だけ。 */
+:root{color-scheme:light dark;--bg:light-dark(var(--cs),#15171d);--card:light-dark(#fff,#20232c);--ink:light-dark(#2b2540,#eef0f6);--sub:light-dark(#665f7a,#a9adbd);--line:light-dark(#e4e1ec,#353a48);--ed:light-dark(#d3cfde,#12141a);
+--t:light-dark(var(--ct),var(--cl));--soft:light-dark(var(--cs),#2a2f3b);--st:light-dark(var(--ct),var(--cl));--red:light-dark(#dd3b2f,#ff8478);--redbg:light-dark(#fff0ee,#3b2023);--ng:light-dark(#5b6b8c,#a9b8d8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:var(--c);-webkit-text-size-adjust:100%;scroll-padding-top:90px}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:500 17px/1.7 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4,b,strong{font-weight:800}h1,h2,h3,h4{line-height:1.3;margin:0}p{margin:0}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,summary:focus-visible,label:focus-within{outline:3px solid var(--t);outline-offset:3px}
+.wrap{max-width:900px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+.en{font-family:Andika,"M PLUS Rounded 1c",system-ui,sans-serif;font-weight:400}.en b,b.en{font-weight:700}
+.kt{font-family:"Klee One","Hiragino Mincho ProN",serif;font-weight:600}
+a{color:var(--t)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* 表紙 */
+.cover{position:relative;background:var(--c);color:var(--on);padding:calc(env(safe-area-inset-top) + 26px) 0 58px;overflow:hidden}
+.cover::before{content:"";position:absolute;inset:0 auto 0 0;width:clamp(18px,4vw,34px);background:var(--cd)}
+.cover .deco{position:absolute;right:-.06em;top:50%;transform:translateY(-54%) rotate(-8deg);font:800 clamp(210px,46vw,430px)/1 "M PLUS Rounded 1c",sans-serif;color:var(--cd);opacity:.28;white-space:nowrap;pointer-events:none}
+.cover .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) clamp(130px,25vw,210px);gap:16px;align-items:end;padding-left:max(clamp(34px,7vw,56px),env(safe-area-inset-left))}
+.label{background:#fff;color:#2b2540;border-radius:14px;padding:14px 20px 12px;border:3px solid var(--cd);justify-self:start;max-width:100%}
+.label p{font-size:15px;color:#665f7a;border-bottom:2px solid #e4e1ec;padding-bottom:2px}
+.label h1{font-size:clamp(30px,6.6vw,50px);line-height:1.2;padding:6px 0 4px;border-bottom:2px solid #e4e1ec;white-space:nowrap}
+.label p+h1+p{border:0;padding:4px 0 0}
+.say1{position:relative;margin-top:16px;justify-self:start;background:var(--cd);color:#fff;border-radius:18px;padding:10px 18px;font-weight:800;font-size:16px;line-height:1.5}
+.say1::after{content:"";position:absolute;right:-13px;bottom:14px;border:8px solid transparent;border-left-color:var(--cd)}
+.mas{display:block;width:100%;height:auto;overflow:visible}
+.cover .mas{animation:bob 3.2s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-6px)}}
+
+/* ボタン */
+.btn,.tb button,.done,.pill,.rs{border:2px solid var(--line);border-bottom:5px solid var(--ed);background:var(--card);border-radius:16px;min-height:48px;padding:6px 18px;font-weight:800;font-size:16px;line-height:1.4;transition:transform .06s}
+.btn:active,.tb button:active,.pill:active,.rs:active,.done:active,.opt:active,.tile:active{transform:translateY(3px);border-bottom-width:2px;margin-bottom:3px}
+.go{background:var(--c);color:var(--on);border:0;border-bottom:6px solid var(--cd);border-radius:18px;min-height:60px;padding:8px 28px;font-weight:800;font-size:20px;line-height:1.3}
+.go:active{transform:translateY(4px);border-bottom-width:2px;margin-bottom:4px}
+.go.arm,.rs.arm{background:var(--red);border-color:var(--red);color:light-dark(#fff,#15171d)}
+button:disabled{opacity:.35;pointer-events:none}
+
+/* ホーム */
+.next{position:relative;margin-top:-34px;background:var(--card);border-radius:24px;padding:20px 22px;display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;justify-content:space-between;border:2px solid var(--line);border-bottom-width:6px}
+.next h2{font-size:clamp(20px,3.8vw,26px)}.next .pre{font-size:15px}
+.box{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:20px 22px;margin:16px 0}
+.box h3{font-size:20px;color:var(--t);margin-bottom:10px}
+.pre{display:block;color:var(--sub);font-size:15px}
+.cardh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}.cardh b{font-size:28px;color:var(--t);line-height:1}.cardh small{font-size:15px;color:var(--sub);font-weight:500}
+.wk{margin-top:14px}.wk>span{display:block;font-size:14px;color:var(--sub);margin-bottom:6px}.wk>span b{color:var(--ink);margin-right:8px}
+.cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(52px,8.2vw,70px),1fr));gap:8px}
+.cell{position:relative;aspect-ratio:1;width:100%;padding:0;background:none;border:0;display:grid;place-items:center;font-weight:800;font-size:clamp(18px,2.8vw,23px);color:var(--sub)}
+.cell::before{content:"";position:absolute;inset:3px;border:2.5px dashed light-dark(#c9c4d6,#4a5062);border-radius:50%}
+.cell.t::before{border-style:solid;border-color:var(--t);border-radius:30%;transform:rotate(45deg) scale(.78)}
+.cell span{position:relative;line-height:1.1}.cell small{display:block;font-size:11px;font-weight:800;color:var(--t);line-height:1.2}
+.cell.nx{color:var(--on)}.cell.nx::before{background:var(--c);border:0;box-shadow:0 4px 0 var(--cd)}.cell.nx small{color:inherit}
+.cell.nx{animation:pop 1.8s ease-in-out infinite}@keyframes pop{50%{transform:scale(1.06)}}
+.cell.cl::before{display:none}.cell.cl .stp{position:absolute;inset:0;width:100%;height:100%;transform:rotate(var(--r))}
+.cell.cl i{position:absolute;left:0;top:-2px;font-style:normal;font-size:13px;background:var(--card);border-radius:8px;padding:0 4px;color:var(--sub);line-height:1.3}
+details.how{background:var(--card);border:2px solid var(--line);border-radius:24px;margin:16px 0}
+details.how summary{padding:14px 22px;min-height:52px;font-weight:800;cursor:pointer}
+details.how>div{padding:0 22px 18px;font-size:16px}details.how ol{margin:0;padding-left:1.4em}details.how p{margin:.7em 0 0;font-size:14px;color:var(--sub)}
+.fg{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--sub);min-height:44px}.fg input{width:24px;height:24px;accent-color:var(--c);flex:none}
+.inst0{background:var(--card);border:3px solid var(--c);border-radius:24px;padding:18px 22px;margin:16px 0 0}
+.inst0 h2{font-size:20px;color:var(--t)}.inst0 p{margin:4px 0;font-size:16px}.inst0 ol{margin:6px 0;padding-left:1.4em}
+.warn{background:var(--red);color:light-dark(#fff,#15171d);border-radius:14px;padding:10px 16px;margin:14px 0 0;font-weight:800}
+
+/* 下のタブ・上のバー */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--card);border-top:2px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:6px}
+.tabs button{position:relative;flex:1;max-width:190px;border:0;background:none;border-radius:16px;min-height:56px;display:grid;place-items:center;gap:0;font-size:13px;font-weight:800;color:var(--sub);padding:4px}
+.tabs svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.tabs button.on{background:var(--soft);color:var(--t)}
+.tabs em{position:absolute;top:2px;left:calc(50% + 8px);font-style:normal;background:var(--red);color:light-dark(#fff,#15171d);border-radius:999px;min-width:22px;padding:0 6px;font-size:13px;line-height:22px}
+body.tabbed{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+.topb{position:sticky;top:0;z-index:4;background:var(--c);color:var(--on);padding:calc(env(safe-area-inset-top) + 8px) 0 10px}
+.topb .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center}
+.topb button{border:0;background:var(--cd);color:#fff;border-radius:14px;width:48px;height:48px;padding:0;display:grid;place-items:center}
+.topb svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.topb .bar{height:16px;border-radius:999px;background:var(--cd);overflow:hidden}.topb .bar i{display:block;height:100%;width:0;border-radius:999px;background:#fff;transition:width .35s}
+.topb b{font-size:17px;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* その日のページ */
+main{display:block;padding-bottom:36px}
+.dh{margin:22px 0 4px;display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap}
+.dn{font-weight:800;color:var(--on);background:var(--c);border-radius:12px;padding:3px 14px;font-size:17px;white-space:nowrap}
+.dh h2{font-size:clamp(23px,4.6vw,32px);text-wrap:balance}
+.goal{margin:4px 0 12px;font-size:17px}
+.plan{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px;padding:0;list-style:none;font-size:14px}
+.plan li{background:var(--card);color:var(--sub);border-radius:999px;padding:3px 13px;white-space:nowrap}
+.pts p{margin:0 0 12px}.pts p:last-child{margin:0}.pts b{color:var(--t)}
+.tip{background:light-dark(#fff3c4,#3a3320);border-color:light-dark(#f3dd86,#5a5030);display:grid;grid-template-columns:70px minmax(0,1fr);gap:16px;align-items:center}
+.tip h3{color:light-dark(#8a5a00,#ffd977);margin-bottom:2px}
+.q{border-top:2px solid var(--line);padding:18px 0 10px}.q.f{border-top:0;padding-top:4px}
+.qh{display:flex;gap:12px;align-items:flex-start}.qn{flex:none;font-weight:800;color:var(--on);background:var(--c);min-width:34px;height:34px;padding:0 6px;border-radius:12px;display:grid;place-items:center;font-size:16px}
+.qb{flex:1;padding-top:1px}.qen2{font-size:22px;line-height:1.5;font-weight:700}
+.bl{display:inline-block;min-width:3.2em;border-bottom:3px solid var(--t);text-align:center;color:var(--t)}.bl.f{color:var(--red);border-color:var(--red)}
+.qj{display:block;font-size:16px;color:var(--sub)}.qj.big{font-size:20px;color:var(--ink);font-weight:800;line-height:1.5}
+.inst{display:inline-block;font-size:14px;font-weight:800;color:var(--t);background:var(--soft);border-radius:8px;padding:1px 10px}
+.cue{font-size:16px;color:var(--sub);white-space:nowrap;font-weight:400}
+.pos{font-size:13px;border:2px solid var(--line);color:var(--sub);border-radius:8px;padding:0 7px;white-space:nowrap;vertical-align:middle}
+.ansbox{margin:12px 0 0}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt,.tile,.ch{border:2px solid var(--line);border-bottom:5px solid var(--ed);background:var(--card);border-radius:16px;min-height:56px;padding:4px 22px;font-size:22px;font-weight:400}
+.opt.on,.ch.on{background:var(--soft);border-color:var(--t);color:var(--t);font-weight:700}
+.opt.right{border-color:var(--red);background:var(--redbg);color:var(--red);font-weight:700}
+.opt.wrong,.ch.wrong{color:var(--sub);text-decoration:line-through;background:transparent}
+.ch{font-size:18px;font-weight:800;padding:4px 18px}
+.line{min-height:70px;border-bottom:3px solid var(--t);display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:6px 2px;font-size:24px}.line .ph{font-size:16px;color:var(--sub);font-family:"M PLUS Rounded 1c",sans-serif;font-weight:500}
+.pool{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;min-height:56px}.tile{min-height:52px;min-width:52px;padding:2px 16px}.line .tile{border-color:var(--t);color:var(--t)}
+.af input,.af textarea,.ans{font:400 26px/1.3 Andika,"M PLUS Rounded 1c",system-ui,sans-serif;border:2.5px solid light-dark(#c9c4d6,#4a5062);border-radius:16px;background:#fff;color:#2b2540;padding:8px 16px}
+.af input{width:min(380px,100%);min-height:64px}.af textarea{display:block;width:100%;min-height:104px;resize:vertical}
+.af input:focus,.af textarea:focus,.ans:focus{outline:4px solid light-dark(var(--cs),var(--cd));border-color:var(--c)}
+.af ::placeholder,.ans::placeholder{color:#a39db3;font-size:18px;font-family:"M PLUS Rounded 1c",sans-serif}
+.af .wrong{border-color:var(--ng)}.af .right{border-color:var(--red)}
+.ans-in{display:flex;flex-wrap:wrap;gap:10px 20px}.ans-in .af{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.ans-in .af input{width:min(230px,60vw)}.al,.au{font-weight:800;white-space:nowrap}
+.tb{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.tb .gr{background:var(--c);color:var(--on);border-color:var(--c);border-bottom-color:var(--cd);padding:6px 26px}
+.tb .ha{color:var(--t)}.tb .ky{min-width:52px;font-size:22px;line-height:1;padding:4px 10px}.tb .rs{color:var(--sub)}.tb .rs.arm{color:light-dark(#fff,#15171d)}
+.tb button.on{background:var(--soft);border-color:var(--t);color:var(--t)}
+.res{margin:14px 0 0;padding:14px 18px;border-radius:20px;display:grid;grid-template-columns:60px minmax(0,1fr);gap:16px;align-items:center;background:var(--soft)}
+.res.ok{background:var(--redbg)}.res .vd{font-weight:800;font-size:21px;line-height:1.3}.res.ok .vd{color:var(--red)}.res p{font-size:16px}
+.maru{width:60px;height:60px}.maru path{fill:none;stroke:var(--red);stroke-width:8;stroke-linecap:round;stroke-dasharray:100;animation:dr .5s ease-out}@keyframes dr{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.note{color:var(--red);font-weight:800}
+.hintb{margin:14px 0 0;display:grid;grid-template-columns:60px minmax(0,1fr);gap:16px;align-items:end}
+.hintb>div{position:relative;background:light-dark(#fff3c4,#3a3320);border-radius:20px;padding:12px 18px}
+.hintb>div::before{content:"";position:absolute;left:-14px;bottom:16px;border:9px solid transparent;border-right-color:light-dark(#fff3c4,#3a3320)}
+.hintb p{padding:5px 0}.hintb p+p{border-top:2px dashed light-dark(#ecd37a,#5a5030)}
+.lab{display:inline-block;font-size:13px;font-weight:800;color:light-dark(#8a5a00,#ffd977);margin-right:10px}
+.pat{font-family:Andika,monospace;font-size:24px;letter-spacing:.18em;font-weight:700}
+.sol{margin:14px 0 0;padding:14px 18px;border-radius:20px;border:2.5px solid var(--red);background:var(--card)}
+.sol .lab{color:var(--red)}.sol .big{font-size:24px;line-height:1.45;font-weight:700;color:var(--red)}.sol p{margin:4px 0 0}
+.exj,.yours{color:var(--sub);font-size:15px}.exj b{color:var(--ink)}.yours .en{font-size:18px;color:var(--ink)}
+.ov{margin-top:12px;border:2px solid var(--red);border-bottom-width:4px;color:var(--red);background:var(--card);border-radius:14px;min-height:46px;padding:4px 16px;font-size:15px;font-weight:800}
+.steps{list-style:none;margin:0;padding:0}.steps li{padding:4px 0;overflow-x:auto;overflow-y:hidden}.nt{display:block;font-size:15px;color:var(--sub)}
+.m{display:block;font-size:1.14em;overflow-x:auto;overflow-y:hidden;padding:2px 0}.su{margin-bottom:6px}
+.anl{margin-top:8px;font-weight:800;color:var(--red)}.trap{margin-top:10px;font-size:15px;background:var(--redbg);border-radius:12px;padding:8px 14px}
+.say{width:46px;height:46px;border-radius:50%;border:0;background:var(--soft);color:var(--t);padding:0;flex:none;display:inline-grid;place-items:center;vertical-align:middle}
+.say svg{width:24px;height:24px;fill:currentColor;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.say.s{width:38px;height:38px}.nosay .say{display:none}
+.exs,.wl,.units,.recs{list-style:none;margin:0;padding:0}
+.exs li{display:grid;grid-template-columns:7.2em minmax(0,1fr) 46px;gap:2px 14px;align-items:center;border-top:2px solid var(--line);padding:12px 0}.exs li:first-child,.wl li:first-child,.units li:first-child,.recs li:first-child{border-top:0}
+.exs .lb{font-size:14px;color:var(--sub);font-weight:800}.exs .en{font-size:22px;line-height:1.4}.exs .en b{color:var(--t)}.exs .exj{display:block}
+.wl li{border-top:2px solid var(--line);padding:12px 0}.wr{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.wr .w{font-size:28px;font-weight:700;line-height:1.2}.wr .ja{font-weight:800;font-size:18px}
+.exl{margin-top:4px;font-size:16px}.exl .en{font-size:18px}.exl .en b{color:var(--t)}
+.hideE .w,.hideE .exl .en,.hideJ .ja,.hideJ .exj{filter:blur(8px);transition:filter .2s}.hideE li:active .w,.hideJ li:active .ja{filter:none}
+
+/* 書く欄 */
+.padw{position:relative;margin:12px 0 0;border:2.5px solid light-dark(#c9c4d6,#4a5062);border-radius:18px;overflow:hidden;background-color:#fff}
+.padw.l4{background-image:repeating-linear-gradient(to bottom,transparent 0 14px,#cfd5e4 14px 15px,transparent 15px 30px,#cfd5e4 30px 31px,transparent 31px 46px,#e69a93 46px 48px,transparent 48px 62px,#cfd5e4 62px 63px,transparent 63px 78px)}
+.padw.gd{background-image:linear-gradient(#e6e9f3 1.5px,transparent 1.5px),linear-gradient(90deg,#e6e9f3 1.5px,transparent 1.5px);background-size:24px 24px}
+.padw canvas{position:relative;display:block;width:100%;height:100%;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:crosshair}
+body.finger .padw canvas{touch-action:none}.padw .hint{position:absolute;right:14px;bottom:8px;font-size:14px;color:#8d87a0;pointer-events:none}
+
+/* 結果・記録 */
+.sum{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between}
+.score{font-weight:800;font-size:clamp(36px,8vw,54px);color:var(--red);line-height:1.1}.score small{font-size:16px;color:var(--sub);font-weight:500}
+.resh{display:grid;grid-template-columns:minmax(0,1fr) clamp(96px,18vw,140px);gap:16px;align-items:end;margin-bottom:12px}
+#doneBtn.is{background:var(--card);color:var(--t);border:2px solid var(--line);border-bottom:5px solid var(--ed)}
+.units li{display:grid;grid-template-columns:minmax(0,1fr) 5.5em 4em;gap:12px;align-items:center;border-top:2px solid var(--line);padding:10px 0;font-size:16px}
+.ub{height:12px;border-radius:999px;background:var(--soft);overflow:hidden}.ub i{display:block;height:100%;background:var(--c);border-radius:999px}.units .r{text-align:right;font-weight:800}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:18px 0}.pn button{flex:1}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.nums b{display:block;font-size:clamp(32px,8vw,50px);line-height:1.1;color:var(--t)}.nums span{font-size:14px;color:var(--sub)}
+.recs li{display:grid;grid-template-columns:minmax(0,1fr) auto 8em;gap:2px 16px;align-items:center;border-top:2px solid var(--line);padding:11px 0;font-size:16px}.recs .pre{text-align:right;font-size:14px}
+.bkt{display:block;width:100%;margin:12px 0 0;font:16px/1.5 system-ui,sans-serif;padding:12px;border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink)}
+.filel{display:inline-grid;place-items:center;position:relative;cursor:pointer}.filel input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.pick{display:grid;gap:2px;margin:6px 0 18px}.pick label{display:flex;gap:12px;align-items:center;min-height:48px;border-radius:12px}.pick input{width:26px;height:26px;flex:none;accent-color:var(--c)}
+.rv h4{margin:20px 0 0;font-size:16px}
+.empty{display:grid;grid-template-columns:110px minmax(0,1fr);gap:20px;align-items:center}
+footer{color:var(--sub);font-size:13px;line-height:1.7;padding:6px 0 30px}footer p{margin:0 0 8px}
+
+/* スタンプを押す画面 */
+.fin{position:fixed;inset:0;z-index:20;background:var(--c);color:var(--on);display:grid;place-items:center;text-align:center;padding:24px;overflow:auto}
+.fin .paper{position:relative;width:min(64vw,300px);aspect-ratio:1;margin:0 auto 6px;background:#fff;border-radius:50%;padding:14px;--st:var(--ct)}
+.fin .stp{width:100%;height:100%;animation:stp .5s cubic-bezier(.3,1.5,.5,1) both}@keyframes stp{from{transform:scale(2.4) rotate(12deg);opacity:0}60%{opacity:1}to{transform:rotate(var(--r))}}
+.fin .mas{width:min(32vw,150px);margin:14px auto 4px}
+.fin h2{font-size:clamp(28px,6vw,42px)}.fin p{font-size:18px;margin:4px 0 20px}
+.fin .rowc{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.fin .go{background:#fff;color:var(--ct);border-bottom-color:var(--cd)}.fin .go.g2{background:var(--cd);color:#fff;border-bottom-color:rgba(0,0,0,.35)}
+@media(max-width:560px){.box,.next{padding:16px;border-radius:20px}.exs li{grid-template-columns:minmax(0,1fr) 46px}.exs .lb{grid-column:1/-1}.recs li{grid-template-columns:minmax(0,1fr) auto}.recs a{grid-column:1/-1}.next .go{width:100%}.cover .wrap{gap:8px}.label{padding:10px 12px}.label p{font-size:13px}.label h1{font-size:clamp(23px,7vw,30px)}.say1{font-size:14px;padding:8px 14px}.tip{grid-template-columns:52px minmax(0,1fr)}.res,.hintb{grid-template-columns:46px minmax(0,1fr);gap:14px}.maru{width:46px;height:46px}.opt{padding:4px 16px}}
+body::before{content:"";position:fixed;inset:0 0 auto 0;height:env(safe-area-inset-top);background:var(--c);z-index:6}
+body.plain main{padding-top:env(safe-area-inset-top)}
+.sol.ex{border:0;background:var(--soft)}
+</style>
+</head>
+<body>
+<header class="cover" id="cover" hidden><span class="deco" aria-hidden="true">x=</span><div class="wrap"><div><div class="label"><p>中学1年　数学</p><h1>一次方程式</h1><p>30日ドリル</p></div><div class="say1" id="say1"></div></div><div id="cmas"></div></div></header>
+<div class="topb" id="topb" hidden><div class="wrap"><button data-tab="home" aria-label="ホームへ戻る"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="bar"><i id="pbar"></i></div><b id="ptext"></b></div></div>
+<main class="wrap"><p class="warn" id="saveNG" hidden>記録を保存できませんでした。iPadの空き容量を確かめて、「記録」からひかえを取ってください。</p>
+<div id="view"></div>
+<div id="hinfo" hidden>
+<section class="inst0" id="install" hidden><h2>ホーム画面に追加しよう</h2><p>Safariで開いたままだと、7日間使わないときに記録が消えることがあります。追加したアイコンから開くと、記録が残ります。</p>
+<ol><li>Safariの共有ボタン（□に↑）をタップする</li><li>「表示を増やす」→「ホーム画面に追加」をタップする</li><li>「ウェブアプリとして開く」をオンにして「追加」をタップする</li><li><b>これからは、いつもホーム画面のアイコンから開く</b></li></ol>
+<p class="pre">Safariで解いた記録は、アイコン側には自動で移りません。移すときは「記録」でひかえをコピーします。</p></section>
+<details class="how"><summary>使い方</summary><div><ol><li>「ポイント」と「例題」を読み、例題の解き方をノートに書き写します。</li><li>問題の下の方眼の欄に、Apple Pencil で途中式から書きます。「クリア」で、書いたものと答えを消せます。</li><li>最後に「答え」の欄へ答えを書くと、iPad のスクリブル機能で文字に変わります。分数は 2/3 のように書きます。</li><li>「判定」を押すと、○か、直すところが出ます。わからないときは「ヒント」を押します。1回押すごとに、くわしいヒントが増えます。</li>
+<li>「答えを見る」は、何か答えたあとか、ヒントを最後まで見たあとに出ます。</li>
+<li>終わったら「この日を完了にする」を押すと、スタンプがつきます。</li>
+<li>四角いマスはテストの日です。最後に「採点する」を押すと、100点満点の点数が出ます。</li></ol><label class="fg"><input type="checkbox" id="fingerT"> 手書きの欄に、指でも書けるようにする</label><p>記録は自動で保存され、このiPadの中だけに残ります。外には送られません。答え欄にペンで書けないときは、iPad の「設定」→「Apple Pencil」→「スクリブル」がオンか確認してください。</p></div></details>
+<footer><p>内容は、文部科学省「中学校学習指導要領（平成29年告示）」数学 第1学年「A 数と式」(3) 一元一次方程式（方程式の意味、等式の性質、一次方程式の解き方と活用）と、教科書の一般的な単元構成（比例式・解の吟味をふくむ）に沿って作成しています。学校の教科書と言い回しが違う場合は、教科書を優先してください。</p>
+<p>すべての問題は、方程式・途中式・答えをプログラムで計算し、一致することを確認しています。○×の判定は、このページの中だけで行います（AIは使いません）。</p>
+<p>参考：<a href="https://www.mext.go.jp/a_menu/shotou/new-cs/1387016.htm">文部科学省「中学校学習指導要領（平成29年告示）解説」（数学編ほか）</a></p></footer></div></main>
+<nav class="tabs" id="tabs" aria-label="画面の切りかえ" hidden></nav>
+<div class="fin" id="fin" hidden></div>
+<script src="katex/katex.min.js"></script>
+<script>
+{
+const D=[
+{"d": 1, "t": "準備① 正負の数の計算", "g": "方程式を解くときに必ず使う「符号の計算」を、ミスなくできるようにする。", "p": ["方程式でつまずく原因の多くは、方程式そのものではなく「正負の数の計算ミス」です。今日は方程式に入る前に、よく使う計算だけを確認します。", "**ひき算はたし算に直す**：「負の数をひく」は「正の数をたす」と同じです。{{3-(-6)=3+6=9}}", "**かけ算・わり算の符号**：マイナスが偶数個なら＋、奇数個なら−。{{(-4)\\times (-6)=24}}、{{(-18)\\div 3=-6}}", "**累乗の注意**：{{(-3)^2=9}} ですが、{{-3^2=-9}} です。{{-3^2}} は「3の2乗にマイナスをつけたもの」です。", "**計算の順序**：累乗 → かけ算・わり算 → たし算・ひき算。かっこがあれば、かっこの中が先です。"], "ex": [{"k": "calc", "q": "-7+(-5)-(-9)", "s": [{"m": "-7-5+9", "n": "ひく(−9) は ＋9 に"}], "a": "-3", "v": "-3/1"}, {"k": "calc", "q": "12-(-3)\\times 4", "s": [{"m": "12-(-12)", "n": "かけ算が先"}, {"m": "12+12", "n": ""}], "a": "24", "v": "24/1"}], "A": [{"k": "calc", "q": "-5+8", "s": [], "a": "3", "v": "3/1"}, {"k": "calc", "q": "-7-4", "s": [], "a": "-11", "v": "-11/1"}, {"k": "calc", "q": "3-(-6)", "s": [{"m": "3+6", "n": ""}], "a": "9", "v": "9/1"}, {"k": "calc", "q": "-2-(-9)", "s": [{"m": "-2+9", "n": ""}], "a": "7", "v": "7/1"}, {"k": "calc", "q": "(-4)\\times 6", "s": [], "a": "-24", "v": "-24/1"}, {"k": "calc", "q": "(-18)\\div (-3)", "s": [], "a": "6", "v": "6/1"}, {"k": "calc", "q": "(-3)^2", "s": [], "a": "9", "v": "9/1"}, {"k": "calc", "q": "-3^2", "s": [], "a": "-9", "v": "-9/1"}], "B": [{"k": "calc", "q": "\\frac{1}{2}-\\frac{2}{3}", "s": [{"m": "\\frac{3}{6}-\\frac{4}{6}", "n": ""}], "a": "-\\frac{1}{6}", "v": "-1/6"}, {"k": "calc", "q": "(-\\frac{3}{4})\\times \\frac{8}{9}", "s": [{"m": "-\\frac{24}{36}", "n": ""}], "a": "-\\frac{2}{3}", "v": "-2/3"}, {"k": "calc", "q": "6-4\\times (-2)^2", "s": [{"m": "6-4\\times 4", "n": "累乗が先"}, {"m": "6-16", "n": ""}], "a": "-10", "v": "-10/1"}, {"k": "calc", "q": "-2\\times (3-7)", "s": [{"m": "-2\\times (-4)", "n": ""}], "a": "8", "v": "8/1"}, {"k": "calc", "q": "\\frac{5}{6}\\div (-\\frac{10}{3})", "s": [{"m": "\\frac{5}{6}\\times (-\\frac{3}{10})", "n": ""}], "a": "-\\frac{1}{4}", "v": "-1/4"}], "kind": "lesson", "tip": "{{-3^2}} と {{(-3)^2}} のちがいは、テストでよく出ます。"},
+{"d": 2, "t": "準備② 文字の式の計算", "g": "同類項をまとめる・分配法則でかっこをはずす、の2つを確実にする。", "p": ["**同類項**：文字の部分が同じ項はまとめられます。{{5x+3-2x-8=3x-5}}（{{x}} の項どうし、数どうし）", "**分配法則**：{{a(b+c)=ab+ac}}。かっこの外の数を、中の**すべての項**にかけます。{{3(2x+1)=6x+3}}", "**かっこの前がマイナス**：中の符号が**全部**かわります。{{-(2x-5)=-2x+5}}、{{-4(x-3)=-4x+12}}", "**分数の式**：{{12\\times \\frac{x-1}{4}}} のように、分母を約分してから分子全体にかけます。{{=3(x-1)=3x-3}}", "この2つは、明日からの方程式でかっこや分数をはずすときに毎回使います。"], "ex": [{"k": "simp", "q": "5(x-2)-2(3x-4)", "s": [{"m": "5x-10-6x+8", "n": "かっこを両方はずす。−2 は 3x にも −4 にもかける"}], "a": "-x-2", "lin": ["-1/1", "-2/1"]}, {"k": "simp", "q": "\\frac{2x+1}{3}-\\frac{x-2}{2}", "s": [{"m": "\\frac{2(2x+1)}{6}-\\frac{3(x-2)}{6}", "n": "通分する"}, {"m": "\\frac{4x+2-3x+6}{6}", "n": "分子のかっこをはずす（−3 に注意）"}], "a": "\\frac{x+8}{6}", "lin": ["1/6", "4/3"]}], "A": [{"k": "simp", "q": "4x-7x", "s": [], "a": "-3x", "lin": ["-3/1", "0/1"]}, {"k": "simp", "q": "5x+3-2x-8", "s": [], "a": "3x-5", "lin": ["3/1", "-5/1"]}, {"k": "simp", "q": "3(2x+1)", "s": [], "a": "6x+3", "lin": ["6/1", "3/1"]}, {"k": "simp", "q": "-4(x-3)", "s": [], "a": "-4x+12", "lin": ["-4/1", "12/1"]}, {"k": "simp", "q": "(6x-9)\\div 3", "s": [{"m": "\\frac{6x}{3}-\\frac{9}{3}", "n": ""}], "a": "2x-3", "lin": ["2/1", "-3/1"]}, {"k": "simp", "q": "2(x+3)+3(x-1)", "s": [{"m": "2x+6+3x-3", "n": ""}], "a": "5x+3", "lin": ["5/1", "3/1"]}, {"k": "simp", "q": "12\\times \\frac{x-1}{4}", "s": [{"m": "3(x-1)", "n": ""}], "a": "3x-3", "lin": ["3/1", "-3/1"]}, {"k": "simp", "q": "-(2x-5)+3(x+1)", "s": [{"m": "-2x+5+3x+3", "n": ""}], "a": "x+8", "lin": ["1/1", "8/1"]}], "B": [{"k": "simp", "q": "\\frac{1}{2}x-\\frac{1}{3}x", "s": [{"m": "\\frac{3}{6}x-\\frac{2}{6}x", "n": ""}], "a": "\\frac{1}{6}x", "lin": ["1/6", "0/1"]}, {"k": "simp", "q": "0.3x-1.2x", "s": [], "a": "-0.9x", "lin": ["-9/10", "0/1"]}, {"k": "simp", "q": "6(\\frac{x}{2}-\\frac{1}{3})", "s": [], "a": "3x-2", "lin": ["3/1", "-2/1"]}, {"k": "simp", "q": "-3(2x-1)-(x+4)", "s": [{"m": "-6x+3-x-4", "n": ""}], "a": "-7x-1", "lin": ["-7/1", "-1/1"]}, {"k": "simp", "q": "\\frac{x+3}{2}+\\frac{x-1}{4}", "s": [{"m": "\\frac{2(x+3)}{4}+\\frac{x-1}{4}", "n": ""}, {"m": "\\frac{2x+6+x-1}{4}", "n": ""}], "a": "\\frac{3x+5}{4}", "lin": ["3/4", "5/4"]}], "kind": "lesson", "tip": "かっこの前に「−」があるとき、2つ目の項の符号を変え忘れるミスが一番多いです。"},
+{"d": 3, "t": "方程式とその解", "g": "「方程式」と「解」の意味を知り、代入して解かどうか確かめられるようにする。", "p": ["等号 {{=}} で結ばれた式を**等式**といいます。左側を**左辺**、右側を**右辺**、両方まとめて**両辺**といいます。", "{{2x+3=7}} のように、{{x}} に入れる数によって成り立ったり成り立たなかったりする等式を**方程式**といいます。", "方程式を成り立たせる {{x}} の値を、その方程式の**解**といいます。解を求めることを「方程式を解く」といいます。", "**確かめ方**：{{x}} に数を代入して、左辺と右辺を別々に計算します。同じ値になれば、それが解です。", "この「代入して確かめる」は、答えが合っているかを自分でチェックする方法（検算）として、これからずっと使えます。"], "ex": [{"k": "pick", "q": "2x+3=7", "pre": "{{1}}、{{2}}、{{3}} のうち、解はどれですか。", "s": [{"m": "", "n": "{{x=1}} のとき　左辺 {{=5}}、右辺 {{=7}}　→ 等しくない"}, {"m": "", "n": "{{x=2}} のとき　左辺 {{=7}}、右辺 {{=7}}　→ 等しい ○"}, {"m": "", "n": "{{x=3}} のとき　左辺 {{=9}}、右辺 {{=7}}　→ 等しくない"}], "a": "x=2", "v": "2/1", "var": "x"}], "A": [{"k": "pick", "q": "3x-1=8", "pre": "{{1}}、{{2}}、{{3}} のうち、解はどれですか。", "s": [{"m": "", "n": "{{x=1}} のとき　左辺 {{=2}}、右辺 {{=8}}　→ 等しくない"}, {"m": "", "n": "{{x=2}} のとき　左辺 {{=5}}、右辺 {{=8}}　→ 等しくない"}, {"m": "", "n": "{{x=3}} のとき　左辺 {{=8}}、右辺 {{=8}}　→ 等しい ○"}], "a": "x=3", "v": "3/1", "var": "x"}, {"k": "pick", "q": "x+4=2x+1", "pre": "{{1}}、{{2}}、{{3}} のうち、解はどれですか。", "s": [{"m": "", "n": "{{x=1}} のとき　左辺 {{=5}}、右辺 {{=3}}　→ 等しくない"}, {"m": "", "n": "{{x=2}} のとき　左辺 {{=6}}、右辺 {{=5}}　→ 等しくない"}, {"m": "", "n": "{{x=3}} のとき　左辺 {{=7}}、右辺 {{=7}}　→ 等しい ○"}], "a": "x=3", "v": "3/1", "var": "x"}, {"k": "pick", "q": "5-x=7", "pre": "{{-2}}、{{-1}}、{{2}} のうち、解はどれですか。", "s": [{"m": "", "n": "{{x=-2}} のとき　左辺 {{=7}}、右辺 {{=7}}　→ 等しい ○"}, {"m": "", "n": "{{x=-1}} のとき　左辺 {{=6}}、右辺 {{=7}}　→ 等しくない"}, {"m": "", "n": "{{x=2}} のとき　左辺 {{=3}}、右辺 {{=7}}　→ 等しくない"}], "a": "x=-2", "v": "-2/1", "var": "x"}, {"k": "pick", "q": "2(x-1)=x+1", "pre": "{{1}}、{{2}}、{{3}} のうち、解はどれですか。", "s": [{"m": "", "n": "{{x=1}} のとき　左辺 {{=0}}、右辺 {{=2}}　→ 等しくない"}, {"m": "", "n": "{{x=2}} のとき　左辺 {{=2}}、右辺 {{=3}}　→ 等しくない"}, {"m": "", "n": "{{x=3}} のとき　左辺 {{=4}}、右辺 {{=4}}　→ 等しい ○"}], "a": "x=3", "v": "3/1", "var": "x"}, {"k": "pick", "q": "4x+2=-6", "pre": "{{-2}}、{{-1}}、{{2}} のうち、解はどれですか。", "s": [{"m": "", "n": "{{x=-2}} のとき　左辺 {{=-6}}、右辺 {{=-6}}　→ 等しい ○"}, {"m": "", "n": "{{x=-1}} のとき　左辺 {{=-2}}、右辺 {{=-6}}　→ 等しくない"}, {"m": "", "n": "{{x=2}} のとき　左辺 {{=10}}、右辺 {{=-6}}　→ 等しくない"}], "a": "x=-2", "v": "-2/1", "var": "x"}, {"k": "pick", "q": "\\frac{x}{3}+1=3", "pre": "{{3}}、{{6}}、{{9}} のうち、解はどれですか。", "s": [{"m": "", "n": "{{x=3}} のとき　左辺 {{=2}}、右辺 {{=3}}　→ 等しくない"}, {"m": "", "n": "{{x=6}} のとき　左辺 {{=3}}、右辺 {{=3}}　→ 等しい ○"}, {"m": "", "n": "{{x=9}} のとき　左辺 {{=4}}、右辺 {{=3}}　→ 等しくない"}], "a": "x=6", "v": "6/1", "var": "x"}], "B": [{"k": "pick", "q": "3x+5=5x-1", "pre": "{{1}}、{{2}}、{{3}} のうち、解はどれですか。", "s": [{"m": "", "n": "{{x=1}} のとき　左辺 {{=8}}、右辺 {{=4}}　→ 等しくない"}, {"m": "", "n": "{{x=2}} のとき　左辺 {{=11}}、右辺 {{=9}}　→ 等しくない"}, {"m": "", "n": "{{x=3}} のとき　左辺 {{=14}}、右辺 {{=14}}　→ 等しい ○"}], "a": "x=3", "v": "3/1", "var": "x"}, {"k": "pick", "q": "2x-7=-x+2", "pre": "{{-3}}、{{3}}、{{4}} のうち、解はどれですか。", "s": [{"m": "", "n": "{{x=-3}} のとき　左辺 {{=-13}}、右辺 {{=5}}　→ 等しくない"}, {"m": "", "n": "{{x=3}} のとき　左辺 {{=-1}}、右辺 {{=-1}}　→ 等しい ○"}, {"m": "", "n": "{{x=4}} のとき　左辺 {{=1}}、右辺 {{=-2}}　→ 等しくない"}], "a": "x=3", "v": "3/1", "var": "x"}, {"k": "pick", "q": "0.5x+1=2", "pre": "{{1}}、{{2}}、{{3}} のうち、解はどれですか。", "s": [{"m": "", "n": "{{x=1}} のとき　左辺 {{=\\frac{3}{2}}}、右辺 {{=2}}　→ 等しくない"}, {"m": "", "n": "{{x=2}} のとき　左辺 {{=2}}、右辺 {{=2}}　→ 等しい ○"}, {"m": "", "n": "{{x=3}} のとき　左辺 {{=\\frac{5}{2}}}、右辺 {{=2}}　→ 等しくない"}], "a": "x=2", "v": "2/1", "var": "x"}, {"k": "pick", "q": "\\frac{x+1}{2}=x-1", "pre": "{{1}}、{{2}}、{{3}} のうち、解はどれですか。", "s": [{"m": "", "n": "{{x=1}} のとき　左辺 {{=1}}、右辺 {{=0}}　→ 等しくない"}, {"m": "", "n": "{{x=2}} のとき　左辺 {{=\\frac{3}{2}}}、右辺 {{=1}}　→ 等しくない"}, {"m": "", "n": "{{x=3}} のとき　左辺 {{=2}}、右辺 {{=2}}　→ 等しい ○"}], "a": "x=3", "v": "3/1", "var": "x"}, {"k": "pick", "q": "-3x+4=x+8", "pre": "{{-2}}、{{-1}}、{{1}} のうち、解はどれですか。", "s": [{"m": "", "n": "{{x=-2}} のとき　左辺 {{=10}}、右辺 {{=6}}　→ 等しくない"}, {"m": "", "n": "{{x=-1}} のとき　左辺 {{=7}}、右辺 {{=7}}　→ 等しい ○"}, {"m": "", "n": "{{x=1}} のとき　左辺 {{=1}}、右辺 {{=9}}　→ 等しくない"}], "a": "x=-1", "v": "-1/1", "var": "x"}], "kind": "lesson", "tip": "代入するときは {{(-1)}} のようにかっこをつけると、符号のミスが減ります。"},
+{"d": 4, "t": "等式の性質", "g": "等式の4つの性質を使って、{{x=}}（数）の形にできるようにする。", "p": ["等式は「つり合っている天びん」と同じです。両側に同じことをしても、つり合いはくずれません。", "**等式の性質**（{{A=B}} ならば）\n① {{A+C=B+C}}（両辺に同じ数をたす）\n② {{A-C=B-C}}（両辺から同じ数をひく）\n③ {{AC=BC}}（両辺に同じ数をかける）\n④ {{\\frac{A}{C}=\\frac{B}{C}}}（両辺を同じ数でわる。ただし {{C}} は0でない）", "方程式を解くとは、この性質を使って左辺を {{x}} だけにすることです。", "{{x}} の係数が分数のときは、逆数をかけると1回で {{x}} だけになります。{{-\\frac{2}{3}x=8}} なら両辺に {{-\\frac{3}{2}}} をかけます。"], "ex": [{"k": "eq", "q": "x-4=3", "s": [{"m": "x-4+4=3+4", "n": "両辺に 4 をたす（性質①）"}, {"m": "x=7", "n": ""}], "a": "x=7", "trap": "", "v": "7/1", "var": "x"}, {"k": "eq", "q": "\\frac{x}{3}=5", "s": [{"m": "\\frac{x}{3}\\times 3=5\\times 3", "n": "両辺に 3 をかける（性質③）"}, {"m": "x=15", "n": ""}], "a": "x=15", "trap": "", "v": "15/1", "var": "x"}], "A": [{"k": "eq", "q": "x+6=10", "s": [{"m": "x=10-6", "n": "両辺から 6 をひく"}, {"m": "x=4", "n": ""}], "a": "x=4", "trap": "", "v": "4/1", "var": "x"}, {"k": "eq", "q": "x-5=-2", "s": [{"m": "x=-2+5", "n": "両辺に 5 をたす"}, {"m": "x=3", "n": ""}], "a": "x=3", "trap": "", "v": "3/1", "var": "x"}, {"k": "eq", "q": "4x=-20", "s": [{"m": "x=-20\\div 4", "n": "両辺を 4 でわる"}, {"m": "x=-5", "n": ""}], "a": "x=-5", "trap": "", "v": "-5/1", "var": "x"}, {"k": "eq", "q": "\\frac{x}{2}=-6", "s": [{"m": "x=-6\\times 2", "n": "両辺に 2 をかける"}, {"m": "x=-12", "n": ""}], "a": "x=-12", "trap": "", "v": "-12/1", "var": "x"}, {"k": "eq", "q": "-x=7", "s": [{"m": "x=-7", "n": "両辺に −1 をかける"}, {"m": "x=-7", "n": ""}], "a": "x=-7", "trap": "", "v": "-7/1", "var": "x"}, {"k": "eq", "q": "x+\\frac{1}{2}=3", "s": [{"m": "x=3-\\frac{1}{2}", "n": "両辺から 1/2 をひく"}, {"m": "x=\\frac{5}{2}", "n": ""}], "a": "x=\\frac{5}{2}", "trap": "", "v": "5/2", "var": "x"}], "B": [{"k": "eq", "q": "-\\frac{2}{3}x=8", "s": [{"m": "x=8\\times (-\\frac{3}{2})", "n": "両辺に −3/2 をかける"}, {"m": "x=-12", "n": ""}], "a": "x=-12", "trap": "", "v": "-12/1", "var": "x"}, {"k": "eq", "q": "3x+2=14", "s": [{"m": "3x=12", "n": "両辺から 2 をひく"}, {"m": "x=4", "n": "両辺を 3 でわる"}], "a": "x=4", "trap": "", "v": "4/1", "var": "x"}, {"k": "eq", "q": "\\frac{x}{4}-3=1", "s": [{"m": "\\frac{x}{4}=4", "n": "両辺に 3 をたす"}, {"m": "x=16", "n": "両辺に 4 をかける"}], "a": "x=16", "trap": "", "v": "16/1", "var": "x"}, {"k": "eq", "q": "0.2x=1.4", "s": [{"m": "x=1.4\\div 0.2", "n": "両辺を 0.2 でわる"}, {"m": "x=7", "n": ""}], "a": "x=7", "trap": "", "v": "7/1", "var": "x"}, {"k": "eq", "q": "-5x=-3", "s": [{"m": "x=-3\\div (-5)", "n": "両辺を −5 でわる"}, {"m": "x=\\frac{3}{5}", "n": ""}], "a": "x=\\frac{3}{5}", "trap": "", "v": "3/5", "var": "x"}], "kind": "lesson", "tip": "両辺を負の数でわるとき、答えの符号に注意。{{-5x=-3}} の答えはプラスです。"},
+{"d": 5, "t": "移項を使って解く①", "g": "移項のしくみを理解し、{{ax+b=c}} の形の方程式を解けるようにする。", "p": ["{{x+7=3}} を等式の性質で解くと {{x+7-7=3-7}} です。これは「{{+7}} を、符号を変えて右辺に移した」のと同じ結果になります。", "このように、項を**符号を変えて**反対の辺に移すことを**移項**といいます。", "**解き方の手順**\n① {{x}} をふくむ項を左辺に、数の項を右辺に移項する\n② 両辺をそれぞれ計算して {{ax=b}} の形にする\n③ 両辺を {{x}} の係数 {{a}} でわる", "{{6=2x-8}} のように {{x}} が右辺だけにあるときは、左辺と右辺を入れかえて {{2x-8=6}} としてから解くと楽です。"], "ex": [{"k": "eq", "q": "x+7=3", "s": [{"m": "x=3-7", "n": "+7 を移項すると −7"}, {"m": "x=-4", "n": ""}], "a": "x=-4", "trap": "", "v": "-4/1", "var": "x"}, {"k": "eq", "q": "3x-5=10", "s": [{"m": "3x=10+5", "n": "−5 を移項すると +5"}, {"m": "3x=15", "n": ""}, {"m": "x=5", "n": "両辺を 3 でわる"}], "a": "x=5", "trap": "", "v": "5/1", "var": "x"}], "A": [{"k": "eq", "q": "x-8=5", "s": [{"m": "x=5+8", "n": ""}, {"m": "x=13", "n": ""}], "a": "x=13", "trap": "", "v": "13/1", "var": "x"}, {"k": "eq", "q": "x+9=4", "s": [{"m": "x=4-9", "n": ""}, {"m": "x=-5", "n": ""}], "a": "x=-5", "trap": "", "v": "-5/1", "var": "x"}, {"k": "eq", "q": "2x+3=11", "s": [{"m": "2x=11-3", "n": ""}, {"m": "2x=8", "n": ""}, {"m": "x=4", "n": ""}], "a": "x=4", "trap": "", "v": "4/1", "var": "x"}, {"k": "eq", "q": "5x-7=8", "s": [{"m": "5x=8+7", "n": ""}, {"m": "5x=15", "n": ""}, {"m": "x=3", "n": ""}], "a": "x=3", "trap": "", "v": "3/1", "var": "x"}, {"k": "eq", "q": "4x+9=1", "s": [{"m": "4x=1-9", "n": ""}, {"m": "4x=-8", "n": ""}, {"m": "x=-2", "n": ""}], "a": "x=-2", "trap": "", "v": "-2/1", "var": "x"}, {"k": "eq", "q": "-3x+2=14", "s": [{"m": "-3x=14-2", "n": ""}, {"m": "-3x=12", "n": ""}, {"m": "x=-4", "n": ""}], "a": "x=-4", "trap": "", "v": "-4/1", "var": "x"}, {"k": "eq", "q": "7-2x=13", "s": [{"m": "-2x=13-7", "n": ""}, {"m": "-2x=6", "n": ""}, {"m": "x=-3", "n": ""}], "a": "x=-3", "trap": "", "v": "-3/1", "var": "x"}, {"k": "eq", "q": "6=2x-8", "s": [{"m": "2x-8=6", "n": "左辺と右辺を入れかえる"}, {"m": "2x=6+8", "n": ""}, {"m": "2x=14", "n": ""}, {"m": "x=7", "n": ""}], "a": "x=7", "trap": "", "v": "7/1", "var": "x"}], "B": [{"k": "eq", "q": "3x+4=-2", "s": [{"m": "3x=-2-4", "n": ""}, {"m": "3x=-6", "n": ""}, {"m": "x=-2", "n": ""}], "a": "x=-2", "trap": "", "v": "-2/1", "var": "x"}, {"k": "eq", "q": "8-5x=-12", "s": [{"m": "-5x=-12-8", "n": ""}, {"m": "-5x=-20", "n": ""}, {"m": "x=4", "n": ""}], "a": "x=4", "trap": "", "v": "4/1", "var": "x"}, {"k": "eq", "q": "-x-6=3", "s": [{"m": "-x=3+6", "n": ""}, {"m": "-x=9", "n": ""}, {"m": "x=-9", "n": ""}], "a": "x=-9", "trap": "", "v": "-9/1", "var": "x"}, {"k": "eq", "q": "4x+3=5", "s": [{"m": "4x=5-3", "n": ""}, {"m": "4x=2", "n": ""}, {"m": "x=\\frac{1}{2}", "n": ""}], "a": "x=\\frac{1}{2}", "trap": "", "v": "1/2", "var": "x"}, {"k": "eq", "q": "9-6x=13", "s": [{"m": "-6x=13-9", "n": ""}, {"m": "-6x=4", "n": ""}, {"m": "x=-\\frac{2}{3}", "n": "約分を忘れずに"}], "a": "x=-\\frac{2}{3}", "trap": "", "v": "-2/3", "var": "x"}], "kind": "lesson", "tip": "答えが分数になっても正解です。{{x=\\frac{4}{6}}} のままにせず、{{x=\\frac{2}{3}}} と約分しましょう。"},
+{"d": 6, "t": "移項を使って解く②（{{x}} が両辺にある）", "g": "両辺に {{x}} がある方程式を、移項して解けるようにする。", "p": ["両辺に {{x}} があるときは、**{{x}} の項を左辺、数の項を右辺**に集めます。", "例：{{5x-3=2x+9}}\n右辺の {{2x}} を左辺へ → {{-2x}}\n左辺の {{-3}} を右辺へ → {{+3}}\n{{5x-2x=9+3}} → {{3x=12}} → {{x=4}}", "移項しない項は、そのままの符号で書き写します。移項した項だけ符号を変える、と意識しましょう。", "解けたら、もとの式に代入して確かめます。{{x=4}} なら 左辺 {{=5\\times 4-3=17}}、右辺 {{=2\\times 4+9=17}} で正しい。"], "ex": [{"k": "eq", "q": "5x-3=2x+9", "s": [{"m": "5x-2x=9+3", "n": "2x を左辺へ、−3 を右辺へ"}, {"m": "3x=12", "n": ""}, {"m": "x=4", "n": ""}], "a": "x=4", "trap": "", "v": "4/1", "var": "x"}], "A": [{"k": "eq", "q": "4x+1=x+10", "s": [{"m": "4x-x=10-1", "n": ""}, {"m": "3x=9", "n": ""}, {"m": "x=3", "n": ""}], "a": "x=3", "trap": "", "v": "3/1", "var": "x"}, {"k": "eq", "q": "6x-5=4x+7", "s": [{"m": "6x-4x=7+5", "n": ""}, {"m": "2x=12", "n": ""}, {"m": "x=6", "n": ""}], "a": "x=6", "trap": "", "v": "6/1", "var": "x"}, {"k": "eq", "q": "3x+8=5x", "s": [{"m": "3x-5x=-8", "n": ""}, {"m": "-2x=-8", "n": ""}, {"m": "x=4", "n": ""}], "a": "x=4", "trap": "", "v": "4/1", "var": "x"}, {"k": "eq", "q": "7x-2=3x-14", "s": [{"m": "7x-3x=-14+2", "n": ""}, {"m": "4x=-12", "n": ""}, {"m": "x=-3", "n": ""}], "a": "x=-3", "trap": "", "v": "-3/1", "var": "x"}, {"k": "eq", "q": "2x+9=-x+3", "s": [{"m": "2x+x=3-9", "n": ""}, {"m": "3x=-6", "n": ""}, {"m": "x=-2", "n": ""}], "a": "x=-2", "trap": "", "v": "-2/1", "var": "x"}, {"k": "eq", "q": "x-4=3x+6", "s": [{"m": "x-3x=6+4", "n": ""}, {"m": "-2x=10", "n": ""}, {"m": "x=-5", "n": ""}], "a": "x=-5", "trap": "", "v": "-5/1", "var": "x"}, {"k": "eq", "q": "5-2x=x-7", "s": [{"m": "-2x-x=-7-5", "n": ""}, {"m": "-3x=-12", "n": ""}, {"m": "x=4", "n": ""}], "a": "x=4", "trap": "", "v": "4/1", "var": "x"}, {"k": "eq", "q": "9x=4x-15", "s": [{"m": "9x-4x=-15", "n": ""}, {"m": "5x=-15", "n": ""}, {"m": "x=-3", "n": ""}], "a": "x=-3", "trap": "", "v": "-3/1", "var": "x"}], "B": [{"k": "eq", "q": "3x-7=8x+13", "s": [{"m": "3x-8x=13+7", "n": ""}, {"m": "-5x=20", "n": ""}, {"m": "x=-4", "n": ""}], "a": "x=-4", "trap": "", "v": "-4/1", "var": "x"}, {"k": "eq", "q": "2-5x=10-x", "s": [{"m": "-5x+x=10-2", "n": ""}, {"m": "-4x=8", "n": ""}, {"m": "x=-2", "n": ""}], "a": "x=-2", "trap": "", "v": "-2/1", "var": "x"}, {"k": "eq", "q": "4x+5=-2x+8", "s": [{"m": "4x+2x=8-5", "n": ""}, {"m": "6x=3", "n": ""}, {"m": "x=\\frac{1}{2}", "n": ""}], "a": "x=\\frac{1}{2}", "trap": "", "v": "1/2", "var": "x"}, {"k": "eq", "q": "6x-1=9x+1", "s": [{"m": "6x-9x=1+1", "n": ""}, {"m": "-3x=2", "n": ""}, {"m": "x=-\\frac{2}{3}", "n": ""}], "a": "x=-\\frac{2}{3}", "trap": "", "v": "-2/3", "var": "x"}, {"k": "eq", "q": "12-x=4x-3", "s": [{"m": "-x-4x=-3-12", "n": ""}, {"m": "-5x=-15", "n": ""}, {"m": "x=3", "n": ""}], "a": "x=3", "trap": "", "v": "3/1", "var": "x"}], "kind": "lesson", "tip": "{{-2x=-8}} → {{x=4}} のように、両辺が負なら答えは正です。"},
+{"d": 7, "t": "第1週 まとめテスト", "g": "1日目〜6日目の内容を、時間を計って解く。目標：35分で全問、見直し10分。", "p": ["ここまでの確認テストです。教科書やポイントを見ずに解きましょう。", "終わったら答え合わせをし、×の問題はその日の「ポイント」を読み直してから解き直します。"], "ex": [], "A": [{"k": "calc", "q": "-6-(-11)", "s": [{"m": "-6+11", "n": ""}], "a": "5", "v": "5/1"}, {"k": "calc", "q": "(-12)\\div 4\\times (-2)", "s": [{"m": "-3\\times (-2)", "n": ""}], "a": "6", "v": "6/1"}, {"k": "simp", "q": "3(x-2)-(x-5)", "s": [{"m": "3x-6-x+5", "n": ""}], "a": "2x-1", "lin": ["2/1", "-1/1"]}, {"k": "simp", "q": "-2(4x+1)+5x", "s": [{"m": "-8x-2+5x", "n": ""}], "a": "-3x-2", "lin": ["-3/1", "-2/1"]}, {"k": "pick", "q": "2x-3=x+1", "pre": "{{2}}、{{3}}、{{4}} のうち、解はどれですか。", "s": [{"m": "", "n": "{{x=2}} のとき　左辺 {{=1}}、右辺 {{=3}}　→ 等しくない"}, {"m": "", "n": "{{x=3}} のとき　左辺 {{=3}}、右辺 {{=4}}　→ 等しくない"}, {"m": "", "n": "{{x=4}} のとき　左辺 {{=5}}、右辺 {{=5}}　→ 等しい ○"}], "a": "x=4", "v": "4/1", "var": "x"}, {"k": "eq", "q": "x+12=5", "s": [{"m": "x=5-12", "n": ""}, {"m": "x=-7", "n": ""}], "a": "x=-7", "trap": "", "v": "-7/1", "var": "x"}, {"k": "eq", "q": "-4x=28", "s": [{"m": "x=28\\div (-4)", "n": ""}, {"m": "x=-7", "n": ""}], "a": "x=-7", "trap": "", "v": "-7/1", "var": "x"}, {"k": "eq", "q": "\\frac{x}{5}=-2", "s": [{"m": "x=-2\\times 5", "n": ""}, {"m": "x=-10", "n": ""}], "a": "x=-10", "trap": "", "v": "-10/1", "var": "x"}], "B": [{"k": "eq", "q": "3x-8=7", "s": [{"m": "3x=7+8", "n": ""}, {"m": "3x=15", "n": ""}, {"m": "x=5", "n": ""}], "a": "x=5", "trap": "", "v": "5/1", "var": "x"}, {"k": "eq", "q": "10-3x=1", "s": [{"m": "-3x=1-10", "n": ""}, {"m": "-3x=-9", "n": ""}, {"m": "x=3", "n": ""}], "a": "x=3", "trap": "", "v": "3/1", "var": "x"}, {"k": "eq", "q": "6x+7=2x-5", "s": [{"m": "6x-2x=-5-7", "n": ""}, {"m": "4x=-12", "n": ""}, {"m": "x=-3", "n": ""}], "a": "x=-3", "trap": "", "v": "-3/1", "var": "x"}, {"k": "eq", "q": "5x-4=8x+11", "s": [{"m": "5x-8x=11+4", "n": ""}, {"m": "-3x=15", "n": ""}, {"m": "x=-5", "n": ""}], "a": "x=-5", "trap": "", "v": "-5/1", "var": "x"}, {"k": "eq", "q": "7x+3=2x+5", "s": [{"m": "7x-2x=5-3", "n": ""}, {"m": "5x=2", "n": ""}, {"m": "x=\\frac{2}{5}", "n": ""}], "a": "x=\\frac{2}{5}", "trap": "", "v": "2/5", "var": "x"}, {"k": "eq", "q": "-2x+6=x-9", "s": [{"m": "-2x-x=-9-6", "n": ""}, {"m": "-3x=-15", "n": ""}, {"m": "x=5", "n": ""}], "a": "x=5", "trap": "", "v": "5/1", "var": "x"}], "kind": "test", "tip": ""},
+{"d": 8, "t": "かっこのある方程式", "g": "かっこを分配法則ではずしてから、移項して解けるようにする。", "p": ["**手順**：① かっこをはずす → ② 移項する → ③ {{ax=b}} にまとめる → ④ 係数でわる", "{{3(x-2)=x+4}} なら、まず {{3x-6=x+4}}。あとは昨日までと同じです。", "かっこの外の数は、中の**すべての項**にかけます。{{2(3x+1)}} を {{6x+1}} としてしまうミスに注意。", "両辺にかっこがあるときも、両方をはずしてから移項します。"], "ex": [{"k": "eq", "q": "3(x-2)=x+4", "s": [{"m": "3x-6=x+4", "n": "かっこをはずす"}, {"m": "3x-x=4+6", "n": "移項"}, {"m": "2x=10", "n": ""}, {"m": "x=5", "n": ""}], "a": "x=5", "trap": "", "v": "5/1", "var": "x"}], "A": [{"k": "eq", "q": "2(x+3)=14", "s": [{"m": "2x+6=14", "n": ""}, {"m": "2x=8", "n": ""}, {"m": "x=4", "n": ""}], "a": "x=4", "trap": "", "v": "4/1", "var": "x"}, {"k": "eq", "q": "4(x-1)=3x+2", "s": [{"m": "4x-4=3x+2", "n": ""}, {"m": "4x-3x=2+4", "n": ""}, {"m": "x=6", "n": ""}], "a": "x=6", "trap": "", "v": "6/1", "var": "x"}, {"k": "eq", "q": "5(x+2)=2x-5", "s": [{"m": "5x+10=2x-5", "n": ""}, {"m": "3x=-15", "n": ""}, {"m": "x=-5", "n": ""}], "a": "x=-5", "trap": "", "v": "-5/1", "var": "x"}, {"k": "eq", "q": "3(2x-1)=4x+7", "s": [{"m": "6x-3=4x+7", "n": ""}, {"m": "2x=10", "n": ""}, {"m": "x=5", "n": ""}], "a": "x=5", "trap": "", "v": "5/1", "var": "x"}, {"k": "eq", "q": "x+2(x-4)=7", "s": [{"m": "x+2x-8=7", "n": ""}, {"m": "3x=15", "n": ""}, {"m": "x=5", "n": ""}], "a": "x=5", "trap": "", "v": "5/1", "var": "x"}, {"k": "eq", "q": "6x-3(x+2)=3", "s": [{"m": "6x-3x-6=3", "n": ""}, {"m": "3x=9", "n": ""}, {"m": "x=3", "n": ""}], "a": "x=3", "trap": "", "v": "3/1", "var": "x"}, {"k": "eq", "q": "2(3x+1)=5(x+2)", "s": [{"m": "6x+2=5x+10", "n": ""}, {"m": "6x-5x=10-2", "n": ""}, {"m": "x=8", "n": ""}], "a": "x=8", "trap": "", "v": "8/1", "var": "x"}, {"k": "eq", "q": "4(x+5)=2(x+3)", "s": [{"m": "4x+20=2x+6", "n": ""}, {"m": "2x=-14", "n": ""}, {"m": "x=-7", "n": ""}], "a": "x=-7", "trap": "", "v": "-7/1", "var": "x"}], "B": [{"k": "eq", "q": "3(x-4)=-2(x+1)", "s": [{"m": "3x-12=-2x-2", "n": ""}, {"m": "5x=10", "n": ""}, {"m": "x=2", "n": ""}], "a": "x=2", "trap": "", "v": "2/1", "var": "x"}, {"k": "eq", "q": "7-2(x-3)=5", "s": [{"m": "7-2x+6=5", "n": "−2 を x にも −3 にもかける"}, {"m": "-2x=-8", "n": ""}, {"m": "x=4", "n": ""}], "a": "x=4", "trap": "", "v": "4/1", "var": "x"}, {"k": "eq", "q": "5(2x-1)-3(x+4)=4", "s": [{"m": "10x-5-3x-12=4", "n": ""}, {"m": "7x=21", "n": ""}, {"m": "x=3", "n": ""}], "a": "x=3", "trap": "", "v": "3/1", "var": "x"}, {"k": "eq", "q": "2(x-6)=4(2x+3)", "s": [{"m": "2x-12=8x+12", "n": ""}, {"m": "-6x=24", "n": ""}, {"m": "x=-4", "n": ""}], "a": "x=-4", "trap": "", "v": "-4/1", "var": "x"}, {"k": "eq", "q": "3(4-x)=2(x+1)", "s": [{"m": "12-3x=2x+2", "n": ""}, {"m": "-5x=-10", "n": ""}, {"m": "x=2", "n": ""}], "a": "x=2", "trap": "", "v": "2/1", "var": "x"}], "kind": "lesson", "tip": "{{-2(x-3)}} は {{-2x+6}}。後ろの項の符号ミスが一番多いポイントです。"},
+{"d": 9, "t": "マイナスのかっこと検算", "g": "「かっこの前のマイナス」に強くなり、代入で答えを確かめる習慣をつける。", "p": ["{{-(x-5)}} は {{-1\\times (x-5)}} のこと。かっこをはずすと、中の符号が全部変わって {{-x+5}} になります。", "{{8-(2x+3)}} → {{8-2x-3}}。「ひく」かっこは、+3 も −3 に変わります。", "**検算のしかた**：出た答えをもとの方程式に代入し、左辺と右辺が同じ値になるか確かめます。テストでは、時間が余ったら必ずやりましょう。", "例：{{-(x-5)=3x+1}} の答え {{x=1}} を代入 → 左辺 {{=-(1-5)=4}}、右辺 {{=3\\times 1+1=4}}。等しいので正解。"], "ex": [{"k": "eq", "q": "-(x-5)=3x+1", "s": [{"m": "-x+5=3x+1", "n": "中の符号が全部変わる"}, {"m": "-x-3x=1-5", "n": ""}, {"m": "-4x=-4", "n": ""}, {"m": "x=1", "n": ""}], "a": "x=1", "trap": "", "v": "1/1", "var": "x"}], "A": [{"k": "eq", "q": "8-(2x+3)=x-4", "s": [{"m": "8-2x-3=x-4", "n": ""}, {"m": "-3x=-9", "n": ""}, {"m": "x=3", "n": ""}], "a": "x=3", "trap": "", "v": "3/1", "var": "x"}, {"k": "eq", "q": "-3(x+2)=x+10", "s": [{"m": "-3x-6=x+10", "n": ""}, {"m": "-4x=16", "n": ""}, {"m": "x=-4", "n": ""}], "a": "x=-4", "trap": "", "v": "-4/1", "var": "x"}, {"k": "eq", "q": "2x-(5x-4)=13", "s": [{"m": "2x-5x+4=13", "n": ""}, {"m": "-3x=9", "n": ""}, {"m": "x=-3", "n": ""}], "a": "x=-3", "trap": "", "v": "-3/1", "var": "x"}, {"k": "eq", "q": "4(x-2)-(x+1)=6", "s": [{"m": "4x-8-x-1=6", "n": ""}, {"m": "3x=15", "n": ""}, {"m": "x=5", "n": ""}], "a": "x=5", "trap": "", "v": "5/1", "var": "x"}, {"k": "eq", "q": "-(3x-1)+2(x+4)=7", "s": [{"m": "-3x+1+2x+8=7", "n": ""}, {"m": "-x=-2", "n": ""}, {"m": "x=2", "n": ""}], "a": "x=2", "trap": "", "v": "2/1", "var": "x"}, {"k": "eq", "q": "10-3(2x+1)=-5", "s": [{"m": "10-6x-3=-5", "n": ""}, {"m": "-6x=-12", "n": ""}, {"m": "x=2", "n": ""}], "a": "x=2", "trap": "", "v": "2/1", "var": "x"}, {"k": "pick", "q": "5x-(x+6)=2x", "pre": "{{-3}}、{{2}}、{{3}} のうち、解はどれですか。", "s": [{"m": "", "n": "{{x=-3}} のとき　左辺 {{=-18}}、右辺 {{=-6}}　→ 等しくない"}, {"m": "", "n": "{{x=2}} のとき　左辺 {{=2}}、右辺 {{=4}}　→ 等しくない"}, {"m": "", "n": "{{x=3}} のとき　左辺 {{=6}}、右辺 {{=6}}　→ 等しい ○"}], "a": "x=3", "v": "3/1", "var": "x"}], "B": [{"k": "eq", "q": "3-2(1-x)=x+5", "s": [{"m": "3-2+2x=x+5", "n": ""}, {"m": "2x-x=5-1", "n": ""}, {"m": "x=4", "n": ""}], "a": "x=4", "trap": "", "v": "4/1", "var": "x"}, {"k": "eq", "q": "-4(2-x)=3(x-1)", "s": [{"m": "-8+4x=3x-3", "n": ""}, {"m": "x=5", "n": ""}], "a": "x=5", "trap": "", "v": "5/1", "var": "x"}, {"k": "eq", "q": "6(x-1)-4(2x-3)=0", "s": [{"m": "6x-6-8x+12=0", "n": ""}, {"m": "-2x=-6", "n": ""}, {"m": "x=3", "n": ""}], "a": "x=3", "trap": "", "v": "3/1", "var": "x"}, {"k": "eq", "q": "-(4x+2)=-2(x-5)", "s": [{"m": "-4x-2=-2x+10", "n": ""}, {"m": "-2x=12", "n": ""}, {"m": "x=-6", "n": ""}], "a": "x=-6", "trap": "", "v": "-6/1", "var": "x"}, {"k": "eq", "q": "7x-3(2x-1)=2(x-4)", "s": [{"m": "7x-6x+3=2x-8", "n": ""}, {"m": "-x=-11", "n": ""}, {"m": "x=11", "n": ""}], "a": "x=11", "trap": "", "v": "11/1", "var": "x"}], "kind": "lesson", "tip": "答えが出たら1問でも多く代入して確かめる。これだけで点数が安定します。"},
+{"d": 10, "t": "小数をふくむ方程式", "g": "両辺に10や100をかけて、小数を整数にしてから解けるようにする。", "p": ["小数のままでも解けますが、計算ミスが増えます。**両辺に10や100をかけて整数に直す**のが基本です。", "小数第1位まで → 10倍、小数第2位まである → 100倍。", "**すべての項にかける**：{{0.2x+1.4=3}} を10倍するとき、右辺の 3 も {{30}} にします（かけ忘れが多い）。", "かっこの前に小数があるとき：{{0.3(x-2)=0.6}} は、両辺を10倍して {{3(x-2)=6}}。かっこの中はそのままです。"], "ex": [{"k": "eq", "q": "0.3x-0.5=0.1x+0.7", "s": [{"m": "3x-5=x+7", "n": "両辺を 10 倍"}, {"m": "2x=12", "n": ""}, {"m": "x=6", "n": ""}], "a": "x=6", "trap": "", "v": "6/1", "var": "x"}], "A": [{"k": "eq", "q": "0.2x+1.4=3", "s": [{"m": "2x+14=30", "n": ""}, {"m": "2x=16", "n": ""}, {"m": "x=8", "n": ""}], "a": "x=8", "trap": "", "v": "8/1", "var": "x"}, {"k": "eq", "q": "0.5x-2=0.3x", "s": [{"m": "5x-20=3x", "n": ""}, {"m": "2x=20", "n": ""}, {"m": "x=10", "n": ""}], "a": "x=10", "trap": "", "v": "10/1", "var": "x"}, {"k": "eq", "q": "1.2x-0.6=0.8x+1", "s": [{"m": "12x-6=8x+10", "n": ""}, {"m": "4x=16", "n": ""}, {"m": "x=4", "n": ""}], "a": "x=4", "trap": "", "v": "4/1", "var": "x"}, {"k": "eq", "q": "0.7x+0.3=0.4x-1.2", "s": [{"m": "7x+3=4x-12", "n": ""}, {"m": "3x=-15", "n": ""}, {"m": "x=-5", "n": ""}], "a": "x=-5", "trap": "", "v": "-5/1", "var": "x"}, {"k": "eq", "q": "0.06x-0.1=0.04x+0.02", "s": [{"m": "6x-10=4x+2", "n": "小数第2位があるので 100 倍"}, {"m": "2x=12", "n": ""}, {"m": "x=6", "n": ""}], "a": "x=6", "trap": "", "v": "6/1", "var": "x"}, {"k": "eq", "q": "0.3(x-2)=0.6", "s": [{"m": "3(x-2)=6", "n": ""}, {"m": "3x-6=6", "n": ""}, {"m": "x=4", "n": ""}], "a": "x=4", "trap": "", "v": "4/1", "var": "x"}, {"k": "eq", "q": "1.5x=0.5x+4", "s": [{"m": "15x=5x+40", "n": ""}, {"m": "10x=40", "n": ""}, {"m": "x=4", "n": ""}], "a": "x=4", "trap": "", "v": "4/1", "var": "x"}, {"k": "eq", "q": "0.4x-1=1.4", "s": [{"m": "4x-10=14", "n": ""}, {"m": "4x=24", "n": ""}, {"m": "x=6", "n": ""}], "a": "x=6", "trap": "", "v": "6/1", "var": "x"}], "B": [{"k": "eq", "q": "0.25x-1=0.5", "s": [{"m": "25x-100=50", "n": "100 倍"}, {"m": "25x=150", "n": ""}, {"m": "x=6", "n": ""}], "a": "x=6", "trap": "", "v": "6/1", "var": "x"}, {"k": "eq", "q": "0.2(x+3)=0.5x-0.3", "s": [{"m": "2(x+3)=5x-3", "n": ""}, {"m": "2x+6=5x-3", "n": ""}, {"m": "-3x=-9", "n": ""}, {"m": "x=3", "n": ""}], "a": "x=3", "trap": "", "v": "3/1", "var": "x"}, {"k": "eq", "q": "0.12x+0.3=0.06x-0.12", "s": [{"m": "12x+30=6x-12", "n": ""}, {"m": "6x=-42", "n": ""}, {"m": "x=-7", "n": ""}], "a": "x=-7", "trap": "", "v": "-7/1", "var": "x"}, {"k": "eq", "q": "0.3(2x-1)=0.5x+0.2", "s": [{"m": "3(2x-1)=5x+2", "n": ""}, {"m": "6x-3=5x+2", "n": ""}, {"m": "x=5", "n": ""}], "a": "x=5", "trap": "", "v": "5/1", "var": "x"}, {"k": "eq", "q": "0.08x-0.2=0.03x+0.05", "s": [{"m": "8x-20=3x+5", "n": ""}, {"m": "5x=25", "n": ""}, {"m": "x=5", "n": ""}], "a": "x=5", "trap": "", "v": "5/1", "var": "x"}], "kind": "lesson", "tip": "{{0.25}} のように小数第2位まであるときは、10倍では整数になりません。100倍です。"},
+{"d": 11, "t": "分数をふくむ方程式①", "g": "分母の最小公倍数を両辺にかけて、分母をはらって解けるようにする。", "p": ["分数があるときは、**両辺に分母の最小公倍数をかけて**分数をなくします。これを「分母をはらう」といいます。", "{{\\frac{x}{2}+\\frac{x}{3}=5}} → 分母 2 と 3 の最小公倍数は 6 → 両辺に 6 をかけて {{3x+2x=30}}", "**分数でない項にもかける**：右辺の 5 も {{30}} になります。ここを忘れるミスがとても多いです。", "係数が分数の {{\\frac{2}{3}x}} は {{\\frac{2x}{3}}} と同じ。どちらの書き方でも、分母をはらえば同じです。"], "ex": [{"k": "eq", "q": "\\frac{x}{2}+\\frac{x}{3}=5", "s": [{"m": "3x+2x=30", "n": "両辺に 6 をかける"}, {"m": "5x=30", "n": ""}, {"m": "x=6", "n": ""}], "a": "x=6", "trap": "", "v": "6/1", "var": "x"}], "A": [{"k": "eq", "q": "\\frac{x}{4}-1=2", "s": [{"m": "x-4=8", "n": "両辺に 4 をかける"}, {"m": "x=12", "n": ""}], "a": "x=12", "trap": "", "v": "12/1", "var": "x"}, {"k": "eq", "q": "\\frac{2}{3}x=8", "s": [{"m": "2x=24", "n": ""}, {"m": "x=12", "n": ""}], "a": "x=12", "trap": "", "v": "12/1", "var": "x"}, {"k": "eq", "q": "\\frac{x}{3}-\\frac{x}{4}=2", "s": [{"m": "4x-3x=24", "n": "両辺に 12"}, {"m": "x=24", "n": ""}], "a": "x=24", "trap": "", "v": "24/1", "var": "x"}, {"k": "eq", "q": "\\frac{x}{6}+\\frac{1}{2}=\\frac{x}{3}", "s": [{"m": "x+3=2x", "n": "両辺に 6"}, {"m": "-x=-3", "n": ""}, {"m": "x=3", "n": ""}], "a": "x=3", "trap": "", "v": "3/1", "var": "x"}, {"k": "eq", "q": "\\frac{3}{4}x-2=\\frac{1}{2}x+1", "s": [{"m": "3x-8=2x+4", "n": "両辺に 4"}, {"m": "x=12", "n": ""}], "a": "x=12", "trap": "", "v": "12/1", "var": "x"}, {"k": "eq", "q": "\\frac{x}{2}-\\frac{2}{3}=\\frac{x}{3}", "s": [{"m": "3x-4=2x", "n": "両辺に 6"}, {"m": "x=4", "n": ""}], "a": "x=4", "trap": "", "v": "4/1", "var": "x"}, {"k": "eq", "q": "\\frac{1}{3}x+2=\\frac{1}{2}x-1", "s": [{"m": "2x+12=3x-6", "n": "両辺に 6"}, {"m": "-x=-18", "n": ""}, {"m": "x=18", "n": ""}], "a": "x=18", "trap": "", "v": "18/1", "var": "x"}, {"k": "eq", "q": "\\frac{1}{2}x+3=\\frac{1}{5}x", "s": [{"m": "5x+30=2x", "n": "両辺に 10"}, {"m": "3x=-30", "n": ""}, {"m": "x=-10", "n": ""}], "a": "x=-10", "trap": "", "v": "-10/1", "var": "x"}], "B": [{"k": "eq", "q": "\\frac{x}{5}+\\frac{x}{10}=\\frac{3}{2}", "s": [{"m": "2x+x=15", "n": "両辺に 10"}, {"m": "3x=15", "n": ""}, {"m": "x=5", "n": ""}], "a": "x=5", "trap": "", "v": "5/1", "var": "x"}, {"k": "eq", "q": "\\frac{3}{4}x-\\frac{5}{6}=\\frac{2}{3}x", "s": [{"m": "9x-10=8x", "n": "両辺に 12"}, {"m": "x=10", "n": ""}], "a": "x=10", "trap": "", "v": "10/1", "var": "x"}, {"k": "eq", "q": "\\frac{x}{4}+\\frac{1}{6}=\\frac{x}{3}-\\frac{1}{2}", "s": [{"m": "3x+2=4x-6", "n": "両辺に 12"}, {"m": "-x=-8", "n": ""}, {"m": "x=8", "n": ""}], "a": "x=8", "trap": "", "v": "8/1", "var": "x"}, {"k": "eq", "q": "\\frac{2}{5}x-1=\\frac{1}{2}x+\\frac{1}{5}", "s": [{"m": "4x-10=5x+2", "n": "両辺に 10"}, {"m": "-x=12", "n": ""}, {"m": "x=-12", "n": ""}], "a": "x=-12", "trap": "", "v": "-12/1", "var": "x"}], "kind": "lesson", "tip": "最小公倍数でなくても（たとえば 12 のかわりに 24）解けますが、数が大きくなってミスが増えます。"},
+{"d": 12, "t": "分数をふくむ方程式②（分子が式）", "g": "分子に式がある分数を、かっこをつけて正しく分母をはらえるようにする。", "p": ["{{\\frac{x+1}{3}}} に 12 をかけると {{4(x+1)}} です。**分子の式はかっこでくくってから**かけます。", "**マイナスのついた分数**が一番の注意点：{{-\\frac{x-1}{4}}} に 12 をかけると {{-3(x-1)=-3x+3}}。かっこがないと {{-3x-1}} とまちがえます。", "**手順**：① 分母の最小公倍数をかける（分子にかっこ）→ ② かっこをはずす → ③ 移項 → ④ 係数でわる"], "ex": [{"k": "eq", "q": "\\frac{x+1}{3}-\\frac{x-1}{4}=1", "s": [{"m": "4(x+1)-3(x-1)=12", "n": "両辺に 12。分子にかっこ"}, {"m": "4x+4-3x+3=12", "n": "−3 は −1 にもかける"}, {"m": "x=5", "n": ""}], "a": "x=5", "trap": "", "v": "5/1", "var": "x"}], "A": [{"k": "eq", "q": "\\frac{x+2}{3}=4", "s": [{"m": "x+2=12", "n": ""}, {"m": "x=10", "n": ""}], "a": "x=10", "trap": "", "v": "10/1", "var": "x"}, {"k": "eq", "q": "\\frac{2x-1}{5}=3", "s": [{"m": "2x-1=15", "n": ""}, {"m": "2x=16", "n": ""}, {"m": "x=8", "n": ""}], "a": "x=8", "trap": "", "v": "8/1", "var": "x"}, {"k": "eq", "q": "\\frac{x-3}{2}=\\frac{x+1}{4}", "s": [{"m": "2(x-3)=x+1", "n": "両辺に 4"}, {"m": "2x-6=x+1", "n": ""}, {"m": "x=7", "n": ""}], "a": "x=7", "trap": "", "v": "7/1", "var": "x"}, {"k": "eq", "q": "\\frac{x+4}{3}=\\frac{x-2}{2}", "s": [{"m": "2(x+4)=3(x-2)", "n": "両辺に 6"}, {"m": "2x+8=3x-6", "n": ""}, {"m": "-x=-14", "n": ""}, {"m": "x=14", "n": ""}], "a": "x=14", "trap": "", "v": "14/1", "var": "x"}, {"k": "eq", "q": "\\frac{x}{2}-\\frac{x-1}{3}=2", "s": [{"m": "3x-2(x-1)=12", "n": "両辺に 6"}, {"m": "3x-2x+2=12", "n": ""}, {"m": "x=10", "n": ""}], "a": "x=10", "trap": "", "v": "10/1", "var": "x"}, {"k": "eq", "q": "\\frac{3x+1}{4}=x-1", "s": [{"m": "3x+1=4(x-1)", "n": "両辺に 4。右辺にもかける"}, {"m": "3x+1=4x-4", "n": ""}, {"m": "-x=-5", "n": ""}, {"m": "x=5", "n": ""}], "a": "x=5", "trap": "", "v": "5/1", "var": "x"}, {"k": "eq", "q": "\\frac{x+1}{2}+\\frac{x-2}{3}=4", "s": [{"m": "3(x+1)+2(x-2)=24", "n": "両辺に 6"}, {"m": "3x+3+2x-4=24", "n": ""}, {"m": "5x=25", "n": ""}, {"m": "x=5", "n": ""}], "a": "x=5", "trap": "", "v": "5/1", "var": "x"}], "B": [{"k": "eq", "q": "\\frac{2x-1}{3}-\\frac{x-2}{2}=1", "s": [{"m": "2(2x-1)-3(x-2)=6", "n": "両辺に 6"}, {"m": "4x-2-3x+6=6", "n": ""}, {"m": "x=2", "n": ""}], "a": "x=2", "trap": "", "v": "2/1", "var": "x"}, {"k": "eq", "q": "\\frac{x-1}{4}-\\frac{2x+1}{6}=-1", "s": [{"m": "3(x-1)-2(2x+1)=-12", "n": "両辺に 12"}, {"m": "3x-3-4x-2=-12", "n": ""}, {"m": "-x=-7", "n": ""}, {"m": "x=7", "n": ""}], "a": "x=7", "trap": "", "v": "7/1", "var": "x"}, {"k": "eq", "q": "\\frac{5x-2}{3}=\\frac{3x+4}{2}", "s": [{"m": "2(5x-2)=3(3x+4)", "n": ""}, {"m": "10x-4=9x+12", "n": ""}, {"m": "x=16", "n": ""}], "a": "x=16", "trap": "", "v": "16/1", "var": "x"}, {"k": "eq", "q": "x-\\frac{x-3}{2}=\\frac{x+5}{3}", "s": [{"m": "6x-3(x-3)=2(x+5)", "n": "両辺に 6。x にも 6 をかける"}, {"m": "6x-3x+9=2x+10", "n": ""}, {"m": "x=1", "n": ""}], "a": "x=1", "trap": "", "v": "1/1", "var": "x"}], "kind": "lesson", "tip": "分母をはらった直後の式（かっこつき）を、ノートに必ず1行書くこと。頭の中でやるとミスします。"},
+{"d": 13, "t": "比例式", "g": "比例式の性質 {{a:b=c:d}} ならば {{ad=bc}} を使って解けるようにする。", "p": ["{{a:b=c:d}} のように、比が等しいことを表す式を**比例式**といいます。", "**比例式の性質**：{{a:b=c:d}} ならば {{ad=bc}}（外側どうしの積 ＝ 内側どうしの積）", "例：{{x:6=2:3}} → {{x\\times 3=6\\times 2}} → {{3x=12}} → {{x=4}}", "比に式が入っているときは、かっこをつけてかけます。{{(x+2):3=4:2}} → {{2(x+2)=3\\times 4}}"], "ex": [{"k": "eq", "q": "x:6=2:3", "s": [{"m": "3x=12", "n": "x×3 = 6×2"}, {"m": "x=4", "n": ""}], "a": "x=4", "trap": "", "v": "4/1", "var": "x"}], "A": [{"k": "eq", "q": "x:8=3:4", "s": [{"m": "4x=24", "n": ""}, {"m": "x=6", "n": ""}], "a": "x=6", "trap": "", "v": "6/1", "var": "x"}, {"k": "eq", "q": "5:x=10:6", "s": [{"m": "10x=30", "n": "5×6 = x×10"}, {"m": "x=3", "n": ""}], "a": "x=3", "trap": "", "v": "3/1", "var": "x"}, {"k": "eq", "q": "2:7=x:21", "s": [{"m": "7x=42", "n": "2×21 = 7×x"}, {"m": "x=6", "n": ""}], "a": "x=6", "trap": "", "v": "6/1", "var": "x"}, {"k": "eq", "q": "9:x=3:5", "s": [{"m": "3x=45", "n": ""}, {"m": "x=15", "n": ""}], "a": "x=15", "trap": "", "v": "15/1", "var": "x"}, {"k": "eq", "q": "x:12=5:3", "s": [{"m": "3x=60", "n": ""}, {"m": "x=20", "n": ""}], "a": "x=20", "trap": "", "v": "20/1", "var": "x"}, {"k": "eq", "q": "4:3=x:6", "s": [{"m": "3x=24", "n": ""}, {"m": "x=8", "n": ""}], "a": "x=8", "trap": "", "v": "8/1", "var": "x"}, {"k": "eq", "q": "\\frac{1}{2}:x=3:4", "s": [{"m": "3x=2", "n": "1/2 × 4 = x × 3"}, {"m": "x=\\frac{2}{3}", "n": ""}], "a": "x=\\frac{2}{3}", "trap": "", "v": "2/3", "var": "x"}, {"k": "eq", "q": "0.6:1.5=x:5", "s": [{"m": "1.5x=3", "n": ""}, {"m": "x=2", "n": ""}], "a": "x=2", "trap": "", "v": "2/1", "var": "x"}], "B": [{"k": "eq", "q": "(x+2):3=4:2", "s": [{"m": "2(x+2)=12", "n": ""}, {"m": "2x+4=12", "n": ""}, {"m": "x=4", "n": ""}], "a": "x=4", "trap": "", "v": "4/1", "var": "x"}, {"k": "eq", "q": "3:(x-1)=6:8", "s": [{"m": "6(x-1)=24", "n": ""}, {"m": "6x-6=24", "n": ""}, {"m": "x=5", "n": ""}], "a": "x=5", "trap": "", "v": "5/1", "var": "x"}, {"k": "eq", "q": "x:(x+6)=2:5", "s": [{"m": "5x=2(x+6)", "n": ""}, {"m": "5x=2x+12", "n": ""}, {"m": "3x=12", "n": ""}, {"m": "x=4", "n": ""}], "a": "x=4", "trap": "", "v": "4/1", "var": "x"}, {"k": "eq", "q": "(2x-1):5=x:3", "s": [{"m": "3(2x-1)=5x", "n": ""}, {"m": "6x-3=5x", "n": ""}, {"m": "x=3", "n": ""}], "a": "x=3", "trap": "", "v": "3/1", "var": "x"}], "kind": "lesson", "tip": "比例式は「たすきがけ」でかけると覚えるとミスが減ります。"},
+{"d": 14, "t": "解から {{a}} を求める問題", "g": "「{{x=}}○が解のとき、{{a}} の値を求めよ」という問題を解けるようにする。", "p": ["解がわかっているときは、その値を {{x}} に**代入**します。すると {{a}} についての方程式になります。", "例：{{x=2}} が {{3x+a=11}} の解 → {{3\\times 2+a=11}} → {{6+a=11}} → {{a=5}}", "{{x}} と {{a}} の両方があるので混乱しがちですが、「{{x}} に数を入れたら、あとは {{a}} の方程式」と考えます。", "定期テストでは、2つの方程式の解が同じになるとき、という形もよく出ます。まず片方を解いて {{x}} を求め、もう片方に代入します。"], "ex": [{"k": "fa", "pre": "{{x=2}} が次の方程式の解であるとき、{{a}} の値を求めなさい。", "q": "3x+a=11", "s": [{"m": "6+a=11", "n": "x に 2 を代入"}, {"m": "a=5", "n": ""}], "a": "a=5", "v": "5/1", "var": "a"}], "A": [{"k": "fa", "pre": "{{x=3}} が次の方程式の解であるとき、{{a}} の値を求めなさい。", "q": "2x+a=10", "s": [{"m": "6+a=10", "n": ""}, {"m": "a=4", "n": ""}], "a": "a=4", "v": "4/1", "var": "a"}, {"k": "fa", "pre": "{{x=-1}} が次の方程式の解であるとき、{{a}} の値を求めなさい。", "q": "ax+5=2", "s": [{"m": "-a+5=2", "n": "a×(−1) = −a"}, {"m": "-a=-3", "n": ""}, {"m": "a=3", "n": ""}], "a": "a=3", "v": "3/1", "var": "a"}, {"k": "fa", "pre": "{{x=2}} が次の方程式の解であるとき、{{a}} の値を求めなさい。", "q": "ax-3=x+5", "s": [{"m": "2a-3=7", "n": ""}, {"m": "2a=10", "n": ""}, {"m": "a=5", "n": ""}], "a": "a=5", "v": "5/1", "var": "a"}, {"k": "fa", "pre": "{{x=4}} が次の方程式の解であるとき、{{a}} の値を求めなさい。", "q": "3x-a=2a+6", "s": [{"m": "12-a=2a+6", "n": ""}, {"m": "-3a=-6", "n": ""}, {"m": "a=2", "n": ""}], "a": "a=2", "v": "2/1", "var": "a"}, {"k": "fa", "pre": "{{x=-2}} が次の方程式の解であるとき、{{a}} の値を求めなさい。", "q": "5x+2a=x", "s": [{"m": "-10+2a=-2", "n": ""}, {"m": "2a=8", "n": ""}, {"m": "a=4", "n": ""}], "a": "a=4", "v": "4/1", "var": "a"}, {"k": "fa", "pre": "{{x=6}} が次の方程式の解であるとき、{{a}} の値を求めなさい。", "q": "\\frac{x}{3}+a=5", "s": [{"m": "2+a=5", "n": ""}, {"m": "a=3", "n": ""}], "a": "a=3", "v": "3/1", "var": "a"}], "B": [{"k": "fa", "pre": "{{x=3}} が次の方程式の解であるとき、{{a}} の値を求めなさい。", "q": "a(x-1)=x+7", "s": [{"m": "2a=10", "n": ""}, {"m": "a=5", "n": ""}], "a": "a=5", "v": "5/1", "var": "a"}, {"k": "fa", "pre": "{{x=-3}} が次の方程式の解であるとき、{{a}} の値を求めなさい。", "q": "2x-a=ax+1", "s": [{"m": "-6-a=-3a+1", "n": ""}, {"m": "2a=7", "n": ""}, {"m": "a=\\frac{7}{2}", "n": ""}], "a": "a=\\frac{7}{2}", "v": "7/2", "var": "a"}, {"k": "fa", "pre": "{{x=5}} が次の方程式の解であるとき、{{a}} の値を求めなさい。", "q": "\\frac{x+a}{2}=x-1", "s": [{"m": "\\frac{5+a}{2}=4", "n": "代入"}, {"m": "5+a=8", "n": ""}, {"m": "a=3", "n": ""}], "a": "a=3", "v": "3/1", "var": "a"}, {"k": "text", "q": "方程式 {{3x-5=x+1}} と {{2x+a=4}} の解が同じであるとき、{{a}} の値を求めなさい。", "s": [{"m": "3x-x=1+5", "n": "まず左の方程式を解く"}, {"m": "2x=6", "n": ""}, {"m": "x=3", "n": ""}, {"m": "6+a=4", "n": "2x+a=4 に x=3 を代入"}, {"m": "a=-2", "n": ""}], "a": "{{a=-2}}", "f": [{"l": "a =", "v": "-2/1", "u": ""}]}], "kind": "lesson", "tip": "代入したあと {{a}} の係数がマイナスになることがあります。{{-a=-3}} なら {{a=3}}。"},
+{"d": 15, "t": "第2週 まとめテスト", "g": "8日目〜14日目の内容を、時間を計って解く。目標：40分で全問、見直し10分。", "p": ["かっこ・小数・分数・比例式・解から {{a}} を求める問題が混ざっています。", "「分母をはらう」「かっこの前のマイナス」の2点を特に注意して解きましょう。"], "ex": [], "A": [{"k": "eq", "q": "4(x-3)=2x+6", "s": [{"m": "4x-12=2x+6", "n": ""}, {"m": "2x=18", "n": ""}, {"m": "x=9", "n": ""}], "a": "x=9", "trap": "", "v": "9/1", "var": "x"}, {"k": "eq", "q": "5x-(2x-7)=1", "s": [{"m": "5x-2x+7=1", "n": ""}, {"m": "3x=-6", "n": ""}, {"m": "x=-2", "n": ""}], "a": "x=-2", "trap": "", "v": "-2/1", "var": "x"}, {"k": "eq", "q": "2(x+4)=-3(x-1)", "s": [{"m": "2x+8=-3x+3", "n": ""}, {"m": "5x=-5", "n": ""}, {"m": "x=-1", "n": ""}], "a": "x=-1", "trap": "", "v": "-1/1", "var": "x"}, {"k": "eq", "q": "0.4x-1.3=0.1x+0.2", "s": [{"m": "4x-13=x+2", "n": ""}, {"m": "3x=15", "n": ""}, {"m": "x=5", "n": ""}], "a": "x=5", "trap": "", "v": "5/1", "var": "x"}, {"k": "eq", "q": "0.3(x+5)=0.5x+0.7", "s": [{"m": "3(x+5)=5x+7", "n": ""}, {"m": "3x+15=5x+7", "n": ""}, {"m": "-2x=-8", "n": ""}, {"m": "x=4", "n": ""}], "a": "x=4", "trap": "", "v": "4/1", "var": "x"}, {"k": "eq", "q": "\\frac{x}{3}+2=\\frac{x}{2}", "s": [{"m": "2x+12=3x", "n": ""}, {"m": "-x=-12", "n": ""}, {"m": "x=12", "n": ""}], "a": "x=12", "trap": "", "v": "12/1", "var": "x"}, {"k": "eq", "q": "x:15=4:6", "s": [{"m": "6x=60", "n": ""}, {"m": "x=10", "n": ""}], "a": "x=10", "trap": "", "v": "10/1", "var": "x"}, {"k": "eq", "q": "3x-2(x-5)=4(x+1)", "s": [{"m": "3x-2x+10=4x+4", "n": ""}, {"m": "-3x=-6", "n": ""}, {"m": "x=2", "n": ""}], "a": "x=2", "trap": "", "v": "2/1", "var": "x"}], "B": [{"k": "eq", "q": "\\frac{3}{4}x-\\frac{1}{2}=\\frac{1}{4}x+\\frac{3}{2}", "s": [{"m": "3x-2=x+6", "n": ""}, {"m": "2x=8", "n": ""}, {"m": "x=4", "n": ""}], "a": "x=4", "trap": "", "v": "4/1", "var": "x"}, {"k": "eq", "q": "\\frac{x+3}{2}=\\frac{2x-1}{3}", "s": [{"m": "3(x+3)=2(2x-1)", "n": ""}, {"m": "3x+9=4x-2", "n": ""}, {"m": "-x=-11", "n": ""}, {"m": "x=11", "n": ""}], "a": "x=11", "trap": "", "v": "11/1", "var": "x"}, {"k": "eq", "q": "\\frac{x-2}{3}-\\frac{x+1}{4}=-1", "s": [{"m": "4(x-2)-3(x+1)=-12", "n": ""}, {"m": "4x-8-3x-3=-12", "n": ""}, {"m": "x=-1", "n": ""}], "a": "x=-1", "trap": "", "v": "-1/1", "var": "x"}, {"k": "eq", "q": "(x-3):4=3:2", "s": [{"m": "2(x-3)=12", "n": ""}, {"m": "2x-6=12", "n": ""}, {"m": "x=9", "n": ""}], "a": "x=9", "trap": "", "v": "9/1", "var": "x"}, {"k": "fa", "pre": "{{x=2}} が次の方程式の解であるとき、{{a}} の値を求めなさい。", "q": "ax+4=3a-x", "s": [{"m": "2a+4=3a-2", "n": ""}, {"m": "-a=-6", "n": ""}, {"m": "a=6", "n": ""}], "a": "a=6", "v": "6/1", "var": "a"}, {"k": "eq", "q": "1.2(x-1)=0.8x+2", "s": [{"m": "12(x-1)=8x+20", "n": ""}, {"m": "12x-12=8x+20", "n": ""}, {"m": "4x=32", "n": ""}, {"m": "x=8", "n": ""}], "a": "x=8", "trap": "", "v": "8/1", "var": "x"}, {"k": "eq", "q": "\\frac{2x-1}{3}=x-2", "s": [{"m": "2x-1=3(x-2)", "n": ""}, {"m": "2x-1=3x-6", "n": ""}, {"m": "-x=-5", "n": ""}, {"m": "x=5", "n": ""}], "a": "x=5", "trap": "", "v": "5/1", "var": "x"}], "kind": "test", "tip": ""},
+{"d": 16, "t": "文章題の解き方・数の問題", "g": "文章題の4ステップを覚え、ことばの関係を方程式に直せるようにする。", "p": ["**文章題の4ステップ**\n① 何を {{x}} にするか決める（ふつうは「求めるもの」）\n② 等しい関係を見つけて方程式をつくる\n③ 方程式を解く\n④ 答えが問題に合うか確かめ、単位をつけて答える", "**ことば → 式**：「ある数の3倍」{{3x}}、「5をひく」{{-5}}、「〜と等しい」{{=}}、「〜より4大きい」{{+4}}", "「ある数から4をひいた数の3倍」は {{3(x-4)}}。どこまでがひとまとまりかを考えて、かっこをつけます。", "連続する3つの整数は、真ん中を {{x}} にすると {{x-1}}、{{x}}、{{x+1}} と表せて計算が楽になります。"], "ex": [{"k": "word", "q": "ある数の3倍から5をひくと、ある数に7をたした数と等しくなります。ある数を求めなさい。", "su": "ある数を {{x}} とする。", "eq": "3x-5=x+7", "s": [{"m": "3x-x=7+5", "n": ""}, {"m": "2x=12", "n": ""}, {"m": "x=6", "n": ""}], "a": "ある数は {{6}}（確かめ：{{3\\times 6-5=13}}、{{6+7=13}}）"}], "A": [{"k": "word", "q": "ある数に8をたすと、ある数の3倍になります。ある数を求めなさい。", "su": "ある数を {{x}} とする。", "eq": "x+8=3x", "s": [{"m": "x-3x=-8", "n": ""}, {"m": "-2x=-8", "n": ""}, {"m": "x=4", "n": ""}], "a": "{{4}}", "f": [{"l": "", "v": "4/1", "u": ""}]}, {"k": "word", "q": "ある数の4倍から7をひくと25になります。ある数を求めなさい。", "su": "ある数を {{x}} とする。", "eq": "4x-7=25", "s": [{"m": "4x=32", "n": ""}, {"m": "x=8", "n": ""}], "a": "{{8}}", "f": [{"l": "", "v": "8/1", "u": ""}]}, {"k": "word", "q": "ある数の2倍に5をたした数は、ある数から4をひいた数の3倍に等しくなります。ある数を求めなさい。", "su": "ある数を {{x}} とする。", "eq": "2x+5=3(x-4)", "s": [{"m": "2x+5=3x-12", "n": ""}, {"m": "-x=-17", "n": ""}, {"m": "x=17", "n": ""}], "a": "{{17}}", "f": [{"l": "", "v": "17/1", "u": ""}]}, {"k": "word", "q": "ある数を5でわって3をたすと7になります。ある数を求めなさい。", "su": "ある数を {{x}} とする。", "eq": "\\frac{x}{5}+3=7", "s": [{"m": "x+15=35", "n": "両辺に 5"}, {"m": "x=20", "n": ""}], "a": "{{20}}", "f": [{"l": "", "v": "20/1", "u": ""}]}], "B": [{"k": "word", "q": "連続する3つの整数の和が72です。3つの整数を求めなさい。", "su": "真ん中の整数を {{x}} とすると、3つの整数は {{x-1}}、{{x}}、{{x+1}}。", "eq": "(x-1)+x+(x+1)=72", "s": [{"m": "3x=72", "n": ""}, {"m": "x=24", "n": ""}], "a": "{{23}}、{{24}}、{{25}}", "f": [{"l": "", "v": "23/1", "u": ""}, {"l": "", "v": "24/1", "u": ""}, {"l": "", "v": "25/1", "u": ""}]}, {"k": "word", "q": "ある数から6をひいて2倍すると、ある数より4大きくなります。ある数を求めなさい。", "su": "ある数を {{x}} とする。", "eq": "2(x-6)=x+4", "s": [{"m": "2x-12=x+4", "n": ""}, {"m": "x=16", "n": ""}], "a": "{{16}}", "f": [{"l": "", "v": "16/1", "u": ""}]}, {"k": "word", "q": "差が9である2つの数の和が41です。2つの数を求めなさい。", "su": "小さいほうの数を {{x}} とすると、大きいほうは {{x+9}}。", "eq": "x+(x+9)=41", "s": [{"m": "2x+9=41", "n": ""}, {"m": "2x=32", "n": ""}, {"m": "x=16", "n": ""}], "a": "{{16}} と {{25}}", "f": [{"l": "小さいほう", "v": "16/1", "u": ""}, {"l": "大きいほう", "v": "25/1", "u": ""}]}], "kind": "lesson", "tip": "答えを出したら、もとの文章にあてはめて確かめる（ステップ④）までが1問です。"},
+{"d": 17, "t": "代金の問題", "g": "代金・おつりの問題で、「代金の合計」を式に表して方程式をつくれるようにする。", "p": ["**代金 ＝ 1個の値段 × 個数**。合計の代金について方程式をつくることが多いです。", "「あわせて10個」のとき、片方を {{x}} 個とすると、もう片方は {{(10-x)}} 個と表せます。", "「おつり」の問題は {{\\text{出したお金}-\\text{代金}=\\text{おつり}}} の関係を使います。", "答えは「りんご5個、みかん5個」のように、問われたものを全部書きます。"], "ex": [{"k": "word", "q": "1個120円のりんごと1個80円のみかんを、あわせて10個買ったら代金は1000円でした。りんごとみかんをそれぞれ何個買いましたか。", "su": "りんごを {{x}} 個とすると、みかんは {{(10-x)}} 個。", "eq": "120x+80(10-x)=1000", "s": [{"m": "120x+800-80x=1000", "n": ""}, {"m": "40x=200", "n": ""}, {"m": "x=5", "n": ""}], "a": "りんご {{5}} 個、みかん {{5}} 個"}], "A": [{"k": "word", "q": "1本60円の鉛筆を何本かと、150円のノートを1冊買ったら、代金は510円でした。鉛筆を何本買いましたか。", "su": "鉛筆を {{x}} 本とする。", "eq": "60x+150=510", "s": [{"m": "60x=360", "n": ""}, {"m": "x=6", "n": ""}], "a": "{{6}} 本", "f": [{"l": "", "v": "6/1", "u": "本"}]}, {"k": "word", "q": "1個90円のパンを何個か買って1000円出したら、おつりは280円でした。パンを何個買いましたか。", "su": "パンを {{x}} 個とする。", "eq": "1000-90x=280", "s": [{"m": "-90x=-720", "n": ""}, {"m": "x=8", "n": ""}], "a": "{{8}} 個", "f": [{"l": "", "v": "8/1", "u": "個"}]}, {"k": "word", "q": "ノート3冊と1本100円のペン2本を買ったら、代金は560円でした。ノート1冊の値段を求めなさい。", "su": "ノート1冊を {{x}} 円とする。", "eq": "3x+200=560", "s": [{"m": "3x=360", "n": ""}, {"m": "x=120", "n": ""}], "a": "{{120}} 円", "f": [{"l": "", "v": "120/1", "u": "円"}]}, {"k": "word", "q": "ケーキ1個の値段は、シュークリーム1個より150円高いです。ケーキ2個とシュークリーム3個で1300円でした。それぞれの値段を求めなさい。", "su": "シュークリームを {{x}} 円とすると、ケーキは {{(x+150)}} 円。", "eq": "2(x+150)+3x=1300", "s": [{"m": "2x+300+3x=1300", "n": ""}, {"m": "5x=1000", "n": ""}, {"m": "x=200", "n": ""}], "a": "シュークリーム {{200}} 円、ケーキ {{350}} 円", "f": [{"l": "シュークリーム", "v": "200/1", "u": "円"}, {"l": "ケーキ", "v": "350/1", "u": "円"}]}], "B": [{"k": "word", "q": "1個50円のガムと1個80円のチョコを、あわせて12個買ったら代金は870円でした。それぞれ何個買いましたか。", "su": "ガムを {{x}} 個とすると、チョコは {{(12-x)}} 個。", "eq": "50x+80(12-x)=870", "s": [{"m": "50x+960-80x=870", "n": ""}, {"m": "-30x=-90", "n": ""}, {"m": "x=3", "n": ""}], "a": "ガム {{3}} 個、チョコ {{9}} 個", "f": [{"l": "ガム", "v": "3/1", "u": "個"}, {"l": "チョコ", "v": "9/1", "u": "個"}]}, {"k": "word", "q": "美術館の入館料は、子どもが大人より400円安いです。大人2人と子ども3人で4300円でした。大人1人と子ども1人の入館料を求めなさい。", "su": "大人1人を {{x}} 円とすると、子どもは {{(x-400)}} 円。", "eq": "2x+3(x-400)=4300", "s": [{"m": "2x+3x-1200=4300", "n": ""}, {"m": "5x=5500", "n": ""}, {"m": "x=1100", "n": ""}], "a": "大人 {{1100}} 円、子ども {{700}} 円", "f": [{"l": "大人", "v": "1100/1", "u": "円"}, {"l": "子ども", "v": "700/1", "u": "円"}]}, {"k": "word", "q": "同じ値段の品物を5個買おうとすると所持金では500円たりず、3個買うと300円余ります。品物1個の値段と所持金を求めなさい。", "su": "品物1個を {{x}} 円とする。所持金を2通りに表すと、{{5x-500}} と {{3x+300}}。", "eq": "5x-500=3x+300", "s": [{"m": "5x-3x=300+500", "n": ""}, {"m": "2x=800", "n": ""}, {"m": "x=400", "n": ""}], "a": "品物1個 {{400}} 円、所持金 {{1500}} 円", "f": [{"l": "品物1個", "v": "400/1", "u": "円"}, {"l": "所持金", "v": "1500/1", "u": "円"}]}], "kind": "lesson", "tip": "「所持金」のように、まだわからないけれど同じもの（等しいもの）を2通りの式で表す考え方は、明日の問題でも使います。"},
+{"d": 18, "t": "過不足の問題（配る・座る）", "g": "「全体の数」を2通りの式で表して、方程式をつくれるようにする。", "p": ["「1人3本ずつ配ると8本余り、4本ずつ配ると5本たりない」という問題では、**配るものの全体の数**は変わりません。", "人数を {{x}} 人とすると、全体の数は {{3x+8}}（余る → たす）とも、{{4x-5}}（たりない → ひく）とも表せます。", "この2つは同じものなので {{3x+8=4x-5}} という方程式になります。", "長いすの問題では「最後の1脚には2人だけ座る」などの条件に注意します。満員の長いすは {{(x-1)}} 脚です。"], "ex": [{"k": "word", "q": "何人かの子どもに鉛筆を配ります。1人3本ずつ配ると8本余り、1人4本ずつ配ると5本たりません。子どもの人数と鉛筆の本数を求めなさい。", "su": "子どもを {{x}} 人とする。鉛筆の本数は {{3x+8}} とも {{4x-5}} とも表せる。", "eq": "3x+8=4x-5", "s": [{"m": "3x-4x=-5-8", "n": ""}, {"m": "-x=-13", "n": ""}, {"m": "x=13", "n": ""}], "a": "子ども {{13}} 人、鉛筆 {{47}} 本"}], "A": [{"k": "word", "q": "あめを1人4個ずつ配ると6個余り、5個ずつ配ると3個たりません。人数とあめの個数を求めなさい。", "su": "人数を {{x}} 人とする。", "eq": "4x+6=5x-3", "s": [{"m": "-x=-9", "n": ""}, {"m": "x=9", "n": ""}], "a": "{{9}} 人、あめ {{42}} 個", "f": [{"l": "人数", "v": "9/1", "u": "人"}, {"l": "あめ", "v": "42/1", "u": "個"}]}, {"k": "word", "q": "折り紙を1人5枚ずつ配ると10枚余り、7枚ずつ配ると6枚たりません。人数と折り紙の枚数を求めなさい。", "su": "人数を {{x}} 人とする。", "eq": "5x+10=7x-6", "s": [{"m": "-2x=-16", "n": ""}, {"m": "x=8", "n": ""}], "a": "{{8}} 人、折り紙 {{50}} 枚", "f": [{"l": "人数", "v": "8/1", "u": "人"}, {"l": "折り紙", "v": "50/1", "u": "枚"}]}, {"k": "word", "q": "長いすに1脚4人ずつ座ると6人が座れません。1脚5人ずつ座ると、全員がちょうど座れて空いた長いすもありません。長いすの数と人数を求めなさい。", "su": "長いすを {{x}} 脚とする。人数は {{4x+6}} とも {{5x}} とも表せる。", "eq": "4x+6=5x", "s": [{"m": "-x=-6", "n": ""}, {"m": "x=6", "n": ""}], "a": "長いす {{6}} 脚、{{30}} 人", "f": [{"l": "長いす", "v": "6/1", "u": "脚"}, {"l": "人数", "v": "30/1", "u": "人"}]}], "B": [{"k": "word", "q": "何人かでお金を出しあって品物を買います。1人300円ずつ集めると200円たりず、1人350円ずつ集めると100円余ります。人数と品物の代金を求めなさい。", "su": "人数を {{x}} 人とする。代金は {{300x+200}} とも {{350x-100}} とも表せる。", "eq": "300x+200=350x-100", "s": [{"m": "-50x=-300", "n": ""}, {"m": "x=6", "n": ""}], "a": "{{6}} 人、代金 {{2000}} 円", "f": [{"l": "人数", "v": "6/1", "u": "人"}, {"l": "代金", "v": "2000/1", "u": "円"}]}, {"k": "word", "q": "長いすに1脚3人ずつ座ると9人が座れません。1脚5人ずつ座ると、最後の1脚には2人だけが座り、空いた長いすはありません。長いすの数と人数を求めなさい。", "su": "長いすを {{x}} 脚とする。5人ずつのとき、満員の長いすは {{(x-1)}} 脚で、最後の1脚に2人。", "eq": "3x+9=5(x-1)+2", "s": [{"m": "3x+9=5x-3", "n": ""}, {"m": "-2x=-12", "n": ""}, {"m": "x=6", "n": ""}], "a": "長いす {{6}} 脚、{{27}} 人", "f": [{"l": "長いす", "v": "6/1", "u": "脚"}, {"l": "人数", "v": "27/1", "u": "人"}]}, {"k": "word", "q": "画用紙を1人6枚ずつ配ると4枚余り、8枚ずつ配ろうとすると最後の1人だけ2枚しかもらえません。人数を求めなさい。", "su": "人数を {{x}} 人とする。8枚ずつのとき、8枚もらえるのは {{(x-1)}} 人で、最後の1人は2枚。", "eq": "6x+4=8(x-1)+2", "s": [{"m": "6x+4=8x-6", "n": ""}, {"m": "-2x=-10", "n": ""}, {"m": "x=5", "n": ""}], "a": "{{5}} 人（画用紙は {{34}} 枚）", "f": [{"l": "人数", "v": "5/1", "u": "人"}]}], "kind": "lesson", "tip": "「余る」はたす、「たりない」はひく。逆にしないよう、言葉で一度言ってから式にしましょう。"},
+{"d": 19, "t": "速さの問題①（道のり・時間）", "g": "道のり・速さ・時間の関係を使って方程式をつくれるようにする。", "p": ["**道のり ＝ 速さ × 時間**、**時間 ＝ 道のり ÷ 速さ**、**速さ ＝ 道のり ÷ 時間**", "**単位をそろえる**：分速と時間（時）がまざっていたら、どちらかに直します。15分 ＝ {{\\frac{1}{4}}} 時間。", "行きと帰りの道のりが同じとき、道のりを {{x}} にすると、時間は {{\\frac{x}{\\text{速さ}}}} と表せます。", "線分図（道のりを線で表した図）をかくと、何と何が等しいかが見つけやすくなります。"], "ex": [{"k": "word", "q": "家から図書館まで、行きは分速80m、帰りは分速60mで歩いたら、往復で35分かかりました。家から図書館までの道のりを求めなさい。", "su": "道のりを {{x}} m とする。行きの時間は {{\\frac{x}{80}}} 分、帰りは {{\\frac{x}{60}}} 分。", "eq": "\\frac{x}{80}+\\frac{x}{60}=35", "s": [{"m": "3x+4x=8400", "n": "両辺に 240"}, {"m": "7x=8400", "n": ""}, {"m": "x=1200", "n": ""}], "a": "{{1200}} m"}], "A": [{"k": "word", "q": "A地からB地まで、行きは時速4km、帰りは時速6kmで歩いたら、往復で5時間かかりました。A地からB地までの道のりを求めなさい。", "su": "道のりを {{x}} km とする。", "eq": "\\frac{x}{4}+\\frac{x}{6}=5", "s": [{"m": "3x+2x=60", "n": "両辺に 12"}, {"m": "5x=60", "n": ""}, {"m": "x=12", "n": ""}], "a": "{{12}} km", "f": [{"l": "", "v": "12/1", "u": "km"}]}, {"k": "word", "q": "家から駅まで分速60mで歩くと、分速80mで歩くより5分多くかかります。家から駅までの道のりを求めなさい。", "su": "道のりを {{x}} m とする。", "eq": "\\frac{x}{60}-\\frac{x}{80}=5", "s": [{"m": "4x-3x=1200", "n": "両辺に 240"}, {"m": "x=1200", "n": ""}], "a": "{{1200}} m", "f": [{"l": "", "v": "1200/1", "u": "m"}]}, {"k": "word", "q": "自転車で時速12kmで走ると、30km進むのに何時間何分かかりますか。方程式をつくって求めなさい。", "su": "かかる時間を {{x}} 時間とする。", "eq": "12x=30", "s": [{"m": "x=\\frac{5}{2}", "n": ""}], "a": "{{\\frac{5}{2}}} 時間 ＝ 2時間30分", "f": [{"l": "", "v": "5/2", "u": "時間"}]}], "B": [{"k": "word", "q": "家から学校まで1500mあります。はじめは分速60mで歩き、途中から分速150mで走ったら、全体で16分かかりました。歩いた時間と走った時間を求めなさい。", "su": "歩いた時間を {{x}} 分とすると、走った時間は {{(16-x)}} 分。道のりの合計で式をつくる。", "eq": "60x+150(16-x)=1500", "s": [{"m": "60x+2400-150x=1500", "n": ""}, {"m": "-90x=-900", "n": ""}, {"m": "x=10", "n": ""}], "a": "歩いた時間 {{10}} 分、走った時間 {{6}} 分", "f": [{"l": "歩いた時間", "v": "10/1", "u": "分"}, {"l": "走った時間", "v": "6/1", "u": "分"}]}, {"k": "word", "q": "A町からB町へ車で行きます。時速40kmで行くと予定より15分遅れ、時速60kmで行くと予定より15分早く着きます。A町からB町までの道のりを求めなさい。", "su": "道のりを {{x}} km とする。15分 ＝ {{\\frac{1}{4}}} 時間。予定の時間を2通りに表す。", "eq": "\\frac{x}{40}-\\frac{1}{4}=\\frac{x}{60}+\\frac{1}{4}", "s": [{"m": "3x-30=2x+30", "n": "両辺に 120"}, {"m": "x=60", "n": ""}], "a": "{{60}} km", "f": [{"l": "", "v": "60/1", "u": "km"}]}], "kind": "lesson", "tip": "「何分」「何時間」のどちらで式をつくっているか、式の横にメモしておくとミスが減ります。"},
+{"d": 20, "t": "速さの問題②（追いつく・出会う）", "g": "追いつく問題・出会う問題で、等しい道のりを見つけて方程式をつくれるようにする。", "p": ["**追いつく**：追いついたとき、2人が進んだ**道のりは等しい**。先に出た人は、そのぶん時間が長い。", "例：弟が出て10分後に兄が出発。兄が出て {{x}} 分後に追いつくなら、弟は {{(x+10)}} 分歩いている。", "**出会う（向かい合って進む）**：2人の**道のりの和 ＝ 2地点間の道のり**", "**池のまわりを反対向き**に進んで出会うとき：道のりの和 ＝ 1周。**同じ向き**で1周差がつくとき：道のりの差 ＝ 1周。"], "ex": [{"k": "word", "q": "弟が家を出て分速60mで歩いています。その10分後に兄が分速100mで同じ道を追いかけました。兄は出発してから何分後に弟に追いつきますか。", "su": "兄が出発して {{x}} 分後に追いつくとする。弟は {{(x+10)}} 分歩いている。", "eq": "100x=60(x+10)", "s": [{"m": "100x=60x+600", "n": ""}, {"m": "40x=600", "n": ""}, {"m": "x=15", "n": ""}], "a": "{{15}} 分後"}], "A": [{"k": "word", "q": "妹が分速50mで家を出発しました。その12分後に、姉が分速80mで追いかけました。姉は出発してから何分後に妹に追いつきますか。", "su": "姉が出発して {{x}} 分後とする。", "eq": "80x=50(x+12)", "s": [{"m": "80x=50x+600", "n": ""}, {"m": "30x=600", "n": ""}, {"m": "x=20", "n": ""}], "a": "{{20}} 分後", "f": [{"l": "", "v": "20/1", "u": "分後"}]}, {"k": "word", "q": "周囲2400mの池のまわりを、AとBが同じ地点から反対の向きに同時に出発しました。Aは分速70m、Bは分速50mです。2人がはじめて出会うのは何分後ですか。", "su": "{{x}} 分後に出会うとする。2人の道のりの和が1周分。", "eq": "70x+50x=2400", "s": [{"m": "120x=2400", "n": ""}, {"m": "x=20", "n": ""}], "a": "{{20}} 分後", "f": [{"l": "", "v": "20/1", "u": "分後"}]}, {"k": "word", "q": "1.8km離れた2地点から、AとBが向かい合って同時に出発しました。Aは分速65m、Bは分速55mです。2人が出会うのは何分後ですか。", "su": "{{x}} 分後に出会うとする。1.8km ＝ 1800m。", "eq": "65x+55x=1800", "s": [{"m": "120x=1800", "n": ""}, {"m": "x=15", "n": ""}], "a": "{{15}} 分後", "f": [{"l": "", "v": "15/1", "u": "分後"}]}], "B": [{"k": "word", "q": "Aが分速60mで家を出発しました。その8分後に、Bが自転車で分速180mで追いかけました。BはAに何分後に追いつきますか。また、それは家から何mの地点ですか。", "su": "Bが出発して {{x}} 分後とする。", "eq": "180x=60(x+8)", "s": [{"m": "180x=60x+480", "n": ""}, {"m": "120x=480", "n": ""}, {"m": "x=4", "n": ""}], "a": "{{4}} 分後、家から {{720}} m の地点", "f": [{"l": "追いつくのは", "v": "4/1", "u": "分後"}, {"l": "家から", "v": "720/1", "u": "mの地点"}]}, {"k": "word", "q": "1周1800mのコースを、AとBが同じ地点から同じ向きに同時に出発しました。Aは分速200m、Bは分速150mです。AがBにはじめて追いつく（1周差をつける）のは何分後ですか。", "su": "{{x}} 分後とする。2人の道のりの差が1周分。", "eq": "200x-150x=1800", "s": [{"m": "50x=1800", "n": ""}, {"m": "x=36", "n": ""}], "a": "{{36}} 分後", "f": [{"l": "", "v": "36/1", "u": "分後"}]}], "kind": "lesson", "tip": "まず「何が等しいか」（道のり？ 道のりの和？ 差？）を日本語で書いてから式にしましょう。"},
+{"d": 21, "t": "割合の問題", "g": "％・割・割引を式に表して、方程式をつくれるようにする。", "p": ["**％と割**：{{a}}% ＝ {{\\frac{a}{100}}}、1割 ＝ {{0.1}}。たとえば 30% ＝ {{0.3}}、2割 ＝ {{0.2}}。", "**割引**：定価 {{x}} 円の2割引き → {{x\\times (1-0.2)=0.8x}} 円。**増加**：5%増し → {{1.05x}}。", "**利益**：売った値段 − 原価 ＝ 利益。「原価の3割の利益を見込んだ定価」は {{1.3x}} 円。", "小数のまま方程式になったら、10倍・100倍して整数に直すと解きやすくなります（10日目の方法）。"], "ex": [{"k": "word", "q": "ある品物を定価の2割引きで買ったら、1200円でした。この品物の定価を求めなさい。", "su": "定価を {{x}} 円とする。2割引きの値段は {{0.8x}} 円。", "eq": "0.8x=1200", "s": [{"m": "8x=12000", "n": "両辺を 10 倍"}, {"m": "x=1500", "n": ""}], "a": "{{1500}} 円"}], "A": [{"k": "word", "q": "ある品物を定価の3割引きで買ったら、2100円でした。定価を求めなさい。", "su": "定価を {{x}} 円とする。", "eq": "0.7x=2100", "s": [{"m": "7x=21000", "n": ""}, {"m": "x=3000", "n": ""}], "a": "{{3000}} 円", "f": [{"l": "", "v": "3000/1", "u": "円"}]}, {"k": "word", "q": "ある中学校の1年生160人のうち、{{x}}% が自転車通学で、その人数は48人です。{{x}} を求めなさい。", "su": "160人の {{x}}% は {{160\\times \\frac{x}{100}}} 人。", "eq": "160\\times \\frac{x}{100}=48", "s": [{"m": "\\frac{8}{5}x=48", "n": ""}, {"m": "8x=240", "n": ""}, {"m": "x=30", "n": ""}], "a": "{{30}} %", "f": [{"l": "", "v": "30/1", "u": "%"}]}, {"k": "word", "q": "ある学校の今年の生徒数は、去年より5%増えて420人になりました。去年の生徒数を求めなさい。", "su": "去年の生徒数を {{x}} 人とする。今年は {{1.05x}} 人。", "eq": "1.05x=420", "s": [{"m": "105x=42000", "n": "両辺を 100 倍"}, {"m": "x=400", "n": ""}], "a": "{{400}} 人", "f": [{"l": "人数", "v": "400/1", "u": "人"}]}], "B": [{"k": "word", "q": "原価 {{x}} 円の品物に、原価の3割の利益を見込んで定価をつけました。しかし定価から100円引きで売ったので、利益は200円になりました。原価を求めなさい。", "su": "定価は {{1.3x}} 円、売った値段は {{1.3x-100}} 円。利益 ＝ 売った値段 − 原価。", "eq": "1.3x-100-x=200", "s": [{"m": "0.3x-100=200", "n": ""}, {"m": "3x-1000=2000", "n": "両辺を 10 倍"}, {"m": "3x=3000", "n": ""}, {"m": "x=1000", "n": ""}], "a": "{{1000}} 円", "f": [{"l": "", "v": "1000/1", "u": "円"}]}, {"k": "word", "q": "ある数の20%に30をたすと、その数の50%に等しくなります。ある数を求めなさい。", "su": "ある数を {{x}} とする。", "eq": "0.2x+30=0.5x", "s": [{"m": "2x+300=5x", "n": "両辺を 10 倍"}, {"m": "-3x=-300", "n": ""}, {"m": "x=100", "n": ""}], "a": "{{100}}", "f": [{"l": "", "v": "100/1", "u": ""}]}], "kind": "lesson", "tip": "「定価の2割引き」は {{0.2x}} ではなく {{0.8x}}。引いたあとの値段です。"},
+{"d": 22, "t": "年齢・お金のやりとり・図形の問題", "g": "年齢・所持金・長方形の周など、いろいろな場面で方程式をつくれるようにする。", "p": ["**年齢**：{{x}} 年後には、**全員が {{x}} 歳ずつ**年をとります。父 {{42+x}} 歳、子 {{10+x}} 歳。", "**お金のやりとり**：兄が弟に {{x}} 円あげると、兄は {{-x}}、弟は {{+x}}。合計は変わりません。", "**長方形の周**：{{2\\times (\\text{縦}+\\text{横})}}。縦が横より4cm長いなら、横 {{x}}、縦 {{x+4}}。", "**硬貨の枚数**：50円玉 {{x}} 枚なら金額は {{50x}} 円。「あわせて20枚」なら100円玉は {{(20-x)}} 枚。"], "ex": [{"k": "word", "q": "現在、父は42歳、子は10歳です。父の年齢が子の年齢の3倍になるのは何年後ですか。", "su": "{{x}} 年後とする。父 {{(42+x)}} 歳、子 {{(10+x)}} 歳。", "eq": "42+x=3(10+x)", "s": [{"m": "42+x=30+3x", "n": ""}, {"m": "-2x=-12", "n": ""}, {"m": "x=6", "n": ""}], "a": "{{6}} 年後（父48歳、子16歳）"}], "A": [{"k": "word", "q": "現在、母は40歳、子は12歳です。母の年齢が子の年齢の3倍になるのは何年後ですか。", "su": "{{x}} 年後とする。", "eq": "40+x=3(12+x)", "s": [{"m": "40+x=36+3x", "n": ""}, {"m": "-2x=-4", "n": ""}, {"m": "x=2", "n": ""}], "a": "{{2}} 年後（母42歳、子14歳）", "f": [{"l": "", "v": "2/1", "u": "年後"}]}, {"k": "word", "q": "兄は1500円、弟は900円持っています。兄が弟に何円かあげると、2人の所持金が等しくなりました。兄は弟に何円あげましたか。", "su": "兄が弟に {{x}} 円あげたとする。", "eq": "1500-x=900+x", "s": [{"m": "-2x=-600", "n": ""}, {"m": "x=300", "n": ""}], "a": "{{300}} 円", "f": [{"l": "", "v": "300/1", "u": "円"}]}, {"k": "word", "q": "縦が横より4cm長い長方形があり、周の長さは40cmです。縦と横の長さを求めなさい。", "su": "横を {{x}} cm とすると、縦は {{(x+4)}} cm。", "eq": "2(x+x+4)=40", "s": [{"m": "2(2x+4)=40", "n": ""}, {"m": "4x+8=40", "n": ""}, {"m": "4x=32", "n": ""}, {"m": "x=8", "n": ""}], "a": "横 {{8}} cm、縦 {{12}} cm", "f": [{"l": "横", "v": "8/1", "u": "cm"}, {"l": "縦", "v": "12/1", "u": "cm"}]}], "B": [{"k": "word", "q": "兄は3000円、弟は1800円持っています。2人とも同じ値段の本を1冊ずつ買ったら、兄の残りのお金は弟の残りのお金の3倍になりました。本の値段を求めなさい。", "su": "本の値段を {{x}} 円とする。", "eq": "3000-x=3(1800-x)", "s": [{"m": "3000-x=5400-3x", "n": ""}, {"m": "2x=2400", "n": ""}, {"m": "x=1200", "n": ""}], "a": "{{1200}} 円", "f": [{"l": "", "v": "1200/1", "u": "円"}]}, {"k": "word", "q": "50円玉と100円玉があわせて20枚あり、合計金額は1450円です。それぞれ何枚ありますか。", "su": "50円玉を {{x}} 枚とすると、100円玉は {{(20-x)}} 枚。", "eq": "50x+100(20-x)=1450", "s": [{"m": "50x+2000-100x=1450", "n": ""}, {"m": "-50x=-550", "n": ""}, {"m": "x=11", "n": ""}], "a": "50円玉 {{11}} 枚、100円玉 {{9}} 枚", "f": [{"l": "50円玉", "v": "11/1", "u": "枚"}, {"l": "100円玉", "v": "9/1", "u": "枚"}]}], "kind": "lesson", "tip": "年齢の問題は、「{{x}} 年後」の両方の年齢を表にして書くと整理しやすいです。"},
+{"d": 23, "t": "比例式の利用", "g": "比を使った文章題を、比例式で解けるようにする。", "p": ["比が出てくる問題は、**比例式**（13日目）で表すと簡単に方程式になります。", "例：縦と横の比が3:5、横20cm → {{x:20=3:5}}", "「全体」がわかっているときは、片方を {{x}}、もう片方を {{(\\text{全体}-x)}} とします。", "比を {{5x}}、{{3x}} のように「1あたりの量 × 比の数」で表す方法もあります（B問題）。"], "ex": [{"k": "word", "q": "縦と横の長さの比が3:5の長方形があります。横の長さが20cmのとき、縦の長さを求めなさい。", "su": "縦を {{x}} cm とする。", "eq": "x:20=3:5", "s": [{"m": "5x=60", "n": ""}, {"m": "x=12", "n": ""}], "a": "{{12}} cm"}], "A": [{"k": "word", "q": "砂糖と小麦粉を2:7の割合で混ぜます。小麦粉を280g使うとき、砂糖は何g必要ですか。", "su": "砂糖を {{x}} g とする。", "eq": "x:280=2:7", "s": [{"m": "7x=560", "n": ""}, {"m": "x=80", "n": ""}], "a": "{{80}} g", "f": [{"l": "", "v": "80/1", "u": "g"}]}, {"k": "word", "q": "地図上で3cmの長さが、実際には750mです。地図上で8cmの長さは、実際には何mですか。", "su": "実際の長さを {{x}} m とする。", "eq": "3:750=8:x", "s": [{"m": "3x=6000", "n": ""}, {"m": "x=2000", "n": ""}], "a": "{{2000}} m", "f": [{"l": "", "v": "2000/1", "u": "m"}]}, {"k": "word", "q": "酢とサラダ油を1:3の割合で混ぜて、ドレッシングを200mL作ります。酢は何mL必要ですか。", "su": "酢を {{x}} mL とすると、サラダ油は {{(200-x)}} mL。", "eq": "x:(200-x)=1:3", "s": [{"m": "3x=200-x", "n": ""}, {"m": "4x=200", "n": ""}, {"m": "x=50", "n": ""}], "a": "{{50}} mL", "f": [{"l": "", "v": "50/1", "u": "mL"}]}], "B": [{"k": "word", "q": "兄と弟の所持金の比は5:3です。兄が弟に400円あげると、2人の所持金は等しくなります。はじめの兄と弟の所持金を求めなさい。", "su": "はじめの兄を {{5x}} 円、弟を {{3x}} 円とする。", "eq": "5x-400=3x+400", "s": [{"m": "2x=800", "n": ""}, {"m": "x=400", "n": ""}], "a": "兄 {{2000}} 円、弟 {{1200}} 円（{{x}} の値そのものが答えではない点に注意）", "f": [{"l": "兄", "v": "2000/1", "u": "円"}, {"l": "弟", "v": "1200/1", "u": "円"}]}, {"k": "word", "q": "箱Aに玉が48個、箱Bに24個入っています。AからBに何個か移すと、AとBの個数の比が5:7になりました。何個移しましたか。", "su": "移した個数を {{x}} 個とする。", "eq": "(48-x):(24+x)=5:7", "s": [{"m": "7(48-x)=5(24+x)", "n": ""}, {"m": "336-7x=120+5x", "n": ""}, {"m": "-12x=-216", "n": ""}, {"m": "x=18", "n": ""}], "a": "{{18}} 個（A 30個、B 42個）", "f": [{"l": "", "v": "18/1", "u": "個"}]}], "kind": "lesson", "tip": "{{5x}}、{{3x}} とおいたときは、{{x}} を求めたあとに5倍・3倍するのを忘れずに。"},
+{"d": 24, "t": "第3週 まとめテスト（文章題）", "g": "16日目〜23日目の文章題を、時間を計って解く。目標：40分で全問、見直し10分。", "p": ["文章題は「何を {{x}} にしたか」「どんな関係で式をつくったか」も書けると満点です。", "答えには単位をつけ、問われたものを全部書きましょう。"], "ex": [], "A": [{"k": "word", "q": "ある数の5倍から8をひいた数は、ある数の3倍に6をたした数と等しくなります。ある数を求めなさい。", "su": "ある数を {{x}} とする。", "eq": "5x-8=3x+6", "s": [{"m": "2x=14", "n": ""}, {"m": "x=7", "n": ""}], "a": "{{7}}", "f": [{"l": "", "v": "7/1", "u": ""}]}, {"k": "word", "q": "1個130円のパンと1本110円のジュースを、あわせて9個買ったら代金は1090円でした。それぞれいくつ買いましたか。", "su": "パンを {{x}} 個とすると、ジュースは {{(9-x)}} 本。", "eq": "130x+110(9-x)=1090", "s": [{"m": "130x+990-110x=1090", "n": ""}, {"m": "20x=100", "n": ""}, {"m": "x=5", "n": ""}], "a": "パン {{5}} 個、ジュース {{4}} 本", "f": [{"l": "パン", "v": "5/1", "u": "個"}, {"l": "ジュース", "v": "4/1", "u": "本"}]}, {"k": "word", "q": "画用紙を1人3枚ずつ配ると20枚余り、5枚ずつ配ると8枚たりません。人数と画用紙の枚数を求めなさい。", "su": "人数を {{x}} 人とする。", "eq": "3x+20=5x-8", "s": [{"m": "-2x=-28", "n": ""}, {"m": "x=14", "n": ""}], "a": "{{14}} 人、画用紙 {{62}} 枚", "f": [{"l": "人数", "v": "14/1", "u": "人"}, {"l": "画用紙", "v": "62/1", "u": "枚"}]}, {"k": "word", "q": "家から公園まで、分速90mで走ると、分速60mで歩くより4分早く着きます。家から公園までの道のりを求めなさい。", "su": "道のりを {{x}} m とする。", "eq": "\\frac{x}{60}-\\frac{x}{90}=4", "s": [{"m": "3x-2x=720", "n": "両辺に 180"}, {"m": "x=720", "n": ""}], "a": "{{720}} m", "f": [{"l": "", "v": "720/1", "u": "m"}]}], "B": [{"k": "word", "q": "ある品物を定価の25%引きで買ったら1800円でした。定価を求めなさい。", "su": "定価を {{x}} 円とする。25%引きは {{0.75x}} 円。", "eq": "0.75x=1800", "s": [{"m": "75x=180000", "n": "両辺を 100 倍"}, {"m": "x=2400", "n": ""}], "a": "{{2400}} 円", "f": [{"l": "", "v": "2400/1", "u": "円"}]}, {"k": "word", "q": "縦と横の長さの比が4:7で、周の長さが66cmの長方形があります。縦と横の長さを求めなさい。", "su": "縦を {{4x}} cm、横を {{7x}} cm とする。", "eq": "2(4x+7x)=66", "s": [{"m": "22x=66", "n": ""}, {"m": "x=3", "n": ""}], "a": "縦 {{12}} cm、横 {{21}} cm", "f": [{"l": "縦", "v": "12/1", "u": "cm"}, {"l": "横", "v": "21/1", "u": "cm"}]}, {"k": "word", "q": "現在、父は45歳、子は13歳です。父の年齢が子の年齢の3倍になるのは何年後ですか。", "su": "{{x}} 年後とする。", "eq": "45+x=3(13+x)", "s": [{"m": "45+x=39+3x", "n": ""}, {"m": "-2x=-6", "n": ""}, {"m": "x=3", "n": ""}], "a": "{{3}} 年後", "f": [{"l": "", "v": "3/1", "u": "年後"}]}], "kind": "test", "tip": ""},
+{"d": 25, "t": "解の吟味（答えが問題に合うか）", "g": "方程式の解が、問題の条件に合っているかを確かめる習慣をつける。", "p": ["方程式の解が、そのまま問題の答えになるとは限りません。**問題の条件に合っているか**を確かめることを「解の吟味」といいます。", "**チェックする点**\n・人数や個数 → 0以上の整数か\n・長さや重さ → 正の数か\n・道のり → 決められた道のりをこえていないか\n・「{{-1}} 年後」→「1年前」という意味になる", "条件に合わないときは「この問題に合う答えはない」と答えます。それも立派な正解です。"], "ex": [{"k": "word", "q": "弟が家から駅に向かって分速60mで歩いています。その15分後に兄が分速240mで追いかけました。家から駅までは1000mです。兄は駅に着くまでに弟に追いつけますか。", "su": "兄が出発して {{x}} 分後に追いつくとする。", "eq": "240x=60(x+15)", "s": [{"m": "240x=60x+900", "n": ""}, {"m": "180x=900", "n": ""}, {"m": "x=5", "n": ""}], "a": "追いつく地点は家から {{240\\times 5=1200}} m。駅（1000m）をこえるので、**駅に着くまでには追いつけない**。"}], "A": [{"k": "word", "q": "1個70円のおにぎりと1個120円のパンをあわせて8個買い、代金をちょうど800円にしたいと考えました。このような買い方はできますか。", "su": "おにぎりを {{x}} 個とすると、パンは {{(8-x)}} 個。", "eq": "70x+120(8-x)=800", "s": [{"m": "70x+960-120x=800", "n": ""}, {"m": "-50x=-160", "n": ""}, {"m": "x=\\frac{16}{5}", "n": ""}], "a": "{{x=\\frac{16}{5}}} は整数ではないので、個数として合わない。**このような買い方はできない**。", "f": [{"l": "x =", "v": "16/5", "u": ""}, {"l": "このような買い方は", "c": ["できる", "できない"], "k": 1}]}, {"k": "word", "q": "父は37歳、子は5歳です。父の年齢が子の年齢の9倍になるのは何年後ですか。", "su": "{{x}} 年後とする。", "eq": "37+x=9(5+x)", "s": [{"m": "37+x=45+9x", "n": ""}, {"m": "-8x=8", "n": ""}, {"m": "x=-1", "n": ""}], "a": "{{x=-1}}、つまり「−1年後」＝ **1年前**（父36歳、子4歳）。これから先に9倍になることはない。", "f": [{"l": "x =", "v": "-1/1", "u": ""}, {"l": "つまり", "c": ["1年後", "1年前"], "k": 1}]}, {"k": "word", "q": "長さ30cmの針金を曲げて、縦が横より16cm長い長方形を作ろうと考えました。作ることはできますか。", "su": "横を {{x}} cm とすると、縦は {{(x+16)}} cm。", "eq": "2(x+x+16)=30", "s": [{"m": "4x+32=30", "n": ""}, {"m": "4x=-2", "n": ""}, {"m": "x=-\\frac{1}{2}", "n": ""}], "a": "横の長さが負の数になるので、**このような長方形は作れない**。", "f": [{"l": "x =", "v": "-1/2", "u": ""}, {"l": "このような長方形は", "c": ["作れる", "作れない"], "k": 1}]}], "B": [{"k": "word", "q": "姉が分速70mで家を出発しました。その10分後に、妹が自転車で分速210mで追いかけました。家から学校までは1200mです。妹は学校に着くまでに姉に追いつけますか。", "su": "妹が出発して {{x}} 分後に追いつくとする。", "eq": "210x=70(x+10)", "s": [{"m": "210x=70x+700", "n": ""}, {"m": "140x=700", "n": ""}, {"m": "x=5", "n": ""}], "a": "追いつく地点は家から {{210\\times 5=1050}} m。1200m より手前なので、**追いつける**（妹が出発して5分後）。", "f": [{"l": "x =", "v": "5/1", "u": ""}, {"l": "学校までに", "c": ["追いつける", "追いつけない"], "k": 0}]}, {"k": "word", "q": "ノートを1人4冊ずつ配ると13冊余り、1人6冊ずつ配ると6冊たりない、という問題があります。この問題に合う人数はありますか。", "su": "人数を {{x}} 人とする。", "eq": "4x+13=6x-6", "s": [{"m": "-2x=-19", "n": ""}, {"m": "x=\\frac{19}{2}", "n": ""}], "a": "{{x=\\frac{19}{2}}} は整数ではないので、**この条件に合う人数はない**（問題の数がおかしい）。", "f": [{"l": "x =", "v": "19/2", "u": ""}, {"l": "条件に合う人数は", "c": ["ある", "ない"], "k": 1}]}], "kind": "lesson", "tip": "テストで答えが分数や負の数になったら、計算ミスか、条件に合わないかのどちらか。必ず見直しましょう。"},
+{"d": 26, "t": "計算 総復習", "g": "いろいろな形の方程式を、見た瞬間に解き方を選べるようにする。", "p": ["**解き方の選び方**\n・小数がある → 10倍・100倍\n・分数がある → 分母の最小公倍数をかける\n・かっこがある → 分配法則ではずす\n・比例式 → {{ad=bc}}\n・あとは移項 → まとめる → 係数でわる", "時間を計り、1問2〜3分を目安にしましょう。"], "ex": [], "A": [{"k": "eq", "q": "7x-4=3x+12", "s": [{"m": "4x=16", "n": ""}, {"m": "x=4", "n": ""}], "a": "x=4", "trap": "", "v": "4/1", "var": "x"}, {"k": "eq", "q": "-5x+3=2x-11", "s": [{"m": "-7x=-14", "n": ""}, {"m": "x=2", "n": ""}], "a": "x=2", "trap": "", "v": "2/1", "var": "x"}, {"k": "eq", "q": "2(x-5)=3x+1", "s": [{"m": "2x-10=3x+1", "n": ""}, {"m": "-x=11", "n": ""}, {"m": "x=-11", "n": ""}], "a": "x=-11", "trap": "", "v": "-11/1", "var": "x"}, {"k": "eq", "q": "6-(4x-2)=x-7", "s": [{"m": "6-4x+2=x-7", "n": ""}, {"m": "-5x=-15", "n": ""}, {"m": "x=3", "n": ""}], "a": "x=3", "trap": "", "v": "3/1", "var": "x"}, {"k": "eq", "q": "0.5x+0.2=0.3x-0.6", "s": [{"m": "5x+2=3x-6", "n": ""}, {"m": "2x=-8", "n": ""}, {"m": "x=-4", "n": ""}], "a": "x=-4", "trap": "", "v": "-4/1", "var": "x"}, {"k": "eq", "q": "\\frac{x}{4}-\\frac{x}{6}=1", "s": [{"m": "3x-2x=12", "n": ""}, {"m": "x=12", "n": ""}], "a": "x=12", "trap": "", "v": "12/1", "var": "x"}, {"k": "eq", "q": "x:9=4:6", "s": [{"m": "6x=36", "n": ""}, {"m": "x=6", "n": ""}], "a": "x=6", "trap": "", "v": "6/1", "var": "x"}, {"k": "eq", "q": "3(2x-3)=5(x-1)", "s": [{"m": "6x-9=5x-5", "n": ""}, {"m": "x=4", "n": ""}], "a": "x=4", "trap": "", "v": "4/1", "var": "x"}], "B": [{"k": "eq", "q": "\\frac{x-5}{3}=\\frac{x+1}{5}", "s": [{"m": "5(x-5)=3(x+1)", "n": ""}, {"m": "5x-25=3x+3", "n": ""}, {"m": "2x=28", "n": ""}, {"m": "x=14", "n": ""}], "a": "x=14", "trap": "", "v": "14/1", "var": "x"}, {"k": "eq", "q": "0.15x-0.3=0.05x+0.2", "s": [{"m": "15x-30=5x+20", "n": ""}, {"m": "10x=50", "n": ""}, {"m": "x=5", "n": ""}], "a": "x=5", "trap": "", "v": "5/1", "var": "x"}, {"k": "eq", "q": "\\frac{3x-1}{4}-\\frac{x+3}{6}=1", "s": [{"m": "3(3x-1)-2(x+3)=12", "n": ""}, {"m": "9x-3-2x-6=12", "n": ""}, {"m": "7x=21", "n": ""}, {"m": "x=3", "n": ""}], "a": "x=3", "trap": "", "v": "3/1", "var": "x"}, {"k": "fa", "pre": "{{x=-2}} が次の方程式の解であるとき、{{a}} の値を求めなさい。", "q": "4x+a=3ax-6", "s": [{"m": "-8+a=-6a-6", "n": ""}, {"m": "7a=2", "n": ""}, {"m": "a=\\frac{2}{7}", "n": ""}], "a": "a=\\frac{2}{7}", "v": "2/7", "var": "a"}, {"k": "eq", "q": "\\frac{2}{3}(x-1)=\\frac{1}{2}x+1", "s": [{"m": "4(x-1)=3x+6", "n": "両辺に 6"}, {"m": "4x-4=3x+6", "n": ""}, {"m": "x=10", "n": ""}], "a": "x=10", "trap": "", "v": "10/1", "var": "x"}], "kind": "lesson", "tip": "×だった問題は、何日目の内容か確認して、その日の「ポイント」を読み直しましょう。"},
+{"d": 27, "t": "文章題 総復習", "g": "いろいろな場面の文章題で、{{x}} のおき方と等しい関係を自分で見つけられるようにする。", "p": ["文章題で迷ったら、**「同じもの」を2通りに表す**ことを考えます。\n・全体の個数、代金、所持金\n・道のり（追いつく・往復）\n・何年後かの年齢", "式をつくる前に、わかっている数量を表や図に整理すると、ミスが大きく減ります。"], "ex": [], "A": [{"k": "word", "q": "ある数を3倍して4をたした数は、ある数を5倍して10をひいた数と等しくなります。ある数を求めなさい。", "su": "ある数を {{x}} とする。", "eq": "3x+4=5x-10", "s": [{"m": "-2x=-14", "n": ""}, {"m": "x=7", "n": ""}], "a": "{{7}}", "f": [{"l": "", "v": "7/1", "u": ""}]}, {"k": "word", "q": "1本80円のボールペンと1本50円の鉛筆を、あわせて15本買ったら代金は960円でした。それぞれ何本買いましたか。", "su": "ボールペンを {{x}} 本とすると、鉛筆は {{(15-x)}} 本。", "eq": "80x+50(15-x)=960", "s": [{"m": "80x+750-50x=960", "n": ""}, {"m": "30x=210", "n": ""}, {"m": "x=7", "n": ""}], "a": "ボールペン {{7}} 本、鉛筆 {{8}} 本", "f": [{"l": "ボールペン", "v": "7/1", "u": "本"}, {"l": "鉛筆", "v": "8/1", "u": "本"}]}, {"k": "word", "q": "クラスで集金をします。1人250円ずつ集めると予定の金額より700円多く、1人200円ずつ集めると300円たりません。クラスの人数と予定の金額を求めなさい。", "su": "人数を {{x}} 人とする。予定の金額は {{250x-700}} とも {{200x+300}} とも表せる。", "eq": "250x-700=200x+300", "s": [{"m": "50x=1000", "n": ""}, {"m": "x=20", "n": ""}], "a": "{{20}} 人、予定の金額 {{4300}} 円", "f": [{"l": "人数", "v": "20/1", "u": "人"}, {"l": "予定の金額", "v": "4300/1", "u": "円"}]}], "B": [{"k": "word", "q": "A地点からB地点まで、時速6kmで行き、帰りは時速4kmで帰ったところ、帰りは行きより30分多くかかりました。AB間の道のりを求めなさい。", "su": "道のりを {{x}} km とする。30分 ＝ {{\\frac{1}{2}}} 時間。", "eq": "\\frac{x}{4}-\\frac{x}{6}=\\frac{1}{2}", "s": [{"m": "3x-2x=6", "n": "両辺に 12"}, {"m": "x=6", "n": ""}], "a": "{{6}} km", "f": [{"l": "", "v": "6/1", "u": "km"}]}, {"k": "word", "q": "定価の15%引きで買ったら、定価より120円安くなりました。定価を求めなさい。", "su": "定価を {{x}} 円とする。安くなった金額は {{0.15x}} 円。", "eq": "0.15x=120", "s": [{"m": "15x=12000", "n": "両辺を 100 倍"}, {"m": "x=800", "n": ""}], "a": "{{800}} 円", "f": [{"l": "", "v": "800/1", "u": "円"}]}, {"k": "word", "q": "赤玉と白玉の個数の比は3:5です。赤玉を6個増やすと、赤玉と白玉の個数の比は3:4になります。はじめの赤玉と白玉の個数を求めなさい。", "su": "はじめの赤玉を {{3x}} 個、白玉を {{5x}} 個とする。", "eq": "(3x+6):5x=3:4", "s": [{"m": "4(3x+6)=15x", "n": ""}, {"m": "12x+24=15x", "n": ""}, {"m": "-3x=-24", "n": ""}, {"m": "x=8", "n": ""}], "a": "赤玉 {{24}} 個、白玉 {{40}} 個", "f": [{"l": "赤玉", "v": "24/1", "u": "個"}, {"l": "白玉", "v": "40/1", "u": "個"}]}], "kind": "lesson", "tip": "答えが出たら、文章の数にあてはめて「本当にそうなるか」を計算して確かめましょう。"},
+{"d": 28, "t": "まちがえやすい問題 特集", "g": "テストで失点しやすい「よくあるまちがい」をおさえる。", "p": ["今日は、点数を落としやすい典型的なまちがいを集めました。各問題の「よくあるまちがい」も読んで、自分がやりがちなミスを確認しましょう。", "**ミスの5大パターン**\n① 移項で符号を変え忘れる\n② かっこの前のマイナスで、2つ目の符号を変え忘れる\n③ 分母をはらうとき、分数でない項にかけ忘れる\n④ 分子の式にかっこをつけ忘れる\n⑤ 負の数でわるときの符号ミス"], "ex": [], "A": [{"k": "eq", "q": "5x-3=2x+6", "s": [{"m": "5x-2x=6+3", "n": ""}, {"m": "3x=9", "n": ""}, {"m": "x=3", "n": ""}], "a": "x=3", "trap": "{{5x+2x=6-3}} のように、移項しない項の符号まで変えてしまう。", "v": "3/1", "var": "x"}, {"k": "eq", "q": "4-(x-2)=3x", "s": [{"m": "4-x+2=3x", "n": ""}, {"m": "-4x=-6", "n": ""}, {"m": "x=\\frac{3}{2}", "n": ""}], "a": "x=\\frac{3}{2}", "trap": "{{4-x-2}} としてしまう（−2 の符号を変え忘れ）。", "v": "3/2", "var": "x"}, {"k": "eq", "q": "\\frac{x}{2}+1=\\frac{x}{3}", "s": [{"m": "3x+6=2x", "n": ""}, {"m": "x=-6", "n": ""}], "a": "x=-6", "trap": "{{3x+1=2x}} のように、1 に 6 をかけ忘れる。", "v": "-6/1", "var": "x"}, {"k": "eq", "q": "\\frac{x-1}{2}-\\frac{x-3}{4}=1", "s": [{"m": "2(x-1)-(x-3)=4", "n": ""}, {"m": "2x-2-x+3=4", "n": ""}, {"m": "x=3", "n": ""}], "a": "x=3", "trap": "{{2x-2-x-3=4}} としてしまう（分子にかっこをつけていない）。", "v": "3/1", "var": "x"}, {"k": "eq", "q": "-3x=-12", "s": [{"m": "x=4", "n": ""}], "a": "x=4", "trap": "{{x=-4}} としてしまう。負÷負は正。", "v": "4/1", "var": "x"}, {"k": "eq", "q": "0.2x-0.15=0.1x+0.05", "s": [{"m": "20x-15=10x+5", "n": ""}, {"m": "10x=20", "n": ""}, {"m": "x=2", "n": ""}], "a": "x=2", "trap": "10倍して {{2x-1.5=x+0.5}} のまま計算を続けてしまう（100倍が必要）。", "v": "2/1", "var": "x"}], "B": [{"k": "eq", "q": "-(x+3)=2(x-6)", "s": [{"m": "-x-3=2x-12", "n": ""}, {"m": "-3x=-9", "n": ""}, {"m": "x=3", "n": ""}], "a": "x=3", "trap": "{{-x+3}} としてしまう。", "v": "3/1", "var": "x"}, {"k": "eq", "q": "3x=5x", "s": [{"m": "3x-5x=0", "n": ""}, {"m": "-2x=0", "n": ""}, {"m": "x=0", "n": ""}], "a": "x=0", "trap": "両辺を {{x}} でわってしまい「解なし」とする。{{x=0}} も立派な解。", "v": "0/1", "var": "x"}, {"k": "eq", "q": "\\frac{2x+1}{3}=x", "s": [{"m": "2x+1=3x", "n": ""}, {"m": "-x=-1", "n": ""}, {"m": "x=1", "n": ""}], "a": "x=1", "trap": "右辺の {{x}} に 3 をかけ忘れて {{2x+1=x}} とする。", "v": "1/1", "var": "x"}, {"k": "eq", "q": "2:(x+1)=4:10", "s": [{"m": "4(x+1)=20", "n": ""}, {"m": "4x+4=20", "n": ""}, {"m": "x=4", "n": ""}], "a": "x=4", "trap": "{{4x+1=20}} としてしまう（かっこを忘れる）。", "v": "4/1", "var": "x"}, {"k": "eq", "q": "\\frac{x}{3}-\\frac{x-6}{2}=x", "s": [{"m": "2x-3(x-6)=6x", "n": ""}, {"m": "2x-3x+18=6x", "n": ""}, {"m": "-7x=-18", "n": ""}, {"m": "x=\\frac{18}{7}", "n": ""}], "a": "x=\\frac{18}{7}", "trap": "右辺の {{x}} にも 6 をかけ忘れる。答えが分数でも正解。", "v": "18/7", "var": "x"}], "kind": "lesson", "tip": "×だった問題は「まちがいノート」に、自分のまちがえた式と正しい式を並べて書いておくと効果的です。"},
+{"d": 29, "t": "実力テスト①", "g": "定期テストのつもりで、50分で全問解く。目標：8割以上。", "p": ["定期テストと同じように、時間を計って一気に解きましょう。", "終わったら答え合わせをし、×の問題は日ごとの「ポイント」に戻って復習します。"], "ex": [], "A": [{"k": "pick", "q": "3x-4=x+2", "pre": "{{2}}、{{3}}、{{4}} のうち、解はどれですか。", "s": [{"m": "", "n": "{{x=2}} のとき　左辺 {{=2}}、右辺 {{=4}}　→ 等しくない"}, {"m": "", "n": "{{x=3}} のとき　左辺 {{=5}}、右辺 {{=5}}　→ 等しい ○"}, {"m": "", "n": "{{x=4}} のとき　左辺 {{=8}}、右辺 {{=6}}　→ 等しくない"}], "a": "x=3", "v": "3/1", "var": "x"}, {"k": "eq", "q": "x-9=-4", "s": [{"m": "x=5", "n": ""}], "a": "x=5", "trap": "", "v": "5/1", "var": "x"}, {"k": "eq", "q": "-\\frac{3}{4}x=6", "s": [{"m": "x=6\\times (-\\frac{4}{3})", "n": ""}, {"m": "x=-8", "n": ""}], "a": "x=-8", "trap": "", "v": "-8/1", "var": "x"}, {"k": "eq", "q": "8x-5=3x+20", "s": [{"m": "5x=25", "n": ""}, {"m": "x=5", "n": ""}], "a": "x=5", "trap": "", "v": "5/1", "var": "x"}, {"k": "eq", "q": "4-3x=2x+19", "s": [{"m": "-5x=15", "n": ""}, {"m": "x=-3", "n": ""}], "a": "x=-3", "trap": "", "v": "-3/1", "var": "x"}, {"k": "eq", "q": "5(x-1)=2(x+5)", "s": [{"m": "5x-5=2x+10", "n": ""}, {"m": "3x=15", "n": ""}, {"m": "x=5", "n": ""}], "a": "x=5", "trap": "", "v": "5/1", "var": "x"}, {"k": "eq", "q": "7-(3x-2)=2x-1", "s": [{"m": "7-3x+2=2x-1", "n": ""}, {"m": "-5x=-10", "n": ""}, {"m": "x=2", "n": ""}], "a": "x=2", "trap": "", "v": "2/1", "var": "x"}, {"k": "eq", "q": "0.4x+1.2=0.7x-0.3", "s": [{"m": "4x+12=7x-3", "n": ""}, {"m": "-3x=-15", "n": ""}, {"m": "x=5", "n": ""}], "a": "x=5", "trap": "", "v": "5/1", "var": "x"}], "B": [{"k": "eq", "q": "\\frac{x}{3}+\\frac{x}{2}=10", "s": [{"m": "2x+3x=60", "n": ""}, {"m": "5x=60", "n": ""}, {"m": "x=12", "n": ""}], "a": "x=12", "trap": "", "v": "12/1", "var": "x"}, {"k": "eq", "q": "\\frac{x+2}{4}-\\frac{x-1}{3}=1", "s": [{"m": "3(x+2)-4(x-1)=12", "n": ""}, {"m": "3x+6-4x+4=12", "n": ""}, {"m": "-x=2", "n": ""}, {"m": "x=-2", "n": ""}], "a": "x=-2", "trap": "", "v": "-2/1", "var": "x"}, {"k": "eq", "q": "6:(x-2)=3:4", "s": [{"m": "3(x-2)=24", "n": ""}, {"m": "3x-6=24", "n": ""}, {"m": "x=10", "n": ""}], "a": "x=10", "trap": "", "v": "10/1", "var": "x"}, {"k": "fa", "pre": "{{x=3}} が次の方程式の解であるとき、{{a}} の値を求めなさい。", "q": "2x-a=a+4", "s": [{"m": "6-a=a+4", "n": ""}, {"m": "-2a=-2", "n": ""}, {"m": "a=1", "n": ""}], "a": "a=1", "v": "1/1", "var": "a"}, {"k": "word", "q": "1個150円のりんごと1個90円のなしを、あわせて10個買ったら1260円でした。りんごとなしをそれぞれ何個買いましたか。", "su": "りんごを {{x}} 個とすると、なしは {{(10-x)}} 個。", "eq": "150x+90(10-x)=1260", "s": [{"m": "150x+900-90x=1260", "n": ""}, {"m": "60x=360", "n": ""}, {"m": "x=6", "n": ""}], "a": "りんご {{6}} 個、なし {{4}} 個", "f": [{"l": "りんご", "v": "6/1", "u": "個"}, {"l": "なし", "v": "4/1", "u": "個"}]}, {"k": "word", "q": "弟が分速70mで家を出発しました。その6分後に兄が分速100mで追いかけました。兄は出発して何分後に弟に追いつきますか。", "su": "兄が出発して {{x}} 分後とする。", "eq": "100x=70(x+6)", "s": [{"m": "100x=70x+420", "n": ""}, {"m": "30x=420", "n": ""}, {"m": "x=14", "n": ""}], "a": "{{14}} 分後", "f": [{"l": "", "v": "14/1", "u": "分後"}]}], "kind": "test", "tip": ""},
+{"d": 30, "t": "実力テスト②（総仕上げ）", "g": "30日間のまとめ。50分で全問解き、自分の弱点を確認する。", "p": ["最終テストです。昨日のテストで×だった種類の問題は特にていねいに。", "終わったら、×の問題だけを集めた「まちがえた問題」リストで最後の復習をしましょう。"], "ex": [], "A": [{"k": "eq", "q": "-2x+7=3x-8", "s": [{"m": "-5x=-15", "n": ""}, {"m": "x=3", "n": ""}], "a": "x=3", "trap": "", "v": "3/1", "var": "x"}, {"k": "eq", "q": "3(x+4)=x-2", "s": [{"m": "3x+12=x-2", "n": ""}, {"m": "2x=-14", "n": ""}, {"m": "x=-7", "n": ""}], "a": "x=-7", "trap": "", "v": "-7/1", "var": "x"}, {"k": "eq", "q": "2x-3(x-4)=5", "s": [{"m": "2x-3x+12=5", "n": ""}, {"m": "-x=-7", "n": ""}, {"m": "x=7", "n": ""}], "a": "x=7", "trap": "", "v": "7/1", "var": "x"}, {"k": "eq", "q": "1.3x-0.4=0.9x+2", "s": [{"m": "13x-4=9x+20", "n": ""}, {"m": "4x=24", "n": ""}, {"m": "x=6", "n": ""}], "a": "x=6", "trap": "", "v": "6/1", "var": "x"}, {"k": "eq", "q": "\\frac{2}{3}x-1=\\frac{1}{2}x+2", "s": [{"m": "4x-6=3x+12", "n": ""}, {"m": "x=18", "n": ""}], "a": "x=18", "trap": "", "v": "18/1", "var": "x"}, {"k": "eq", "q": "\\frac{3x-2}{4}=\\frac{x+4}{2}", "s": [{"m": "3x-2=2(x+4)", "n": ""}, {"m": "3x-2=2x+8", "n": ""}, {"m": "x=10", "n": ""}], "a": "x=10", "trap": "", "v": "10/1", "var": "x"}, {"k": "eq", "q": "(x+1):6=2:3", "s": [{"m": "3(x+1)=12", "n": ""}, {"m": "3x+3=12", "n": ""}, {"m": "x=3", "n": ""}], "a": "x=3", "trap": "", "v": "3/1", "var": "x"}], "B": [{"k": "fa", "pre": "{{x=-1}} が次の方程式の解であるとき、{{a}} の値を求めなさい。", "q": "a(x+3)=2x+6", "s": [{"m": "2a=4", "n": ""}, {"m": "a=2", "n": ""}], "a": "a=2", "v": "2/1", "var": "a"}, {"k": "word", "q": "ある数の4倍から3をひいた数は、ある数に9をたした数の2倍と等しくなります。ある数を求めなさい。", "su": "ある数を {{x}} とする。", "eq": "4x-3=2(x+9)", "s": [{"m": "4x-3=2x+18", "n": ""}, {"m": "2x=21", "n": ""}, {"m": "x=\\frac{21}{2}", "n": ""}], "a": "{{\\frac{21}{2}}}", "f": [{"l": "", "v": "21/2", "u": ""}]}, {"k": "word", "q": "鉛筆を1人5本ずつ配ると7本余り、1人6本ずつ配ると4本たりません。人数と鉛筆の本数を求めなさい。", "su": "人数を {{x}} 人とする。", "eq": "5x+7=6x-4", "s": [{"m": "-x=-11", "n": ""}, {"m": "x=11", "n": ""}], "a": "{{11}} 人、鉛筆 {{62}} 本", "f": [{"l": "人数", "v": "11/1", "u": "人"}, {"l": "鉛筆", "v": "62/1", "u": "本"}]}, {"k": "word", "q": "家から図書館まで、行きは分速75m、帰りは分速50mで歩いたら、往復で40分かかりました。家から図書館までの道のりを求めなさい。", "su": "道のりを {{x}} m とする。", "eq": "\\frac{x}{75}+\\frac{x}{50}=40", "s": [{"m": "2x+3x=6000", "n": "両辺に 150"}, {"m": "5x=6000", "n": ""}, {"m": "x=1200", "n": ""}], "a": "{{1200}} m", "f": [{"l": "", "v": "1200/1", "u": "m"}]}, {"k": "word", "q": "原価800円の品物に、何%かの利益を見込んで定価をつけたところ、定価の1割引きで売っても利益が100円ありました。何%の利益を見込んで定価をつけましたか。", "su": "{{x}}% の利益を見込んだとすると、定価は {{800(1+\\frac{x}{100})}} 円、売った値段はその {{0.9}} 倍。", "eq": "0.9\\times 800(1+\\frac{x}{100})-800=100", "s": [{"m": "720(1+\\frac{x}{100})=900", "n": ""}, {"m": "720+7.2x=900", "n": ""}, {"m": "7.2x=180", "n": ""}, {"m": "x=25", "n": ""}], "a": "{{25}} %（定価1000円、売値900円）", "f": [{"l": "", "v": "25/1", "u": "%"}]}, {"k": "word", "q": "現在、母は38歳、子は8歳です。母の年齢が子の年齢の4倍だったのは何年前ですか。", "su": "{{x}} 年前とする。母 {{(38-x)}} 歳、子 {{(8-x)}} 歳。", "eq": "38-x=4(8-x)", "s": [{"m": "38-x=32-4x", "n": ""}, {"m": "3x=-6", "n": ""}, {"m": "x=-2", "n": ""}], "a": "{{x=-2}}、つまり「−2年前」＝ **2年後**（母40歳、子10歳）。過去に4倍だったことはない（解の吟味）。", "f": [{"l": "x =", "v": "-2/1", "u": ""}, {"l": "つまり", "c": ["2年前", "2年後"], "k": 1}]}], "kind": "test", "tip": ""}
+];
+const APP={key:'eq30-v1',idb:'eq30ink',bk:'eq30',file:'中1数学_一次方程式',body:'tri',
+  weeks:[['第1週','準備〜移項',1,7],['第2週','かっこ・小数・分数',8,15],['第3週','文章題',16,23],['第4週','仕上げ',24,30]],
+  plan:['ポイント 10分','例題 10分','練習A 20分','練習B 15分','解き直し 5分'],counts:[5,10],time:n=>n>10?40:n*3,
+  fresh:()=>({m:{},f:{},in:{},hint:{},d:{},t:{},ov:{},big:{},log:{},mini:null,last:1,finger:false,at:0,bk:0})};
+
+/* ---------- 表紙のキャラクター（教科ごとに体だけがちがう） ---------- */
+const INK='#2b2540';
+const BODY={
+  tri:{dy:14,back:`<path d="M68 27q12-19 24 0l58 98q10 18-11 18H21q-21 0-11-18z" fill="#ffd84d"/><path d="M150 125q10 18-11 18H21q-9 0-12-5h112q12 0 8-12L88 24q2 1 4 3z" fill="#f5b72a"/><circle cx="80" cy="58" r="8" fill="var(--c)"/><path d="M34 143v-9M50 143v-6M66 143v-9M82 143v-6M98 143v-9M114 143v-6M130 143v-9" stroke="#a86f00" stroke-width="3" stroke-linecap="round"/>`},
+  card:{dy:4,back:`<rect x="30" y="34" width="108" height="104" rx="14" fill="#e5533d" transform="rotate(9 84 86)"/><rect x="28" y="34" width="108" height="104" rx="14" fill="#ffdf9e" transform="rotate(4 82 86)"/><rect x="24" y="36" width="110" height="106" rx="14" fill="#fff"/><path d="M134 116v12q0 14-14 14H38q-10 0-13-8h85q24 0 24-18z" fill="#f1e3cc"/><circle cx="42" cy="52" r="6" fill="var(--c)"/><path d="M42 50q-16-4-14-19t18-13 12 17q-2 10-12 15" fill="none" stroke="#7b8494" stroke-width="5" stroke-linecap="round"/><g fill="none" stroke="var(--cd)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M76 68l8-22 8 22M79 61h10"/><circle cx="106" cy="61" r="6.5"/><path d="M112.500 54v14"/></g>`},
+  bub:{dy:-2,back:`<path d="M42 28h76q26 0 26 26v52q0 26-26 26H76l-26 20q-5 3-5-3v-17h-3q-26 0-26-26V54q0-26 26-26z" fill="#fff"/><path d="M144 74v32q0 26-26 26H76l-26 20q-5 3-5-3v-17h-3q-18 0-24-14h94q32 0 32-44z" fill="#d6efea"/><g fill="var(--c)"><path d="M40 58q0-14 12-17l2 5q-6 3-6 8h6v13H40zM60 58q0-14 12-17l2 5q-6 3-6 8h6v13H60z"/></g>`},
+  cell:{dy:2,back:`<rect x="20" y="26" width="118" height="116" rx="14" fill="#fff"/><path d="M138 112v16q0 14-14 14H34q-10 0-13-8h95q22 0 22-22z" fill="#fbdce6"/><path d="M79 32v104M26 84h106" stroke="#f2a7bf" stroke-width="3" stroke-dasharray="6 7" stroke-linecap="round"/><rect x="28" y="34" width="102" height="100" rx="8" fill="none" stroke="var(--c)" stroke-width="4"/>`}
+};
+const face=(m,dy,c=INK,plain)=>{
+  const e=(x)=>m==='yay'?`<path d="M${x-8} ${94+dy}q8-10 16 0" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round"/>`
+    :m==='wink'&&x>80?`<path d="M${x-7} ${92+dy}h14" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round"/>`
+    :m==='think'?`<circle cx="${x+2}" cy="${88+dy}" r="5.500" fill="${c}"/>`:`<ellipse cx="${x}" cy="${91+dy}" rx="5.500" ry="7" fill="${c}"/>${plain?'':`<circle cx="${x+2}" cy="${88+dy}" r="2" fill="#fff"/>`}`;
+  const mo={hi:`M71 ${103+dy}q9 9 18 0`,wink:`M71 ${103+dy}q9 9 18 0`,think:`M75 ${108+dy}h10`}[m];
+  return `${plain?'':`<g fill="#ff9f96"><ellipse cx="46" cy="${104+dy}" rx="8" ry="5"/><ellipse cx="114" cy="${104+dy}" rx="8" ry="5"/></g>`}${e(62)}${e(98)}${m==='yay'?`<path d="M69 ${101+dy}h22q-2 14-11 14t-11-14z" fill="${plain?'none':'#d9463b'}" stroke="${c}" stroke-width="4" stroke-linejoin="round"/>`:`<path d="${mo}" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round"/>`}`;
+};
+function mascot(m='hi',cls=''){
+  const b=BODY[APP.body],arms={hi:'M18 104q-12 4-12 18M142 98q14-8 12-30',wink:'M18 104q-12 4-12 18M142 98q14-8 12-30',yay:'M18 98Q2 88 6 64M142 98q16-10 12-34',think:'M18 104q-12 4-12 18M142 108q8 14-6 18-16 4-24-6'}[m];
+  return `<svg class="mas ${cls}" viewBox="0 0 160 176" aria-hidden="true"><ellipse cx="80" cy="169" rx="50" ry="6" fill="#000" opacity=".16"/><path d="M62 138v26h-10M98 138v26h10" fill="none" stroke="${INK}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="${arms.split('M142')[0]}${m==='think'?'':'M142'+arms.split('M142')[1]}" fill="none" stroke="${INK}" stroke-width="7" stroke-linecap="round"/>${b.back}${face(m,b.dy)}${m==='think'?`<path d="M142${arms.split('M142')[1]}" fill="none" stroke="${INK}" stroke-width="7" stroke-linecap="round"/>`:''}${APP.body==='cell'&&m!=='think'?`<g transform="rotate(18 152 60)"><rect x="147" y="38" width="10" height="46" rx="5" fill="#ffd84d"/><path d="M145 40h14q1-14-7-26-8 12-7 26z" fill="${INK}"/></g>`:''}${m==='yay'?`<g><rect x="12" y="22" width="10" height="10" rx="2" fill="#fff" transform="rotate(20 17 27)"/><circle cx="142" cy="20" r="5" fill="#ffd84d"/><circle cx="34" cy="8" r="4" fill="#ffd84d"/><rect x="118" y="4" width="9" height="9" rx="2" fill="#fff" transform="rotate(35 122 8)"/></g>`:''}</svg>`;
+}
+/* 完了した日に押すスタンプ：1色のインクで、顔は3種類 */
+const SHAPE={tri:'M68 27q12-19 24 0l58 98q10 18-11 18H21q-21 0-11-18z',card:'M38 32h84q16 0 16 16v78q0 16-16 16H38q-16 0-16-16V48q0-16 16-16z',bub:'M42 28h76q26 0 26 26v52q0 26-26 26H76l-26 20q-5 3-5-3v-17h-3q-26 0-26-26V54q0-26 26-26z',cell:'M34 28h92q12 0 12 12v92q0 12-12 12H34q-12 0-12-12V40q0-12 12-12z'};
+function stamp(n,score){
+  const m=['hi','yay','wink'][n%3],r=[-11,7,-5,12,-8,4,9][n%7],b=BODY[APP.body];
+  return `<svg class="stp" viewBox="0 0 200 200" style="--r:${r}deg" aria-hidden="true"><g fill="none" stroke="var(--st)"><circle cx="100" cy="100" r="92" stroke-width="9"/><circle cx="100" cy="100" r="79" stroke-width="3"/></g>${score==null
+    ?`<g transform="translate(37 32) scale(.79)"><path d="${SHAPE[APP.body]}" fill="none" stroke="var(--st)" stroke-width="9" stroke-linejoin="round"/><g transform="translate(80 ${APP.body==='tri'?104:88}) scale(${APP.body==='tri'?1.15:1.6}) translate(-80 ${APP.body==='tri'?-110:-98-b.dy})">${face(m,b.dy,'var(--st)',true)}</g></g>`
+    :`<text x="100" y="${score===100?122:126}" text-anchor="middle" font-size="${score===100?62:76}" font-weight="800" fill="var(--st)">${+score}</text><path d="M60 146h80" stroke="var(--st)" stroke-width="6" stroke-linecap="round"/>`}</svg>`;
+}
+const maru=()=>'<svg class="maru" viewBox="0 0 80 80" aria-hidden="true"><path pathLength="100" d="M44 8C20 4 6 22 8 42s22 32 40 28 28-24 22-42S46 4 32 12"/></svg>';
+
+/* ========== 4教科共通の部品 ========== */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const R=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const N=D.length;
+const ICON={home:'M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',review:'M20 11a8 8 0 1 0-2.300 6.300M20 4v7h-7',random:'M3 7h4l10 10h4M3 17h4l3-3M14 10l3-3h4M18 4l3 3-3 3M18 14l3 3-3 3',record:'M4 20V10M10 20V4M16 20v-8M21 20H3',back:'M15 5l-7 7 7 7'};
+const icon=n=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[n]}"/></svg>`;
+
+/* ---------- 保存 ----------
+   記録は localStorage と IndexedDB の2か所に置く。片方が消えても、もう片方から戻る */
+const KEY=APP.key,fresh=APP.fresh;
+let st=fresh();
+const load=s=>{const o=Object.assign(fresh(),s);for(const k in fresh())if(o[k]==null&&fresh()[k]!=null)o[k]=fresh()[k];o.at=o.at||o.updated||0;return o};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)st=load(s)}catch(e){}
+const idb=new Promise(res=>{try{const q=indexedDB.open(APP.idb,1);q.onupgradeneeded=()=>q.result.createObjectStore('ink');q.onsuccess=()=>res(q.result);q.onerror=()=>res(null)}catch(e){res(null)}});
+const inkGet=async id=>{const db=await idb;if(!db)return null;return new Promise(r=>{try{const t=db.transaction('ink').objectStore('ink').get(id);t.onsuccess=()=>r(t.result||null);t.onerror=()=>r(null)}catch(e){r(null)}})};
+const inkPut=async(id,v)=>{const db=await idb;if(!db)return;try{db.transaction('ink','readwrite',{durability:'strict'}).objectStore('ink').put(v,id)}catch(e){}};
+let mirrorT=0,saveNG=false;
+const mirror=()=>{clearTimeout(mirrorT);mirrorT=0;inkPut('__state',JSON.stringify(st))};
+const save=()=>{st.at=st.updated=Date.now();
+  try{localStorage.setItem(KEY,JSON.stringify(st));saveNG=false}catch(e){saveNG=true}
+  $('saveNG').hidden=!saveNG;if(!mirrorT)mirrorT=setTimeout(mirror,250)};
+
+/* ---------- 音声 ---------- */
+const canSay='speechSynthesis' in window;
+if(!canSay)document.body.classList.add('nosay');
+let enVoice=null;
+function pickVoice(){try{const vs=speechSynthesis.getVoices();enVoice=vs.find(v=>/^en[-_]US/i.test(v.lang)&&v.localService)||vs.find(v=>/^en/i.test(v.lang))||null}catch(e){}}
+if(canSay){pickVoice();try{speechSynthesis.addEventListener('voiceschanged',pickVoice)}catch(e){}}
+function say(t,keep){if(!canSay)return;try{if(!keep)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/\*\*/g,'').replace(/[→—\/]/g,'. '));u.lang='en-US';u.rate=.85;if(enVoice)u.voice=enVoice;speechSynthesis.speak(u)}catch(e){}}
+const sayBtn=(t,s='')=>`<button class="say ${s}" data-say="${esc(t)}" aria-label="英語を聞く"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l5 4V6L7 10z"/><path d="M16 9q2 3 0 6M19 6q4 6 0 12" fill="none"/></svg></button>`;
+
+/* ---------- 2回押しで実行 ---------- */
+const armed={};
+function twoStep(btn,msg,fn){
+  if(armed.b===btn){clearTimeout(armed.t);armed.b=null;btn.classList.remove('arm');btn.textContent=btn.dataset.lab;fn();return}
+  if(armed.b){clearTimeout(armed.t);armed.b.classList.remove('arm');armed.b.textContent=armed.b.dataset.lab}
+  btn.dataset.lab=btn.textContent;btn.classList.add('arm');btn.textContent=msg;armed.b=btn;
+  armed.t=setTimeout(()=>{btn.classList.remove('arm');btn.textContent=btn.dataset.lab;armed.b=null},3500);
+}
+
+/* ---------- 画面の枠 ---------- */
+const STANDALONE=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+const TABS=[['home','ホーム'],['review','まちがい直し'],['random','ランダム'],['record','記録']];
+function frame(tab){ /* tab があれば下のタブ、なければ上のバー */
+  $('tabs').hidden=!tab;$('topb').hidden=!!tab;document.body.classList.toggle('tabbed',!!tab);document.body.classList.toggle('plain',!!tab&&tab!=='home');
+  $('cover').hidden=tab!=='home';$('hinfo').hidden=tab!=='home';$('install').hidden=STANDALONE||tab!=='home';
+  if(tab){const w=APP.wrong();$('tabs').innerHTML=TABS.map(([k,l])=>`<button data-tab="${k}" class="${k===tab?'on':''}"${k===tab?' aria-current="page"':''}>${icon(k)}<span>${l}</span>${k==='review'&&w?`<em>${w}</em>`:''}</button>`).join('')}
+}
+function bar(n,all){$('pbar').style.width=(all?n/all*100:0)+'%';$('ptext').textContent=`${n} / ${all}`}
+const doneN=()=>D.filter(d=>APP.isDone(d.d)).length;
+const nextDay=()=>{const d=D.find(d=>!APP.isDone(d.d));return d?d.d:0};
+const plain=s=>String(s).replace(/\*\*|\{\{|\}\}/g,'');
+function homeView(){
+  frame('home');const n=doneN(),nx=nextDay(),d=nx&&D[nx-1],started=nx&&APP.started(nx);
+  $('say1').textContent=n===0&&!started?'1日1ページ、いっしょに進もう。':!nx?`${N}日ぜんぶ、やりきった！`:started?`${nx}日目のつづきが待ってるよ。`:n>=N/2?`もう半分こえたよ。あと${N-n}日！`:`スタンプ${n}こ。いい調子！`;
+  $('cmas').innerHTML=mascot(nx?'hi':'yay');
+  $('view').innerHTML=`<section class="next">${d?`<div><span class="pre">つぎにやるページ</span><h2>${nx}日目　${esc(plain(d.t))}</h2></div><button class="go" data-go="${nx}">${started?'つづきから':'はじめる'}</button>`:`<div><h2>おつかれさま！</h2><span class="pre">まちがい直しとランダムテストで仕上げよう。</span></div><button class="go" data-tab="random">ランダムテスト</button>`}</section>
+  <section class="box"><div class="cardh"><h3>スタンプカード</h3><span><b>${n}</b><small> / ${N}日</small></span></div>${APP.weeks.map(([w,s,a,b])=>`<div class="wk"><span><b>${w}</b>${esc(s)}</span><div class="cells">${D.slice(a-1,b).map(d=>{const dn=APP.isDone(d.d),t=d.kind==='test',sc=dn&&t?APP.scoreOf(d.d):null;
+    return `<button class="cell${t?' t':''}${dn?' cl':d.d===nx?' nx':''}" data-go="${d.d}" aria-label="${d.d}日目 ${esc(plain(d.t))}${dn?' 完了':''}">${dn?stamp(d.d,sc)+`<i>${d.d}</i>`:`<span>${d.d}${t?`<small>${APP.testWord||'テスト'}</small>`:''}</span>`}</button>`}).join('')}</div></div>`).join('')}</section>`;
+}
+/* 完了：スタンプを押す */
+function finish(n,score){
+  const b=$('fin'),left=N-doneN();b.hidden=false;
+  b.innerHTML=`<div role="dialog" aria-modal="true" aria-label="${n}日目 クリア"><div class="paper">${stamp(n,score)}</div>${mascot('yay')}<h2>${n}日目 クリア！</h2><p>${left?`スタンプ ${N-left}こ。のこり ${left}日`:`${N}日ぜんぶ終わりました！`}</p><div class="rowc"><button class="go" data-tab="home">スタンプカードを見る</button>${score==null?'':'<button class="go g2" id="finX">結果を見る</button>'}</div></div>`;
+  b.querySelector('button').focus();
+}
+const closeFin=()=>{$('fin').hidden=true;$('fin').innerHTML=''};
+
+/* ---------- 学習の記録とひかえ ---------- */
+const dstr=t=>{if(!t||t===true)return '';const d=new Date(t);return `${d.getMonth()+1}月${d.getDate()}日`};
+const stampD=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`};
+const backup=()=>JSON.stringify({app:APP.bk,v:1,date:stampD(),st});
+const obj=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{},num=x=>Number.isFinite(+x)?+x:0;
+let pending=null;
+const hasPrev=()=>{try{return !!localStorage.getItem(KEY+'-prev')}catch(e){return false}};
+function recordView(){
+  frame('record');pending=null;const s=APP.stats(st);
+  const rows=D.map(d=>{const r=APP.row(d);return r?`<li><a href="#day-${d.d}">${d.d}日目　${esc(plain(d.t))}</a><span>${esc(r[0])}</span><span class="pre">${esc(r[1])}</span></li>`:''}).join('');
+  $('view').innerHTML=`<div class="dh"><h2>学習の記録</h2></div>
+  <section class="box nums"><div><b>${doneN()}</b><span>/ ${N}日 完了</span></div><div><b>${s.n}</b><span>問 解いた</span></div><div><b>${s.n?Math.round(s.o*100/s.n):0}</b><span>% ${s.lab}</span></div></section>
+  <section class="box"><h3>日ごとの記録</h3>${rows?`<ul class="recs">${rows}</ul>`:`<div class="empty">${mascot('hi')}<p>まだ記録はありません。<br>1日目から始めよう。</p></div>`}</section>
+  <section class="box"><h3>ひかえを取る</h3><p>記録はこのiPadの中だけにあります。アイコンを消したときや、故障・初期化のときは消えるので、テストの日ごとにひかえを取っておくと安心です。</p>
+  <p class="pre" id="bkAt">${st.bk?`最後に取った日：${dstr(st.bk)}`:'まだ取っていません。'}（手書きの線は、ひかえに入りません）</p>
+  <div class="tb"><button class="gr" id="bkFile">ファイルに保存</button><button id="bkCopy">コピー</button></div><p class="note" id="bkMsg" role="status"></p>
+  <textarea class="bkt" id="bkText" readonly hidden aria-label="ひかえの文字"></textarea></section>
+  <section class="box"><h3>ひかえから戻す</h3><p>保存したファイルを選ぶか、コピーしたひかえを下に貼ります。今の記録は、ひかえの内容に置きかわります。</p>
+  <div class="tb"><label class="btn filel">ファイルを選ぶ<input type="file" id="rsFile" accept=".json,.txt,application/json,text/plain"></label></div>
+  <textarea class="bkt" id="rsText" rows="3" placeholder="ここにひかえを貼る" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="ひかえを貼る欄"></textarea>
+  <p class="note" id="rsMsg" role="status"></p><div class="tb"><button class="gr" id="rsGo" hidden>この記録に戻す</button>${hasPrev()?'<button class="rs" id="rsUndo">1つ前の記録に戻す</button>':''}</div></section>`;
+}
+/* ひかえは外から来る文字なので、APP.clean が知っている形のものだけを取り出す */
+function readBackup(txt){
+  let o;try{o=JSON.parse(String(txt).trim())}catch(e){return null}
+  if(!o||o.app!==APP.bk||!o.st||typeof o.st!=='object')return null;
+  try{return {st:APP.clean(o.st),date:/^\d{4}-\d\d-\d\d$/.test(o.date)?o.date:''}}catch(e){return null}
+}
+function checkRestore(txt){
+  pending=txt.trim()?readBackup(txt):null;$('rsGo').hidden=!pending;
+  $('rsMsg').textContent=pending?`${pending.date?pending.date+' の':''}ひかえです（解いた問題 ${APP.stats(pending.st).n}問）。`:txt.trim()?'ひかえとして読めませんでした。このアプリのひかえか、最初から最後まで全部貼れているか確かめてください。':'';
+}
+function applyState(s){
+  try{localStorage.setItem(KEY+'-prev',JSON.stringify(st))}catch(e){}
+  st=load(s);save();mirror();if(APP.onState)APP.onState();recordView();$('rsMsg').textContent='記録を戻しました。';
+}
+const marked=()=>{st.bk=Date.now();save();$('bkAt').textContent='最後に取った日：'+dstr(st.bk)};
+async function recordClick(t){
+  if(t.id==='bkFile'){
+    const name=`${APP.file}の記録_${stampD()}.json`,txt=backup();
+    try{const f=new File([txt],name,{type:'application/json'});
+      if(navigator.canShare&&navigator.canShare({files:[f]})&&navigator.maxTouchPoints>0){await navigator.share({files:[f]});marked();$('bkMsg').textContent='「“ファイル”に保存」を選んだら、ひかえは完了です。';return}
+    }catch(e){if(e&&e.name==='AbortError'){$('bkMsg').textContent='保存をやめました。';return}}
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+    marked();$('bkMsg').textContent='ダウンロードに保存しました。';
+  }
+  if(t.id==='bkCopy'){const txt=backup();
+    try{await navigator.clipboard.writeText(txt);marked();$('bkMsg').textContent='コピーしました。メモなどに貼って残してください。'}
+    catch(e){const b=$('bkText');b.hidden=false;b.value=txt;b.focus();b.select();$('bkMsg').textContent='下の文字を全部選んで、コピーしてください。'}}
+  if(t.id==='rsGo'&&pending)twoStep(t,'もう一度押すと置きかえます',()=>applyState(pending.st));
+  if(t.id==='rsUndo')twoStep(t,'もう一度押すと戻します',()=>{try{const s=JSON.parse(localStorage.getItem(KEY+'-prev'));if(s)applyState(s)}catch(e){}});
+}
+
+/* ---------- 移動と起動 ---------- */
+const top_=()=>scrollTo(0,0);
+function goHash(h){closeFin();if(location.hash==='#'+h)route();else location.hash=h}
+function route(){
+  const h=location.hash,m=h.match(/^#day-(\d+)$/);if(APP.leave)APP.leave();
+  if(m&&+m[1]>=1&&+m[1]<=N)APP.day(+m[1]);else if(h==='#review')APP.review();else if(h==='#random')APP.random();else if(h==='#record')recordView();else homeView();
+  top_();
+}
+addEventListener('hashchange',route);
+document.addEventListener('click',e=>{
+  const on=a=>e.target.closest(`[data-${a}]`);let b;
+  if(b=on('say')){say(b.dataset.say);return}
+  if(b=on('go')){goHash('day-'+b.dataset.go);return}
+  if(b=on('tab')){goHash(b.dataset.tab);return}
+  if(e.target.id==='finX'){closeFin();return}
+  recordClick(e.target);APP.click(e,on);
+});
+document.addEventListener('input',e=>{if(e.target.id==='rsText')checkRestore(e.target.value)});
+document.addEventListener('change',async e=>{if(e.target.id!=='rsFile'||!e.target.files[0])return;const f=e.target.files[0];if(f.size>3e6){$('rsMsg').textContent='このファイルは大きすぎます。';return}checkRestore(await f.text())});
+/* 画面を閉じる前に、まだ保存していない分を書き出す */
+const flushAll=()=>{if(mirrorT)mirror();if(APP.flush)APP.flush()};
+addEventListener('pagehide',flushAll);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flushAll()});
+async function boot(){
+  const c=await Promise.race([inkGet('__state'),new Promise(r=>setTimeout(r,1500,null))]);
+  if(c)try{const s=load(JSON.parse(c));if(s.at>(st.at||0)){st=s;save()}}catch(e){}
+  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){}
+  if(APP.onState)APP.onState();route();
+}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{scope:'./',updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});
+
+const K=t=>{try{return window.katex?katex.renderToString('\\displaystyle '+t,{throwOnError:false}):esc(t)}catch(e){return esc(t)}};
+function splitM(s){const out=[];let i=0,buf='';
+  while(i<s.length){if(s.startsWith('{{',i)){let j=i+2,d=0;for(;j<s.length;j++){const c=s[j];if(c==='{')d++;else if(c==='}'){if(d===0&&s[j+1]==='}')break;d--}}
+      if(j<s.length){out.push(buf,s.slice(i+2,j));buf='';i=j+2;continue}}
+    buf+=s[i++]}
+  out.push(buf);return out}
+const RM=s=>splitM(String(s||'')).map((p,i)=>i%2?K(p):esc(p).replace(/\n/g,'<br>')).join('').replace(/\*\*(.+?)\*\*/gs,'<b>$1</b>');
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a||1};
+const Fr=(n,d=1)=>{if(d<0){n=-n;d=-d}const g=gcd(n,d);return[n/g,d/g]};
+const fa=(p,q)=>Fr(p[0]*q[1]+q[0]*p[1],p[1]*q[1]),fm=(p,q)=>Fr(p[0]*q[0],p[1]*q[1]),fd=(p,q)=>q[0]?Fr(p[0]*q[1],p[1]*q[0]):null;
+const fz=p=>p[0]===0,feq=(p,q)=>p[0]*q[1]===q[0]*p[1];
+const fstr=s=>{const [n,d]=String(s).split('/').map(Number);return Fr(n,d||1)};
+function normIn(s){
+  return String(s||'').normalize('NFKC').toLowerCase()
+    .replace(/マイナス/g,'-').replace(/プラス/g,'+')
+    .replace(/(\d+(?:\.\d+)?)分の(-?\d+(?:\.\d+)?)/g,'($2)/($1)')
+    .replace(/[−–—―ー‐－﹣]/g,'-').replace(/[×✕✖＊]/g,'x').replace(/÷/g,'/').replace(/[，,\s]/g,'');
+}
+/* linear expression parser: returns {a,b} meaning a*x+b, or null */
+function parseLin(s,allowX){
+  const t=s.match(/\d+\.\d+|\d+|[x()+\-*/]|./g)||[];let i=0;
+  const num=tk=>{if(tk.includes('.')){const [w,f]=tk.split('.');return Fr(+(w+f),10**f.length)}return Fr(+tk)};
+  const L=(a,b)=>({a,b}),add=(u,v)=>L(fa(u.a,v.a),fa(u.b,v.b)),neg=u=>L(fm(u.a,[-1,1]),fm(u.b,[-1,1]));
+  const mul=(u,v)=>{if(fz(u.a))return L(fm(u.b,v.a),fm(u.b,v.b));if(fz(v.a))return L(fm(v.b,u.a),fm(v.b,u.b));throw 0};
+  const div=(u,v)=>{if(!fz(v.a)||fz(v.b))throw 0;return L(fd(u.a,v.b),fd(u.b,v.b))};
+  function expr(){let v=term();while(t[i]==='+'||t[i]==='-'){const o=t[i++];const w=term();v=o==='+'?add(v,w):add(v,neg(w))}return v}
+  function term(){let v=fac();for(;;){if(t[i]==='*'){i++;v=mul(v,fac())}else if(t[i]==='/'){i++;v=div(v,fac())}else if(t[i]==='('||t[i]==='x'||/^\d/.test(t[i]||'')){v=mul(v,fac())}else break}return v}
+  function fac(){const k=t[i];if(k==='-'){i++;return neg(fac())}if(k==='+'){i++;return fac()}
+    if(k==='('){i++;const v=expr();if(t[i]!==')')throw 0;i++;return v}
+    if(k==='x'){if(!allowX)throw 0;i++;return L([1,1],[0,1])}
+    if(/^\d/.test(k||'')){i++;return L([0,1],num(k))}throw 0}
+  try{if(!t.length)return null;const v=expr();if(i!==t.length)return null;return v}catch(e){return null}
+}
+function numOf(raw,stripVar){
+  let s=normIn(raw);if(!s)return undefined;
+  if(stripVar)s=s.replace(/^[a-z]=/,'').replace(/=[a-z]$/,'');
+  s=s.replace(/[^0-9.\-+/()x]/g,'').replace(/x/g,'');
+  const v=parseLin(s,false);return v?v.b:null;
+}
+function specs(p){
+  if(p.f)return p.f;
+  if(p.k==='simp')return[{l:'',lin:p.lin}];
+  return[{l:(p.var&&p.k!=='calc')?p.var+' =':'',v:p.v,u:''}];
+}
+
+const LEAD={calc:'次の計算をしなさい。',simp:'次の式を計算しなさい。',eq:'次の方程式を解きなさい。',pick:'代入して確かめなさい。',fa:'',word:'方程式をつくって解きなさい。',text:''};
+const ULAB={calc:'計算',simp:'文字の式の計算',eq:'方程式を解く',pick:'解の意味（代入）',fa:'解から a を求める',text:'解から a を求める',word:'文章題'};
+const mBody=q=>q.k==='word'||q.k==='text'?`<span>${RM(q.q)}</span>`:`${q.pre?`<span class="pre">${RM(q.pre)}</span>`:''}<span class="m">${K(q.q)}</span>`;
+const stepLi=s=>`<li>${s.m?K(s.m):''}${s.n?`<span class="nt">${s.m?'← ':''}${RM(s.n)}</span>`:''}</li>`;
+/* 答えそのものを取りのぞいた途中式 */
+function way(q){
+  if(q.k==='pick')return [];
+  const s=(q.s||[]).slice(),same=m=>m===q.a||(s.length&&m===s[s.length-1].m),last=s.length&&s[s.length-1].m;
+  if(['eq','fa','word','text'].includes(q.k)&&last)while(s.length&&(s[s.length-1].m===last||s[s.length-1].m===q.a))s.pop();
+  return s;
+}
+function mHints(q){
+  if(q.k==='pick')return [RM('{{x}} に候補の数を1つずつ代入して、左辺と右辺をそれぞれ計算しよう。左辺と右辺が等しくなる数が解です。'),RM(q.s[0].n)];
+  const s=way(q),out=[];
+  if(q.k==='word')out.push(RM(q.su),`式は ${K(q.eq)} です。`);
+  else if(s.length)out.push(s[0].n?RM(s[0].n):`最初の式は ${K(s[0].m)} になります。`);
+  if(s.length)out.push(`<ul class="steps">${s.map(stepLi).join('')}</ul>`);
+  return out.length?out:['途中の式がほとんどない問題です。「ポイント」を読み直してから、もう一度解いてみよう。'];
+}
+function mSol(q){
+  return `${q.k==='word'?`<div class="su"><span class="lab">式</span>${RM(q.su)}<br>${K(q.eq)}</div>`:''}${q.s&&q.s.length?`<ul class="steps">${q.s.map(stepLi).join('')}</ul>`:''}<div class="anl"><span class="lab">答え</span>${q.k==='word'||q.k==='text'?RM(q.a):K(q.a)}</div>${q.trap?`<div class="trap"><b>よくあるまちがい：</b>${RM(q.trap)}</div>`:''}`;
+}
+function mJudge(q,v){
+  const S=specs(q),inp=v||[];let empty=false,bad=false;const ok=[];
+  if(q.f&&q.f.length>1&&q.f.every(f=>!f.l&&!f.c)){
+    const vals=q.f.map((f,i)=>numOf(inp[i]));
+    if(vals.some(x=>x===undefined))return{r:'empty'};if(vals.some(x=>x===null))return{r:'bad',msg:[BAD]};
+    const want=q.f.map(f=>fstr(f.v)),used=[];
+    vals.forEach((x,i)=>{const j=want.findIndex((w,k)=>!used[k]&&feq(w,x));ok[i]=j>=0;if(j>=0)used[j]=1});
+  }else S.forEach((f,i)=>{const raw=inp[i];
+    if(f.c){if(raw===undefined||raw===''||raw===null){empty=true;ok[i]=false}else ok[i]=+raw===f.k;return}
+    if(f.lin){const s=normIn(raw);if(!s){empty=true;ok[i]=false;return}const x=parseLin(s.replace(/^[a-z]=/,''),true);if(!x){bad=true;ok[i]=false;return}ok[i]=feq(x.a,fstr(f.lin[0]))&&feq(x.b,fstr(f.lin[1]));return}
+    const x=numOf(raw,true);if(x===undefined){empty=true;ok[i]=false;return}if(x===null){bad=true;ok[i]=false;return}ok[i]=feq(x,fstr(f.v))});
+  if(empty)return{r:'empty',ok};if(bad&&!ok.some(Boolean))return{r:'bad',ok,msg:[BAD]};
+  return ok.every(Boolean)?{r:'o',ok,note:[]}:{r:'x',ok,msg:[ok.length>1&&ok.some(Boolean)?'合っている答えもあります。青い枠の答えを見直そう。':'途中式を1行ずつ見直してみよう。符号のミスはないかな？']};
+}
+const BAD='答えが読み取れませんでした。数字と記号で書いてね（分数は 2/3 のように）。';
+const MK={own:1,pad:q=>q.k==='word'?340:260,body:mBody,hints:mHints,sol:mSol,judge:mJudge,
+  ctrl:(q,id)=>{const inp=st.in[id]||[];return `<div class="ans-in">${specs(q).map((f,i)=>f.c
+    ?`<div class="af"><span class="al">${esc(f.l)}</span>${f.c.map((o,j)=>`<button class="ch" data-ch="${id}" data-i="${i}" data-j="${j}">${esc(o)}</button>`).join('')}</div>`
+    :`<label class="af"><span class="al">${esc(f.l)||'答え'}</span><input type="text" data-in="${id}" data-i="${i}" value="${esc(inp[i]||'')}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="答えを書く" aria-label="${esc((f.l||'答え')+(f.u?'（'+f.u+'）':''))}"><span class="au">${esc(f.u||'')}</span></label>`).join('')}</div>`},
+  paint(q,id,box){box.querySelectorAll('.ch').forEach(b=>b.classList.toggle('on',String((st.in[id]||[])[b.dataset.i])===b.dataset.j))},
+  mark(q,id,j){$(id).querySelectorAll('input[data-in]').forEach(e=>{const i=+e.dataset.i;e.classList.toggle('wrong',j.r==='x'&&!!j.ok&&j.ok[i]===false);e.classList.toggle('right',j.r==='o')});
+    $(id).querySelectorAll('.ch').forEach(b=>b.classList.toggle('wrong',j.r==='x'&&!!j.ok&&j.ok[+b.dataset.i]===false&&b.classList.contains('on')))},
+  cleanIn:(q,v)=>Array.isArray(v)?v.slice(0,specs(q).length).map(x=>typeof x==='string'?x.slice(0,60):''):undefined};
+const KIND={};for(const k in LEAD)KIND[k]=MK;
+Object.assign(APP,{rich:RM,leadOf:q=>LEAD[q.k],
+  lesson:d=>d.ex.length?`<section class="box"><h3>例題</h3>${d.ex.map((q,i)=>`<div class="q${i?'':' f'}"><div class="qh"><span class="qn">例${d.ex.length>1?i+1:''}</span><div class="qb">${mBody(q)}</div></div><div class="sol ex">${mSol(q)}</div></div>`).join('')}</section>`:'',
+  sections:(items,test)=>['A','B'].map((g,i)=>{const it=items.filter(x=>x.g===g);return {h:test?`問題${i+1}`:g==='A'?'練習A　基本':'練習B　標準',items:it.map((x,j)=>({...x,lead:!j||it[j-1].q.k!==x.q.k?LEAD[x.q.k]:''}))}}).filter(s=>s.items.length),
+  unit(x){const l=ULAB[x.q.k];return {k:l,o:Object.values(ULAB).indexOf(l),l}},
+  pick:(pool,n,sh)=>{const a=sh(pool).slice(0,n);return a.sort((x,y)=>x.g.localeCompare(y.g))}
+});
+D.forEach(d=>{if(d.kind!=='test')d.kind='day'});
+window.__drill={judge:(q,v)=>judge(q,v),D,KIND,way};
+
+/* ---------- 書く欄（Apple Pencil） ---------- */
+const PADS={};let padRO=null;
+function initPads(){
+  if(padRO)padRO.disconnect();for(const k in PADS)delete PADS[k];
+  padRO=new ResizeObserver(es=>es.forEach(e=>{const P=PADS[e.target.dataset.pad];if(P)sizePad(P)}));
+  document.querySelectorAll('.padw').forEach(w=>{const id=w.dataset.pad,cv=w.querySelector('canvas');
+    const P={id,w,cv,ctx:cv.getContext('2d'),S:[],U:[],tool:'pen',cur:null,W:1};PADS[id]=P;padRO.observe(w);bindPad(P);
+    inkGet(id).then(v=>{if(v&&Array.isArray(v.s)){P.S=v.s;redraw(P)}})});
+}
+function sizePad(P){const r=P.w.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);P.W=r.width;P.cv.width=Math.round(r.width*d);P.cv.height=Math.round(r.height*d);P.ctx.setTransform(d,0,0,d,0,0);redraw(P)}
+function seg(c,a,b,W){c.lineWidth=1.2+2.2*(b[2]||.5);c.beginPath();c.moveTo(a[0]*W,a[1]*W);c.lineTo(b[0]*W,b[1]*W);c.stroke()}
+function drawStroke(c,s,W){c.strokeStyle='#1b2333';c.lineCap='round';c.lineJoin='round';
+  if(s.length===1){c.fillStyle='#1b2333';c.beginPath();c.arc(s[0][0]*W,s[0][1]*W,1.8,0,7);c.fill();return}
+  for(let i=1;i<s.length;i++)seg(c,s[i-1],s[i],W)}
+function redraw(P){const c=P.ctx;c.clearRect(0,0,P.cv.width,P.cv.height);P.S.forEach(s=>drawStroke(c,s,P.W));P.w.querySelector('.hint').style.display=P.S.length?'none':''}
+function pt(P,e){const r=P.cv.getBoundingClientRect();const pr=e.pointerType==='pen'?e.pressure:.5;return[+((e.clientX-r.left)/P.W).toFixed(4),+((e.clientY-r.top)/P.W).toFixed(4),+(pr||.5).toFixed(2)]}
+function snap(P){P.U.push(P.S.slice());if(P.U.length>40)P.U.shift()}
+const saveT={};
+function persist(P){clearTimeout(saveT[P.id]);saveT[P.id]=setTimeout(()=>flushPad(P),120)}
+const flushPad=P=>{clearTimeout(saveT[P.id]);saveT[P.id]=0;return inkPut(P.id,{s:P.S,t:Date.now()})};
+function eraseAt(P,p){const R=14/P.W;const keep=P.S.filter(s=>!s.some(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<R));if(keep.length!==P.S.length){P.S=keep;redraw(P);P.dirty=true}}
+const canDraw=e=>e.pointerType==='pen'||e.pointerType==='mouse'||(e.pointerType==='touch'&&st.finger);
+function bindPad(P){
+  const cv=P.cv;
+  const stopStylus=e=>{for(const t of e.touches||[])if(t.touchType==='stylus'||st.finger){e.preventDefault();return}};
+  cv.addEventListener('touchstart',stopStylus,{passive:false});cv.addEventListener('touchmove',stopStylus,{passive:false});
+  cv.addEventListener('pointerdown',e=>{if(!canDraw(e))return;e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}
+    snap(P);P.dirty=false;const p=pt(P,e);
+    if(P.tool==='eraser'){P.cur='erase';eraseAt(P,p);return}
+    P.cur=[p];P.S.push(P.cur);drawStroke(P.ctx,P.cur,P.W);P.w.querySelector('.hint').style.display='none'});
+  cv.addEventListener('pointermove',e=>{if(!P.cur)return;e.preventDefault();
+    const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];
+    for(const ev of(evs.length?evs:[e])){const p=pt(P,ev);
+      if(P.cur==='erase'){eraseAt(P,p);continue}
+      const l=P.cur[P.cur.length-1];if(Math.hypot(p[0]-l[0],p[1]-l[1])*P.W<.8)continue;
+      P.cur.push(p);P.ctx.strokeStyle='#1b2333';P.ctx.lineCap='round';seg(P.ctx,l,p,P.W)}});
+  const end=()=>{if(!P.cur)return;if(P.cur==='erase'&&!P.dirty)P.U.pop();P.cur=null;persist(P)};
+  cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+}
+
+
+/* ========== 1日1ページ型のドリル（英文法・英単語・数学で共通） ==========
+   KIND[種類] = {body,ctrl,judge,hints,sol,...} を教科ごとに用意する */
+const MAPS=['m','f','in','hint','d','t','ov','big','log'];
+const PROB={};let IDS=[],TEST=null;
+const parse=id=>{const m=id.match(/^d(\d+)-([AB])(\d+)$/);return m&&{n:+m[1],g:m[2],i:m[3]-1}};
+const qOf=id=>{const p=parse(id);return p&&D[p.n-1]&&D[p.n-1][p.g][p.i]};
+const itemsOf=d=>[...d.A.map((q,i)=>({q,g:'A',id:`d${d.d}-A${i+1}`})),...d.B.map((q,i)=>({q,g:'B',id:`d${d.d}-B${i+1}`}))].map((x,i)=>({...x,no:i+1}));
+const wrongIds=()=>Object.keys(st.m).filter(i=>st.m[i]==='x'&&qOf(i)).sort((a,b)=>{const x=parse(a),y=parse(b);return x.n-y.n||x.g.localeCompare(y.g)||x.i-y.i});
+const has=v=>Array.isArray(v)?v.some(x=>String(x??'').trim()!==''):!!String(v??'').trim();
+const filled=id=>has(st.in[id]);
+const locked=id=>PROB[id].mode==='test'; /* 採点前のテスト */
+const padBox=(pid,h,cls,hint,clear)=>`<div class="padw ${cls}" data-pad="${pid}" data-h="${h}" style="height:${st.big[pid]?h*2:h}px"><canvas></canvas><span class="hint">${hint}</span></div>
+  <div class="tb"><button class="on" data-tool="pen" data-id="${pid}">ペン</button><button data-tool="eraser" data-id="${pid}">消しゴム</button><button data-undo="${pid}">戻す</button><button data-clear="${pid}">${clear||'全部消す'}</button><button data-big="${pid}">${st.big[pid]?'欄をせまく':'欄を広げる'}</button></div>`;
+function probHTML(x,num,mode,lead){
+  const {q,id}=x,K=KIND[q.k];PROB[id]={q,mode};
+  return `<div class="q${num===1||x.first?' f':''}" id="${id}"><div class="qh"><span class="qn">${num}</span><div class="qb">${lead?`<span class="pre">${lead}</span>`:''}${K.body(q)}</div></div>
+  ${K.pad?padBox(id,K.pad(q),'gd','ここに途中式を書く','クリア'):''}
+  <div class="ansbox">${K.ctrl(q,id)}
+  <div class="tb"><button class="gr" data-judge="${id}">判定</button><button class="ha" data-hint="${id}">ヒント</button><button class="ha" data-ans="${id}">答えを見る</button>${(K.keys||[]).map(k=>`<button class="ky en" data-key="${esc(k)}" data-id="${id}" aria-label="${k==="'"?'アポストロフィ':k==='.'?'ピリオド':'クエスチョンマーク'}を入れる">${esc(k)}</button>`).join('')}<button class="rs" data-reset="${id}">リセット</button></div>
+  <div class="res" id="r-${id}" hidden></div><div class="hintb" id="h-${id}" hidden></div><div class="sol" id="s-${id}" hidden></div></div></div>`;
+}
+function paint(id){
+  const box=$(id);if(!box)return;const {q}=PROB[id],K=KIND[q.k],t=locked(id),r=st.m[id];
+  if(K.paint)K.paint(q,id,box,t,r);
+  if(!K.own)box.querySelectorAll('[data-in]').forEach(i=>{i.classList.toggle('wrong',!t&&r==='x');i.classList.toggle('right',!t&&r==='o')});
+  const H=K.hints(q),lv=Math.min(st.hint[id]||0,H.length),hb=$('h-'+id);
+  hb.hidden=!lv;if(lv)hb.innerHTML=mascot('think')+`<div>${H.slice(0,lv).map((x,i)=>`<p><span class="lab">ヒント${i+1}</span>${x}</p>`).join('')}</div>`;
+  box.querySelector('[data-hint]').textContent=lv===0?'ヒント':lv<H.length?`次のヒント（${lv}/${H.length}）`:'ヒントをとじる';
+  box.querySelector('[data-judge]').hidden=t||!!K.tap;
+  const ab=box.querySelector('[data-ans]'),sol=$('s-'+id);
+  ab.hidden=t||!(filled(id)||lv>=H.length||r);if(ab.hidden)sol.hidden=true;ab.textContent=sol.hidden?'答えを見る':'答えをとじる';
+}
+function showRes(id,j){
+  const b=$('r-'+id);if(!b)return;const {q}=PROB[id],K=KIND[q.k];
+  const box=(cls,left,h)=>{b.className='res '+cls;b.innerHTML=left+`<div>${h}</div>`;b.hidden=false};
+  if(j.r==='empty'||j.r==='bad')box('',mascot('think'),`<div class="vd">${esc(j.msg?j.msg[0]:'答えを入れてから「判定」を押してね。')}</div>`);
+  else if(j.r==='o')box('ok',maru(),`<div class="vd">${j.note&&j.note.length?'正解！（あと少し）':'正解！'}</div>${(j.note||[]).map(n=>`<p class="note">${esc(n)}</p>`).join('')}${j.self?'<p>答えを確かめて、自分で○にしました。</p>':K.why&&K.why(q)?`<p>${K.why(q)}</p>`:''}`);
+  else box('ng',mascot('think'),`<div class="vd">${j.blank?'答えが入っていません':'おしい、もう一度！'}</div>${(j.msg||[]).map(n=>`<p>${esc(n)}</p>`).join('')}<p class="pre">ヒントを見て、答え直してみよう。</p>`);
+  if(K.mark)K.mark(q,id,j);
+}
+const judge=(q,v)=>has(v)?KIND[q.k].judge(q,v):{r:'empty'};
+function doJudge(id){
+  const j=judge(PROB[id].q,st.in[id]);delete st.ov[id];
+  if((j.r==='o'||j.r==='x')&&!j.part)setMark(id,j.r);
+  showRes(id,j);paint(id);
+}
+function restore(id){
+  if(!locked(id)&&st.m[id]){const j=st.ov[id]?{r:'o',self:1}:judge(PROB[id].q,st.in[id]);showRes(id,j.r===st.m[id]?j:{r:st.m[id],blank:j.r==='empty',msg:[],note:[]})}
+  paint(id);
+}
+function setMark(id,v){st.m[id]=v;if(!st.f[id])st.f[id]=v;const p=parse(id);if(p)st.log[p.n]=Date.now();save();drawScore()}
+function resetProb(id){
+  for(const k of ['in','hint','ov','m','f'])delete st[k][id];
+  const box=$(id);if(box){box.querySelectorAll('[data-in]').forEach(i=>{i.value='';i.classList.remove('wrong')});for(const p of ['r-','s-'])$(p+id).hidden=true}
+  const P=PADS[id];if(P){P.S=[];P.U=[];redraw(P);persist(P)}else if(PROB[id]&&KIND[PROB[id].q.k].pad)inkPut(id,{s:[],t:0});
+  save();if(box)paint(id);
+}
+function drawScore(){
+  const o=IDS.filter(i=>st.m[i]==='o').length,x=IDS.filter(i=>st.m[i]==='x').length;
+  if(!$('score')){if($('topb').hidden===false&&!TEST&&IDS.length)bar(o,IDS.length);return}
+  const f=IDS.filter(i=>st.f[i]==='o').length;bar(o+x,IDS.length);
+  $('score').innerHTML=`${o}<small> / ${IDS.length} 問 正解</small>`;
+  $('left').textContent=`1回目で正解：${f}問　`+(IDS.length-o-x?`まだの問題：${IDS.length-o-x}問`:'全問判定ずみ');
+}
+const pager=n=>`<div class="pn"><button class="pill" data-go="${n-1}" ${n<2?'disabled':''}>← ${n>1?n-1+'日目':''}</button><button class="pill" data-go="${n+1}" ${n>=N?'disabled':''}>${n<N?n+1+'日目':''} →</button></div>`;
+const sections=(items,mode,test)=>APP.sections(items,test).map(s=>`<section class="box"><h3>${esc(s.h)}</h3>${s.p?`<p class="pre">${esc(s.p)}</p>`:''}${s.items.map((x,i)=>probHTML({...x,first:!i},x.no,mode,x.lead||'')).join('')}</section>`).join('');
+const doneBtn=n=>`<button class="go${st.d[n]?' is':''}" id="doneBtn" data-n="${n}">${st.d[n]?'完了を取り消す':'この日を完了にする'}</button>`;
+function dayView(n){
+  const d=D[n-1];st.last=n;save();frame('');
+  if(d.kind==='test'){testView('d'+n,itemsOf(d),d);return}
+  TEST=null;const items=itemsOf(d);IDS=items.map(x=>x.id);
+  $('view').innerHTML=`<div class="dh"><span class="dn">${n}日目</span><h2>${APP.rich(d.t)}</h2></div><p class="goal">${APP.rich(d.g)}${APP.dayNote?APP.dayNote(n):''}</p>
+  <ul class="plan">${APP.plan.map(x=>`<li>${x}</li>`).join('')}</ul>
+  <section class="box pts"><h3>ポイント</h3>${d.p.map(p=>`<p>${APP.rich(p)}</p>`).join('')}</section>${APP.lesson(d)}
+  ${sections(items,'day',false)}
+  ${d.tip?`<section class="box tip">${mascot('wink')}<div><h3>ワンポイント</h3><p>${APP.rich(d.tip)}</p></div></section>`:''}
+  <section class="box sum"><div><div class="score" id="score"></div><div class="pre" id="left"></div></div><button class="rs" id="dayReset">この日をすべてリセット</button>${doneBtn(n)}</section>${pager(n)}`;
+  IDS.forEach(restore);drawScore();initPads();
+}
+function testView(key,items,d){
+  const T=st.t[key]=st.t[key]||{hist:[]},g=!!T.done;TEST={key,items,d};IDS=items.map(x=>x.id);frame('');
+  let head='';
+  if(g){
+    const by=new Map();items.forEach(x=>{const u=APP.unit(x);if(!by.has(u.k))by.set(u.k,{...u,a:[]});by.get(u.k).a.push(T.res[x.id]==='o')});
+    head=`<section class="box"><div class="resh"><div><h3>結果</h3><div class="score">${T.score}<small> 点 ／ 100点</small></div><p class="pre">${T.ok} / ${items.length} 問正解${T.hint?`・ヒントを使った問題 ${T.hint}問`:''}</p></div>${mascot(T.score>=80?'yay':'hi')}</div>
+    <p>${T.score>=80?'よくできました。×の問題だけ解き直せば仕上がりです。':T.score>=60?'あと少し。下の表で、正解が少ないところを見直そう。':'だいじょうぶ。下の表で、正解が少ないところにもどって、練習Aからやり直そう。'}</p>
+    <ul class="units">${[...by.values()].sort((a,b)=>a.o-b.o).map(u=>{const c=u.a.filter(Boolean).length;return `<li>${u.d?`<a href="#day-${u.d}">${esc(u.l)}</a>`:`<span>${esc(u.l)}</span>`}<span class="ub"><i style="width:${c/u.a.length*100}%"></i></span><span class="r">${c} / ${u.a.length}</span></li>`}).join('')}</ul>
+    ${T.hist.length?`<p class="pre">これまでの点数：${T.hist.map(h=>+h+'点').join(' → ')} → ${T.score}点</p>`:''}
+    <div class="tb"><button class="gr" id="retake">もう一度テストを受ける</button></div></section>`;
+  }else head=`<section class="box pts"><h3>テストの受け方</h3><p>教科書や前の日のページを見ないで解こう。目安は${APP.time(items.length)}分、全部で100点です。</p><p>全部答えたら、最後の「採点する」を押します。○×はそれまで出ません。</p><p>わからないときは「ヒント」を使えます。ヒントを使った問題の数は結果に出ます。</p></section>`;
+  $('view').innerHTML=`<div class="dh"><span class="dn">${d?d.d+'日目':'ランダム'}</span><h2>${d?APP.rich(d.t):'ランダムテスト'}</h2></div><p class="goal">${d?APP.rich(d.g):'練習問題から'+items.length+'問を選びました。'}</p>${head}
+  ${sections(items,g?'graded':'test',true)}
+  ${g?'':`<section class="box sum"><div class="pre" id="tleft"></div><button class="go" id="gradeBtn">採点する</button></section>`}
+  ${d?pager(d.d):'<div class="pn"><button class="pill" id="newMini">範囲を選んで新しく作る</button></div>'}`;
+  IDS.forEach(restore);tleft();initPads();
+}
+function tleft(){if(!TEST)return;const n=IDS.filter(i=>!filled(i)).length,g=st.t[TEST.key].done;bar(g?st.t[TEST.key].ok:IDS.length-n,IDS.length);const e=$('tleft');if(e)e.textContent=n?`まだ答えていない問題：${n}問`:'全部答えました。見直しができたら採点しよう。'}
+function grade(){
+  const {key,items,d}=TEST,T=st.t[key];T.res={};let ok=0;
+  items.forEach(x=>{const j=judge(x.q,st.in[x.id]),r=j.r==='o'?'o':'x';T.res[x.id]=r;st.m[x.id]=r;st.f[x.id]=r;if(r==='o')ok++});
+  T.ok=ok;T.score=Math.round(ok*100/items.length);T.hint=items.filter(x=>st.hint[x.id]).length;T.done=1;T.at=Date.now();items.forEach(x=>delete st.hint[x.id]);
+  if(d){st.log[d.d]=T.at;if(!st.d[d.d])st.d[d.d]=T.at}
+  save();testView(key,items,d);top_();if(d)finish(d.d,T.score);
+}
+function retake(){
+  const {key,items,d}=TEST,T=st.t[key];T.hist=[...T.hist,T.score].slice(-8);T.done=0;T.res={};items.forEach(x=>resetProb(x.id));save();testView(key,items,d);top_();
+}
+const RANGES=APP.weeks.map(([,,a,b])=>{const l=D.slice(a-1,b).filter(d=>d.kind!=='test');return [l[0].d,l[l.length-1].d]});
+function randomView(){
+  if(st.mini){const it=st.mini.refs.map((r,i)=>({q:qOf(r),g:parse(r).g,id:'m-'+(i+1),no:i+1,ref:parse(r).n})).filter(x=>x.q);testView('mini',it,null);return}
+  frame('random');IDS=[];TEST=null;
+  $('view').innerHTML=`<div class="dh"><h2>ランダムテスト</h2></div><p class="goal">選んだ範囲の練習問題から、毎回ちがう組み合わせで出題します。定期テストの前の確認に使えます。</p>
+  <section class="box"><h3>範囲</h3><div class="pick">${APP.weeks.map((w,i)=>`<label><input type="checkbox" class="rg" id="rg${i}" value="${i}" ${i===0?'checked':''}><span><b>${w[0]}</b>　${esc(w[1])}（${RANGES[i][0]}〜${RANGES[i][1]}日目）</span></label>`).join('')}</div>
+  <h3>問題数</h3><div class="pick">${APP.counts.map((c,i)=>`<label><input type="radio" name="cnt" id="c${i}" value="${c}" ${i?'':'checked'}><span>${c}問（約${APP.time(c)}分）</span></label>`).join('')}</div>
+  <button class="go" id="makeMini">テストを作る</button><p class="note" id="miniMsg"></p></section>`;
+}
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function makeMini(){
+  const rg=[...document.querySelectorAll('.rg:checked')].map(e=>RANGES[e.value]);if(!rg.length){$('miniMsg').textContent='範囲を1つ以上選んでね。';return}
+  const n=+document.querySelector('[name=cnt]:checked').value;
+  const pool=D.filter(d=>d.kind!=='test'&&rg.some(([a,b])=>d.d>=a&&d.d<=b)).flatMap(itemsOf);
+  const refs=APP.pick(pool,n,shuf).map(x=>x.id);clearMini();st.mini={refs};save();route();
+}
+function clearMini(){for(const k of ['in','m','f','hint','ov'])for(const i in st[k])if(/^m-/.test(i))delete st[k][i];if(st.mini)st.mini.refs.forEach((_,i)=>inkPut('m-'+(i+1),{s:[],t:0}));delete st.t.mini;st.mini=null}
+function reviewView(){
+  const ids=wrongIds();IDS=ids;TEST=null;frame(ids.length?'':'review');
+  let h=`<div class="dh"><h2>まちがい直し</h2></div><p class="goal">×になった問題だけを集めました。もう一度答えて正解すると、次に開いたときにここから消えます。</p>`;
+  if(!ids.length)h+=`<section class="box empty">${mascot('yay')}<p><b>直す問題はありません。</b><br>×になった問題があると、ここに集まります。</p></section>`;
+  else{let cur=0;h+='<section class="box rv">';ids.forEach((id,i)=>{const n=parse(id).n;if(n!==cur){cur=n;h+=`<h4><a href="#day-${n}">${n}日目　${esc(plain(D[n-1].t))}</a></h4>`}
+    h+=probHTML({q:qOf(id),id,first:1},i+1,'day',APP.leadOf?APP.leadOf(qOf(id)):'')});h+='</section>'}
+  $('view').innerHTML=h;ids.forEach(restore);drawScore();initPads();
+}
+function setIn(id,v){
+  const had=st.m[id];if(has(v))st.in[id]=v;else delete st.in[id];
+  if(!locked(id)&&had){delete st.ov[id];$('r-'+id).hidden=true;$('s-'+id).hidden=true;if(had!=='x')delete st.m[id]} /* ×は、正解するまで復習リストに残す */
+  save();if(locked(id))tleft();
+}
+Object.assign(APP,{
+  fresh:APP.fresh,isDone:n=>!!st.d[n],started:n=>itemsOf(D[n-1]).some(x=>st.m[x.id]||filled(x.id)),scoreOf:n=>st.t['d'+n]&&st.t['d'+n].done?st.t['d'+n].score:null,
+  wrong:()=>wrongIds().length,day:dayView,review:reviewView,random:randomView,
+  stats:s=>{const ids=Object.keys(s.m).filter(i=>qOf(i));return {n:ids.length,o:ids.filter(i=>s.f[i]?s.f[i]==='o':s.m[i]==='o').length,lab:'1回目で正解'}},
+  row(d){const it=itemsOf(d).map(x=>x.id),n=it.filter(i=>st.m[i]).length,o=it.filter(i=>st.m[i]==='o').length,T=st.t['d'+d.d];if(!n&&!st.d[d.d]&&!(T&&T.hist.length))return null;
+    const sc=T?[...T.hist,...(T.done?[T.score]:[])]:[];return [d.kind==='test'?(sc.length?sc.map(x=>+x+'点').join(' → '):'採点前'):`正解 ${o} / ${it.length}`,dstr(st.log[d.d]||st.d[d.d])+(st.d[d.d]?'　完了':'')]},
+  clean(s){
+    const out=fresh(),refs=s.mini&&Array.isArray(s.mini.refs)?s.mini.refs.filter(r=>typeof r==='string'&&qOf(r)).slice(0,30):null;
+    const q=id=>qOf(id)||(refs&&/^m-\d+$/.test(id)&&refs[id.slice(2)-1]&&qOf(refs[id.slice(2)-1]))||null;
+    const each=(k,fn)=>{for(const [i,v] of Object.entries(obj(s[k]))){const r=fn(i,v);if(r!==undefined)out[k][i]=r}};
+    const ox=(i,v)=>q(i)&&(v==='o'||v==='x')?v:undefined,day=i=>+i>=1&&+i<=N;
+    each('m',ox);each('f',ox);each('ov',i=>q(i)?1:undefined);
+    each('hint',(i,v)=>q(i)&&num(v)>0?Math.min(KIND[q(i).k].hints(q(i)).length,num(v)):undefined);
+    each('in',(i,v)=>{const x=q(i);if(!x)return;const c=KIND[x.k].cleanIn;return c?c(x,v):typeof v==='string'?v.slice(0,400):undefined});
+    each('d',(i,v)=>day(i)&&v?(num(v)||true):undefined);each('log',(i,v)=>day(i)&&num(v)?num(v):undefined);
+    each('big',(i,v)=>/^(d\d+-(pad|[AB]\d+)|m-\d+)$/.test(i)&&v?true:undefined);
+    each('t',(i,v)=>{if(!/^(d\d+|mini)$/.test(i)||!v)return;const t={hist:(Array.isArray(v.hist)?v.hist:[]).map(num).slice(-8)};
+      if(v.done){t.done=1;t.score=num(v.score);t.ok=num(v.ok);t.hint=num(v.hint);t.at=num(v.at);t.res={};for(const [a,b] of Object.entries(obj(v.res)))if(q(a)&&(b==='o'||b==='x'))t.res[a]=b}return t});
+    if(refs&&refs.length)out.mini={refs};
+    out.last=day(s.last)?+s.last:1;out.finger=!!s.finger;out.bk=num(s.bk);return out;
+  },
+  onState(){document.body.classList.toggle('finger',!!st.finger);$('fingerT').checked=!!st.finger},
+  flush(){for(const k in PADS)if(saveT[k])flushPad(PADS[k])},
+  click(e,on){let b;
+    if(b=on('opt')){const id=b.dataset.opt,o=PROB[id].q.o[b.dataset.i];if(locked(id)){setIn(id,st.in[id]===o?'':o);paint(id)}else{setIn(id,o);doJudge(id)}return}
+    if(b=on('ch')){const id=b.dataset.ch,a=[...(st.in[id]||[])];a[b.dataset.i]=b.dataset.j;setIn(id,a);paint(id);return}
+    if(b=on('add')){const id=b.dataset.add;setIn(id,[...(st.in[id]||[]),+b.dataset.i]);paint(id);return}
+    if(b=on('back')){const id=b.dataset.back,a=[...st.in[id]];a.splice(+b.dataset.p,1);setIn(id,a);paint(id);return}
+    if(b=on('judge')){doJudge(b.dataset.judge);return}
+    if(b=on('hint')){const id=b.dataset.hint,lv=st.hint[id]||0,n=KIND[PROB[id].q.k].hints(PROB[id].q).length;st.hint[id]=lv>=n?(locked(id)?1:0):lv+1;save();paint(id);return}
+    if(b=on('ans')){const id=b.dataset.ans,s=$('s-'+id),{q}=PROB[id],K=KIND[q.k];if(s.hidden){s.innerHTML=K.sol(q,id)+(K.ov&&st.m[id]==='x'&&filled(id)?`<button class="ov" data-ov="${id}">${K.ov}</button>`:'');s.hidden=false}else s.hidden=true;paint(id);return}
+    if(b=on('ov')){const id=b.dataset.ov;st.ov[id]=1;setMark(id,'o');b.remove();showRes(id,{r:'o',self:1});paint(id);return}
+    if(b=on('key')){const t=$('i-'+b.dataset.id),k=b.dataset.key,p=t.selectionStart??t.value.length,q=t.selectionEnd??p;t.value=t.value.slice(0,p)+k+t.value.slice(q);t.focus();t.setSelectionRange(p+1,p+1);t.dispatchEvent(new Event('input',{bubbles:true}));return}
+    if(b=on('reset')){const id=b.dataset.reset;twoStep(b,'もう一度押すとリセット',()=>{resetProb(id);drawScore();tleft()});return}
+    if(b=on('tool')){const P=PADS[b.dataset.id];if(P){P.tool=b.dataset.tool;b.parentNode.querySelectorAll('[data-tool]').forEach(x=>x.classList.toggle('on',x===b))}return}
+    if(b=on('undo')){const P=PADS[b.dataset.undo];if(P&&P.U.length){P.S=P.U.pop();redraw(P);persist(P)}return}
+    if(b=on('clear')){const id=b.dataset.clear,P=PADS[id];if(P&&P.S.length){snap(P);P.S=[];redraw(P);persist(P)}
+      if(PROB[id]&&filled(id)){setIn(id,'');$(id).querySelectorAll('[data-in]').forEach(i=>i.value='');$('r-'+id).hidden=true;paint(id)}return}
+    if(b=on('big')){const k=b.dataset.big,w=PADS[k].w;st.big[k]=!st.big[k];if(!st.big[k])delete st.big[k];save();w.style.height=w.dataset.h*(st.big[k]?2:1)+'px';b.textContent=st.big[k]?'欄をせまく':'欄を広げる';return}
+    const t=e.target;
+    if(t.id==='fingerT'){st.finger=t.checked;save();APP.onState()}
+    if(t.id==='doneBtn'){const n=+t.dataset.n;st.d[n]=st.d[n]?false:Date.now();save();t.classList.toggle('is',!!st.d[n]);t.textContent=st.d[n]?'完了を取り消す':'この日を完了にする';if(st.d[n])finish(n)}
+    if(t.id==='dayReset')twoStep(t,'もう一度押すとリセット',()=>{IDS.forEach(resetProb);drawScore()});
+    if(t.id==='gradeBtn'){const n=IDS.filter(i=>!filled(i)).length;if(n)twoStep(t,`空らんが${n}問。もう一度押すと採点`,grade);else grade()}
+    if(t.id==='retake')twoStep(t,'もう一度押すと始めます',retake);
+    if(t.id==='makeMini')makeMini();
+    if(t.id==='newMini')twoStep(t,'もう一度押すと今のテストを消します',()=>{clearMini();save();route()});
+    if(APP.click2)APP.click2(e,on);
+  }
+});
+document.addEventListener('input',e=>{const t=e.target,id=t.dataset&&t.dataset.in;if(!id)return;
+  if(t.dataset.i!=null){const a=[...(st.in[id]||[])];a[+t.dataset.i]=t.value;setIn(id,a)}else setIn(id,t.value.trim()?t.value:'');paint(id);$(id).querySelectorAll('[data-in]').forEach(x=>x.classList.remove('wrong','right'))});
+document.addEventListener('keydown',e=>{const id=e.target.dataset&&e.target.dataset.in;if(e.key==='Enter'&&!e.isComposing&&id){e.preventDefault();if(!locked(id))doJudge(id)}});
+
+boot();
+}
+</script>
+</body>
+</html>
