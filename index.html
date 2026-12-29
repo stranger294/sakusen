@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3行作戦シート</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; form-action 'none'">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="3行作戦">
+<meta name="theme-color" content="#ffd43b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<style>
+@font-face{font-family:'M PLUS Rounded 1c';font-weight:500;font-display:swap;src:url(fonts/latin-500.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2190-2193}
+@font-face{font-family:'M PLUS Rounded 1c';font-weight:500;font-display:swap;src:url(fonts/japanese-500.woff2) format('woff2');unicode-range:U+0100-1FFF,U+2070-218F,U+2194-FFFF}
+@font-face{font-family:'M PLUS Rounded 1c';font-weight:700;font-display:swap;src:url(fonts/latin-700.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2190-2193}
+@font-face{font-family:'M PLUS Rounded 1c';font-weight:700;font-display:swap;src:url(fonts/japanese-700.woff2) format('woff2');unicode-range:U+0100-1FFF,U+2070-218F,U+2194-FFFF}
+@font-face{font-family:'M PLUS Rounded 1c';font-weight:800;font-display:swap;src:url(fonts/latin-800.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2190-2193}
+@font-face{font-family:'M PLUS Rounded 1c';font-weight:800;font-display:swap;src:url(fonts/japanese-800.woff2) format('woff2');unicode-range:U+0100-1FFF,U+2070-218F,U+2194-FFFF}
+/* 文字：本文17px/1.7・字間0.02em、見出し22〜32px/1.4〜1.5、最小14px。ボタンは角丸16px＋下に4pxの厚み */
+:root{color-scheme:light dark;--sky:light-dark(#ffd43b,#1c2757);--hill:light-dark(#ffb627,#2b3b7d);--near:light-dark(#f7931e,#17214c);--path:light-dark(#fff3c9,#6b7bc4);--bg:light-dark(#fffdf5,#12162a);--sheet:light-dark(#fff,#1d2340);--ink:light-dark(#2a2333,#f4f2ff);--sub:light-dark(#635b6e,#b9bcdc);--line:light-dark(#e8dfc6,#3a4370);--act:light-dark(#1746d1,#9db8ff);--lip:light-dark(#0d2f98,#6484dc);--onact:light-dark(#fff,#10182f);--sel:light-dark(#e7eeff,#2a3870);--red:light-dark(#c92a1e,#ff9385);--limb:light-dark(#2a2333,#cdd6ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.7 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif;letter-spacing:.02em;overflow-x:clip}
+h1,h2,h3{font-weight:800;margin:0;text-wrap:balance}h1{font-size:clamp(26px,5vw,32px);line-height:1.4;letter-spacing:.01em}h2{font-size:22px;line-height:1.5}h3{font-size:18px;line-height:1.6}p{margin:0}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.ic{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+button{font:inherit;font-weight:800;line-height:1.35;letter-spacing:.02em;min-height:52px;padding:10px 20px;border-radius:16px;border:2px solid var(--line);border-bottom-width:4px;background:var(--sheet);color:var(--act);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;-webkit-user-select:none;user-select:none}
+button:active{transform:translateY(2px);border-bottom-width:2px;margin-bottom:2px}
+button.go{background:var(--act);color:var(--onact);border-color:var(--act);border-bottom-color:var(--lip)}
+button.big{font-size:20px;min-height:64px;padding-inline:32px;border-radius:20px}
+button.txt{border-color:transparent;background:none;padding-inline:8px;font-size:16px;min-height:44px;border-bottom-width:2px}
+.top{background:var(--sky);position:relative;overflow:hidden;isolation:isolate}
+.top>svg.land{position:absolute;left:0;bottom:0;width:100%;height:96px;z-index:-1}
+.hd{max-width:900px;margin:auto;padding:22px max(16px,4vw) 0}
+.name{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.top p{margin-top:4px;font-weight:700}
+.stage{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));height:216px;position:relative;margin-top:4px}
+.stage>svg{overflow:visible;position:absolute;inset:0;width:100%;height:100%}
+.stop{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;font-weight:800;font-size:15px;line-height:1.3;color:light-dark(#2a2333,#fff)}
+.stop i{width:26px;height:26px;border-radius:50%;background:var(--path);border:4px solid var(--sheet);margin-bottom:5px}.stop.on i{background:var(--act)}
+.stop .me{position:absolute;width:104px;bottom:var(--b)}
+.ask{display:flex;align-items:flex-end;gap:14px;padding-bottom:10px}.ask .me{flex:none;width:112px}
+.say{background:var(--sheet);border-radius:22px;padding:16px 20px;position:relative;margin-bottom:26px;flex:1}
+.say::after{content:"";position:absolute;left:-13px;bottom:22px;border:14px solid transparent;border-left:0;border-right-color:var(--sheet)}
+.say p{font-size:16px;color:var(--sub);line-height:1.6}
+.me svg{display:block;width:100%;height:auto;overflow:visible}
+@media(prefers-reduced-motion:no-preference){.yay .me{animation:hop .5s ease-out 2}@keyframes hop{40%{transform:translateY(-18px)}}}
+.in{max-width:820px;margin:auto;padding:24px max(16px,4vw) 48px}
+@media(min-width:900px){#app{display:grid;grid-template-columns:370px minmax(0,1fr);min-height:100vh}.top{position:sticky;top:0;height:100vh}.hd{height:100%;padding:34px 26px 0;display:flex;flex-direction:column}.stage{margin-top:auto;height:300px}.stage .me{width:100px}.top>svg.land{height:190px}.home .top>svg.land,.top.h>svg.land{height:150px}.top .big{width:100%}.ask{flex:1;flex-direction:column;align-items:stretch;justify-content:space-between;padding-bottom:26px}.say{flex:none;padding:22px 24px}.say::after{left:50%;bottom:-24px;margin-left:-13px;border:13px solid transparent;border-top-color:var(--sheet);border-bottom:0;bottom:-12px}.ask .me{width:230px;align-self:center}#app>.in{width:100%;margin:0 auto;padding-top:34px}}
+</style>
+<main id="app"><div class="top"><div class="hd"><h1>3行作戦シート</h1><p>読み込んでいます</p></div></div></main>
+<style>
+section{margin-bottom:34px}section>h2{margin-bottom:12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.card{background:var(--sheet);border:2px solid var(--line);border-radius:22px;padding:18px;margin-bottom:16px}.card.due{border:4px solid var(--act)}
+.card .hd2{display:flex;align-items:center;gap:12px;margin-bottom:14px}.card .hd2 h3{flex:1}
+.cir{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff}.cir .ic{width:28px;height:28px}.cir.s{width:32px;height:32px}.cir.s .ic{width:18px;height:18px;stroke-width:2.6}
+.face{color:#2a2333}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tiles.f4{grid-template-columns:repeat(auto-fit,minmax(128px,1fr))}
+.tile{flex-direction:column;gap:8px;padding:14px 8px 12px;border-radius:20px;color:var(--ink);font-size:16px;font-weight:700;justify-content:flex-start;text-align:center;min-height:118px}
+.tile[aria-pressed=true]{background:var(--sel);border-color:var(--act);color:var(--act);font-weight:800}
+.plan{display:grid;grid-template-columns:minmax(0,1fr) 32px minmax(0,1fr);gap:8px;align-items:center}
+.plan>div{background:var(--sel);border-radius:18px;padding:12px 14px;min-height:84px;height:100%;font-weight:700;line-height:1.55}.plan>div:last-child{background:light-dark(#fff0b8,#4a4014)}
+.plan small{display:block;font-size:14px;font-weight:800;color:var(--sub)}.plan .ic{color:var(--act);width:32px;height:32px;stroke-width:3}
+.plan span,.recap span{white-space:pre-wrap;overflow-wrap:anywhere}
+.ink{width:100%;max-width:340px;display:block}svg .p{fill:none;stroke:var(--ink);stroke-width:2.6px;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}.ink .p{stroke-width:1.9px}
+.recap{display:flex;flex-wrap:wrap;gap:10px 18px;margin-bottom:22px}.recap>div{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px;max-width:100%}.recap .ink{width:190px}
+.bar{display:flex;gap:6px;flex:1}.bar i{flex:1;height:14px;border-radius:7px;background:var(--line)}.bar i.on{background:var(--act)}
+.nav{display:flex;align-items:center;gap:12px;margin-bottom:22px}.nav button{min-height:44px;padding:6px 10px}
+.days{display:flex;gap:6px;align-items:center;margin:16px 0 2px}.days i{flex:1;height:14px;border-radius:7px;background:var(--line)}.days i.on{background:light-dark(#ffb627,#ffcf4d)}.days b{font-size:15px;white-space:nowrap}
+details{margin-top:12px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;font-size:16px;color:var(--sub)}
+.note{color:var(--sub);font-size:16px}.warn{color:var(--red);font-weight:800;min-height:1.7em}
+.fld{margin-top:22px}.fld .lb{display:flex;justify-content:space-between;align-items:center;gap:4px 8px;flex-wrap:wrap;margin-bottom:4px}.fld .lb div{display:flex}
+.pad{display:block;width:100%;background:repeating-linear-gradient(var(--sheet) 0 50px,var(--line) 50px 52px);border:2px solid var(--line);border-radius:18px;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:crosshair}
+textarea{width:100%;font:inherit;letter-spacing:inherit;color:inherit;background:var(--sheet);border:2px solid var(--line);border-radius:18px;padding:12px 16px;min-height:88px;resize:vertical}textarea:focus{border-color:var(--act);outline:0}
+.ex{width:100%;justify-content:flex-start;text-align:left;color:var(--ink);font-weight:700;margin-top:10px;font-size:16px}.ex .ic{color:var(--act)}
+.foot{position:sticky;bottom:0;background:var(--bg);padding:10px 0 12px;margin-top:22px;z-index:2}.foot .go{width:100%}.foot .warn{min-height:0}
+.rem{display:flex;gap:14px;align-items:center;background:var(--sheet);border:2px solid var(--line);border-radius:20px;padding:14px 16px;margin:12px 0}.rem b{display:block;font-weight:800}.rem div>span{color:var(--sub);font-size:16px}
+.ring{width:220px;margin:6px auto 18px;display:block}.ring text{font:800 34px "M PLUS Rounded 1c",sans-serif;fill:var(--ink);font-variant-numeric:tabular-nums}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:18px;padding:8px 8px 8px 20px;display:flex;align-items:center;gap:12px;width:max-content;max-width:92vw;z-index:5;font-weight:700;font-size:16px;line-height:1.5}#toast[hidden]{display:none}#toast button{flex:none;background:none;border-color:var(--bg);color:var(--bg);min-height:44px}
+@media(max-width:480px){.tiles,.tiles.f4{grid-template-columns:repeat(2,minmax(0,1fr))}.plan{grid-template-columns:1fr}.plan>.ic{transform:rotate(90deg);justify-self:center}.plan>div{min-height:0}.stop .me{width:84px}.ask .me{width:88px}.say{padding:14px 16px}}
+</style>
+<div id="toast" role="status" hidden></div>
+<script>
+{
+const KEY='sangyo-v1', GAP=3, $=s=>document.querySelector(s), app=$('#app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const HOST=true, APPLE=/^Apple/.test(navigator.vendor||'');
+const FRAMED=(()=>{try{return window.top!==window}catch(e){return true}})();
+const ALONE=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+// この開き方で、記録が勝手に消えるおそれがあるか（Safariは枠の中のページの保存を、終了時に捨てる）
+const RISK=APPLE&&(FRAMED||!ALONE);
+let KEPT=null;
+let S={items:[],draft:null,mode:null,rest:0,rev:0,bin:[],chg:0,bk:0}, V={n:'home'}, broken=false, penSeen=false, undo=null;
+
+const I={bag:'M6 8h12l1 12H5zM9 8V6a3 3 0 0 1 6 0v2',clock:'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16M12 8v4l3 2',box:'M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8',talk:'M4 5h16v11h-9l-4 4v-4H4zM8 9h8M8 12h5',game:'M7 8h10a4 4 0 0 1 4 4.500c0 3-1 5-2.600 5-1.700 0-2.400-2.500-4-2.500H9.600c-1.600 0-2.300 2.500-4 2.500C4 17.500 3 15.500 3 12.500A4 4 0 0 1 7 8M8 10v3M6.500 11.500h3M16 11.500h.01',dots:'M5.500 12h.01M12 12h.01M18.500 12h.01',cloud:'M7 18a4 4 0 0 1-.500-8A5.500 5.500 0 0 1 17 9.500 4.200 4.200 0 0 1 17 18z',hour:'M7 4h10M7 20h10M8 4v3l8 10v3M16 4v3L8 17v3',quest:'M8.500 9a3.500 3.500 0 1 1 5.300 3c-1.200.800-1.800 1.400-1.800 2.700M12 18.500h.01',batt:'M3 8h15v8H3zM21 11v2M6 11v2',phone:'M8 3h8v18H8zM11 18h2',mag:'M11 5a6 6 0 1 0 0 12 6 6 0 0 0 0-12M15.500 15.500L20 20',bell:'M6 16v-5a6 6 0 0 1 12 0v5l1.500 2h-15zM10.500 21h3',weight:'M8 9h8l3 11H5zM9.500 9a2.500 2.500 0 1 1 5 0',cal:'M5 6h14v14H5zM5 10h14M9 4v4M15 4v4',loop:'M19 12a7 7 0 1 1-2-5M19 4v4h-4',check:'M5 12.500l5 5L19 7',half:'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16M12 4v16M9 6v12M6.500 8v8',minus:'M6 12h12',star:'M12 3.500l2.600 5.400 5.900.800-4.300 4.100 1 5.900-5.200-2.800-5.200 2.800 1-5.900L3.500 9.700l5.900-.800z',set:'M4 8h8M20 8h-2M4 16h2M20 16h-8M15 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4M9 14a2 2 0 1 0 0 4 2 2 0 0 0 0-4',pen:'M5 19l1-4L16 5l3 3L9 18z',key:'M3 7h18v10H3zM7 11h.01M11 11h.01M15 11h.01M8 14h8',undo:'M8 5L4 9l4 4M4 9h10a5 5 0 0 1 0 10h-3',trash:'M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13',next:'M5 12h14M13 6l6 6-6 6',back:'M19 12H5M11 6l-6 6 6 6',moon:'M19 14.500A8 8 0 0 1 9.500 5a7.500 7.500 0 1 0 9.500 9.500z',bulb:'M9 17a6 6 0 1 1 6 0v1H9zM10 21h4',copy:'M9 9h10v11H9zM15 9V4H5v11h4',x:'M6 6l12 12M18 6L6 18'};
+const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"${n==='dots'?' style="stroke-width:4"':''}><path d="${I[n]}"/></svg>`;
+const C=['#2f6bff','#f0584b','#1295ab','#8656ea','#e67a00','#dd4a97','#6d7590'];
+const cir=(n,c,s='')=>`<span class="cir ${s}" style="--c:${C[c]}">${ic(n)}</span>`;
+const face=(m,c)=>`<svg class="face" width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="${c}"/><g fill="none" stroke="#2a2333" stroke-width="3.600" stroke-linecap="round"><path d="M19 22v3M37 22v3"/><path d="${m}"/></g></svg>`;
+
+// 選択肢 [名前, アイコン, 色番号, 作戦の例]
+const KIND={thing:['忘れ物・提出物','bag',0],time:['時間・約束','clock',4],tidy:['片づけ・手伝い','box',2],words:['言い方・態度','talk',5],game:['ゲーム・スマホ','game',3],else:['そのほか','dots',6]};
+const CAUSE={
+ forget:['忘れていた','cloud',0,[['宿題が終わったら','すぐかばんに入れる'],['何かを頼まれたら','その場で紙に書く'],['玄関でくつをはく前になったら','持ち物メモを見る']]],
+ time:['時間が足りなかった','hour',4,[['夕食が終わったら','先に10分だけやる'],['やり始めるときになったら','終わる時刻を決めてタイマーをかける']]],
+ how:['やり方が分からなかった','quest',3,[['3分考えて分からなかったら','「ここが分からない」と聞く'],['始める前になったら','やる順番を3つ書く']]],
+ mood:['気が乗らなかった','batt',1,[['やりたくないと思ったら','1分だけ手をつける'],['休みたくなったら','5分タイマーで休んでから戻る']]],
+ busy:['ほかのことに夢中だった','phone',5,[['声をかけられたら','手を止めて返事をする'],['ゲームや動画を始めたくなったら','やることを1つ終わらせてから始める']]],
+ unknown:['まだ分からない','mag',6,[['また同じことが起きたら','直前にしていたことを1つ書く'],['考えが止まったら','おうちの人に「一緒に考えて」と言う']]]};
+const STOP={
+ forgot:['思い出せなかった','bell',0,[['歯みがきが終わったら','机にはったメモを見る'],['タイマーが鳴ったら','すぐ立って始める']],'合図を、目に見えるものや毎日することに変えてみよう。'],
+ heavy:['めんどうだった','weight',1,[['始める時間になったら','1分だけやる'],['めんどうだと思ったら','最初の1つだけやる']],'やることを半分より小さくしてみよう。'],
+ scene:['タイミングが合わなかった','clock',4,[['学校から帰ったら','着がえる前にやる'],['夕食が終わったら','席を立つ前にやる']],'「いつやるか」を変えてみよう。'],
+ same:['やったのに、また起きた','loop',3,null,'原因がほかにあるのかも。「なぜ？」からもう一度考えよう。']};
+const USED={yes:['使った','check',0],some:['ときどき使った','half',2],no:['使えなかった','minus',1],none:['その場面がなかった','cal',6]};
+const FIT={good:['合っていた',face('M17 33c5 8 17 8 22 0','#ffc93c')],soso:['まあまあ',face('M19 36h18','#8fb6ff')],bad:['合わなかった',face('M19 38c5-5 13-5 18 0','#ff9b8c')]};
+
+// メモ帳のキャラクター（このアプリだけの絵）
+function me(pose){
+ const ink='#2a2333', eye={sleep:'<path d="M52 82q7 6 14 0M88 82q7 6 14 0" fill="none" stroke-width="4.500"/>',yay:'<path d="M52 84q7-9 14 0M88 84q7-9 14 0" fill="none" stroke-width="4.500"/>'}[pose]||`<g stroke="none" fill="${ink}"><ellipse cx="59" cy="82" rx="6" ry="8"/><ellipse cx="95" cy="82" rx="6" ry="8"/></g><g stroke="none" fill="#fff"><circle cx="${pose==='think'?60:61}" cy="78" r="2.400"/><circle cx="${pose==='think'?96:97}" cy="78" r="2.400"/></g>`;
+ const mouth={yay:`<path d="M66 95h22q-1 15-11 15t-11-15z" fill="#e2574c" stroke-width="3.500"/>`,think:'<path d="M71 101h11" fill="none" stroke-width="4"/>',sleep:'<circle cx="77" cy="101" r="4" fill="none" stroke-width="3.500"/>'}[pose]||'<path d="M68 97q9 8 18 0" fill="none" stroke-width="4"/>';
+ const arms={yay:'M27 88Q8 78 10 54M127 88q19-10 17-34',think:'M27 92Q12 104 22 118M127 100q14 10-2 20-14 6-24-4',sleep:'M27 98q-12 10-4 22M127 98q12 10 4 22',hi:'M27 96q-14 8-10 24M127 88q20-8 18-34',look:'M27 96q-14 8-10 24M127 98q14 2 18-8'}[pose];
+ return `<svg viewBox="0 0 160 172" aria-hidden="true"><ellipse cx="78" cy="164" rx="48" ry="7" fill="#000" opacity=".16"/><g stroke="var(--limb)" stroke-linecap="round" stroke-linejoin="round"><path d="M60 138v20h-9M96 138v20h9" fill="none" stroke-width="6.500"/><path d="${arms}" fill="none" stroke-width="6.500"/></g><path d="M41 24h60l28 28v74a16 16 0 0 1-16 16H41a16 16 0 0 1-16-16V40a16 16 0 0 1 16-16z" fill="#fff"/><path d="M129 60v66a16 16 0 0 1-16 16H41a16 16 0 0 1-15-10h74a18 18 0 0 0 18-18V60z" fill="#dfe6fb"/><path d="M101 24l28 28h-18a10 10 0 0 1-10-10z" fill="#ffb627"/><path d="M38 58h48M38 122h70" stroke="#b9cbf7" stroke-width="3" stroke-linecap="round"/><path d="M42 16v16M57 16v16M72 16v16M87 16v16" stroke="#1746d1" stroke-width="6" stroke-linecap="round"/><g fill="#ffb3a3"><ellipse cx="47" cy="98" rx="7" ry="4.500"/><ellipse cx="107" cy="98" rx="7" ry="4.500"/></g><g stroke="${ink}" stroke-linecap="round" stroke-linejoin="round">${eye}${mouth}</g>${pose==='look'?`<g fill="none" stroke="var(--limb)" stroke-width="6"><circle cx="146" cy="74" r="14" fill="#bfe0ff" fill-opacity=".7"/><path d="M144 90v14" stroke-linecap="round"/></g>`:''}${pose==='sleep'?`<g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M126 30h14l-14 16h14M144 4h10l-10 12h10"/></g>`:''}${pose==='yay'?`<g stroke="none"><rect x="6" y="20" width="9" height="9" rx="2" fill="#f0584b" transform="rotate(20 10 24)"/><rect x="142" y="18" width="9" height="9" rx="2" fill="#1746d1" transform="rotate(35 146 22)"/><circle cx="28" cy="4" r="5" fill="#8656ea"/><circle cx="124" cy="2" r="5" fill="#fff"/></g>`:''}</svg>`;
+}
+const land='<svg class="land" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60Q70 10 160 48T320 30t80 14v76H0z" fill="var(--hill)"/><path d="M0 96Q90 56 200 88t200-14v46H0z" fill="var(--near)"/></svg>';
+
+const p2=n=>String(n).padStart(2,'0'), ds=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const after=n=>{const d=new Date();return ds(new Date(d.getFullYear(),d.getMonth(),d.getDate()+n,12))};
+const toD=s=>{const a=String(s).split('-').map(Number);return new Date(a[0],a[1]-1,a[2],12)};
+const left=s=>Math.round((toD(s)-toD(after(0)))/864e5), dayN=s=>Math.min(3,Math.max(0,GAP-left(s)));
+const jd=s=>{const d=toD(s);return `${d.getMonth()+1}月${d.getDate()}日（${'日月火水木金土'[d.getDay()]}）`};
+const last=i=>i.tries[i.tries.length-1], find=id=>S.items.find(i=>i.id===id);
+const mode=()=>S.mode||(navigator.maxTouchPoints>0&&innerWidth>=600?'pen':'key');
+const fld=t=>({m:t?'key':mode(),t:t||'',h:innerWidth<600?440:290,s:[]});
+const copy=o=>JSON.parse(JSON.stringify(o));
+const full=f=>!!f&&(f.m==='pen'?f.s.length>0:f.t.trim()!=='');
+const okS=o=>o&&typeof o==='object'&&Array.isArray(o.items)?o:null;
+const parse=t=>{try{return okS(JSON.parse(t||'null'))}catch(e){return null}};
+let dbp=null, putT=0, lsOK=false, dbOK=false;
+const db=()=>dbp||(dbp=new Promise((ok,no)=>{const q=indexedDB.open('sangyo',1);q.onupgradeneeded=()=>q.result.createObjectStore('kv');q.onsuccess=()=>ok(q.result);q.onerror=q.onblocked=()=>no(q.error)}));
+const dbGet=async()=>{const d=await db();return new Promise((ok,no)=>{const q=d.transaction('kv').objectStore('kv').get(KEY);q.onsuccess=()=>ok(parse(q.result));q.onerror=()=>no(q.error)})};
+const dbPut=async j=>{const d=await db();return new Promise((ok,no)=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').put(j,KEY);t.oncomplete=ok;t.onerror=t.onabort=()=>no(t.error)})};
+function flush(){clearTimeout(putT);putT=0;dbPut(JSON.stringify(S)).then(()=>{dbOK=true;broken=false},()=>{dbOK=false;broken=!lsOK})}
+// ほかの画面で書かれた記録と合わせる。作戦ごとに新しいほうを残し、どちらの記録も捨てない
+const W=Math.random().toString(36).slice(2);let seen=null;
+function merge(o){
+ const bin=new Map(),it=new Map(),n0=JSON.stringify(S.items.map(i=>[i.id,i.m||0]));
+ for(const x of[...(o.bin||[]),...(S.bin||[])]){const y=bin.get(x.item.id);if(!y||(x.t||0)>(y.t||0))bin.set(x.item.id,x)}
+ for(const i of[...o.items,...S.items]){const y=it.get(i.id);if(!y||(i.m||0)>=(y.m||0))it.set(i.id,i)}
+ for(const [id,x] of bin){const i=it.get(id);if(!i)continue;if((x.t||0)>(i.m||0))it.delete(id);else bin.delete(id)}
+ S.items=[...it.values()].sort((a,b)=>a.id<b.id?1:-1);S.bin=[...bin.values()].sort((a,b)=>(b.t||0)-(a.t||0)).slice(0,30);
+ const same=n0===JSON.stringify(S.items.map(i=>[i.id,i.m||0]));
+ S.chg=Math.max(S.chg||0,o.chg||0)+(same?0:1);S.bk=same?Math.max(S.bk||0,o.bk||0):S.bk||0;
+ S.rev=Math.max(S.rev||0,o.rev||0);
+}
+function save(){
+ try{const c=parse(localStorage.getItem(KEY));if(c&&seen!==null&&(c.w!==W||c.rev!==seen))merge(c)}catch(e){}
+ S.rev=(S.rev||0)+1;S.w=W;seen=S.rev;try{localStorage.setItem(KEY,JSON.stringify(S));lsOK=true;broken=false}catch(e){lsOK=false}if(!putT)putT=setTimeout(flush,250)}
+const touch=()=>{S.chg=(S.chg||0)+1;save()};
+const pts=a=>a.map(n=>Math.round(Number(n)||0)).join(' '), lines=f=>f.s.map(a=>`<polyline class="p" points="${pts(a)}"/>`).join('');
+const show=f=>{if(!full(f))return '';if(f.m!=='pen')return `<span>${esc(f.t.trim())}</span>`;const y=Math.max(60,...f.s.flatMap(a=>a.filter((_,i)=>i%2).map(Number)))+20;return `<svg class="ink" viewBox="0 0 1000 ${y}" role="img" aria-label="手書きの文字">${lines(f)}</svg>`};
+
+const btn=(a,t,c='',x='')=>`<button type="button" data-a="${a}" class="${c}" ${x}>${t}</button>`;
+const tile=(a,o,k,on,x='')=>btn(a,`${o[k].length===2?o[k][1]:cir(o[k][1],o[k][2])}<span>${o[k][0]}</span>`,'tile',`data-c="${k}" aria-pressed="${on===k}" ${x}`);
+const tiles=(a,o,on,x='',c='')=>`<div class="tiles ${c}">${Object.keys(o).map(k=>tile(a,o,k,on,x)).join('')}</div>`;
+const plan=t=>`<div class="plan"><div><small>もし</small>${show(t.if)}</div>${ic('next')}<div><small>すること</small>${show(t.then)}</div></div>`;
+const bit=(o,k,f)=>{const v=k&&o[k];return v||full(f)?`<div>${v?cir(v[1],v[2],'s')+`<span>${v[0]}</span>`:cir('pen',6,'s')}${show(f)}</div>`:''};
+const recap=(i,w)=>`<div class="recap">${bit(KIND,i.kind2,i.what)}${w?bit(CAUSE,i.cause,i.why):''}</div>`;
+const days=s=>{const n=dayN(s);return `<div class="days" role="img" aria-label="${n}日目"><b>書いた</b>${[1,2,3].map(k=>`<i class="${k<=n?'on':''}"></i>`).join('')}<b>確かめる</b></div>`};
+const hero=(pose,h,p)=>`<header class="top ${pose}">${land}<div class="hd ask"><div class="me">${me(pose)}</div><div class="say"><h1>${h}</h1>${p?`<p>${p}</p>`:''}</div></div></header>`;
+const heroOrder=()=>{if(innerWidth>=900){const a=app.querySelector('.ask');a&&a.append(a.querySelector('.me'))}};
+function field(k,label){const f=S.draft[k],d=`data-k="${k}"`;return `<div class="fld"><div class="lb"><h3 id="l-${k}">${label}</h3><div>${f.m==='pen'?btn('undo',ic('undo')+'もどす','txt',d)+btn('wipe',ic('trash')+'消す','txt',d):''}${btn('mode',f.m==='pen'?ic('key')+'文字入力':ic('pen')+'ペンで書く','txt',d)}</div></div>${f.m==='pen'?`<svg class="pad" ${d} viewBox="0 0 1000 ${Number(f.h)||290}" role="img" aria-labelledby="l-${k}">${lines(f)}</svg>`:`<textarea id="f-${k}" ${d} aria-labelledby="l-${k}">${esc(f.t)}</textarea>`}</div>`}
+
+function home(){
+ const go=S.items.filter(i=>i.status==='try').sort((a,b)=>last(a).due<last(b).due?-1:1), due=go.filter(i=>left(last(i).due)<=0), wait=go.filter(i=>left(last(i).due)>0), ok=S.items.filter(i=>i.status==='ok');
+ const n=go.length?dayN(last(go[0]).due):0, Y=[26,62,38,84];
+ const tools=i=>btn('edit',ic('pen')+'書き直す','txt',`data-id="${esc(i.id)}"`)+btn('del',ic('trash')+'消す','txt',`data-id="${esc(i.id)}"`);
+ const head=(i,h)=>`<div class="hd2">${i.kind2&&KIND[i.kind2]?cir(KIND[i.kind2][1],KIND[i.kind2][2]):cir('pen',6)}<h3>${h}</h3></div>`;
+ return `<header class="top h">${land}<div class="hd"><div class="name"><h1>3行作戦シート</h1>${btn('set',ic('set'),'txt','aria-label="設定"')}</div><p>${due.length?`今日は、確かめる作戦が${due.length}つあるよ。`:go.length?`あと${left(last(go[0]).due)}日で、確かめる日。`:'失敗したら、3つだけ書く。3日後に、合う方法だったか確かめる。'}</p>
+ <div class="row">${S.draft?btn('resume',ic('pen')+'続きを書く','go big')+btn('drop','やめて消す','txt'):btn('new',ic('pen')+'作戦を書く',due.length?'big':'go big')}</div>
+ <div class="stage"><svg viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true"><path d="M-80 104Q10 80 50 80T150 64T250 75T350 54T470 30" fill="none" stroke="var(--path)" stroke-width="16" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg>${['書く','1日目','2日目','確かめる'].map((t,k)=>`<div class="stop ${go.length&&k<=n?'on':''}" style="--b:${Y[k]+42}px;padding-bottom:${Y[k]-18}px">${k===n?`<div class="me">${me(due.length?'look':'hi')}</div>`:''}<i></i>${t}</div>`).join('')}</div></div></header>
+ <div class="in">${broken?'<p class="warn">この画面では記録を保存できません。プライベートブラウズを切ってください。</p>':''}`+
+ install()+(due.length?`<section><h2>確かめる日だよ</h2>${due.map(i=>`<div class="card due">${head(i,i.kind2&&KIND[i.kind2]?KIND[i.kind2][0]:'この作戦')}${plan(last(i))}<div class="row">${btn('check',ic('mag')+'合っていたか確かめる','go',`data-id="${esc(i.id)}"`)}</div></div>`).join('')}</section>`:'')+
+ guard()+(wait.length?`<section><h2>ためしている作戦</h2>${wait.map(i=>`<div class="card">${head(i,`${jd(last(i).due)}に確かめる`)}${plan(last(i))}${days(last(i).due)}<details><summary>くわしく見る・直す</summary>${recap(i,1)}<div class="row" style="margin-top:0">${btn('check','もう確かめる','',`data-id="${esc(i.id)}"`)}${tools(i)}</div></details></div>`).join('')}</section>`:'')+
+ (ok.length?`<section><h2>見つけた、自分に合う方法</h2>${ok.map(i=>`<div class="card"><div class="hd2">${cir('star',4)}<h3>${i.tries.length}つめの作戦で見つけた</h3></div>${plan(last(i))}<div class="row">${btn('again',ic('loop')+'合わなくなった','txt',`data-id="${esc(i.id)}"`)}${btn('del',ic('trash')+'消す','txt',`data-id="${esc(i.id)}"`)}</div></div>`).join('')}</section>`:'')+
+ (!S.items.length?`<section><div class="row" style="margin-top:0">${btn('goset',ic('undo')+'前の記録をひかえから戻す','txt')}</div></section><section><h2>こんなふうに作るよ（れい）</h2><div class="card"><div class="recap"><div>${cir('bag',0,'s')}<span>提出物を出し忘れた</span></div><div>${cir('cloud',0,'s')}<span>忘れていた</span></div></div><div class="plan"><div><small>もし</small>宿題が終わったら</div>${ic('next')}<div><small>すること</small>すぐかばんに入れる</div></div></div></section>`:'')+'</div>';
+}
+const saveBtns=c=>`<div class="row">${btn('backup',ic('copy')+'ひかえをコピー',c)}${HOST?btn('file',ic('box')+'ファイルに保存'):''}</div>`;
+const guard=()=>RISK&&S.items.length&&S.chg!==S.bk?`<section><div class="card due"><div class="hd2">${cir('copy',1)}<h3>記録のひかえを取っておこう</h3></div><p>${FRAMED?'この記録は、Safariを閉じたりiPadを再起動したりすると消えることがあるよ。':'この記録は、しばらく開かないと消えることがあるよ。'}コピーして、メモアプリに貼っておけば戻せる。</p>${saveBtns('go')}</div></section>`:'';
+const install=()=>HOST&&APPLE&&!ALONE?`<section><div class="card due"><div class="hd2">${cir('star',4)}<h3>先に、ホーム画面に追加しよう</h3></div><p>Safariの共有ボタン（□に↑）→「ホーム画面に追加」。追加したアイコンから開くと、記録がずっと消えにくくなります。ここで書いた記録はアイコンのほうには移らないので、書く前に追加してね。</p></div></section>`:'';
+const state=()=>HOST&&(ALONE||!APPLE)?(KEPT?'記録は、この端末の中だけに保存されています。自動で消されないように保護されています。':'記録は、この端末の中だけに保存されています。'):RISK?(FRAMED?'記録は、このiPadの中だけに保存されます。ただし、この開き方では、Safariを閉じたりiPadを再起動したりすると消えることがあります。書いたら「ひかえをコピー」して、メモアプリに貼ってください。':'記録は、このiPadの中だけに保存されます。Safariのまま使うと、7日開かないだけで消えることがあります。ホーム画面に追加して使ってください。'):'記録は、この端末のこのブラウザだけに保存されています。履歴を消すと記録も消えるので、ときどきひかえを取ってください。';
+function set(){
+ return hero('hi','設定','')+`<div class="in"><div class="nav">${btn('home',ic('back')+'もどる')}</div><section><h2>確かめる日を忘れないために</h2><p>ここからは通知を出せません。iPadの「リマインダー」に、毎日同じ時刻で入れておくと気づけます。</p><div class="rem">${cir('bell',4)}<div><b>3行シートを開く</b><span>毎日 夜7時</span></div></div></section>
+ <section><h2>記録の保存</h2><p>${state()}</p>${saveBtns('')}<p class="note" style="margin-top:12px">記録をインターネットに送ることはありません。${HOST?'アイコンを消すと記録も消えるので、ひかえも取っておくと安心です。':''}</p></section>
+ <section><h2>ひかえから戻す</h2>${HOST?'<div class="fld" style="margin-top:0"><label for="refile" style="font-weight:700">ファイルを選ぶ</label><br><input type="file" id="refile" accept=".json,application/json" style="font:inherit;max-width:100%;min-height:44px"></div>':''}<div class="fld" ${HOST?'':'style="margin-top:0"'}><h3 id="l-re">コピーしたひかえを貼る</h3><textarea id="re" aria-labelledby="l-re" placeholder="ここに貼ると、すぐに戻ります"></textarea></div></section>
+ ${S.bin.length?`<section><h2>消した作戦</h2>${S.bin.map(x=>`<div class="card">${plan(last(x.item))}<div class="row">${btn('unbin',ic('undo')+'戻す','',`data-id="${esc(x.item.id)}"`)}</div></div>`).join('')}</section>`:''}</div>`;
+}
+const steps=d=>d.kind==='retry'?(d.stop==='same'?['why','next']:['next']):['what','why','next'];
+const exs=d=>(d.stop&&STOP[d.stop][3])||CAUSE[d.cause||'unknown'][3];
+function write(){
+ const d=S.draft, st=steps(d), k=st[d.step], it=d.id&&find(d.id), more=d.step<st.length-1;
+ const T={what:['何が起きた？','近いものを選んでね。自分を責める言葉はいらないよ。'],why:['なぜだろう？','いちばん近いものを1つ。'],next:[d.kind==='retry'?'作戦を変えよう！':'次は、どうする？',d.stop&&d.stop!=='same'?STOP[d.stop][4]:'「もし〜たら、〜する」を1つだけ。']}[k];
+ let h=k==='what'?'':recap(d,k==='next');
+ if(d.kind==='retry'&&k==='next')h+=`<h3>前の作戦</h3>${plan(last(it))}`;
+ if(k==='what')h+=tiles('kind',KIND,d.kind2)+field('what','ひとこと足す（なくてもOK）');
+ if(k==='why')h+=tiles('cause',CAUSE,d.cause)+field('why','くわしく（なくてもOK）');
+ if(k==='next')h+=field('if','もし、どんなとき？（〜たら）')+field('then','何をする？')+`<div class="fld"><h3>思いつかないときは、ここから選ぶ</h3>${exs(d).map((e,n)=>btn('ex',ic('bulb')+`<span>もし${e[0]}、${e[1]}</span>`,'ex',`data-n="${n}"`)).join('')}</div>`;
+ return hero(k==='next'?'hi':k==='why'?'think':'look',T[0],T[1])+`<div class="in"><div class="nav">${d.step?btn('back',ic('back'),'txt','aria-label="前にもどる"'):btn('home',ic('x'),'txt','aria-label="閉じて、あとで書く"')}<div class="bar" role="img" aria-label="${st.length}つのうち${d.step+1}つめ">${st.map((_,n)=>`<i class="${n<=d.step?'on':''}"></i>`).join('')}</div></div>${h}<div class="row">${btn('rest',ic('moon')+'今は考えられない（10分休む）','txt')}</div><div class="foot"><p class="warn" id="msg" role="alert"></p>${btn('next',more?'次へ':d.kind==='edit'?'直して保存':'これでためす！','go big')}</div></div>`;
+}
+const RC=2*Math.PI*88, rem=()=>Math.max(0,Math.ceil((S.rest-Date.now())/1000)), tm=r=>Math.floor(r/60)+':'+p2(r%60);
+function rest(){
+ const r=rem();
+ return hero(r?'sleep':'hi',r?'10分、休もう':'おかえり！',r?'止まったら休むのも、作戦のうち。書いたところは残っているよ。':'続きを1つだけ書いてみよう。')+`<div class="in"><svg class="ring" viewBox="0 0 200 200" role="img" aria-label="残り時間"><circle cx="100" cy="100" r="88" fill="none" stroke="var(--line)" stroke-width="18"/><circle id="arc" cx="100" cy="100" r="88" fill="none" stroke="var(--act)" stroke-width="18" stroke-linecap="round" transform="rotate(-90 100 100)" stroke-dasharray="${RC}" stroke-dashoffset="${RC*(1-r/600)}"/><text id="clock" x="100" y="112" text-anchor="middle">${tm(r)}</text></svg><p style="text-align:center;font-weight:700">水を飲む・外を見る・体をのばす</p><div class="row" style="justify-content:center">${btn('resume',ic('pen')+'続きを書く','go')}${btn('home','最初の画面へ')}</div><p class="note" style="margin-top:30px">つらい気持ちが続くときは、書かなくて大丈夫。おうちの人や学校の先生に話してください。話しにくいときは「24時間子供SOSダイヤル」0120-0-78310（通話無料）があります。</p></div>`;
+}
+function done(){
+ const i=find(V.id);if(!i)return home();
+ return hero('yay',i.tries.length>1?`${i.tries.length}つめの作戦、できた！`:'作戦ができた！','原因を自分で見つけられたね。')+`<div class="in"><section><div class="card">${plan(last(i))}${days(last(i).due)}</div></section>${guard()}<section><h2>${jd(last(i).due)}に確かめよう</h2><p>忘れないように、iPadの「リマインダー」に入れておこう。</p><div class="rem">${cir('bell',4)}<div><b>3行シートを開く</b><span>${jd(last(i).due)} 夜7時</span></div></div></section>${btn('home','終わる','go big')}</div>`;
+}
+function check(){
+ const i=find(V.id);if(!i)return home();
+ let h='';const q=(t,o,k,c)=>`<section><h2>${t}</h2>${tiles('ans',o,V[k],`data-k="${k}"`,c)}</section>`;
+ if(!V.again)h+=q('この作戦、使ってみた？',USED,'used','f4');
+ if(V.used==='none')h+=`<section><h2>まだ分からないだけ。あと${GAP}日ためそう</h2>${btn('more',`あと${GAP}日ためす`,'go big')}</section>`;
+ if(V.used==='yes'||V.used==='some')h+=q('自分に合っていた？',FIT,'fit','f4');
+ if(V.fit==='good')h+=`<section><h2>自分に合う方法が、1つ見つかった！</h2>${btn('keep',ic('star')+'残しておく','go big')}</section>`;
+ if(V.fit==='soso')h+=`<section><h2>続ける？ 少し変える？ 自分で決めよう</h2><div class="row">${btn('more',ic('next')+`このまま、あと${GAP}日`)}${btn('tweak',ic('pen')+'少し変える')}</div></section>`;
+ if(V.again||V.used==='no'||V.fit==='bad'){
+  h+=q('どこで止まった？',STOP,'stop','f4');
+  if(V.stop)h+=`<section><h2>${STOP[V.stop][4]}</h2>${i.tries.length>=3?'<p>もう3つためしたね。次は、おうちの人や先生と一緒に考えるのもいい方法だよ。</p>':''}<div class="row">${btn('change',ic('loop')+'作戦を変える','go big')}</div></section>`;
+ }
+ const P=V.fit==='good'?['yay','ぴったりだったね！','']:V.stop||V.fit==='bad'||V.used==='no'||V.again?['think','作戦を変えよう','だめだったのは作戦のほう。きみじゃないよ。']:['look','合っていたかな？','点数はつけないよ。自分に合うかどうかだけ。'];
+ return hero(...P)+`<div class="in"><div class="nav">${btn('home',ic('x'),'txt','aria-label="閉じて、あとにする"')}</div>${recap(i,1)}<section>${plan(last(i))}</section>${h}</div>`;
+}
+function draw(keep){const y=scrollY;app.innerHTML=({home,write,rest,done,check,set}[V.n]||home)();heroOrder();scrollTo(0,keep===true?y:0)}
+const go=(n,o)=>{V={n,...o};$('#toast').hidden=true;draw()};
+function toast(t,u){undo=u||null;const e=$('#toast');e.innerHTML=`<span>${esc(t)}</span>`+(u?btn('undel','元に戻す'):'');e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,u?8000:3500)}
+const res=()=>({day:after(0),used:V.used||null,fit:V.fit||null,stop:V.stop||null});
+function retry(i,tw){const t=last(i);S.draft={kind:'retry',id:i.id,step:0,kind2:i.kind2||null,what:copy(i.what),why:copy(i.why),cause:i.cause,stop:tw?null:V.stop,if:tw?copy(t.if):fld(),then:tw?copy(t.then):fld(),res:res()};save();go('write')}
+function finish(){
+ const d=S.draft, p={if:d.if,then:d.then,due:after(GAP),res:null};let i;
+ if(d.kind==='new'){i={kind2:d.kind2||null,id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),what:d.what,why:d.why,cause:d.cause,status:'try',tries:[p]};S.items.unshift(i)}
+ else{i=find(d.id);if(!i){S.draft=null;save();return go('home')}
+  i.kind2=d.kind2||null;i.what=d.what;i.why=d.why;i.cause=d.cause;
+  if(d.kind==='edit'){last(i).if=d.if;last(i).then=d.then}else{last(i).res=d.res;i.tries.push(p);i.status='try'}}
+ const ed=d.kind==='edit';i.m=Date.now();S.draft=null;touch();if(ed){go('home');toast('直しました')}else go('done',{id:i.id});
+}
+const A={
+ new(){S.draft={kind:'new',step:0,kind2:null,what:fld(),why:fld(),cause:null,if:fld(),then:fld()};save();go('write')},
+ resume(){S.rest=0;save();go(S.draft?'write':'home')},
+ drop(){const d=S.draft;S.draft=null;save();draw();toast('書きかけを消しました',()=>{S.draft=d})},
+ home(){go('home')},set(){go('set')},
+ back(){S.draft.step--;save();draw()},
+ next(){const d=S.draft,k=steps(d)[d.step];
+  const bad=k==='what'?!d.kind2&&!full(d.what)&&'1つ選ぶか、ひとこと書いてみよう。':k==='why'?!d.cause&&!full(d.why)&&'1つ選ぼう。分からなければ「まだ分からない」でOK。':(!full(d.if)||!full(d.then))&&'「もし」と「何をする」の両方がいるよ。例から選んでもOK。';
+  if(bad){$('#msg').textContent=bad;return}
+  if(d.step<steps(d).length-1){d.step++;save();draw()}else finish()},
+ kind(b){S.draft.kind2=b.dataset.c;save();draw(true)},
+ cause(b){S.draft.cause=b.dataset.c;save();draw(true)},
+ ex(b){const d=S.draft,e=exs(d)[b.dataset.n],o=[d.if,d.then];d.if=fld(e[0]);d.then=fld(e[1]);save();draw(true);toast('例を入れたよ。自分の言葉に直してもOK',()=>{if(S.draft)[S.draft.if,S.draft.then]=o})},
+ mode(b){const f=S.draft[b.dataset.k];f.m=f.m==='pen'?'key':'pen';S.mode=f.m;save();draw(true)},
+ undo(b){S.draft[b.dataset.k].s.pop();save();draw(true)},
+ wipe(b){const f=S.draft[b.dataset.k],o=f.s;if(!o.length)return;f.s=[];save();draw(true);toast('消しました',()=>{f.s=o})},
+ rest(){S.rest=Date.now()+6e5;save();go('rest')},
+ check(b){go('check',{id:b.dataset.id})},again(b){go('check',{id:b.dataset.id,again:true})},
+ ans(b){const k=b.dataset.k;V[k]=b.dataset.c;if(k==='used'){delete V.fit;delete V.stop}if(k==='fit')delete V.stop;draw(true);app.querySelector('section:last-of-type').scrollIntoView({block:'nearest'})},
+ more(){const i=find(V.id);last(i).due=after(GAP);i.m=Date.now();touch();go('done',{id:i.id})},
+ keep(){const i=find(V.id);last(i).res=res();i.status='ok';i.m=Date.now();touch();go('home')},
+ tweak(){retry(find(V.id),true)},change(){retry(find(V.id))},
+ edit(b){const i=find(b.dataset.id),t=last(i);S.draft={kind:'edit',id:i.id,step:0,kind2:i.kind2||null,what:copy(i.what),why:copy(i.why),cause:i.cause,if:copy(t.if),then:copy(t.then)};save();go('write')},
+ del(b){const n=S.items.findIndex(i=>i.id===b.dataset.id),i=S.items[n],d=S.draft;S.items.splice(n,1);S.bin=[{item:i,t:Date.now()},...S.bin].slice(0,30);if(d&&d.id===i.id)S.draft=null;touch();draw(true);toast('消しました。設定からも戻せます',()=>{S.items.splice(n,0,i);S.bin=S.bin.filter(x=>x.item.id!==i.id);i.m=Date.now()+1;S.draft=d})},
+ undel(){if(undo)undo();undo=null;$('#toast').hidden=true;touch();draw(true)},
+ async backup(){const t=JSON.stringify({sangyo:1,items:S.items});try{await navigator.clipboard.writeText(t);S.bk=S.chg;save();draw(true);toast('コピーしたよ。メモアプリを開いて貼ってね')}catch(e){go('set');const r=$('#re');r.value=t;r.select();toast('下の欄に出しました。全部選んでコピーしてください')}},
+ async file(){const f=new File([JSON.stringify({sangyo:1,items:S.items})],`3行作戦シート-${after(0)}.json`,{type:'application/json'});
+  try{if(APPLE&&navigator.canShare?.({files:[f]}))await navigator.share({files:[f]});else{const u=URL.createObjectURL(f),l=document.createElement('a');l.href=u;l.download=f.name;l.click();setTimeout(()=>URL.revokeObjectURL(u),6e4)}S.bk=S.chg;save();draw(true);toast('ひかえを保存しました')}catch(e){if(e.name!=='AbortError')toast('保存できませんでした。コピーを使ってください')}},
+ goset(){go('set');$('#re').focus()},
+ unbin(b){const x=S.bin.find(x=>x.item.id===b.dataset.id);if(!x)return;S.bin=S.bin.filter(y=>y!==x);x.item.m=Date.now()+1;if(!find(x.item.id))S.items.unshift(x.item);touch();draw(true);toast('戻しました')},
+ restore(){if(!load($('#re').value))toast('読み取れませんでした。ひかえを全部貼ってください')}
+};
+function load(t){try{const o=JSON.parse(t),F=f=>f&&Array.isArray(f.s)&&f.s.every(Array.isArray)&&typeof f.t==='string';
+ if(!Array.isArray(o.items)||!o.items.every(i=>i.id&&F(i.what)&&F(i.why)&&i.tries.length&&i.tries.every(t=>F(t.if)&&F(t.then)&&/^\d{4}-\d\d-\d\d$/.test(t.due))))return false;
+ const old=S.items,ids=new Set(o.items.map(i=>i.id)),was=[S.chg,S.bk];S.items=[...o.items.map(i=>({...i,m:Date.now()})),...old.filter(i=>!ids.has(i.id))];S.bin=S.bin.filter(x=>!ids.has(x.item.id));touch();if(!old.length)S.bk=S.chg;save();go('home');toast(`${o.items.length}件の記録を戻しました`,()=>{S.items=old;[S.chg,S.bk]=was});return true}catch(e){return false}}
+app.addEventListener('input',e=>{if(e.target.id==='re')load(e.target.value)});
+app.addEventListener('change',e=>{const f=e.target.id==='refile'&&e.target.files[0];if(f)f.text().then(t=>load(t)||toast('このファイルは読み取れませんでした'))});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&A[b.dataset.a])A[b.dataset.a](b)});
+app.addEventListener('input',e=>{const k=e.target.dataset.k;if(k&&S.draft){S.draft[k].t=e.target.value;save()}});
+
+// 手書き（ペンを使い始めたら、手のひらや指の線は無視する）
+let cur=null;
+const at=(e,r)=>[Math.round((e.clientX-r.left)/r.width*1000),Math.round((e.clientY-r.top)/r.width*1000)];
+app.addEventListener('pointerdown',e=>{const p=e.target.closest('.pad');if(!p||cur||e.button>0)return;if(e.pointerType==='pen')penSeen=true;else if(e.pointerType==='touch'&&penSeen)return;
+ e.preventDefault();const r=p.getBoundingClientRect(),a=at(e,r),el=document.createElementNS('http://www.w3.org/2000/svg','polyline');el.setAttribute('class','p');
+ cur={id:e.pointerId,r,el,k:p.dataset.k,a:[...a,...a]};el.setAttribute('points',pts(cur.a));p.append(el);try{p.setPointerCapture(e.pointerId)}catch(x){}});
+app.addEventListener('pointermove',e=>{if(!cur||e.pointerId!==cur.id)return;const l=e.getCoalescedEvents?.()||[];for(const q of l.length?l:[e]){const [x,y]=at(q,cur.r),n=cur.a.length;if(Math.hypot(x-cur.a[n-2],y-cur.a[n-1])>=3)cur.a.push(x,y)}cur.el.setAttribute('points',pts(cur.a))});
+const end=e=>{if(!cur||e.pointerId!==cur.id)return;if(S.draft)S.draft[cur.k].s.push(cur.a);cur=null;save()};
+app.addEventListener('pointerup',end);app.addEventListener('pointercancel',end);
+for(const t of['touchstart','touchmove'])app.addEventListener(t,e=>{if(e.target.closest('.pad'))e.preventDefault()},{passive:false});
+
+setInterval(()=>{if(V.n!=='rest')return;const r=rem(),c=$('#clock');if(r>0&&c){c.textContent=tm(r);$('#arc').setAttribute('stroke-dashoffset',RC*(1-r/600))}else if(!V.back){V.back=true;draw()}},1000);
+let today=after(0),wide=innerWidth>=900;document.addEventListener('visibilitychange',()=>{if(!document.hidden&&today!==after(0)){today=after(0);if(V.n==='home')draw(true)}});
+addEventListener('resize',()=>{const w=innerWidth>=900;if(w!==wide){wide=w;draw(true)}});
+
+async function start(d){
+ let a=null;try{a=parse(localStorage.getItem(KEY));lsOK=true}catch(e){}
+ let late=false;const q=dbGet().then(o=>{dbOK=true;return o},()=>null);
+ const b=await Promise.race([q,new Promise(ok=>setTimeout(()=>{late=true;ok(null)},1500))]);
+ // いちばん新しい記録を選ぶ。片方が消えていても、残っているほうから戻る
+ const best=[a,b,okS(d&&d.S)].filter(Boolean).sort((x,y)=>(y.rev||0)-(x.rev||0))[0];
+ if(best)S={...S,...best};
+ if(late)q.then(o=>{if(!o)return;merge(o);save();if(V.n==='home')draw(true)});
+ save();
+ if(d&&d.V)V=d.V;
+ if(V.n==='home'&&S.rest>Date.now()&&S.draft)V={n:'rest'};
+ if(V.n==='write'&&!S.draft)V={n:'home'};
+ draw();keepOn();
+}
+// 端末に「自動で消さないで」と頼む
+async function keepOn(ask){try{if(!navigator.storage?.persisted)return;KEPT=await navigator.storage.persisted();if(!KEPT&&ask)KEPT=await navigator.storage.persist();if(V.n==='set')draw(true)}catch(e){}}
+document.addEventListener('pointerdown',()=>keepOn(true),{once:true});
+// 別の画面で開いた古い記録が、新しい記録を上書きしないようにそろえる
+addEventListener('storage',e=>{if(e.key!==KEY)return;const o=parse(e.newValue);if(!o||o.w===W)return;merge(o);if(V.n==='home')draw(true)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});addEventListener('pagehide',flush);
+start();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
