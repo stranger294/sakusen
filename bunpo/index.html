@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>中1英文法 30日ドリル</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="中1英文法">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfcfe"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#11151d">
+<style>
+/* VOICE: やさしい家庭教師。落ち着いて、はげます。
+   IDEA: 方眼ノートと、赤ペンの丸つけ（数学ドリルと同じ）。英語の4線ノートを書き写しの欄に。
+   COLOUR/TYPE: 白い方眼、ボールペンの青、赤ペンの赤。Zen Maru Gothic（見出し）＋ Zen Kaku Gothic New（本文）＋ Andika（英単語：学習用の字形）。 */
+:root{color-scheme:light dark;--bg:light-dark(#fbfcfe,#11151d);--grid:light-dark(#e3e9f3,#1b2230);--ink:light-dark(#1b2333,#e6ebf3);--sub:light-dark(#5a6478,#9aa6bb);--blue:light-dark(#2347a8,#8fb0ff);--blue2:light-dark(#e8eefc,#1b2747);--red:light-dark(#d4322a,#ff7b6e);--red2:light-dark(#fdecea,#3a1d1d);--card:light-dark(#ffffff,#171d28);--line:light-dark(#d5dce8,#2a3346)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:16px/1.75 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip;background:var(--bg) linear-gradient(var(--grid) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/22px 22px;background-color:var(--bg)}
+h1,h2,h3{font-family:"Zen Maru Gothic","Zen Kaku Gothic New",sans-serif;line-height:1.25;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px}
+.en{font-family:Andika,"Zen Kaku Gothic New",system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.top{padding-top:22px;padding-bottom:8px}
+.top h1{font-size:clamp(28px,7vw,40px);font-weight:900;color:var(--blue);text-wrap:balance}
+.top p{margin:4px 0 0;color:var(--sub);font-size:15px}
+.prog{display:flex;align-items:center;gap:10px;margin:14px 0 6px;font-size:14px;color:var(--sub)}
+.bar{flex:1;height:10px;border-radius:6px;background:var(--blue2);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--red);border-radius:6px;transition:width .4s}
+.prog b{color:var(--ink);font-size:16px;white-space:nowrap}
+.weeks{display:grid;gap:10px;margin:12px 0}
+.wk>span{display:block;font-size:13px;color:var(--sub);margin-bottom:3px}
+.wk>span b{color:var(--ink);margin-right:6px}
+.cells{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px}
+.cell{position:relative;height:44px;border:1.5px solid var(--line);background:var(--card);border-radius:8px;font-weight:700;font-size:16px;display:grid;place-items:center;padding:0}
+.cell.t{border-style:dashed;border-color:var(--blue)}
+.cell.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.cell.done::after{content:"";position:absolute;inset:5px;border:2.5px solid var(--red);border-radius:50%;transform:rotate(-8deg)}
+.cell.on.done::after{border-color:#fff}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px;align-items:center}
+.pill{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:9px 16px;min-height:44px;font-size:15px}
+.pill.red{border-color:var(--red);color:var(--red)}
+.fg{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--sub);min-height:44px}
+.fg input{width:22px;height:22px}
+details.how{background:var(--card);border:1.5px solid var(--line);border-radius:12px;margin:8px 0 0}
+details.how summary{padding:12px 16px;min-height:44px;font-weight:700;cursor:pointer}
+details.how div{padding:0 16px 12px;font-size:15px}
+details.how ol{margin:0;padding-left:1.3em}
+
+main{padding:10px 0 30px}
+.dh{margin:18px 0 6px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.dn{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;color:#fff;background:var(--red);border-radius:8px;padding:2px 10px;font-size:16px;white-space:nowrap}
+.dh h2{font-size:clamp(22px,5.4vw,30px);text-wrap:balance}
+.goal{margin:6px 0 10px;padding-left:12px;border-left:4px solid var(--blue)}
+.plan{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:0;list-style:none;font-size:13px}
+.plan li{background:var(--blue2);color:var(--blue);border-radius:6px;padding:3px 9px;white-space:nowrap}
+.box{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.box h3{font-size:19px;color:var(--blue);margin-bottom:8px}
+.pts p{margin:0 0 10px}
+.pts b{color:var(--blue)}
+.tip{background:var(--red2);border-color:transparent}
+.tip h3{color:var(--red)}
+.pre{display:block;color:var(--sub);font-size:15px}
+
+.say{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);font-size:18px;padding:0;flex:none}
+.nosay .say{display:none}
+
+/* practice pad: 4-line paper */
+.padw{position:relative;margin:10px 0 0;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background-color:#fff;
+ background-image:repeating-linear-gradient(to bottom,transparent 0 14px,#cfd8e6 14px 15px,transparent 15px 30px,#cfd8e6 30px 31px,transparent 31px 46px,#e69a93 46px 48px,transparent 48px 62px,#cfd8e6 62px 63px,transparent 63px 78px)}
+.padw canvas{position:relative;display:block;width:100%;height:100%;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:crosshair}
+body.finger .padw canvas{touch-action:none}
+.padw .hint{position:absolute;right:12px;bottom:6px;font-size:13px;color:#8a94a8;pointer-events:none}
+.tb{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.tb button{border:1.5px solid var(--line);background:var(--card);border-radius:10px;min-height:44px;min-width:44px;padding:4px 12px;font-size:15px}
+.tb button.on{border-color:var(--blue);background:var(--blue2);color:var(--blue);font-weight:700}
+.tb .gr{background:var(--red);border-color:var(--red);color:#fff;font-weight:700;padding:4px 18px}
+
+/* questions */
+.q{border-top:1.5px dashed var(--line);padding:14px 0 8px}
+.q:first-of-type{border-top:0;padding-top:4px}
+.qh{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.qn{flex:none;font-weight:700;color:var(--blue);min-width:2.2em}
+.qb{flex:1;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.qb .qja{font-size:20px;font-weight:700}
+.qb .qen{font-size:26px;font-weight:700;line-height:1.2}
+.ansbox{margin:8px 0 0;padding:12px 14px;border-radius:12px;background:var(--blue2)}
+.af input{font:26px/1.2 Andika,"Zen Kaku Gothic New",system-ui,sans-serif;width:min(360px,100%);min-height:60px;padding:6px 12px;border:2px solid var(--line);border-radius:10px;background:#fff;color:#1b2333}
+.af input:focus{outline:3px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
+.af input.wrong{border-color:var(--red);background:#fdecea}
+.af input.right{border-color:var(--red)}
+.ansbox .tb .gr{margin-left:0}
+.ha{border:1.5px solid var(--blue)!important;color:var(--blue);background:var(--card)!important}
+.ha.ans{background:var(--blue)!important;color:#fff}
+.rs{border:1.5px solid var(--line);background:var(--card);border-radius:10px;min-height:44px;padding:4px 14px;font-size:15px}
+.rs.arm{border-color:var(--red);color:#fff;background:var(--red);font-weight:700}
+.res{margin:10px 0 0;padding:10px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--card)}
+.res[hidden],.hintb[hidden],.sol[hidden]{display:none}
+.res .vd{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:19px}
+.res.ok{border-color:var(--red)}.res.ok .vd{color:var(--red)}
+.res p{margin:4px 0 0;font-size:15px}
+.ov{margin-top:8px;border:1.5px solid var(--red);color:var(--red);background:var(--card);border-radius:10px;min-height:44px;padding:4px 14px;font-size:14px}
+.hintb{margin:10px 0 0;padding:10px 14px;border-radius:10px;border:1.5px dashed var(--blue);background:var(--card);font-size:15px}
+.hintb .lab,.sol .lab{display:inline-block;font-size:13px;border:1.5px solid currentColor;border-radius:5px;padding:0 6px;margin-right:8px;font-weight:700;color:var(--blue)}
+.hintb p{margin:4px 0}
+.pat{font-family:Andika,monospace;font-size:24px;letter-spacing:.18em;font-weight:700}
+.sol{margin:10px 0 0;padding:12px 14px;border-radius:10px;background:var(--card);border:1.5px solid var(--red)}
+.sol .lab{color:var(--red)}
+.sol .big{font-size:28px;font-weight:700;color:var(--red);line-height:1.2}
+.sol p{margin:4px 0 0}
+.yours{font-size:15px;color:var(--sub)}
+.yours .en{font-size:18px;color:var(--ink)}
+.yours .bad{color:var(--red);text-decoration:underline wavy}
+
+.sum{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.score{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:clamp(28px,8vw,40px);color:var(--red);line-height:1}
+.score small{font-size:15px;color:var(--sub);font-weight:700}
+#doneBtn{background:var(--red);color:#fff;border:0;border-radius:999px;padding:10px 18px;min-height:44px;font-weight:700}
+#doneBtn.is{background:transparent;color:var(--red);border:1.5px solid var(--red)}
+.pn{display:flex;justify-content:space-between;gap:10px;margin:16px 0}
+.pn button{flex:1}
+.rv h4{margin:16px 0 0;font-size:15px}
+.rv h4 a{color:var(--blue)}
+.empty{color:var(--sub)}
+footer{color:var(--sub);font-size:13px;padding:10px 0 40px}
+footer a{color:var(--blue)}
+
+/* grammar drill additions */
+.exs{list-style:none;margin:0;padding:0}
+.exs li{display:grid;grid-template-columns:7.5em minmax(0,1fr) 44px;gap:4px 12px;align-items:center;border-top:1.5px dashed var(--line);padding:10px 0}
+.exs li:first-child{border-top:0}
+.exs .lb{font-size:13px;color:var(--blue);font-weight:700}
+.exs .en{font-size:20px;line-height:1.35}
+.exs .en b{color:var(--red)}
+.exs .exj{display:block}
+.exj{color:var(--sub);font-size:14px}
+.qen2{font-size:21px;line-height:1.5;font-weight:700}
+.bl{display:inline-block;min-width:3.2em;border-bottom:2.5px solid var(--blue);text-align:center;color:var(--blue)}
+.bl.f{color:var(--red);border-color:var(--red)}
+.qj{display:block;font-size:15px;color:var(--sub)}
+.qj.big{font-size:19px;color:var(--ink);font-weight:700}
+.inst{display:inline-block;font-size:13px;font-weight:700;color:var(--blue);background:var(--blue2);border-radius:5px;padding:1px 8px}
+.cue{font-size:15px;color:var(--sub);white-space:nowrap}
+.qh{align-items:flex-start}.qb{display:block}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:2px solid var(--line);background:var(--card);border-radius:10px;min-height:50px;padding:6px 18px;font-size:20px}
+.opt.on{border-color:var(--blue);background:var(--blue);color:#fff}
+.opt.right{border-color:var(--red);background:var(--red2);color:var(--ink)}
+.opt.wrong{border-color:var(--line);background:transparent;color:var(--sub);text-decoration:line-through}
+.line{min-height:64px;border-bottom:2.5px solid var(--blue);display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 4px;font-size:22px}
+.line .ph{font-size:15px;color:var(--sub)}
+.pool{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;min-height:52px}
+.tile{border:2px solid var(--line);background:var(--card);border-radius:10px;min-height:46px;min-width:46px;padding:4px 14px;font-size:20px}
+.line .tile{border-color:var(--blue);background:var(--card)}
+.af textarea{display:block;font:24px/1.45 Andika,"Zen Kaku Gothic New",system-ui,sans-serif;width:100%;min-height:92px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:#fff;color:#1b2333;resize:vertical}
+.af textarea:focus{outline:3px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
+.af textarea.wrong{border-color:var(--red);background:#fdecea}.af textarea.right{border-color:var(--red)}
+.tb .ky{min-width:48px;font-size:22px;line-height:1;font-weight:700}
+.sol .big{font-size:23px;line-height:1.4}
+.note{color:var(--red)}
+.hintb p+p{border-top:1px dashed var(--line);padding-top:4px}
+.bigbtn{background:var(--red);color:#fff;border:0;border-radius:12px;padding:12px 26px;min-height:52px;font-weight:700;font-size:18px}
+.bigbtn.arm{background:var(--ink);color:var(--bg)}
+.units{list-style:none;margin:10px 0 0;padding:0}
+.units li{display:grid;grid-template-columns:minmax(0,1fr) 5.5em 4em;gap:10px;align-items:center;border-top:1.5px dashed var(--line);padding:8px 0;font-size:15px}
+.units a{color:var(--blue)}
+.ub{height:10px;border-radius:6px;background:var(--blue2);overflow:hidden}.ub i{display:block;height:100%;background:var(--red)}
+.units .r{text-align:right;font-weight:700}
+.pick{display:grid;gap:4px;margin:8px 0 14px}
+.pick label{display:flex;gap:10px;align-items:center;min-height:44px}
+.pick input{width:22px;height:22px;flex:none}
+@media(max-width:560px){.exs li{grid-template-columns:minmax(0,1fr) 44px}.exs .lb{grid-column:1/-1}}
+.tb #doneBtn{background:var(--red);color:#fff;border:0;border-radius:999px;padding:4px 18px}
+.tb #doneBtn.is{background:transparent;color:var(--red);border:1.5px solid var(--red)}
+.af ::placeholder{color:#8a94a8;font-size:19px}
+:root{--on:light-dark(#ffffff,#11151d)}
+.ha.ans,.opt.on,#doneBtn,.bigbtn,.tb .gr,.cell.on,.dn,.rs.arm{color:var(--on)}
+#doneBtn.is{color:var(--red)}
+.cell.on.done::after{border-color:var(--on)}
+@font-face{font-family:Andika;font-weight:400;font-display:swap;src:url(fonts/latin-400.woff2) format("woff2")}
+@font-face{font-family:Andika;font-weight:700;font-display:swap;src:url(fonts/latin-700.woff2) format("woff2")}
+@font-face{font-family:"Zen Kaku Gothic New";font-weight:400;font-display:swap;src:url(fonts/kaku-400.woff2) format("woff2")}
+@font-face{font-family:"Zen Kaku Gothic New";font-weight:700;font-display:swap;src:url(fonts/kaku-700.woff2) format("woff2")}
+@font-face{font-family:"Zen Maru Gothic";font-weight:700 900;font-display:swap;src:url(fonts/maru-900.woff2) format("woff2")}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.warn{background:var(--red);color:var(--on);border-radius:10px;padding:10px 14px;margin:14px 0 0;font-weight:700}
+.inst0{background:var(--blue);color:var(--on);border-radius:14px;padding:16px 18px;margin:16px 0 0}
+.inst0 h2{font-size:21px}.inst0 p{margin:6px 0}.inst0 ol{margin:6px 0;padding-left:1.4em}.inst0 .pre{color:inherit;opacity:.9}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.nums b{display:block;font:900 clamp(30px,8vw,44px)/1.1 "Zen Maru Gothic",sans-serif;color:var(--red)}.nums span{font-size:14px;color:var(--sub)}
+.recs{list-style:none;margin:0;padding:0}
+.recs li{display:grid;grid-template-columns:minmax(0,1fr) auto 7.5em;gap:4px 14px;align-items:center;border-top:1.5px dashed var(--line);padding:10px 0;font-size:15px}
+.recs li:first-child{border-top:0}.recs a{color:var(--blue)}.recs .pre{font-size:14px;text-align:right}
+.bkt{display:block;width:100%;margin:10px 0 0;font:16px/1.5 system-ui,sans-serif;padding:10px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.filel{display:inline-grid;place-items:center;border-radius:10px;min-height:44px;padding:4px 14px;font-size:15px;cursor:pointer;position:relative}
+.filel input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+@media(max-width:560px){.recs li{grid-template-columns:minmax(0,1fr) auto}.recs a{grid-column:1/-1}}
+[hidden]{display:none!important}</style>
+</head>
+<body>
+
+<div class="wrap"><p class="warn" id="saveNG" hidden>記録を保存できませんでした。iPadの空き容量を確かめて、「学習の記録」からひかえを取ってください。</p>
+<section class="inst0" id="install" hidden><h2>はじめに：ホーム画面に追加しよう</h2><p>Safariで開いたままだと、7日間使わないときに記録が消えることがあります。追加したアイコンから開くと、記録が残ります。</p>
+<ol><li>Safariの共有ボタン（□に↑）をタップする</li><li>「表示を増やす」→「ホーム画面に追加」をタップする</li><li>「ウェブアプリとして開く」をオンにして「追加」をタップする</li><li><b>これからは、いつもホーム画面のアイコンから開く</b></li></ol>
+<p class="pre">Safariで解いた記録は、アイコン側には自動で移りません。移すときは「学習の記録」でひかえをコピーします。</p></section></div>
+<header class="wrap top">
+  <h1>中1英文法 30日ドリル</h1>
+  <p>中学1年・1日30分。ポイントを読む → 例文を書き写す → 練習A → 練習B → 解き直し の順に進めます。</p>
+  <div class="prog"><span>完了</span><div class="bar"><i id="pbar"></i></div><b id="ptext">0 / 30日</b></div>
+  <nav class="weeks" id="weeks" aria-label="日にちを選ぶ"></nav>
+  <div class="tools">
+    <button class="pill red" id="revBtn">まちがえた問題を見る（0）</button>
+    <button class="pill" id="rndBtn">ランダムテスト</button>
+    <button class="pill" id="recBtn">学習の記録</button>
+    <label class="fg"><input type="checkbox" id="fingerT"> 書き写しの欄に指でも書けるようにする</label>
+  </div>
+  <details class="how"><summary>このドリルの使い方</summary><div><ol>
+    <li>「ポイント」と「例文」を読みます。🔊 を押すと英文が流れます。例文は4線の欄に Apple Pencil で書き写します。</li>
+    <li>練習Aは、選ぶ問題と、空所に書く問題です。練習Bは、語をタップして並べかえる問題と、英文を書く問題です。</li>
+    <li>書く問題の答え欄に <b>Apple Pencil で書くと、iPad のスクリブル機能で文字に変わります</b>。うまく変わらないときは、欄をタップしてキーボードで入力してください。「'」「.」「?」はボタンでも入れられます。</li>
+    <li>「判定」を押すと○×と、直すところが出ます。わからないときは「ヒント」を押します。1回押すごとに、くわしいヒントが増えます（選ぶ問題は2段階、ほかは3段階）。</li>
+    <li>「答えを見る」は、何か答えたあとか、ヒントを最後まで見たあとに出ます。</li>
+    <li>破線のマス（7・15・22・29・30日目）はテストの日です。最後に「採点する」を押すと、100点満点の点数と、単元ごとの正解数が出ます。</li>
+    <li>「ランダムテスト」は、範囲と問題数を選ぶと、練習問題から毎回ちがう組み合わせで出題します。</li>
+  </ol><p style="margin:.6em 0 0;color:var(--sub)">記録は自動で保存され、このiPadの中だけに残ります。外には送られません。「学習の記録」から、ひかえも取れます。答え欄にペンで書けないときは、iPad の「設定」→「Apple Pencil」→「スクリブル」がオンか確認してください。</p></div></details>
+</header>
+
+<main class="wrap" id="view"><p class="empty">読み込み中…</p></main>
+
+<footer class="wrap">
+  <p>全455問。文法の範囲は、文部科学省「中学校学習指導要領（平成29年告示）」の英語の文・文構造・文法事項から、中1で扱われることの多いものを選びました。学習指導要領には学年ごとの割り当てがないため、順番は公立中学校の1年の年間指導計画を参考にしています。教科書によって習う順番がちがうので、まだ習っていない単元はとばして使ってください。</p>
+  <p>○×の判定は、このページの中だけで行います（AIは使いません）。短縮形（isn't と is not など）や、よくある別の言い方は正解になります。大文字やピリオドのまちがいは○にして注意を出しますが、学校のテストでは減点されることがあります。登録していない言い方が×になったときは、先生や教科書で確かめて、答えの欄のボタンで○に直せます。</p>
+  <p>参考：<a href="https://www.mext.go.jp/content/20210531-mxt_kyoiku01-100002608_010.pdf">文部科学省「中学校学習指導要領（平成29年告示）解説 外国語編」</a>、<a href="https://toshima.schoolweb.ne.jp/1320076/download/document/17493735">豊島区立明豊中学校 令和7年度 1年英語 年間指導計画</a>、<a href="https://www.bunkyo-tky.ed.jp/meidai-jh/index.cfm/7,62,c,html/62/R7_01_English.pdf">文京区立茗台中学校 令和7年度 1年英語 指導・評価計画</a></p>
+</footer>
+
+<script>
+{
+const D=[
+{"d": 1, "t": "be動詞① I am ～. / You are ～.", "g": "「私は～です」「あなたは～です」が言える・書ける。", "p": ["「～です」「～にいます」を表す am・are・is を **be動詞** といいます。be動詞は、主語（～は）と、うしろのことばを **イコール（＝）** でつなぎます。", "主語が I のときは **am**、You のときは **are** を使います。", "短縮形：I am → **I'm**、You are → **You're**。"], "ex": [["I ＋ am", "I **am** Ken.", "私はケンです。"], ["I ＋ am", "I **am** from Kyoto.", "私は京都出身です。"], ["You ＋ are", "You **are** a good singer.", "あなたは歌がじょうずです。"], ["短縮形", "**I'm** hungry.", "私はおなかがすいています。"]], "tip": "be動詞の文は「主語 ＝ うしろのことば」。I ＝ a student のように、イコールで結べるか確かめるくせをつけよう。", "kind": "day","A":[
+{"k": "ch", "en": "I ___ a student.", "ja": "私は生徒です。", "o": ["am", "are", "is"], "a": ["am"], "h": "主語は I です。I とセットになる be動詞は？", "x": "主語が I のとき、be動詞は am です。"},
+{"k": "ch", "en": "You ___ my friend.", "ja": "あなたは私の友だちです。", "o": ["am", "are", "is"], "a": ["are"], "h": "主語は You です。", "x": "主語が You のとき、be動詞は are です。"},
+{"k": "ch", "en": "___ thirteen years old.", "ja": "私は13歳です。", "o": ["I", "I'm", "My"], "a": ["I'm"], "h": "この文には動詞がまだありません。「私は」と be動詞の両方が必要です。", "x": "I'm は I am の短縮形。I だけでは be動詞が足りません。"},
+{"k": "ch", "en": "___ tall.", "ja": "あなたは背が高いです。", "o": ["You", "Your", "You're"], "a": ["You're"], "h": "「あなたは」と be動詞の両方が入ったものを選ぼう。", "x": "You're は You are の短縮形です。Your は「あなたの」。"},
+{"k": "fi", "en": "I ___ from Osaka.", "ja": "私は大阪出身です。", "a": ["am"], "h": "「～出身です」は be動詞 ＋ from ～。主語は I です。", "x": "I am from ～. で「私は～出身です」。"},
+{"k": "fi", "en": "You ___ kind.", "ja": "あなたは親切です。", "a": ["are"], "h": "主語は You です。", "x": "You のときは are。"},
+{"k": "fi", "en": "I am ___ Canada.", "ja": "私はカナダ出身です。", "a": ["from"], "h": "「～から来た」「～出身」を表す前置詞です。", "x": "be動詞 ＋ from ＋ 場所 で「～出身」。"},
+{"k": "fi", "en": "___ in the music club.", "ja": "私は音楽部に入っています。（1語で）", "a": ["I'm", "I am"], "h": "「私は」と be動詞を1語にした形（短縮形）です。アポストロフィ（'）を忘れずに。", "x": "I am → I'm。"}],"B":[
+{"k": "or", "ja": "私はテニスのファンです。", "a": ["I am a tennis fan."], "h": "英語は「主語 → 動詞」の順。まず「私は」「です」を並べよう。", "x": "I am ＋ a tennis fan."},
+{"k": "or", "ja": "あなたはよい選手です。", "a": ["You are a good player."], "h": "You are のあとに a ＋ ようす ＋ 名詞。", "x": "a ＋ good ＋ player の順番です。"},
+{"k": "or", "ja": "私は今、図書館にいます。", "a": ["I am in the library now.", "Now I am in the library.", "I am now in the library."], "h": "be動詞には「～にいます」の意味もあります。now は文の最後に。", "x": "be動詞 ＋ in ＋ 場所 で「～にいます」。"},
+{"k": "wr", "inst": "日本語に合う英文を書く", "p": "私はサッカーのファンです。（soccer fan を使って）", "a": ["I am a soccer fan."], "h": "「私は～です」＝ I ＋ be動詞。人が1人なので a も必要です。", "x": "fan は数えられる名詞なので a をつけます。"},
+{"k": "wr", "inst": "日本語に合う英文を書く", "p": "あなたはよい野球選手です。（good, baseball player を使って）", "a": ["You are a good baseball player."], "h": "主語は You。「1人の」を表す a を good の前に置きます。", "x": "You are ＋ a ＋ good ＋ baseball player."},
+{"k": "wr", "inst": "日本語に合う英文を書く", "p": "私は北海道出身です。（Hokkaido を使って）", "a": ["I am from Hokkaido.", "I come from Hokkaido."], "h": "「～出身です」＝ be動詞 ＋ from ～。", "x": "地名は大文字で始めます。"}]},
+{"d": 2, "t": "be動詞② He is / She is / This is / That is", "g": "I と You 以外の人やものについて「～です」が言える。", "p": ["I と You 以外で、1人・1つのもの（he, she, it, this, that, Ken など）が主語のときは **is** を使います。", "近くのものは **this**（これ・こちら）、遠くのものは **that**（あれ・それ）。", "主語が2人以上・2つ以上（we, they, Ken and Emi など）のときは **are** を使います。", "短縮形：He is → **He's**、She is → **She's**、It is → **It's**、That is → **That's**。This is には短縮形がありません。"], "ex": [["He ＋ is", "He **is** my brother.", "彼は私の兄（弟）です。"], ["This ＋ is", "This **is** my bag.", "これは私のかばんです。"], ["That ＋ is", "**That's** our school.", "あれは私たちの学校です。"], ["複数 ＋ are", "Ken and Emi **are** classmates.", "ケンとエミはクラスメートです。"]], "tip": "主語が長いときは、he / she / it / we / they のどれに置きかえられるかを考えると、be動詞をまちがえません。", "kind": "day","A":[
+{"k": "ch", "en": "She ___ my sister.", "ja": "彼女は私の姉（妹）です。", "o": ["am", "are", "is"], "a": ["is"], "h": "She は「I と You 以外の1人」です。", "x": "she, he, it のときは is。"},
+{"k": "ch", "en": "We ___ in the same class.", "ja": "私たちは同じクラスです。", "o": ["am", "are", "is"], "a": ["are"], "h": "We（私たち）は2人以上です。", "x": "複数が主語のときは are。"},
+{"k": "ch", "en": "Mr. Sato ___ a math teacher.", "ja": "佐藤先生は数学の先生です。", "o": ["am", "are", "is"], "a": ["is"], "h": "Mr. Sato は he に置きかえられます。", "x": "Mr. Sato = he なので is。"},
+{"k": "ch", "en": "___ is my desk. That is your desk.", "ja": "これは私の机です。あれはあなたの机です。", "o": ["This", "They", "You"], "a": ["This"], "h": "近くの1つのものを指すことばです。", "x": "近くのものは this、遠くのものは that。"},
+{"k": "fi", "en": "Tom and Mary ___ from Australia.", "ja": "トムとメアリーはオーストラリア出身です。", "a": ["are"], "h": "主語は Tom and Mary の2人です。最後の Mary だけを見ないように。", "x": "Tom and Mary = they なので are。"},
+{"k": "fi", "en": "___ is my father. He is a doctor.", "ja": "（写真を見せながら）こちらは私の父です。彼は医者です。", "a": ["This"], "h": "近くにいる人を紹介するときのことばです。", "x": "人の紹介にも This is ～. を使います。"},
+{"k": "fi", "en": "My mother ___ busy today.", "ja": "母は今日いそがしいです。", "a": ["is"], "h": "My mother は she に置きかえられます。my の「私」につられないように。", "x": "My mother = she なので is。"},
+{"k": "fi", "en": "___ a new book.", "ja": "それは新しい本です。（1語で）", "a": ["It's", "It is"], "h": "「それは」と is を1語にした形です。", "x": "It is → It's。its（それの）とまちがえないように。"}],"B":[
+{"k": "or", "ja": "彼は私たちの英語の先生です。", "a": ["He is our English teacher."], "h": "「彼は」「です」→「私たちの英語の先生」。", "x": "our のような「～の」があるときは a をつけません。"},
+{"k": "or", "ja": "あれは私の自転車です。", "a": ["That is my bike."], "h": "遠くのものを指すことばが主語です。", "x": "That is ＋ my bike."},
+{"k": "or", "ja": "エミと私は仲のよい友だちです。", "a": ["Emi and I are good friends.", "I and Emi are good friends."], "h": "「エミと私」＝ Emi and I。これで1つの主語です。", "x": "Emi and I = we なので are。"},
+{"k": "wr", "inst": "日本語に合う英文を書く", "p": "彼女は私の友だちです。", "a": ["She is my friend.", "She is a friend of mine."], "h": "「彼女は」＝ She。be動詞は？", "x": "my があるので a はつけません。"},
+{"k": "wr", "inst": "日本語に合う英文を書く", "p": "これは私の新しいかばんです。（new を使って）", "a": ["This is my new bag."], "h": "「これは～です」＝ This ＋ be動詞。語順は my → new → bag。", "x": "「～の」→ ようす → 名詞 の順。"},
+{"k": "wr", "inst": "日本語に合う英文を書く", "p": "彼らは大阪出身です。", "a": ["They are from Osaka.", "They come from Osaka."], "h": "「彼らは」＝ They。2人以上なので be動詞は？", "x": "They のときは are。"}]},
+{"d": 3, "t": "be動詞③ 否定文・疑問文", "g": "「～ではありません」「～ですか」が言える・書ける。", "p": ["否定文（～ではありません）は、be動詞の **うしろに not** を置きます。", "疑問文（～ですか）は、**be動詞を主語の前** に出して、最後に **?** をつけます。", "答え方は Yes, 主語 ＋ be動詞. / No, 主語 ＋ be動詞 ＋ not. 。Yes の答えでは I'm のように短くしません。", "短縮形：is not → **isn't**、are not → **aren't**。am not の短縮形はなく、I'm not とします。"], "ex": [["否定文", "I **am not** tired.", "私はつかれていません。"], ["否定文", "He **is not** a teacher.", "彼は先生ではありません。"], ["疑問文", "**Are** you from Kyoto?", "あなたは京都出身ですか。"], ["答え方", "Yes, I **am**. / No, I'm **not**.", "はい、そうです。／いいえ、ちがいます。"]], "tip": "be動詞の文は、否定文も疑問文も be動詞だけで作れます。do は使いません。", "kind": "day","A":[
+{"k": "ch", "en": "I ___ sleepy.", "ja": "私はねむくありません。", "o": ["not am", "am not", "not"], "a": ["am not"], "h": "not は be動詞の前？うしろ？", "x": "be動詞 ＋ not の順です。"},
+{"k": "ch", "en": "___ you a new student?", "ja": "あなたは新入生ですか。", "o": ["Am", "Are", "Is"], "a": ["Are"], "h": "主語は you。you とセットの be動詞を前に出します。", "x": "You are ～. → Are you ～?"},
+{"k": "ch", "en": "That ___ my umbrella.", "ja": "あれは私のかさではありません。", "o": ["aren't", "isn't", "am not"], "a": ["isn't"], "h": "主語は That（1つのもの）です。", "x": "That is not → That isn't。"},
+{"k": "ch", "en": "Is she your sister? — No, she ___.", "ja": "彼女はあなたのお姉さんですか。— いいえ、ちがいます。", "o": ["is", "isn't", "aren't"], "a": ["isn't"], "h": "No で答えるので not が必要です。", "x": "No, she isn't. / No, she's not."},
+{"k": "fi", "en": "___ this your pen?", "ja": "これはあなたのペンですか。", "a": ["Is"], "h": "もとの文は This is your pen. です。", "x": "is を主語 this の前に出します。"},
+{"k": "fi", "en": "We are ___ hungry.", "ja": "私たちはおなかがすいていません。", "a": ["not"], "h": "「～ではない」を表す1語です。", "x": "be動詞のうしろに not。"},
+{"k": "fi", "en": "Are you a soccer fan? — Yes, ___.", "ja": "あなたはサッカーのファンですか。— はい、そうです。", "a": ["I am"], "h": "「あなたは」と聞かれたら「私は」で答えます。", "x": "Yes の答えでは I'm と短くできません。"},
+{"k": "fi", "en": "Is that a station? — No, ___ not.", "ja": "あれは駅ですか。— いいえ、ちがいます。（1語で）", "a": ["it's", "it is"], "h": "that や this でたずねられたら、it を使って答えます。短縮形にしよう。", "x": "No, it's not. / No, it isn't."}],"B":[
+{"k": "or", "ja": "彼は私の兄ではありません。", "a": ["He is not my brother."], "h": "まず「彼は～です」を作り、be動詞のうしろに not。", "x": "He is ＋ not ＋ my brother."},
+{"k": "or", "ja": "あなたたちは今ひまですか。", "a": ["Are you free now?", "Are you now free?"], "h": "疑問文なので be動詞から始めます。", "x": "You are free now. の are を前に出します。"},
+{"k": "or", "ja": "こちらはあなたのお母さんですか。", "a": ["Is this your mother?"], "h": "This is your mother. を疑問文にします。", "x": "Is ＋ this ＋ your mother?"},
+{"k": "wr", "inst": "否定文にする", "p": "She is a nurse.", "a": ["She is not a nurse."], "h": "be動詞 is のうしろに not を入れます。", "x": "She isn't a nurse. / She's not a nurse. も正解です。"},
+{"k": "wr", "inst": "疑問文にする", "p": "You are from China.", "a": ["Are you from China?"], "h": "are を文の最初に出し、最後に ? をつけます。", "x": "Are you ～? は「あなたは～ですか」。"},
+{"k": "wr", "inst": "日本語に合う英文を書く", "p": "私は先生ではありません。", "a": ["I am not a teacher."], "h": "I am a teacher. に not を入れると？", "x": "I'm not a teacher. も正解。"}]},
+{"d": 4, "t": "一般動詞① I like ～. / I play ～.", "g": "「好き」「する」「持っている」などの文が言える・書ける。", "p": ["like（好き）、play（する）、have（持っている）など、be動詞以外の動詞を **一般動詞** といいます。", "英語の語順は **主語 → 動詞 → 何を**。「私はテニスをします」→ I **play** tennis. 日本語と順番がちがいます。", "1つの文に be動詞と一般動詞をいっしょに使いません。×I am like dogs. → ○I **like** dogs.", "スポーツは play tennis、楽器は play **the** piano のように the をつけます。"], "ex": [["好き", "I **like** music.", "私は音楽が好きです。"], ["する", "I **play** the piano every day.", "私は毎日ピアノをひきます。"], ["持っている", "You **have** a nice camera.", "あなたはすてきなカメラを持っています。"], ["行く", "We **go** to school by bus.", "私たちはバスで学校へ行きます。"]], "tip": "日本語の「～です」にだまされないこと。「好きです」「ほしいです」は一般動詞だけで表します。", "kind": "day","A":[
+{"k": "ch", "en": "I ___ soccer after school.", "ja": "私は放課後サッカーをします。", "o": ["am", "play", "have"], "a": ["play"], "h": "「（スポーツを）する」という動詞です。", "x": "スポーツをする＝ play。am は「～です」。"},
+{"k": "ch", "en": "I ___ cats.", "ja": "私はねこが好きです。", "o": ["like", "am like", "am"], "a": ["like"], "h": "be動詞と一般動詞は、1つの文にどちらか1つだけ。", "x": "「好きです」の「です」につられて am を入れないように。"},
+{"k": "ch", "en": "We ___ English at school.", "ja": "私たちは学校で英語を勉強します。", "o": ["study", "are", "play"], "a": ["study"], "h": "「勉強する」という動詞です。", "x": "study ＝ 勉強する。"},
+{"k": "ch", "en": "I play ___ guitar.", "ja": "私はギターをひきます。", "o": ["a", "the", "×（何も入れない）"], "a": ["the"], "h": "楽器の前につけることばです。", "x": "play the ＋ 楽器。スポーツには the をつけません。"},
+{"k": "fi", "en": "I ___ two brothers.", "ja": "私には兄弟が2人います。", "a": ["have", "have got"], "h": "「持っている」という動詞を「兄弟がいる」にも使います。", "x": "have ＝ 持っている・（家族が）いる・（動物を）飼っている。"},
+{"k": "fi", "en": "They ___ to the park on Sundays.", "ja": "彼らは日曜日に公園へ行きます。", "a": ["go"], "h": "「行く」という動詞です。", "x": "go to ＋ 場所。"},
+{"k": "fi", "en": "I ___ breakfast at seven.", "ja": "私は7時に朝食を食べます。", "a": ["eat", "have"], "h": "「食べる」。3文字の動詞です。have も使えます。", "x": "eat / have breakfast のどちらも正解です。"},
+{"k": "fi", "en": "You ___ English well.", "ja": "あなたは英語をじょうずに話します。", "a": ["speak"], "h": "「（言語を）話す」。s で始まる動詞です。", "x": "言語を話す＝ speak。"}],"B":[
+{"k": "or", "ja": "私は毎日テレビを見ます。", "a": ["I watch TV every day.", "Every day I watch TV."], "h": "「主語 → 動詞 → 何を → いつ」の順です。", "x": "every day（毎日）は文の最後。"},
+{"k": "or", "ja": "私たちは歩いて学校へ行きます。", "a": ["We walk to school."], "h": "「歩いて行く」を1語で表す動詞が中にあります。", "x": "walk to ＋ 場所 ＝ ～へ歩いて行く。"},
+{"k": "or", "ja": "私は新しい自転車がほしいです。", "a": ["I want a new bike."], "h": "「私は」→「ほしい」→「新しい自転車を」。", "x": "want ＝ ～がほしい。"},
+{"k": "wr", "inst": "日本語に合う英文を書く", "p": "私は犬が好きです。（dogs を使って）", "a": ["I like dogs."], "h": "「主語 → 動詞 → 何が」。am は使いません。", "x": "×I am like dogs. にしないこと。"},
+{"k": "wr", "inst": "日本語に合う英文を書く", "p": "私は毎日ピアノをひきます。（every day を使って）", "a": ["I play the piano every day.", "Every day I play the piano.", "Every day, I play the piano."], "h": "楽器の前には the。every day は最後に置きます。", "x": "play the piano。"},
+{"k": "wr", "inst": "日本語に合う英文を書く", "p": "私は1匹のねこを飼っています。", "a": ["I have a cat.", "I have one cat.", "I keep a cat."], "h": "「飼っている」も「持っている」と同じ動詞です。", "x": "have a cat ＝ ねこを飼っている。"}]},
+{"d": 5, "t": "一般動詞② 否定文・疑問文（do / don't）", "g": "「～しません」「～しますか」が言える・書ける。", "p": ["否定文は、一般動詞の **前に do not（don't）** を置きます。I **don't** play tennis.", "疑問文は、文の **最初に Do** を置き、最後に **?** をつけます。**Do** you play tennis?", "答え方は Yes, I **do**. / No, I **don't**. です。", "be動詞の文では do を使いません。使うのは一般動詞の文だけです。"], "ex": [["ふつうの文", "I like coffee.", "私はコーヒーが好きです。"], ["否定文", "I **don't** like coffee.", "私はコーヒーが好きではありません。"], ["疑問文", "**Do** you like coffee?", "あなたはコーヒーが好きですか。"], ["答え方", "Yes, I **do**. / No, I **don't**.", "はい、好きです。／いいえ、好きではありません。"]], "tip": "「not をどこに置くか」で迷ったら、動詞を見つけよう。be動詞なら「うしろに not」、一般動詞なら「前に don't」。", "kind": "day","A":[
+{"k": "ch", "en": "I ___ have a computer.", "ja": "私はコンピュータを持っていません。", "o": ["am not", "don't", "not"], "a": ["don't"], "h": "have は一般動詞です。一般動詞の否定文で使うのは？", "x": "一般動詞の前に don't を置きます。"},
+{"k": "ch", "en": "___ you like math?", "ja": "あなたは数学が好きですか。", "o": ["Are", "Do", "Is"], "a": ["Do"], "h": "like は一般動詞です。", "x": "一般動詞の疑問文は Do で始めます。"},
+{"k": "ch", "en": "Do you play baseball? — Yes, I ___.", "ja": "あなたは野球をしますか。— はい、します。", "o": ["am", "play", "do"], "a": ["do"], "h": "Do で聞かれたら、何で答える？", "x": "Do you ～? には do で答えます。"},
+{"k": "ch", "en": "They ___ live in Tokyo.", "ja": "彼らは東京に住んでいません。", "o": ["aren't", "isn't", "don't"], "a": ["don't"], "h": "live（住んでいる）は一般動詞です。", "x": "live の前に don't。"},
+{"k": "fi", "en": "Do you walk to school? — No, I ___.", "ja": "あなたは歩いて学校へ行きますか。— いいえ、行きません。", "a": ["don't"], "h": "No の答えなので not が入った短縮形です。", "x": "No, I don't.（= do not）"},
+{"k": "fi", "en": "___ they speak Japanese?", "ja": "彼らは日本語を話しますか。", "a": ["Do"], "h": "speak は一般動詞です。文の最初に置くことばは？", "x": "主語が they のときも Do。"},
+{"k": "fi", "en": "We ___ eat lunch at home.", "ja": "私たちは家で昼食を食べません。", "a": ["don't"], "h": "一般動詞 eat の前に入ります。", "x": "don't ＝ do not。"},
+{"k": "fi", "en": "Do you ___ a dog?", "ja": "あなたは犬を飼っていますか。", "a": ["have", "keep", "own"], "h": "「飼っている」＝「持っている」です。", "x": "Do you have ～? ＝ ～を持っていますか・飼っていますか。"}],"B":[
+{"k": "or", "ja": "私は牛乳を飲みません。", "a": ["I don't drink milk."], "h": "don't は動詞の前に置きます。", "x": "I ＋ don't ＋ drink ＋ milk."},
+{"k": "or", "ja": "あなたは毎日英語を勉強しますか。", "a": ["Do you study English every day?"], "h": "疑問文なので Do から始めます。", "x": "Do ＋ you ＋ study ～?"},
+{"k": "or", "ja": "私たちは日曜日に学校へ行きません。", "a": ["We don't go to school on Sundays.", "On Sundays we don't go to school."], "h": "don't go で「行きません」。on Sundays は最後に。", "x": "on ＋ 曜日。Sundays は「日曜日はいつも」。"},
+{"k": "wr", "inst": "否定文にする", "p": "I like tomatoes.", "a": ["I do not like tomatoes."], "h": "like は一般動詞。前に don't を置きます。", "x": "I don't like tomatoes. / I do not like tomatoes."},
+{"k": "wr", "inst": "疑問文にする", "p": "You play the guitar.", "a": ["Do you play the guitar?"], "h": "文の最初に Do、最後に ?。", "x": "Do you play the guitar?"},
+{"k": "wr", "inst": "日本語に合う英文を書く", "p": "あなたは自転車を持っていますか。（bike を使って）", "a": ["Do you have a bike?", "Have you got a bike?"], "h": "「あなたは～しますか」＝ Do you ～?。1台なので a も必要です。", "x": "have a bike。"}]},
+{"d": 6, "t": "be動詞と一般動詞の見分け方", "g": "be動詞の文と一般動詞の文を、まちがえずに使い分ける。", "p": ["まず日本語を見て、**主語 ＝ うしろのことば** になるか考えます。なれば be動詞、ならなければ一般動詞です。", "例：「私は生徒です」→ 私＝生徒 → I **am** a student.　「私は犬が好きです」→ 私＝犬 ではない → I **like** dogs.", "疑問文・否定文も、be動詞なら **be動詞だけ**、一般動詞なら **do / don't** を使います。", "×Are you like dogs?　○**Do** you like dogs? ／ ×Do you busy?　○**Are** you busy?"], "ex": [["be動詞", "You **are** busy. → **Are** you busy?", "あなたはいそがしいです。→ いそがしいですか。"], ["一般動詞", "You **like** dogs. → **Do** you like dogs?", "あなたは犬が好きです。→ 好きですか。"], ["be動詞の否定", "I **am not** busy.", "私はいそがしくありません。"], ["一般動詞の否定", "I **don't** like dogs.", "私は犬が好きではありません。"]], "tip": "動詞を丸で囲んでから問題を解くと、まちがいがぐっと減ります。", "kind": "day","A":[
+{"k": "ch", "en": "___ you hungry?", "ja": "あなたはおなかがすいていますか。", "o": ["Do", "Are", "Is"], "a": ["Are"], "h": "hungry は「空腹の」という形容詞で、動詞ではありません。", "x": "あなた＝空腹 なので be動詞。"},
+{"k": "ch", "en": "___ you know Mr. Brown?", "ja": "あなたはブラウン先生を知っていますか。", "o": ["Do", "Are", "Is"], "a": ["Do"], "h": "know（知っている）は一般動詞です。", "x": "know があるので Do。"},
+{"k": "ch", "en": "I ___ in the kitchen.", "ja": "私は台所にいます。", "o": ["do", "have", "am"], "a": ["am"], "h": "「～にいます」を表すのは？", "x": "「～にいる」は be動詞。"},
+{"k": "ch", "en": "We ___ good at tennis.", "ja": "私たちはテニスが得意ではありません。", "o": ["don't", "aren't", "isn't"], "a": ["aren't"], "h": "be good at ～ ＝「～が得意だ」。もとは We are good at tennis. です。", "x": "be動詞の文なので aren't。"},
+{"k": "fi", "en": "I ___ want a new cap.", "ja": "私は新しいぼうしはほしくありません。", "a": ["don't"], "h": "want（ほしい）は一般動詞です。", "x": "一般動詞の否定は don't。"},
+{"k": "fi", "en": "They ___ my classmates.", "ja": "彼らは私のクラスメートです。", "a": ["are"], "h": "彼ら＝クラスメート。イコールの関係です。", "x": "複数の主語なので are。"},
+{"k": "fi", "en": "Are you a member of the tennis club? — Yes, I ___.", "ja": "あなたはテニス部の部員ですか。— はい、そうです。", "a": ["am"], "h": "Are で聞かれています。do ではありません。", "x": "Are you ～? → Yes, I am."},
+{"k": "fi", "en": "___ you use this dictionary?", "ja": "あなたはこの辞書を使いますか。", "a": ["Do"], "h": "use（使う）は一般動詞です。", "x": "use があるので Do。"}],"B":[
+{"k": "or", "ja": "あなたは音楽が好きですか。", "a": ["Do you like music?"], "h": "like があるので be動詞は使いません。", "x": "Do ＋ you ＋ like ～?"},
+{"k": "or", "ja": "あなたのお父さんは先生ですか。", "a": ["Is your father a teacher?"], "h": "お父さん＝先生。be動詞の疑問文です。", "x": "Your father is ～. → Is your father ～?"},
+{"k": "or", "ja": "私は今日いそがしくありません。", "a": ["I'm not busy today.", "Today I'm not busy."], "h": "I'm のうしろに not。", "x": "I'm not ＋ busy ＋ today."},
+{"k": "wr", "inst": "否定文にする", "p": "I am a baseball fan.", "a": ["I am not a baseball fan."], "h": "am があるので be動詞の文です。", "x": "be動詞のうしろに not。"},
+{"k": "wr", "inst": "否定文にする", "p": "I know his name.", "a": ["I do not know his name."], "h": "know は一般動詞です。", "x": "I don't know his name."},
+{"k": "wr", "inst": "疑問文にする", "p": "You are tired.", "a": ["Are you tired?"], "h": "動詞は are です。Do は使いません。", "x": "Are you tired?"}]},
+{"d": 7, "t": "テスト① be動詞・一般動詞", "g": "1〜6日目のまとめ。20問・100点満点です。", "kind": "test","A":[
+{"k": "ch", "en": "Ken and I ___ members of the art club.", "ja": "ケンと私は美術部の部員です。", "o": ["am", "are", "is"], "a": ["are"], "h": "主語は Ken and I の2人です。", "x": "Ken and I = we → are。", "u": 2},
+{"k": "ch", "en": "My brother ___ a high school student.", "ja": "私の兄は高校生です。", "o": ["am", "are", "is"], "a": ["is"], "h": "My brother は he に置きかえられます。", "x": "My brother = he → is。", "u": 2},
+{"k": "ch", "en": "___ you from Nara?", "ja": "あなたは奈良出身ですか。", "o": ["Do", "Are", "Is"], "a": ["Are"], "h": "「～出身です」は be動詞 ＋ from。", "x": "You are from ～. の疑問文。", "u": 3},
+{"k": "ch", "en": "I ___ like carrots.", "ja": "私はにんじんが好きではありません。", "o": ["am not", "isn't", "don't"], "a": ["don't"], "h": "like は一般動詞です。", "x": "一般動詞の否定は don't。", "u": 5},
+{"k": "ch", "en": "Do you have a watch? — No, I ___.", "ja": "あなたは腕時計を持っていますか。— いいえ、持っていません。", "o": ["am not", "don't", "do"], "a": ["don't"], "h": "Do で聞かれています。", "x": "No, I don't.", "u": 5},
+{"k": "ch", "en": "I play ___ violin.", "ja": "私はバイオリンをひきます。", "o": ["the", "a", "×（何も入れない）"], "a": ["the"], "h": "楽器の前につけることばです。", "x": "play the ＋ 楽器。", "u": 4},
+{"k": "fi", "en": "I ___ a new student.", "ja": "私は新入生です。", "a": ["am"], "h": "主語は I です。", "x": "I am ～.", "u": 1},
+{"k": "fi", "en": "This is not my notebook. ___ is my notebook.", "ja": "これは私のノートではありません。あれが私のノートです。", "a": ["That"], "h": "遠くのものを指すことばです。", "x": "遠くのもの＝ that。", "u": 2},
+{"k": "fi", "en": "She ___ not a singer.", "ja": "彼女は歌手ではありません。", "a": ["is"], "h": "主語は She です。", "x": "She is not ～.", "u": 3},
+{"k": "fi", "en": "Is this your bike? — Yes, ___ is.", "ja": "これはあなたの自転車ですか。— はい、そうです。", "a": ["it"], "h": "this でたずねられたら、何で答える？", "x": "this / that の疑問文には it で答えます。", "u": 3},
+{"k": "fi", "en": "We ___ the room after school.", "ja": "私たちは放課後に部屋をそうじします。", "a": ["clean"], "h": "「そうじする」という動詞です。c で始まります。", "x": "clean ＝ そうじする。", "u": 4},
+{"k": "fi", "en": "___ you like Japanese food?", "ja": "あなたは日本食が好きですか。", "a": ["Do"], "h": "like は一般動詞です。", "x": "Do you like ～?", "u": 5}],"B":[
+{"k": "or", "ja": "彼女は私のおばではありません。", "a": ["She is not my aunt."], "h": "be動詞のうしろに not。", "x": "She is not ～.", "u": 3},
+{"k": "or", "ja": "私は毎週土曜日にテニスをします。", "a": ["I play tennis on Saturdays.", "On Saturdays I play tennis."], "h": "主語 → 動詞 → 何を → いつ。", "x": "on Saturdays ＝ 毎週土曜日に。", "u": 4},
+{"k": "or", "ja": "あなたは数学を勉強しますか。", "a": ["Do you study math?"], "h": "Do から始めます。", "x": "Do you study ～?", "u": 5},
+{"k": "or", "ja": "あなたたちは同じクラスですか。", "a": ["Are you in the same class?"], "h": "be動詞の疑問文です。", "x": "You are in the same class. の疑問文。", "u": 6},
+{"k": "wr", "inst": "否定文にする", "p": "You are late.", "a": ["You are not late."], "h": "動詞は are です。", "x": "You aren't late. / You're not late.", "u": 3},
+{"k": "wr", "inst": "疑問文にする", "p": "They play soccer.", "a": ["Do they play soccer?"], "h": "動詞は play（一般動詞）です。", "x": "Do they play ～?", "u": 5},
+{"k": "wr", "inst": "日本語に合う英文を書く", "p": "こちらは私の友だちのエミです。（This, my friend, Emi を使って）", "a": ["This is my friend Emi."], "h": "人を紹介する文です。", "x": "This is my friend Emi.（my friend, Emi も可）", "u": 2},
+{"k": "wr", "inst": "日本語に合う英文を書く", "p": "私はねこを飼っていません。（cat を使って）", "a": ["I do not have a cat.", "I don't have any cats.", "I don't have cats.", "I don't keep a cat."], "h": "「飼っている」＝ have。一般動詞の否定文です。", "x": "I don't have a cat.", "u": 5}]},
+{"d": 8, "t": "名詞の数 a / an・複数形・How many", "g": "1つのもの・2つ以上のものを正しく言い分ける。", "p": ["数えられる名詞が1つのときは **a**、母音（ア・イ・ウ・エ・オに近い音）で始まる語の前では **an** をつけます。an apple, an egg", "2つ以上のときは名詞に **s** をつけます（複数形）。book → books", "つけ方：s, x, ch, sh で終わる語は **es**（box → boxes）。子音字＋y は **y を i にかえて es**（city → cities）。形がかわる語もあります（child → children、man → men）。", "「いくつの～」は **How many ＋ 複数形** でたずねます。some は「いくつかの」、疑問文と否定文では any を使います。"], "ex": [["1つ", "I have **an** orange.", "私はオレンジを1つ持っています。"], ["2つ以上", "I have three **dogs**.", "私は犬を3匹飼っています。"], ["some / any", "I have **some** pens. I don't have **any** pencils.", "ペンを何本か持っています。鉛筆は1本も持っていません。"], ["数をたずねる", "**How many** books do you have?", "あなたは本を何冊持っていますか。"]], "tip": "water（水）や music（音楽）のように数えられない名詞には、a も複数の s もつけません。", "kind": "day","A":[
+{"k": "ch", "en": "I eat ___ egg every morning.", "ja": "私は毎朝たまごを1つ食べます。", "o": ["a", "an", "some"], "a": ["an"], "h": "egg は「エ」の音で始まります。", "x": "母音の音で始まる語の前は an。"},
+{"k": "ch", "en": "I have two ___.", "ja": "私は箱を2つ持っています。", "o": ["box", "boxs", "boxes"], "a": ["boxes"], "h": "x で終わる語です。", "x": "x で終わる語には es をつけます。"},
+{"k": "ch", "en": "I don't have ___ sisters.", "ja": "私には姉妹が1人もいません。", "o": ["some", "any", "a"], "a": ["any"], "h": "否定文で「1つも・1人も」というときは？", "x": "否定文・疑問文では any。"},
+{"k": "ch", "en": "How many ___ do you know?", "ja": "あなたは英語の歌をいくつ知っていますか。", "o": ["English song", "English songs", "an English song"], "a": ["English songs"], "h": "How many のあとは、いつも複数形です。", "x": "How many ＋ 複数形。"},
+{"k": "fi", "en": "I visit three ___ every year.", "ja": "私は毎年3つの都市を訪れます。", "a": ["cities"], "h": "y で終わる語です。y の前は子音字の t。", "x": "city → cities（y を i にかえて es）。", "cue": "city"},
+{"k": "fi", "en": "Mr. Ito has two ___.", "ja": "伊藤さんには2人の子どもがいます。", "a": ["children"], "h": "s をつけない、特別な複数形です。", "x": "child → children。", "cue": "child"},
+{"k": "fi", "en": "How ___ cups do you need?", "ja": "カップはいくつ必要ですか。", "a": ["many"], "h": "「（数が）たくさんの」という意味の語です。", "x": "How many ＝ いくつの。"},
+{"k": "fi", "en": "I need ___ apples.", "ja": "私はりんごがいくつか必要です。", "a": ["some"], "h": "「いくつかの」。s で始まる4文字の語です。", "x": "ふつうの文では some。"}],"B":[
+{"k": "or", "ja": "あなたは兄弟が何人いますか。", "a": ["How many brothers do you have?"], "h": "How many ＋ 複数形 のかたまりが先頭。そのあとは疑問文の語順です。", "x": "How many brothers ＋ do you have?"},
+{"k": "or", "ja": "私は辞書を2冊持っています。", "a": ["I have two dictionaries."], "h": "主語 → 動詞 → 数 → 名詞。", "x": "dictionary → dictionaries。"},
+{"k": "or", "ja": "あなたは何か質問がありますか。", "a": ["Do you have any questions?"], "h": "疑問文では any を使います。", "x": "any questions ＝ 何か質問。"},
+{"k": "wr", "inst": "a を「3つの」にかえて全文を書く", "p": "I want a ball.（a → three）", "a": ["I want three balls."], "h": "3つなので名詞の形もかわります。", "x": "ball → balls。"},
+{"k": "wr", "inst": "日本語に合う英文を書く", "p": "私は毎日りんごを1つ食べます。（every day を使って）", "a": ["I eat an apple every day.", "I have an apple every day.", "Every day I eat an apple.", "I eat one apple every day."], "h": "apple は「ア」の音で始まります。a ではなく？", "x": "an apple。"},
+{"k": "wr", "inst": "日本語に合う英文を書く", "p": "あなたはペンを何本持っていますか。", "a": ["How many pens do you have?"], "h": "How many ＋ 複数形 ＋ do you ～?", "x": "pens と複数形にするのを忘れずに。"}]},
+{"d": 9, "t": "助動詞 can「～できる」", "g": "「～できます」「～できません」「～できますか」が言える。", "p": ["「～できる」は、動詞の **前に can** を置きます。can のあとの動詞は必ず **もとの形（原形）** です。", "主語が何でも can の形はかわりません。He **can** swim.（×He cans swim.）", "否定文は **can't**（cannot）。疑問文は **Can を文の最初** に出します。", "**Can you ～?** は「～してくれますか」、**Can I ～?** は「～してもいいですか」の意味でも使います。"], "ex": [["ふつうの文", "I **can** play the drums.", "私はドラムをたたくことができます。"], ["否定文", "She **can't** ride a bike.", "彼女は自転車に乗れません。"], ["疑問文", "**Can** you swim? — Yes, I **can**.", "あなたは泳げますか。— はい、泳げます。"], ["お願い", "**Can you** help me?", "手伝ってくれますか。"]], "tip": "can を見たら「次の動詞は原形！」。主語が he や she でも s はつきません。", "kind": "day","A":[
+{"k": "ch", "en": "My father can ___ English.", "ja": "私の父は英語を話せます。", "o": ["speak", "speaks", "speaking"], "a": ["speak"], "h": "can のうしろの動詞の形は？", "x": "can ＋ 動詞の原形。"},
+{"k": "ch", "en": "I ___ ski.", "ja": "私はスキーができません。", "o": ["don't can", "can't", "am not can"], "a": ["can't"], "h": "can の否定形は1語です。", "x": "can の否定は can't / cannot。"},
+{"k": "ch", "en": "___ you cook?", "ja": "あなたは料理ができますか。", "o": ["Are", "Do", "Can"], "a": ["Can"], "h": "「できますか」とたずねています。", "x": "can を主語の前に出します。"},
+{"k": "ch", "en": "___ I use your eraser?", "ja": "あなたの消しゴムを使ってもいいですか。", "o": ["Can", "Am", "Are"], "a": ["Can"], "h": "許可を求める文です。", "x": "Can I ～? ＝ ～してもいいですか。"},
+{"k": "fi", "en": "Can he play the piano? — Yes, he ___.", "ja": "彼はピアノをひけますか。— はい、ひけます。", "a": ["can"], "h": "Can で聞かれたら？", "x": "Yes, he can."},
+{"k": "fi", "en": "Birds can ___, but dogs can't.", "ja": "鳥は飛べますが、犬は飛べません。", "a": ["fly"], "h": "「飛ぶ」。f で始まる3文字の語です。", "x": "can fly ＝ 飛べる。"},
+{"k": "fi", "en": "___ you open the window?", "ja": "まどを開けてくれますか。", "a": ["Can", "Could", "Will", "Would"], "h": "相手にお願いする言い方です。", "x": "Can you ～? ＝ ～してくれますか。"},
+{"k": "fi", "en": "We ___ see stars today.", "ja": "今日は星が見えません。", "a": ["can't", "can not"], "h": "「できない・見えない」。1語で書きます。", "x": "can't see ＝ 見えない。"}],"B":[
+{"k": "or", "ja": "彼女は速く走ることができます。", "a": ["She can run fast."], "h": "主語 → can → 動詞 → どのように。", "x": "can run fast。"},
+{"k": "or", "ja": "あなたはこの漢字を読めますか。", "a": ["Can you read this kanji?"], "h": "Can から始めます。", "x": "Can ＋ you ＋ read ～?"},
+{"k": "or", "ja": "私はじょうずに歌えません。", "a": ["I can't sing well."], "h": "can't は動詞の前。", "x": "well ＝ じょうずに。"},
+{"k": "wr", "inst": "疑問文にする", "p": "Tom can swim.", "a": ["Can Tom swim?"], "h": "can を主語 Tom の前に出します。", "x": "Can ＋ Tom ＋ swim?"},
+{"k": "wr", "inst": "日本語に合う英文を書く", "p": "私はギターをひくことができます。", "a": ["I can play the guitar.", "I am able to play the guitar."], "h": "can ＋ 動詞の原形。楽器には the。", "x": "can play the guitar。"},
+{"k": "wr", "inst": "日本語に合う英文を書く", "p": "私の母は車を運転できません。（drive a car を使って）", "a": ["My mother cannot drive a car.", "My mom cannot drive a car.", "My mother is not able to drive a car."], "h": "「～できない」＝ can't ＋ 動詞の原形。", "x": "My mother can't drive a car."}]},
+{"d": 10, "t": "命令文・Don't ～・Let's ～", "g": "「～しなさい」「～してはいけません」「～しましょう」が言える。", "p": ["「～しなさい」は、主語を書かずに **動詞の原形** で文を始めます。**Open** the door.", "「～してはいけません」は **Don't ＋ 動詞の原形**。", "「～しましょう」は **Let's ＋ 動詞の原形**。", "be動詞の命令文は **Be** で始めます。**Be** quiet.（静かにしなさい）　**please** をつけるとていねいになります。"], "ex": [["命令文", "**Wash** your hands.", "手を洗いなさい。"], ["禁止", "**Don't** run here.", "ここで走ってはいけません。"], ["さそう", "**Let's** play cards.", "トランプをしましょう。"], ["be動詞", "**Be** careful.", "気をつけなさい。"]], "tip": "命令文・Don't・Let's・can のうしろは、すべて動詞の原形です。まとめて覚えよう。", "kind": "day","A":[
+{"k": "ch", "en": "___ the window, please.", "ja": "まどを閉めてください。", "o": ["Close", "Closes", "You closing"], "a": ["Close"], "h": "命令文は動詞の原形で始めます。", "x": "動詞の原形 ＋ ～, please."},
+{"k": "ch", "en": "___ use your phone here.", "ja": "ここで電話を使ってはいけません。", "o": ["Not", "Don't", "Aren't"], "a": ["Don't"], "h": "「～してはいけない」の言い方です。", "x": "Don't ＋ 動詞の原形。"},
+{"k": "ch", "en": "Let's ___ lunch.", "ja": "昼食を食べましょう。", "o": ["eating", "eats", "eat"], "a": ["eat"], "h": "Let's のうしろの動詞の形は？", "x": "Let's ＋ 動詞の原形。"},
+{"k": "ch", "en": "___ kind to your friends.", "ja": "友だちに親切にしなさい。", "o": ["Are", "Be", "Do"], "a": ["Be"], "h": "kind は動詞ではありません。be動詞の原形は？", "x": "am / are / is の原形は be。"},
+{"k": "fi", "en": "___ up, Ken. It's seven.", "ja": "ケン、起きなさい。7時ですよ。", "a": ["Get", "Wake"], "h": "「起きる」は2語。その最初の語です。", "x": "get up ＝ 起きる。"},
+{"k": "fi", "en": "___ go to the library.", "ja": "図書館へ行きましょう。", "a": ["Let's", "Let us"], "h": "「～しましょう」。アポストロフィを忘れずに。", "x": "Let's go to ～."},
+{"k": "fi", "en": "Don't ___ late.", "ja": "遅れてはいけません。", "a": ["be"], "h": "late は動詞ではありません。be動詞の原形を入れます。", "x": "You are late. → Don't be late."},
+{"k": "fi", "en": "Look at this picture, ___.", "ja": "この絵を見てください。", "a": ["please"], "h": "ていねいにお願いするときにつける語です。", "x": "please ＝ どうぞ・～してください。"}],"B":[
+{"k": "or", "ja": "この湖で泳いではいけません。", "a": ["Don't swim in this lake."], "h": "Don't から始めます。", "x": "Don't ＋ 動詞の原形。"},
+{"k": "or", "ja": "放課後にテニスをしましょう。", "a": ["Let's play tennis after school.", "After school let's play tennis."], "h": "Let's ＋ 動詞の原形。", "x": "after school ＝ 放課後に。"},
+{"k": "or", "ja": "この本を読んでください。", "a": ["Read this book, please.", "Please read this book."], "h": "動詞から始め、最後に please。", "x": "Please を最初に置いてもかまいません。"},
+{"k": "wr", "inst": "命令文にする", "p": "You stand up.", "a": ["Stand up.", "Stand up, please.", "Please stand up."], "h": "主語の You をとって、動詞から始めます。", "x": "命令文には主語を書きません。"},
+{"k": "wr", "inst": "「～してはいけません」という文にする", "p": "You open the box.", "a": ["Do not open the box."], "h": "主語の You をとって、最初に Don't。", "x": "Don't open the box."},
+{"k": "wr", "inst": "日本語に合う英文を書く", "p": "家に帰りましょう。（go home を使って）", "a": ["Let's go home.", "Let us go home.", "Shall we go home?"], "h": "「～しましょう」＝ Let's。", "x": "home の前に to はつけません。"}]},
+{"d": 11, "t": "疑問詞① What / Who", "g": "「何」「だれ」をたずねて、答えられる。", "p": ["**What** は「何」、**Who** は「だれ」。疑問詞は **文の最初** に置き、そのあとは **疑問文の語順** にします。", "be動詞の文：What **is this**?　一般動詞の文：What **do you like**?", "**What ＋ 名詞** で「何の～・どんな～」。What **sport** do you like?", "疑問詞の疑問文には Yes / No では答えず、具体的に答えます。短縮形は What is → **What's**、Who is → **Who's**。"], "ex": [["What ＋ be動詞", "**What** is this? — It's a stamp.", "これは何ですか。— 切手です。"], ["What ＋ do", "**What** do you want? — I want a new bag.", "何がほしいですか。— 新しいかばんです。"], ["What ＋ 名詞", "**What color** do you like? — I like blue.", "何色が好きですか。— 青です。"], ["Who", "**Who** is that boy? — He's Tom.", "あの男の子はだれですか。— トムです。"]], "tip": "答えの文から考えると、使う疑問詞がわかります。答えがもの→What、人→Who。", "kind": "day","A":[
+{"k": "ch", "en": "___ is that? — It's a temple.", "ja": "あれは何ですか。— お寺です。", "o": ["Who", "What", "How"], "a": ["What"], "h": "答えは「お寺」。もの・ことをたずねています。", "x": "「何」＝ What。"},
+{"k": "ch", "en": "___ is she? — She is my cousin.", "ja": "彼女はだれですか。— 私のいとこです。", "o": ["What", "Who", "When"], "a": ["Who"], "h": "答えは人です。", "x": "「だれ」＝ Who。"},
+{"k": "ch", "en": "What ___ on Sundays?", "ja": "あなたは日曜日に何をしますか。", "o": ["you do", "do you do", "are you do"], "a": ["do you do"], "h": "疑問詞のうしろは疑問文の語順です。", "x": "What ＋ do you ＋ do（する）?"},
+{"k": "ch", "en": "What do you have in your hand? — I ___ a coin.", "ja": "手に何を持っていますか。— コインを持っています。", "o": ["do", "am", "have"], "a": ["have"], "h": "たずねる文の動詞をそのまま使って答えます。", "x": "What do you have? → I have ～."},
+{"k": "fi", "en": "___ is that man? — He is Mr. Green.", "ja": "あの男の人はだれですか。— グリーン先生です。", "a": ["Who"], "h": "「だれ」。w で始まる3文字の語です。", "x": "人をたずねる＝ Who。"},
+{"k": "fi", "en": "What ___ do you like? — I like science.", "ja": "何の教科が好きですか。— 理科が好きです。", "a": ["subject"], "h": "「教科」という名詞です。s で始まります。", "x": "What subject ＝ 何の教科。"},
+{"k": "fi", "en": "What ___ you eat for breakfast?", "ja": "あなたは朝食に何を食べますか。", "a": ["do"], "h": "eat は一般動詞です。疑問文の形にするには？", "x": "What ＋ do you eat ～?"},
+{"k": "fi", "en": "___ your name?", "ja": "あなたの名前は何ですか。（1語で）", "a": ["What's", "What is"], "h": "What と is を1語にした形です。", "x": "What is → What's。"}],"B":[
+{"k": "or", "ja": "あなたはどんなスポーツが好きですか。", "a": ["What sport do you like?"], "h": "What ＋ 名詞 を先頭に。", "x": "What sport ＋ do you like?"},
+{"k": "or", "ja": "この女の子はだれですか。", "a": ["Who is this girl?"], "h": "疑問詞 → be動詞 → 主語。", "x": "Who ＋ is ＋ this girl?"},
+{"k": "or", "ja": "あなたは放課後に何をしますか。", "a": ["What do you do after school?"], "h": "do が2回出てきます。1つ目は疑問文の do、2つ目は「する」。", "x": "What do you do ～? ＝ 何をしますか。"},
+{"k": "wr", "inst": "（　）の部分をたずねる疑問文にする", "p": "This is (a camera).", "a": ["What is this?", "What is that?"], "h": "「カメラ」→「何」にかえて先頭へ。そのあとは疑問文の語順。", "x": "What's this? も正解。"},
+{"k": "wr", "inst": "（　）の部分をたずねる疑問文にする", "p": "You want (a new racket).", "a": ["What do you want?"], "h": "「何を」を先頭に置き、do you ～ と続けます。", "x": "What ＋ do you want?"},
+{"k": "wr", "inst": "日本語に合う英文を書く", "p": "あの女の人はだれですか。（woman を使って）", "a": ["Who is that woman?"], "h": "「だれ」＝ Who。「あの女の人」＝ that woman。", "x": "Who's that woman?"}]},
+{"d": 12, "t": "疑問詞② Where / When / What time", "g": "「どこ」「いつ」「何時」をたずねて、答えられる。", "p": ["**Where** は「どこ」、**When** は「いつ」、**What time** は「何時」。文の最初に置きます。", "場所は in（～の中に）、on（～の上に）、under（～の下に）、at（～で）などを使って答えます。", "時は **at ＋ 時刻**（at seven）、**on ＋ 曜日・日付**（on Monday）、**in ＋ 月・季節**（in July）。", "be動詞か一般動詞かで、うしろの形がかわるのは What と同じです。"], "ex": [["場所", "**Where** is my cap? — It's **on** the bed.", "ぼくのぼうしはどこ。— ベッドの上です。"], ["場所", "**Where** do you live? — I live **in** Kyoto.", "どこに住んでいますか。— 京都です。"], ["いつ", "**When** is your birthday? — It's **in** May.", "誕生日はいつですか。— 5月です。"], ["時刻", "**What time** do you get up? — **At** six thirty.", "何時に起きますか。— 6時30分です。"]], "tip": "at・on・in は「せまい→広い」。at 時刻 → on 日 → in 月・季節・年 と覚えよう。", "kind": "day","A":[
+{"k": "ch", "en": "___ do you play tennis? — In the park.", "ja": "あなたはどこでテニスをしますか。— 公園でします。", "o": ["When", "Where", "What"], "a": ["Where"], "h": "答えは「公園で」。場所です。", "x": "場所をたずねる＝ Where。"},
+{"k": "ch", "en": "___ do you have a piano lesson? — On Friday.", "ja": "ピアノのレッスンはいつありますか。— 金曜日です。", "o": ["When", "Where", "Who"], "a": ["When"], "h": "答えは「金曜日」。時です。", "x": "時をたずねる＝ When。"},
+{"k": "ch", "en": "My birthday is ___ August.", "ja": "私の誕生日は8月です。", "o": ["at", "on", "in"], "a": ["in"], "h": "月の前につける前置詞です。", "x": "in ＋ 月。"},
+{"k": "ch", "en": "I go to bed ___ ten.", "ja": "私は10時に寝ます。", "o": ["at", "on", "in"], "a": ["at"], "h": "時刻の前につける前置詞です。", "x": "at ＋ 時刻。"},
+{"k": "fi", "en": "___ is my key? — It's under the chair.", "ja": "私のかぎはどこですか。— いすの下です。", "a": ["Where"], "h": "「どこ」。w で始まる5文字の語です。", "x": "場所をたずねる＝ Where。"},
+{"k": "fi", "en": "What ___ is it now? — It's nine.", "ja": "今何時ですか。— 9時です。", "a": ["time"], "h": "「時間・時刻」という名詞です。", "x": "What time is it?"},
+{"k": "fi", "en": "We have a test ___ Monday.", "ja": "月曜日にテストがあります。", "a": ["on"], "h": "曜日の前につける前置詞です。", "x": "on ＋ 曜日。"},
+{"k": "fi", "en": "___ do you study? — I study after dinner.", "ja": "あなたはいつ勉強しますか。— 夕食のあとです。", "a": ["When"], "h": "答えは「夕食のあと」。時をたずねています。", "x": "いつ＝ When。"}],"B":[
+{"k": "or", "ja": "あなたはどこに住んでいますか。", "a": ["Where do you live?"], "h": "疑問詞 → do → 主語 → 動詞。", "x": "Where ＋ do you live?"},
+{"k": "or", "ja": "あなたは何時に寝ますか。", "a": ["What time do you go to bed?"], "h": "What time がひとかたまりです。", "x": "go to bed ＝ 寝る。"},
+{"k": "or", "ja": "あなたのお母さんの誕生日はいつですか。", "a": ["When is your mother's birthday?"], "h": "疑問詞 → be動詞 → 主語（あなたのお母さんの誕生日）。", "x": "your mother's ＝ あなたのお母さんの。"},
+{"k": "wr", "inst": "（　）の部分をたずねる疑問文にする", "p": "Your bag is (on the desk).", "a": ["Where is your bag?", "Where is my bag?"], "h": "場所をたずねます。動詞は is です。", "x": "Where's your bag? も正解。"},
+{"k": "wr", "inst": "（　）の部分をたずねる疑問文にする（時刻をたずねて）", "p": "You get up (at seven).", "a": ["What time do you get up?", "When do you get up?", "At what time do you get up?"], "h": "「何時に」＝ What time。get up は一般動詞です。", "x": "When do you get up? でも意味は通じます。"},
+{"k": "wr", "inst": "日本語に合う英文を書く", "p": "あなたはどこでサッカーをしますか。", "a": ["Where do you play soccer?", "Where do you play football?"], "h": "Where のうしろは do you ～?", "x": "Where do you play soccer?"}]},
+{"d": 13, "t": "疑問詞③ How / Which / Whose", "g": "「どのように」「どちら」「だれの」をたずねられる。", "p": ["**How** は「どのように・どんなようす」。How do you go to school?（どうやって学校へ行きますか）", "**How much**（いくら）、**How old**（何歳）、**How long**（どのくらいの長さ）のように、うしろに語をつけて使います。", "**Which** は「どちら・どの」。Which do you like, A **or** B?（A と B のどちらが好きですか）", "**Whose ＋ 名詞** は「だれの～」。答えは It's mine.（私のものです）や It's Ken's.（ケンのものです）。"], "ex": [["方法", "**How** do you come to school? — **By** bike.", "どうやって学校に来ますか。— 自転車で。"], ["値段", "**How much** is this T-shirt? — It's 900 yen.", "このTシャツはいくらですか。— 900円です。"], ["どちら", "**Which** do you like, dogs **or** cats?", "犬とねこのどちらが好きですか。"], ["だれの", "**Whose** pen is this? — It's Ken's.", "これはだれのペンですか。— ケンのです。"]], "tip": "Whose（だれの）と Who's（= Who is）は発音が同じ。うしろに名詞があれば Whose です。", "kind": "day","A":[
+{"k": "ch", "en": "___ do you go to the station? — By bus.", "ja": "どうやって駅へ行きますか。— バスで行きます。", "o": ["What", "How", "Where"], "a": ["How"], "h": "答えは「バスで」。方法・手段です。", "x": "方法をたずねる＝ How。"},
+{"k": "ch", "en": "___ bag is this? — It's Emi's.", "ja": "これはだれのかばんですか。— エミのです。", "o": ["Who", "Whose", "Who's"], "a": ["Whose"], "h": "「だれの」。Who's（= Who is）とまちがえないように。", "x": "Whose ＋ 名詞 ＝ だれの～。"},
+{"k": "ch", "en": "___ do you want, tea or coffee?", "ja": "紅茶とコーヒーのどちらがほしいですか。", "o": ["Which", "How", "Who"], "a": ["Which"], "h": "A or B と、2つから選んでもらう文です。", "x": "どちら＝ Which。"},
+{"k": "ch", "en": "How ___ is this cake? — It's 400 yen.", "ja": "このケーキはいくらですか。— 400円です。", "o": ["many", "old", "much"], "a": ["much"], "h": "値段をたずねています。", "x": "How much ＝ いくら。"},
+{"k": "fi", "en": "How ___ is your sister? — She is ten.", "ja": "妹さんは何歳ですか。— 10歳です。", "a": ["old"], "h": "「年をとった」という意味の語です。", "x": "How old ＝ 何歳。"},
+{"k": "fi", "en": "___ is the weather today? — It's sunny.", "ja": "今日の天気はどうですか。— 晴れです。", "a": ["How"], "h": "ようす・状態をたずねる疑問詞です。", "x": "How is the weather? ＝ 天気はどうですか。"},
+{"k": "fi", "en": "Which is your umbrella, this one ___ that one?", "ja": "これとあれのどちらがあなたのかさですか。", "a": ["or"], "h": "「または・それとも」。2文字の語です。", "x": "Which ～, A or B?"},
+{"k": "fi", "en": "I go to school ___ train.", "ja": "私は電車で学校へ行きます。", "a": ["by"], "h": "「～で（乗り物）」を表す前置詞です。", "x": "by ＋ 乗り物（a や the はつけません）。"}],"B":[
+{"k": "or", "ja": "この本はいくらですか。", "a": ["How much is this book?"], "h": "How much をひとかたまりで先頭に。", "x": "How much ＋ is ＋ 主語?"},
+{"k": "or", "ja": "これはだれのノートですか。", "a": ["Whose notebook is this?", "Whose is this notebook?"], "h": "「だれのノート」が先頭にきます。", "x": "Whose ＋ 名詞 ＋ is this?"},
+{"k": "or", "ja": "あなたはどうやって学校へ行きますか。", "a": ["How do you go to school?"], "h": "疑問詞 → do you ～。", "x": "How ＋ do you go ～?"},
+{"k": "wr", "inst": "（　）の部分をたずねる疑問文にする", "p": "This cap is (1,000 yen).", "a": ["How much is this cap?"], "h": "値段をたずねる言い方です。動詞は is。", "x": "How much is ～?"},
+{"k": "wr", "inst": "日本語に合う英文を書く", "p": "お元気ですか。（相手のようすをたずねるあいさつ）", "a": ["How are you?", "How are you doing?"], "h": "How ＋ be動詞 ＋ you。3語です。", "x": "あいさつの決まり文句です。"},
+{"k": "wr", "inst": "日本語に合う英文を書く", "p": "あなたは夏と冬のどちらが好きですか。（summer, winter を使って）", "a": ["Which do you like, summer or winter?", "Which do you like better, summer or winter?", "Which season do you like, summer or winter?", "Which do you like, winter or summer?", "Do you like summer or winter?"], "h": "Which do you like, A or B?", "x": "カンマと or を使います。"}]},
+{"d": 14, "t": "代名詞 I - my - me - mine", "g": "「～は」「～の」「～を・に」「～のもの」を使い分ける。", "p": ["人を表す代名詞は、文の中の役わりで形がかわります。", "**～は**：I / you / he / she / it / we / they　　**～の**：my / your / his / her / its / our / their", "**～を・～に**：me / you / him / her / it / us / them　　**～のもの**：mine / yours / his / hers / ours / theirs", "動詞や前置詞（with, for, at など）の **うしろ** では「～を・～に」の形を使います。I know **him**.／ Come with **me**."], "ex": [["～は", "**She** is my friend.", "彼女は私の友だちです。"], ["～の", "This is **her** bag.", "これは彼女のかばんです。"], ["～を", "I know **her** well.", "私は彼女をよく知っています。"], ["～のもの", "This bag is **hers**.", "このかばんは彼女のものです。"]], "tip": "表は「I my me mine, you your you yours, he his him his …」と声に出して、リズムで覚えよう。", "kind": "day","A":[
+{"k": "ch", "en": "Look at that boy. Do you know ___?", "ja": "あの男の子を見て。彼を知っていますか。", "o": ["he", "his", "him"], "a": ["him"], "h": "know（動詞）のうしろ。「彼を」の形は？", "x": "動詞のうしろは him。"},
+{"k": "ch", "en": "___ father is a cook.", "ja": "彼らのお父さんは料理人です。", "o": ["They", "Their", "Them"], "a": ["Their"], "h": "名詞の前で「～の」の形です。", "x": "彼らの＝ their。"},
+{"k": "ch", "en": "This eraser is ___.", "ja": "この消しゴムは私のものです。", "o": ["my", "me", "mine"], "a": ["mine"], "h": "うしろに名詞がありません。「私のもの」。", "x": "mine = my eraser。"},
+{"k": "ch", "en": "Please help ___.", "ja": "私たちを手伝ってください。", "o": ["we", "our", "us"], "a": ["us"], "h": "help（動詞）のうしろ。「私たちを」。", "x": "私たちを＝ us。"},
+{"k": "fi", "en": "Ms. Kato is kind. I like ___ very much.", "ja": "加藤先生は親切です。私は彼女が大好きです。", "a": ["her"], "h": "like のうしろにくる「彼女を」の形です。", "x": "彼女を＝ her（「彼女の」と同じ形）。"},
+{"k": "fi", "en": "I have a cat. ___ name is Tama.", "ja": "私はねこを飼っています。その名前はタマです。", "a": ["Its", "His", "Her"], "h": "「それの」。アポストロフィはつきません。", "x": "it's は it is のこと。「それの」は its。"},
+{"k": "fi", "en": "Is this your cap? — Yes, it's ___.", "ja": "これはあなたのぼうしですか。— はい、私のものです。", "a": ["mine"], "h": "「私のもの」を1語で。", "x": "my cap = mine。"},
+{"k": "fi", "en": "I play soccer with ___ on Sundays.", "ja": "私は日曜日に彼らとサッカーをします。", "a": ["them"], "h": "前置詞 with のうしろです。「彼ら」の3番目の形。", "x": "with ＋ them。"}],"B":[
+{"k": "or", "ja": "あなたは彼女を知っていますか。", "a": ["Do you know her?"], "h": "動詞のうしろに「彼女を」。", "x": "know her。"},
+{"k": "or", "ja": "この自転車は彼のものです。", "a": ["This bike is his."], "h": "「彼のもの」を最後に置きます。", "x": "his は「彼の」「彼のもの」が同じ形。"},
+{"k": "or", "ja": "私たちの学校は駅の近くにあります。", "a": ["Our school is near the station."], "h": "「私たちの学校は」が主語です。", "x": "near ＝ ～の近くに。"},
+{"k": "wr", "inst": "（　）の部分を代名詞にかえて全文を書く", "p": "I like (Ken and Emi).", "a": ["I like them."], "h": "2人なので「彼らを」の形です。", "x": "Ken and Emi → them。"},
+{"k": "wr", "inst": "日本語に合う英文を書く", "p": "彼の名前はトムです。", "a": ["His name is Tom."], "h": "「彼の」＝？ うしろに名詞 name がきます。", "x": "His ＋ name ＋ is ＋ Tom."},
+{"k": "wr", "inst": "日本語に合う英文を書く", "p": "このペンは私のものではありません。", "a": ["This pen is not mine.", "This is not my pen."], "h": "「私のもの」は1語。be動詞の否定文です。", "x": "This pen isn't mine."}]},
+{"d": 15, "t": "テスト② 名詞・can・命令文・疑問詞・代名詞", "g": "8〜14日目のまとめ。20問・100点満点です。", "kind": "test","A":[
+{"k": "ch", "en": "I want ___ orange.", "ja": "私はオレンジが1つほしいです。", "o": ["a", "an", "any"], "a": ["an"], "h": "orange は母音の音で始まります。", "x": "an orange。", "u": 8},
+{"k": "ch", "en": "Emi can ___ the violin.", "ja": "エミはバイオリンをひけます。", "o": ["plays", "play", "playing"], "a": ["play"], "h": "can のうしろの形は？", "x": "can ＋ 動詞の原形。", "u": 9},
+{"k": "ch", "en": "___ quiet in the library.", "ja": "図書館では静かにしなさい。", "o": ["Is", "Be", "Do"], "a": ["Be"], "h": "quiet は形容詞です。", "x": "be動詞の命令文は Be で始めます。", "u": 10},
+{"k": "ch", "en": "___ do you live? — I live in Kobe.", "ja": "どこに住んでいますか。— 神戸に住んでいます。", "o": ["When", "What", "Where"], "a": ["Where"], "h": "答えは場所です。", "x": "場所＝ Where。", "u": 12},
+{"k": "ch", "en": "___ racket is this? — It's mine.", "ja": "これはだれのラケットですか。— 私のものです。", "o": ["Who's", "Whose", "Which"], "a": ["Whose"], "h": "「だれの」です。", "x": "Whose ＋ 名詞。", "u": 13},
+{"k": "ch", "en": "This present is for ___.", "ja": "このプレゼントは彼へのものです。", "o": ["he", "his", "him"], "a": ["him"], "h": "前置詞 for のうしろです。", "x": "前置詞のうしろは him。", "u": 14},
+{"k": "fi", "en": "How many ___ do you have?", "ja": "あなたは腕時計をいくつ持っていますか。", "a": ["watches"], "h": "ch で終わる語の複数形です。", "x": "watch → watches。", "cue": "watch", "u": 8},
+{"k": "fi", "en": "___ I open the box? — Sure.", "ja": "箱を開けてもいいですか。— もちろん。", "a": ["Can", "May", "Could"], "h": "許可を求める言い方です。", "x": "Can I ～? ＝ ～してもいいですか。", "u": 9},
+{"k": "fi", "en": "___ eat in this room.", "ja": "この部屋で食べてはいけません。", "a": ["Don't"], "h": "禁止の言い方です。1語で。", "x": "Don't ＋ 動詞の原形。", "u": 10},
+{"k": "fi", "en": "School starts ___ eight thirty.", "ja": "学校は8時30分に始まります。", "a": ["at"], "h": "時刻の前につける前置詞です。", "x": "at ＋ 時刻。", "u": 12},
+{"k": "fi", "en": "How ___ is this pen? — It's 200 yen.", "ja": "このペンはいくらですか。— 200円です。", "a": ["much"], "h": "値段をたずねています。", "x": "How much ＝ いくら。", "u": 13},
+{"k": "fi", "en": "That is our house. The car is ___, too.", "ja": "あれは私たちの家です。その車も私たちのものです。", "a": ["ours"], "h": "「私たちのもの」を1語で。", "x": "ours = our car。", "u": 14}],"B":[
+{"k": "or", "ja": "あなたは何匹の犬を飼っていますか。", "a": ["How many dogs do you have?"], "h": "How many ＋ 複数形 が先頭です。", "x": "How many dogs ＋ do you have?", "u": 8},
+{"k": "or", "ja": "あなたは速く泳げますか。", "a": ["Can you swim fast?"], "h": "Can から始めます。", "x": "Can you swim fast?", "u": 9},
+{"k": "or", "ja": "あなたは朝食に何を食べますか。", "a": ["What do you eat for breakfast?"], "h": "疑問詞 → do you → 動詞。", "x": "What do you eat ～?", "u": 11},
+{"k": "or", "ja": "あなたは何時に家を出ますか。", "a": ["What time do you leave home?"], "h": "What time がひとかたまりです。", "x": "leave home ＝ 家を出る。", "u": 12},
+{"k": "wr", "inst": "疑問文にする", "p": "You can speak French.", "a": ["Can you speak French?"], "h": "can を主語の前に出します。", "x": "Can you ～?", "u": 9},
+{"k": "wr", "inst": "（　）の部分をたずねる疑問文にする", "p": "That boy is (Ken).", "a": ["Who is that boy?"], "h": "人をたずねる疑問詞です。", "x": "Who's that boy?", "u": 11},
+{"k": "wr", "inst": "日本語に合う英文を書く", "p": "公園で野球をしましょう。（in the park を使って）", "a": ["Let's play baseball in the park."], "h": "「～しましょう」＝ Let's ＋ 動詞の原形。", "x": "Let's play ～.", "u": 10},
+{"k": "wr", "inst": "日本語に合う英文を書く", "p": "私は彼女を知りません。", "a": ["I do not know her."], "h": "「彼女を」の形に注意。know は一般動詞です。", "x": "I don't know her.", "u": 14}]},
+{"d": 16, "t": "三人称単数現在① 動詞に s をつける", "g": "He / She / It が主語のとき、動詞の形をかえられる。", "p": ["**三人称単数** とは、I と You 以外の1人・1つ（he, she, it, Ken, my mother など）のことです。", "主語が三人称単数で、現在の文のとき、一般動詞に **s** をつけます。I play → He play**s**", "つけ方：ふつうは s（like**s**）。o, s, x, ch, sh で終わる語は **es**（go**es**, watch**es**）。子音字＋y は y を i にかえて es（stud**ies**）。have は **has**。", "play のように「母音字＋y」のときは、そのまま s（play**s**）です。"], "ex": [["I のとき", "I **like** music.", "私は音楽が好きです。"], ["三人称単数", "She **likes** music.", "彼女は音楽が好きです。"], ["es をつける", "Tom **goes** to school by bus.", "トムはバスで学校へ行きます。"], ["have → has", "My brother **has** a guitar.", "兄はギターを持っています。"]], "tip": "主語を he / she / it に置きかえられたら「s のサイン」。複数の s（名詞）とは別のものです。", "kind": "day","A":[
+{"k": "ch", "en": "My sister ___ tennis every day.", "ja": "姉は毎日テニスをします。", "o": ["play", "plays", "playes"], "a": ["plays"], "h": "My sister は she。play は「母音字＋y」です。", "x": "play → plays。"},
+{"k": "ch", "en": "He ___ two dogs.", "ja": "彼は犬を2匹飼っています。", "o": ["have", "haves", "has"], "a": ["has"], "h": "have は特別な形にかわります。", "x": "have → has。"},
+{"k": "ch", "en": "They ___ in Nagoya.", "ja": "彼らは名古屋に住んでいます。", "o": ["live", "lives", "living"], "a": ["live"], "h": "They は1人？ 2人以上？", "x": "複数の主語には s をつけません。"},
+{"k": "ch", "en": "Ms. Suzuki ___ English.", "ja": "鈴木先生は英語を教えています。", "o": ["teach", "teachs", "teaches"], "a": ["teaches"], "h": "ch で終わる動詞です。", "x": "teach → teaches。"},
+{"k": "fi", "en": "Ken ___ math after dinner.", "ja": "ケンは夕食後に数学を勉強します。", "a": ["studies"], "h": "y で終わる動詞です。y の前は子音字の d。", "x": "study → studies。", "cue": "study"},
+{"k": "fi", "en": "My father ___ to work by car.", "ja": "父は車で仕事に行きます。", "a": ["goes"], "h": "o で終わる動詞です。", "x": "go → goes。", "cue": "go"},
+{"k": "fi", "en": "She ___ TV on Sundays.", "ja": "彼女は日曜日にテレビを見ます。", "a": ["watches"], "h": "ch で終わる動詞です。", "x": "watch → watches。", "cue": "watch"},
+{"k": "fi", "en": "Ken and Tom ___ soccer.", "ja": "ケンとトムはサッカーが好きです。", "a": ["like"], "h": "主語は2人です。s は必要かな？", "x": "主語が複数なので like のまま。", "cue": "like"}],"B":[
+{"k": "or", "ja": "私の母は毎朝早く起きます。", "a": ["My mother gets up early every morning.", "Every morning my mother gets up early."], "h": "主語 → gets up → early → いつ。", "x": "get up → gets up。"},
+{"k": "or", "ja": "彼は新しいカメラを持っています。", "a": ["He has a new camera."], "h": "has は have の三人称単数の形です。", "x": "He has ～."},
+{"k": "or", "ja": "エミは図書館で本を読みます。", "a": ["Emi reads books in the library."], "h": "主語 → 動詞 → 何を → どこで。", "x": "reads books ＋ in the library。"},
+{"k": "wr", "inst": "主語を She にかえて全文を書く", "p": "I like cats.", "a": ["She likes cats."], "h": "She は三人称単数です。動詞の形がかわります。", "x": "like → likes。"},
+{"k": "wr", "inst": "主語を He にかえて全文を書く", "p": "I have a bike.", "a": ["He has a bike."], "h": "have は特別な形にかわります。", "x": "have → has。"},
+{"k": "wr", "inst": "日本語に合う英文を書く", "p": "トムは日本語を話します。（speak を使って）", "a": ["Tom speaks Japanese."], "h": "Tom は he と同じ。speak に何をつける？", "x": "speak → speaks。"}]},
+{"d": 17, "t": "三人称単数現在② 否定文 doesn't", "g": "「彼は～しません」が正しく書ける。", "p": ["主語が三人称単数のときの否定文は、動詞の前に **does not（doesn't）** を置きます。", "doesn't のうしろの動詞は **原形** にもどします。He likes ～. → He **doesn't like** ～.（×doesn't likes）", "has は原形の **have** にもどります。She has ～. → She **doesn't have** ～.", "主語が I / you / 複数のときは、これまでどおり don't です。"], "ex": [["ふつうの文", "He **plays** tennis.", "彼はテニスをします。"], ["否定文", "He **doesn't play** tennis.", "彼はテニスをしません。"], ["has → have", "She **doesn't have** a car.", "彼女は車を持っていません。"], ["複数のとき", "They **don't** play tennis.", "彼らはテニスをしません。"]], "tip": "s は1回だけ。doesn't（do＋es）に s が使われたら、動詞の s は消えると考えよう。", "kind": "day","A":[
+{"k": "ch", "en": "She ___ like coffee.", "ja": "彼女はコーヒーが好きではありません。", "o": ["don't", "doesn't", "isn't"], "a": ["doesn't"], "h": "主語は She、動詞は like（一般動詞）です。", "x": "三人称単数の一般動詞の否定は doesn't。"},
+{"k": "ch", "en": "My brother doesn't ___ early.", "ja": "兄は早く起きません。", "o": ["get up", "gets up", "getting up"], "a": ["get up"], "h": "doesn't のうしろの動詞の形は？", "x": "doesn't ＋ 動詞の原形。"},
+{"k": "ch", "en": "We ___ have a dog.", "ja": "私たちは犬を飼っていません。", "o": ["don't", "doesn't", "aren't"], "a": ["don't"], "h": "主語は We（複数）です。", "x": "複数のときは don't。"},
+{"k": "ch", "en": "Tom ___ busy today.", "ja": "トムは今日いそがしくありません。", "o": ["doesn't", "don't", "isn't"], "a": ["isn't"], "h": "busy は動詞ではありません。", "x": "トム＝いそがしい → be動詞の否定文。"},
+{"k": "fi", "en": "Mr. Smith doesn't ___ a computer.", "ja": "スミスさんはコンピュータを持っていません。", "a": ["have"], "h": "doesn't のうしろなので has ではなく？", "x": "has → 原形 have。"},
+{"k": "fi", "en": "My mother ___ drink coffee.", "ja": "母はコーヒーを飲みません。", "a": ["doesn't"], "h": "My mother = she。1語の短縮形で。", "x": "doesn't ＝ does not。"},
+{"k": "fi", "en": "Emi and Yuki ___ live in this city.", "ja": "エミとユキはこの市に住んでいません。", "a": ["don't"], "h": "主語は2人です。", "x": "複数の主語なので don't。"},
+{"k": "fi", "en": "This bird doesn't ___.", "ja": "この鳥は歌いません。", "a": ["sing"], "h": "「歌う」という動詞の原形です。", "x": "doesn't ＋ 原形 sing。"}],"B":[
+{"k": "or", "ja": "彼は肉を食べません。", "a": ["He doesn't eat meat."], "h": "doesn't は動詞の前です。", "x": "He ＋ doesn't ＋ eat ＋ meat."},
+{"k": "or", "ja": "私の姉は自転車で学校へ行きません。", "a": ["My sister doesn't go to school by bike."], "h": "doesn't go で「行きません」。", "x": "by bike は最後に。"},
+{"k": "or", "ja": "この部屋にはまどがありません。（持っていない、の形で）", "a": ["This room doesn't have a window."], "h": "「この部屋は、まどを持っていない」と考えます。", "x": "doesn't have ～。"},
+{"k": "wr", "inst": "否定文にする", "p": "She plays the piano.", "a": ["She does not play the piano."], "h": "動詞の前に doesn't。動詞の s はどうなる？", "x": "She doesn't play the piano. 動詞は原形にもどします。"},
+{"k": "wr", "inst": "否定文にする", "p": "Ken has a sister.", "a": ["Ken does not have a sister.", "Ken doesn't have any sisters.", "Ken doesn't have sisters."], "h": "has を原形にもどします。", "x": "Ken doesn't have a sister."},
+{"k": "wr", "inst": "日本語に合う英文を書く", "p": "トムは日本語を話しません。", "a": ["Tom does not speak Japanese."], "h": "「話しません」＝ doesn't ＋ 原形。", "x": "Tom doesn't speak Japanese."}]},
+{"d": 18, "t": "三人称単数現在③ 疑問文 Does ～?", "g": "「彼は～しますか」とたずねて、答えられる。", "p": ["主語が三人称単数のときの疑問文は、文の最初に **Does** を置き、動詞は **原形** にもどします。", "He likes music. → **Does** he **like** music?（×Does he likes ～?）", "答え方は Yes, he **does**. / No, he **doesn't**.", "疑問詞があるときは **疑問詞 ＋ does ＋ 主語 ＋ 動詞の原形**。What **does** she **want**?"], "ex": [["疑問文", "**Does** she **play** the piano?", "彼女はピアノをひきますか。"], ["答え方", "Yes, she **does**. / No, she **doesn't**.", "はい、ひきます。／いいえ、ひきません。"], ["疑問詞つき", "Where **does** he **live**?", "彼はどこに住んでいますか。"], ["疑問詞つき", "What time **does** she **get** up?", "彼女は何時に起きますか。"]], "tip": "does が出てきたら動詞は原形。「Does ＋ s つき動詞」はまちがいのサインです。", "kind": "day","A":[
+{"k": "ch", "en": "___ your father like golf?", "ja": "お父さんはゴルフが好きですか。", "o": ["Do", "Does", "Is"], "a": ["Does"], "h": "your father = he。like は一般動詞です。", "x": "三人称単数の疑問文は Does。"},
+{"k": "ch", "en": "Does Emi ___ English?", "ja": "エミは英語を勉強しますか。", "o": ["studies", "study", "studys"], "a": ["study"], "h": "Does があるとき、動詞の形は？", "x": "Does ＋ 主語 ＋ 原形。"},
+{"k": "ch", "en": "Does he have a watch? — Yes, he ___.", "ja": "彼は腕時計を持っていますか。— はい、持っています。", "o": ["has", "is", "does"], "a": ["does"], "h": "Does で聞かれたら？", "x": "Yes, he does."},
+{"k": "ch", "en": "Where ___ Tom and Emi play tennis?", "ja": "トムとエミはどこでテニスをしますか。", "o": ["do", "does", "are"], "a": ["do"], "h": "主語は2人です。", "x": "主語が複数なので do。"},
+{"k": "fi", "en": "___ she speak Chinese?", "ja": "彼女は中国語を話しますか。", "a": ["Does"], "h": "主語が she、動詞は speak。", "x": "Does ＋ she ＋ speak ～?"},
+{"k": "fi", "en": "Does this bus go to the zoo? — No, it ___.", "ja": "このバスは動物園へ行きますか。— いいえ、行きません。", "a": ["doesn't"], "h": "Does で聞かれて No で答えます。1語で。", "x": "No, it doesn't."},
+{"k": "fi", "en": "What does your sister ___ after school? — She plays tennis.", "ja": "妹さんは放課後に何をしますか。— テニスをします。", "a": ["do"], "h": "「する」という意味の動詞の原形です。", "x": "What does ～ do? ＝ ～は何をしますか。"},
+{"k": "fi", "en": "Does your school ___ a pool?", "ja": "あなたの学校にはプールがありますか。", "a": ["have"], "h": "「持っている」の原形です。", "x": "Does ＋ 主語 ＋ have ～?"}],"B":[
+{"k": "or", "ja": "あなたのお母さんは車を運転しますか。", "a": ["Does your mother drive a car?"], "h": "Does から始めます。", "x": "Does ＋ your mother ＋ drive ～?"},
+{"k": "or", "ja": "彼はどこに住んでいますか。", "a": ["Where does he live?"], "h": "疑問詞 → does → 主語 → 原形。", "x": "Where does he live?"},
+{"k": "or", "ja": "ケンは何時に寝ますか。", "a": ["What time does Ken go to bed?"], "h": "What time がひとかたまりです。", "x": "What time ＋ does Ken ＋ go to bed?"},
+{"k": "wr", "inst": "疑問文にする", "p": "He plays the guitar.", "a": ["Does he play the guitar?"], "h": "Does を最初に。plays の s はどうなる？", "x": "Does he play ～?"},
+{"k": "wr", "inst": "疑問文にする", "p": "Mary has a dog.", "a": ["Does Mary have a dog?"], "h": "has を原形にもどします。", "x": "Does Mary have ～?"},
+{"k": "wr", "inst": "日本語に合う英文を書く", "p": "彼女は何がほしいですか。（want を使って）", "a": ["What does she want?"], "h": "What のうしろは does she ～?", "x": "want は原形。"}]},
+{"d": 19, "t": "現在進行形① ～しているところです", "g": "「今～しています」が言える・書ける。", "p": ["「（今）～しています」は **be動詞 ＋ 動詞の ing 形** で表します。be動詞は主語に合わせて am / are / is。", "ing のつけ方：ふつうは ing（play**ing**）。e で終わる語は **e をとって ing**（make → mak**ing**）。", "「短い母音＋子音字1つ」で終わる語は **最後の文字を重ねて ing**（run → ru**nning**、swim → swi**mming**、sit → si**tting**）。", "now（今）がよくいっしょに使われます。"], "ex": [["I ＋ am", "I **am studying** now.", "私は今勉強しています。"], ["三人称単数 ＋ is", "She **is making** a cake.", "彼女はケーキを作っています。"], ["複数 ＋ are", "They **are running** in the park.", "彼らは公園を走っています。"], ["短縮形", "**He's reading** a book.", "彼は本を読んでいます。"]], "tip": "be動詞を忘れて「I studying」としてしまうミスが多いです。必ず「be動詞＋ing」のセットで書こう。", "kind": "day","A":[
+{"k": "ch", "en": "I ___ listening to music now.", "ja": "私は今音楽を聞いています。", "o": ["am", "do", "is"], "a": ["am"], "h": "主語は I。進行形には be動詞が必要です。", "x": "I am ＋ ～ing。"},
+{"k": "ch", "en": "Emi is ___ in the pool.", "ja": "エミはプールで泳いでいます。", "o": ["swim", "swiming", "swimming"], "a": ["swimming"], "h": "swim は最後の文字を重ねます。", "x": "swim → swimming。"},
+{"k": "ch", "en": "My parents ___ dinner now.", "ja": "両親は今、夕食を作っています。", "o": ["is making", "are making", "are make"], "a": ["are making"], "h": "My parents は複数です。", "x": "複数 → are ＋ ～ing。"},
+{"k": "ch", "en": "Look! The baby ___.", "ja": "見て。赤ちゃんが笑っています。", "o": ["smiles is", "is smile", "is smiling"], "a": ["is smiling"], "h": "be動詞 ＋ ～ing の形です。", "x": "is ＋ smiling。"},
+{"k": "fi", "en": "He is ___ a letter.", "ja": "彼は手紙を書いています。", "a": ["writing"], "h": "e で終わる動詞です。", "x": "write → writing（e をとって ing）。", "cue": "write"},
+{"k": "fi", "en": "Tom is ___ in the park.", "ja": "トムは公園で走っています。", "a": ["running"], "h": "最後の文字を重ねます。", "x": "run → running。", "cue": "run"},
+{"k": "fi", "en": "We ___ playing a game now.", "ja": "私たちは今ゲームをしています。", "a": ["are"], "h": "主語 We に合う be動詞です。", "x": "We are ＋ ～ing。"},
+{"k": "fi", "en": "I'm ___ TV now.", "ja": "私は今テレビを見ています。", "a": ["watching"], "h": "ふつうに ing をつけます。", "x": "watch → watching。", "cue": "watch"}],"B":[
+{"k": "or", "ja": "私の兄は今、車を洗っています。", "a": ["My brother is washing his car now.", "Now my brother is washing his car.", "My brother is now washing his car."], "h": "主語 → is → ～ing → 何を。", "x": "is washing ＋ his car。"},
+{"k": "or", "ja": "彼らは体育館で踊っています。", "a": ["They are dancing in the gym."], "h": "are ＋ ～ing のあとに場所。", "x": "dance → dancing。"},
+{"k": "or", "ja": "私は宿題をしているところです。", "a": ["I am doing my homework."], "h": "「宿題をする」＝ do my homework。", "x": "do → doing。"},
+{"k": "wr", "inst": "now を使って「今～しています」という文にする", "p": "I study English.", "a": ["I am studying English now.", "Now I am studying English.", "I am now studying English."], "h": "am ＋ studying。now は最後に。", "x": "study はそのまま ing をつけます。"},
+{"k": "wr", "inst": "now を使って「今～しています」という文にする", "p": "She uses a computer.", "a": ["She is using a computer now.", "Now she is using a computer.", "She is now using a computer."], "h": "use は e で終わります。", "x": "use → using。"},
+{"k": "wr", "inst": "日本語に合う英文を書く", "p": "ケンは本を読んでいます。（a book を使って）", "a": ["Ken is reading a book.", "Ken is reading a book now."], "h": "Ken ＋ be動詞 ＋ ～ing。", "x": "read → reading。"}]},
+{"d": 20, "t": "現在進行形② 否定文・疑問文と使い分け", "g": "進行形の否定文・疑問文が作れて、現在形と使い分けられる。", "p": ["進行形は be動詞の文なので、作り方は be動詞と同じです。否定文は **be動詞のうしろに not**、疑問文は **be動詞を前に**。", "「何をしていますか」は What **are** you **doing**?　「何を読んでいますか」は What **are** you **reading**?", "現在形は「ふだん～する」（every day, usually）、進行形は「今～している」（now, Look! など）。", "like, know, want, have（持っている）など **状態を表す動詞** は、ふつう進行形にしません。I **know** him."], "ex": [["否定文", "He **isn't sleeping**.", "彼は眠っていません。"], ["疑問文", "**Are** you **studying**? — Yes, I **am**.", "勉強していますか。— はい、しています。"], ["疑問詞つき", "What **are** you **doing**? — I'm cooking.", "何をしているのですか。— 料理をしています。"], ["ふだんのこと", "I **play** tennis every day.", "私は毎日テニスをします。"]], "tip": "now なら進行形、every day / usually なら現在形。時を表すことばに線を引いてから解こう。", "kind": "day","A":[
+{"k": "ch", "en": "___ she cooking now?", "ja": "彼女は今料理をしていますか。", "o": ["Does", "Is", "Do"], "a": ["Is"], "h": "cooking（ing 形）があります。", "x": "進行形の疑問文は be動詞を前に出します。"},
+{"k": "ch", "en": "I ___ TV now.", "ja": "私は今テレビを見ていません。", "o": ["don't watch", "am not watching", "not watching"], "a": ["am not watching"], "h": "「今～していない」。be動詞 ＋ not ＋ ～ing。", "x": "am not watching。"},
+{"k": "ch", "en": "My father ___ the newspaper every morning.", "ja": "父は毎朝新聞を読みます。", "o": ["is reading", "reads", "read"], "a": ["reads"], "h": "every morning（毎朝）は「ふだん」のことです。", "x": "ふだんのこと → 現在形。三人称単数なので s。"},
+{"k": "ch", "en": "I ___ his phone number.", "ja": "私は彼の電話番号を知っています。", "o": ["know", "am knowing", "am know"], "a": ["know"], "h": "「知っている」は状態を表す動詞です。", "x": "know は進行形にしません。"},
+{"k": "fi", "en": "Are you waiting for Ken? — Yes, I ___.", "ja": "ケンを待っているのですか。— はい、そうです。", "a": ["am"], "h": "Are you ～? で聞かれています。", "x": "Yes, I am."},
+{"k": "fi", "en": "What are you ___? — I'm washing the dishes.", "ja": "何をしているのですか。— お皿を洗っています。", "a": ["doing"], "h": "「する」の ing 形です。", "x": "What are you doing?", "cue": "do"},
+{"k": "fi", "en": "It ___ raining now. Let's go out.", "ja": "今は雨が降っていません。出かけましょう。", "a": ["isn't"], "h": "主語は It。「～ていない」を1語で。", "x": "It isn't raining. / It's not raining."},
+{"k": "fi", "en": "Emi usually ___ to school, but today she is taking a bus.", "ja": "エミはふだん歩いて学校へ行きますが、今日はバスに乗っています。", "a": ["walks"], "h": "usually（ふだん）は現在形のサイン。主語は Emi です。", "x": "ふだんのこと → walks。", "cue": "walk"}],"B":[
+{"k": "or", "ja": "あなたは何を作っているのですか。", "a": ["What are you making?"], "h": "疑問詞 → be動詞 → 主語 → ～ing。", "x": "What ＋ are you making?"},
+{"k": "or", "ja": "彼らは今サッカーをしていません。", "a": ["They are not playing soccer now.", "Now they are not playing soccer.", "They are not now playing soccer."], "h": "be動詞のうしろに not。", "x": "are not ＋ playing。"},
+{"k": "or", "ja": "トムは自分の部屋で眠っていますか。", "a": ["Is Tom sleeping in his room?"], "h": "Is から始めます。", "x": "Is ＋ Tom ＋ sleeping ～?"},
+{"k": "wr", "inst": "否定文にする", "p": "She is singing.", "a": ["She is not singing."], "h": "be動詞のうしろに not。", "x": "She isn't singing. / She's not singing."},
+{"k": "wr", "inst": "疑問文にする", "p": "You are using this desk.", "a": ["Are you using this desk?"], "h": "are を主語の前に出します。Do は使いません。", "x": "Are you using ～?"},
+{"k": "wr", "inst": "日本語に合う英文を書く", "p": "あなたのお兄さんは今何をしていますか。（your brother, now を使って）", "a": ["What is your brother doing now?", "What is your brother doing?", "What is your brother doing right now?"], "h": "What ＋ is ＋ 主語 ＋ doing。", "x": "What's your brother doing now? も正解。"}]},
+{"d": 21, "t": "want to ～ / like ～ing / look ＋ ようす", "g": "「～したい」「～することが好き」「～に見える」が言える。", "p": ["**want to ＋ 動詞の原形** は「～したい」。I **want to go** to Hawaii.", "「～することが好き」は **like ～ing** または **like to ＋ 原形**。I **like reading**. ＝ I **like to read**.", "「～になりたい」は **want to be ～**（be は be動詞の原形）。", "**look ＋ 形容詞** は「～に見える」。You **look happy**.（うれしそうですね）"], "ex": [["want to", "I **want to see** pandas.", "私はパンダを見たいです。"], ["want to be", "She **wants to be** a nurse.", "彼女は看護師になりたいと思っています。"], ["like ～ing", "We **like singing**.", "私たちは歌うことが好きです。"], ["look ＋ 形容詞", "He **looks tired**.", "彼はつかれているように見えます。"]], "tip": "want to のうしろは、主語が何でも動詞の原形。He wants to play（×to plays）です。", "kind": "day","A":[
+{"k": "ch", "en": "I want ___ English.", "ja": "私は英語を話したいです。", "o": ["speak", "to speak", "speaking to"], "a": ["to speak"], "h": "「～したい」は want のうしろに何が必要？", "x": "want to ＋ 動詞の原形。"},
+{"k": "ch", "en": "My sister wants to ___ a singer.", "ja": "姉は歌手になりたいと思っています。", "o": ["is", "be", "being"], "a": ["be"], "h": "to のうしろは原形。be動詞の原形は？", "x": "want to be ～ ＝ ～になりたい。"},
+{"k": "ch", "en": "Ken likes ___ pictures.", "ja": "ケンは写真をとることが好きです。", "o": ["take", "takes", "taking"], "a": ["taking"], "h": "「とること」と、名詞のようにする形です。", "x": "like ＋ ～ing ＝ ～することが好き。"},
+{"k": "ch", "en": "You ___ happy today.", "ja": "今日はうれしそうですね。", "o": ["look", "see", "watch"], "a": ["look"], "h": "うしろは形容詞 happy。「～に見える」という動詞です。", "x": "look ＋ 形容詞。"},
+{"k": "fi", "en": "I want ___ go to the sea.", "ja": "私は海へ行きたいです。", "a": ["to"], "h": "want と go の間に入る2文字の語です。", "x": "want to go。"},
+{"k": "fi", "en": "We like ___ soccer.", "ja": "私たちはサッカーをすることが好きです。", "a": ["playing", "to play"], "h": "「すること」の形にします。", "x": "like playing / like to play のどちらも正解です。", "cue": "play"},
+{"k": "fi", "en": "That cake ___ delicious.", "ja": "あのケーキはおいしそうに見えます。", "a": ["looks"], "h": "「～に見える」。主語は That cake（三人称単数）です。", "x": "looks ＋ 形容詞。"},
+{"k": "fi", "en": "What do you want to ___? — I want to be a teacher.", "ja": "あなたは何になりたいですか。— 先生になりたいです。", "a": ["be", "become"], "h": "be動詞の原形です。", "x": "want to be ～。"}],"B":[
+{"k": "or", "ja": "私は新しいゲームを買いたいです。", "a": ["I want to buy a new game."], "h": "want to のうしろに動詞の原形。", "x": "want to buy ～。"},
+{"k": "or", "ja": "あなたはどこへ行きたいですか。", "a": ["Where do you want to go?"], "h": "Where → do you want → to go。", "x": "Where do you want to go?"},
+{"k": "or", "ja": "彼は少しねむそうに見えます。", "a": ["He looks a little sleepy."], "h": "looks のうしろに「少し」→「ねむい」。", "x": "a little ＝ 少し。"},
+{"k": "wr", "inst": "日本語に合う英文を書く", "p": "私は医者になりたいです。（doctor を使って）", "a": ["I want to be a doctor.", "I want to become a doctor.", "I would like to be a doctor.", "I'd like to be a doctor."], "h": "「～になりたい」＝ want to be ～。", "x": "want to become a doctor でも正解。"},
+{"k": "wr", "inst": "日本語に合う英文を書く", "p": "私は本を読むことが好きです。（books を使って）", "a": ["I like reading books.", "I like to read books.", "I love reading books.", "I love to read books."], "h": "「読むこと」＝ reading。", "x": "I like to read books. も正解。"},
+{"k": "wr", "inst": "否定文にする", "p": "She wants to play tennis.", "a": ["She does not want to play tennis."], "h": "動詞は wants（一般動詞の三人称単数）です。", "x": "She doesn't want to play tennis."}]},
+{"d": 22, "t": "テスト③ 三人称単数現在・現在進行形・want to", "g": "16〜21日目のまとめ。20問・100点満点です。", "kind": "test","A":[
+{"k": "ch", "en": "My mother ___ delicious curry.", "ja": "母はおいしいカレーを作ります。", "o": ["make", "makes", "making"], "a": ["makes"], "h": "My mother = she。ふだんのことです。", "x": "三人称単数 → makes。", "u": 16},
+{"k": "ch", "en": "Tom ___ eat natto.", "ja": "トムは納豆を食べません。", "o": ["don't", "isn't", "doesn't"], "a": ["doesn't"], "h": "eat は一般動詞、主語は Tom です。", "x": "三人称単数の否定は doesn't。", "u": 17},
+{"k": "ch", "en": "Does she ___ glasses?", "ja": "彼女はめがねを持っていますか。", "o": ["has", "have", "having"], "a": ["have"], "h": "Does があるときの動詞の形は？", "x": "Does ＋ 主語 ＋ 原形。", "u": 18},
+{"k": "ch", "en": "They ___ volleyball now.", "ja": "彼らは今バレーボールをしています。", "o": ["play", "are playing", "is playing"], "a": ["are playing"], "h": "now があります。主語は They。", "x": "are ＋ ～ing。", "u": 19},
+{"k": "ch", "en": "I usually ___ up at six.", "ja": "私はふだん6時に起きます。", "o": ["am getting", "get", "gets"], "a": ["get"], "h": "usually（ふだん）があります。", "x": "ふだんのこと → 現在形。", "u": 20},
+{"k": "ch", "en": "He wants ___ Kyoto.", "ja": "彼は京都を訪れたいと思っています。", "o": ["visit", "visits", "to visit"], "a": ["to visit"], "h": "「～したい」の形です。", "x": "want to ＋ 原形。", "u": 21},
+{"k": "fi", "en": "Ken ___ his room every Sunday.", "ja": "ケンは毎週日曜日に部屋をそうじします。", "a": ["cleans"], "h": "主語は Ken。動詞の形に注意。", "x": "clean → cleans。", "cue": "clean", "u": 16},
+{"k": "fi", "en": "She doesn't ___ any pets.", "ja": "彼女はペットを飼っていません。", "a": ["have", "keep", "own"], "h": "doesn't のうしろは原形です。", "x": "doesn't have。", "u": 17},
+{"k": "fi", "en": "Where ___ your uncle live?", "ja": "おじさんはどこに住んでいますか。", "a": ["does"], "h": "your uncle = he。live は一般動詞です。", "x": "疑問詞 ＋ does ＋ 主語 ＋ 原形。", "u": 18},
+{"k": "fi", "en": "Emi is ___ on the bench.", "ja": "エミはベンチに座っています。", "a": ["sitting"], "h": "最後の文字を重ねて ing をつけます。", "x": "sit → sitting。", "cue": "sit", "u": 19},
+{"k": "fi", "en": "Is your father sleeping? — No, he ___.", "ja": "お父さんは眠っていますか。— いいえ、眠っていません。", "a": ["isn't", "is not"], "h": "Is で聞かれて No で答えます。1語で。", "x": "No, he isn't.", "u": 20},
+{"k": "fi", "en": "You ___ tired. Are you OK?", "ja": "つかれているように見えます。大丈夫ですか。", "a": ["look"], "h": "「～に見える」という動詞です。", "x": "look ＋ 形容詞。", "u": 21}],"B":[
+{"k": "or", "ja": "私の弟は毎晩テレビゲームをします。", "a": ["My brother plays video games every night.", "Every night my brother plays video games."], "h": "主語 → 動詞 → 何を → いつ。", "x": "plays ＋ video games。", "u": 16},
+{"k": "or", "ja": "あなたのお姉さんは何時に起きますか。", "a": ["What time does your sister get up?"], "h": "What time → does → 主語 → 原形。", "x": "What time does ～ get up?", "u": 18},
+{"k": "or", "ja": "私たちは駅の前で友だちを待っています。", "a": ["We are waiting for our friend in front of the station."], "h": "wait for ～ ＝ ～を待つ。場所は最後に。", "x": "are waiting for ＋ 人 ＋ 場所。", "u": 19},
+{"k": "or", "ja": "彼女は何を書いているのですか。", "a": ["What is she writing?"], "h": "疑問詞 → be動詞 → 主語 → ～ing。", "x": "What is she writing?", "u": 20},
+{"k": "wr", "inst": "否定文にする", "p": "He goes to school on Saturdays.", "a": ["He does not go to school on Saturdays."], "h": "doesn't を入れると goes はどうなる？", "x": "He doesn't go ～.", "u": 17},
+{"k": "wr", "inst": "疑問文にする", "p": "Emi likes math.", "a": ["Does Emi like math?"], "h": "likes の s に注意。", "x": "Does Emi like ～?", "u": 18},
+{"k": "wr", "inst": "now を使って「今～しています」という文にする", "p": "Tom swims in the sea.", "a": ["Tom is swimming in the sea now.", "Now Tom is swimming in the sea.", "Tom is now swimming in the sea."], "h": "is ＋ ～ing。m を重ねます。", "x": "swim → swimming。", "u": 19},
+{"k": "wr", "inst": "日本語に合う英文を書く", "p": "私はサッカー選手になりたいです。（soccer player を使って）", "a": ["I want to be a soccer player.", "I want to become a soccer player."], "h": "want to be ～。", "x": "want to become ～ も正解。", "u": 21}]},
+{"d": 23, "t": "過去形① 規則動詞（～ed）", "g": "「～しました」が言える・書ける。", "p": ["過去のことは動詞を **過去形** にして表します。多くの動詞は **ed** をつけます（規則動詞）。play → play**ed**", "つけ方：e で終わる語は **d** だけ（like → like**d**）。子音字＋y は y を i にかえて **ed**（study → stud**ied**）。「短い母音＋子音字1つ」は重ねて ed（stop → sto**pped**）。", "過去形は **主語が何でも同じ形** です。He play**ed** も I play**ed** も同じ。", "過去を表すことば：yesterday（昨日）、last ～（この前の～）、～ ago（～前に）。"], "ex": [["ed", "I **played** tennis yesterday.", "私は昨日テニスをしました。"], ["d だけ", "We **used** this room last week.", "私たちは先週この部屋を使いました。"], ["y → ied", "She **studied** English last night.", "彼女は昨夜英語を勉強しました。"], ["～ ago", "He **visited** Nara two years ago.", "彼は2年前に奈良を訪れました。"]], "tip": "過去形では三人称単数の s は考えなくて大丈夫。主語が何でも同じ形です。", "kind": "day","A":[
+{"k": "ch", "en": "I ___ my grandmother last Sunday.", "ja": "私はこの前の日曜日に祖母を訪ねました。", "o": ["visit", "visits", "visited"], "a": ["visited"], "h": "last Sunday は過去のことです。", "x": "visit → visited。"},
+{"k": "ch", "en": "Ken ___ math yesterday.", "ja": "ケンは昨日数学を勉強しました。", "o": ["studyed", "studied", "studies"], "a": ["studied"], "h": "y で終わる動詞です。", "x": "study → studied。"},
+{"k": "ch", "en": "We watched a movie ___ night.", "ja": "私たちは昨夜映画を見ました。", "o": ["last", "ago", "yesterday"], "a": ["last"], "h": "「昨夜」＝「この前の夜」。", "x": "last night ＝ 昨夜。"},
+{"k": "ch", "en": "She lived in Tokyo three years ___.", "ja": "彼女は3年前、東京に住んでいました。", "o": ["last", "ago", "next"], "a": ["ago"], "h": "「～前に」を表す語です。", "x": "three years ago ＝ 3年前に。"},
+{"k": "fi", "en": "I ___ my room this morning.", "ja": "私は今朝、部屋をそうじしました。", "a": ["cleaned"], "h": "ふつうに ed をつけます。", "x": "clean → cleaned。", "cue": "clean"},
+{"k": "fi", "en": "The bus ___ at the station.", "ja": "バスは駅で止まりました。", "a": ["stopped"], "h": "最後の文字を重ねます。", "x": "stop → stopped。", "cue": "stop"},
+{"k": "fi", "en": "We ___ in the gym yesterday.", "ja": "私たちは昨日体育館で踊りました。", "a": ["danced"], "h": "e で終わる動詞です。", "x": "dance → danced。", "cue": "dance"},
+{"k": "fi", "en": "He walked to school ___.", "ja": "彼は昨日歩いて学校へ行きました。", "a": ["yesterday"], "h": "「昨日」。y で始まります。", "x": "yesterday ＝ 昨日。"}],"B":[
+{"k": "or", "ja": "私は昨夜音楽を聞きました。", "a": ["I listened to music last night.", "Last night I listened to music."], "h": "listen to ～ ＝ ～を聞く。", "x": "listened to music ＋ last night。"},
+{"k": "or", "ja": "彼は先週、母親を手伝いました。", "a": ["He helped his mother last week.", "Last week he helped his mother."], "h": "主語 → 動詞の過去形 → だれを → いつ。", "x": "help → helped。"},
+{"k": "or", "ja": "私たちは2日前に公園で遊びました。", "a": ["We played in the park two days ago.", "Two days ago we played in the park."], "h": "「どこで」→「いつ」の順です。", "x": "two days ago ＝ 2日前に。"},
+{"k": "wr", "inst": "文の最後に yesterday を加えて、過去の文にする", "p": "I use this computer.", "a": ["I used this computer yesterday."], "h": "use は e で終わります。", "x": "use → used。"},
+{"k": "wr", "inst": "文の最後に yesterday を加えて、過去の文にする", "p": "She plays the piano.", "a": ["She played the piano yesterday."], "h": "plays の s はどうなる？", "x": "過去形は主語が何でも同じ。plays → played。"},
+{"k": "wr", "inst": "日本語に合う英文を書く", "p": "私は昨夜テレビを見ました。（last night を使って）", "a": ["I watched TV last night.", "Last night I watched TV."], "h": "watch の過去形を使います。", "x": "watch → watched。"}]},
+{"d": 24, "t": "過去形② 不規則動詞", "g": "よく使う不規則動詞の過去形が書ける。", "p": ["ed をつけず、**形がかわる** 動詞があります（不規則動詞）。1つずつ覚えます。", "go → **went**　have → **had**　get → **got**　see → **saw**　come → **came**　make → **made**　eat → **ate**　take → **took**", "buy → **bought**　write → **wrote**　give → **gave**　run → **ran**　swim → **swam**　speak → **spoke**　do → **did**　say → **said**", "read は形がかわりません（発音だけ「レッド」になります）。"], "ex": [["go", "I **went** to Osaka last week.", "私は先週大阪へ行きました。"], ["have", "We **had** a good time.", "私たちは楽しい時間を過ごしました。"], ["buy", "She **bought** a new bag.", "彼女は新しいかばんを買いました。"], ["see", "He **saw** a rainbow yesterday.", "彼は昨日にじを見ました。"]], "tip": "不規則動詞は「go - went」のように声に出して覚えるのが近道。上の表を1日3回読もう。", "kind": "day","A":[
+{"k": "ch", "en": "I ___ to the zoo last month.", "ja": "私は先月動物園へ行きました。", "o": ["goed", "went", "goes"], "a": ["went"], "h": "go は不規則動詞です。", "x": "go → went。"},
+{"k": "ch", "en": "She ___ breakfast at eight yesterday.", "ja": "彼女は昨日8時に朝食を食べました。", "o": ["ate", "eats", "eated"], "a": ["ate"], "h": "eat の過去形は3文字です。", "x": "eat → ate。"},
+{"k": "ch", "en": "My uncle ___ me a watch.", "ja": "おじは私に腕時計をくれました。", "o": ["gave", "gived", "give"], "a": ["gave"], "h": "give の過去形です。", "x": "give → gave。"},
+{"k": "ch", "en": "We ___ a lot of pictures in Kyoto.", "ja": "私たちは京都でたくさん写真をとりました。", "o": ["taked", "took", "take"], "a": ["took"], "h": "take の過去形です。", "x": "take → took。"},
+{"k": "fi", "en": "I ___ up at five this morning.", "ja": "私は今朝5時に起きました。", "a": ["got"], "h": "get の過去形です。", "x": "get → got。", "cue": "get"},
+{"k": "fi", "en": "Tom ___ to my house yesterday.", "ja": "トムは昨日私の家に来ました。", "a": ["came"], "h": "come の過去形。母音字の o が別の文字にかわります。", "x": "come → came。", "cue": "come"},
+{"k": "fi", "en": "My father ___ this chair.", "ja": "父がこのいすを作りました。", "a": ["made"], "h": "make の過去形です。", "x": "make → made。", "cue": "make"},
+{"k": "fi", "en": "We ___ a test last Friday.", "ja": "私たちはこの前の金曜日にテストがありました。", "a": ["had"], "h": "have の過去形です。", "x": "have → had。", "cue": "have"}],"B":[
+{"k": "or", "ja": "私は昨日、駅でエミを見ました。", "a": ["I saw Emi at the station yesterday.", "Yesterday I saw Emi at the station."], "h": "「だれを」→「どこで」→「いつ」。", "x": "see → saw。"},
+{"k": "or", "ja": "彼は3日前に手紙を書きました。", "a": ["He wrote a letter three days ago.", "Three days ago he wrote a letter."], "h": "write の過去形は wrote。", "x": "three days ago ＝ 3日前に。"},
+{"k": "or", "ja": "私たちはハワイで楽しい時間を過ごしました。", "a": ["We had a good time in Hawaii."], "h": "have a good time ＝ 楽しい時間を過ごす。", "x": "had a good time。"},
+{"k": "wr", "inst": "文の最後に yesterday を加えて、過去の文にする", "p": "I go to the library.", "a": ["I went to the library yesterday."], "h": "go は不規則動詞です。", "x": "go → went。"},
+{"k": "wr", "inst": "文の最後に yesterday を加えて、過去の文にする", "p": "He buys a cap.", "a": ["He bought a cap yesterday."], "h": "buy の過去形は bou… で始まります。", "x": "buy → bought。"},
+{"k": "wr", "inst": "日本語に合う英文を書く", "p": "私は昨夜本を読みました。（a book, last night を使って）", "a": ["I read a book last night.", "Last night I read a book."], "h": "read の過去形のつづりは？", "x": "read → read（発音は「レッド」）。"}]},
+{"d": 25, "t": "過去形③ 否定文・疑問文（did）", "g": "「～しませんでした」「～しましたか」が言える。", "p": ["否定文は、動詞の前に **did not（didn't）** を置き、動詞は **原形** にもどします。I **didn't go**.（×didn't went）", "疑問文は、文の最初に **Did** を置き、動詞は **原形** にします。**Did** you **go**?", "答え方は Yes, I **did**. / No, I **didn't**.", "did は **主語が何でも同じ** です。疑問詞があるときは What **did** you **do** ～? の形です。"], "ex": [["否定文", "I **didn't watch** TV yesterday.", "私は昨日テレビを見ませんでした。"], ["疑問文", "**Did** he **come** to the party?", "彼はパーティーに来ましたか。"], ["答え方", "Yes, he **did**. / No, he **didn't**.", "はい、来ました。／いいえ、来ませんでした。"], ["疑問詞つき", "What **did** you **do** last Sunday?", "この前の日曜日に何をしましたか。"]], "tip": "do / does / did が出てきたら、うしろの動詞はすべて原形。同じルールです。", "kind": "day","A":[
+{"k": "ch", "en": "I ___ my homework yesterday.", "ja": "私は昨日宿題をしませんでした。", "o": ["didn't do", "didn't did", "don't did"], "a": ["didn't do"], "h": "didn't のうしろの動詞は？", "x": "didn't ＋ 原形。「する」の do です。"},
+{"k": "ch", "en": "___ you play tennis last week?", "ja": "先週テニスをしましたか。", "o": ["Do", "Did", "Were"], "a": ["Did"], "h": "last week は過去のことです。", "x": "過去の疑問文は Did。"},
+{"k": "ch", "en": "Did Emi ___ the bus?", "ja": "エミはバスに乗りましたか。", "o": ["took", "take", "takes"], "a": ["take"], "h": "Did があるときの動詞の形は？", "x": "Did ＋ 主語 ＋ 原形。"},
+{"k": "ch", "en": "Did you see the news? — No, I ___.", "ja": "ニュースを見ましたか。— いいえ、見ませんでした。", "o": ["don't", "didn't", "wasn't"], "a": ["didn't"], "h": "Did で聞かれています。", "x": "No, I didn't."},
+{"k": "fi", "en": "She ___ eat lunch today.", "ja": "彼女は今日昼食を食べませんでした。（1語で）", "a": ["didn't"], "h": "過去の否定を表す短縮形です。", "x": "didn't ＝ did not。"},
+{"k": "fi", "en": "Did you enjoy the movie? — Yes, I ___.", "ja": "映画は楽しかったですか。— はい、楽しかったです。", "a": ["did"], "h": "Did で聞かれたら？", "x": "Yes, I did."},
+{"k": "fi", "en": "Where did you ___ last summer?", "ja": "昨年の夏はどこへ行きましたか。", "a": ["go"], "h": "「行く」の原形です。", "x": "did ＋ 主語 ＋ 原形。"},
+{"k": "fi", "en": "What ___ he buy at the store?", "ja": "彼はその店で何を買いましたか。", "a": ["did"], "h": "過去の疑問文を作る語です。buy は原形になっています。", "x": "What did he buy ～?"}],"B":[
+{"k": "or", "ja": "私は昨夜よく眠れませんでした。", "a": ["I didn't sleep well last night.", "Last night I didn't sleep well."], "h": "didn't は動詞の前です。", "x": "didn't sleep well。"},
+{"k": "or", "ja": "あなたは昨日何時に起きましたか。", "a": ["What time did you get up yesterday?"], "h": "What time → did you → 原形。", "x": "What time did you get up ～?"},
+{"k": "or", "ja": "彼女はそのケーキを作りましたか。", "a": ["Did she make the cake?"], "h": "Did から始めます。", "x": "Did ＋ she ＋ make ～?"},
+{"k": "wr", "inst": "否定文にする", "p": "I went to school yesterday.", "a": ["I did not go to school yesterday."], "h": "went を原形にもどします。", "x": "I didn't go to school yesterday."},
+{"k": "wr", "inst": "疑問文にする", "p": "He played soccer yesterday.", "a": ["Did he play soccer yesterday?"], "h": "Did を最初に。played は原形にもどします。", "x": "Did he play ～?"},
+{"k": "wr", "inst": "日本語に合う英文を書く", "p": "あなたは昨日何をしましたか。", "a": ["What did you do yesterday?"], "h": "「する」の do を原形のまま使います。", "x": "What did you do yesterday?"}]},
+{"d": 26, "t": "be動詞の過去形 was / were", "g": "「～でした」「～にいました」が言える・書ける。", "p": ["be動詞の過去形は **was** と **were** の2つです。", "am・is → **was**（I, he, she, it, Ken など）　　are → **were**（you, we, they, 複数）", "否定文は **was not（wasn't）/ were not（weren't）**、疑問文は **Was / Were を主語の前** に出します。", "作り方は現在のときとまったく同じ。did は使いません。"], "ex": [["was", "I **was** tired yesterday.", "私は昨日つかれていました。"], ["were", "They **were** in the gym.", "彼らは体育館にいました。"], ["否定文", "It **wasn't** cold last week.", "先週は寒くありませんでした。"], ["疑問文", "**Were** you busy? — Yes, I **was**.", "いそがしかったですか。— はい。"]], "tip": "「動詞があれば did、なければ was / were」。過去の文でも、be動詞か一般動詞かの見分けが大切です。", "kind": "day","A":[
+{"k": "ch", "en": "We ___ in Nagano last winter.", "ja": "私たちはこの前の冬、長野にいました。", "o": ["was", "were", "are"], "a": ["were"], "h": "主語は We。過去のことです。", "x": "We → were。"},
+{"k": "ch", "en": "The movie ___ interesting.", "ja": "その映画はおもしろかったです。", "o": ["was", "were", "did"], "a": ["was"], "h": "The movie = it。", "x": "it → was。"},
+{"k": "ch", "en": "___ you at home yesterday?", "ja": "あなたは昨日家にいましたか。", "o": ["Did", "Was", "Were"], "a": ["Were"], "h": "「～にいる」は be動詞。主語は you です。", "x": "You were ～. → Were you ～?"},
+{"k": "ch", "en": "I ___ hungry this morning.", "ja": "私は今朝おなかがすいていませんでした。", "o": ["didn't", "wasn't", "weren't"], "a": ["wasn't"], "h": "hungry は動詞ではありません。主語は I。", "x": "I was not → I wasn't。"},
+{"k": "fi", "en": "Ken and Tom ___ late for school yesterday.", "ja": "ケンとトムは昨日学校に遅刻しました。", "a": ["were"], "h": "主語は2人です。", "x": "複数 → were。"},
+{"k": "fi", "en": "Was the test difficult? — No, it ___.", "ja": "テストは難しかったですか。— いいえ。", "a": ["wasn't", "was not"], "h": "Was で聞かれて No で答えます。1語で。", "x": "No, it wasn't."},
+{"k": "fi", "en": "My sister ___ ten years old last year.", "ja": "妹は昨年10歳でした。", "a": ["was"], "h": "My sister = she。過去のことです。", "x": "she → was。"},
+{"k": "fi", "en": "Where ___ you last night? — I was at my uncle's house.", "ja": "昨夜はどこにいましたか。— おじの家にいました。", "a": ["were"], "h": "主語は you。過去の be動詞です。", "x": "Where were you ～?"}],"B":[
+{"k": "or", "ja": "昨日はとても暑かったです。", "a": ["It was very hot yesterday.", "Yesterday it was very hot."], "h": "天気や寒暖の文は It を主語にします。", "x": "It was ＋ very hot ＋ yesterday."},
+{"k": "or", "ja": "その歌手は日本で有名でしたか。", "a": ["Was the singer famous in Japan?"], "h": "Was から始めます。", "x": "Was ＋ the singer ＋ famous ～?"},
+{"k": "or", "ja": "私たちは昨日いそがしくありませんでした。", "a": ["We weren't busy yesterday.", "Yesterday we weren't busy."], "h": "weren't は were not の短縮形です。", "x": "We weren't ＋ busy。"},
+{"k": "wr", "inst": "文の最後に yesterday を加えて、過去の文にする", "p": "I am sick.", "a": ["I was sick yesterday."], "h": "am の過去形は？", "x": "am → was。"},
+{"k": "wr", "inst": "疑問文にする", "p": "They were kind.", "a": ["Were they kind?"], "h": "be動詞を主語の前に出します。", "x": "Were they ～?"},
+{"k": "wr", "inst": "日本語に合う英文を書く", "p": "その本はおもしろくありませんでした。（The book, interesting を使って）", "a": ["The book was not interesting."], "h": "The book = it。be動詞の過去の否定文です。", "x": "The book wasn't interesting."}]},
+{"d": 27, "t": "過去進行形 ～していました", "g": "「（そのとき）～していました」が言える・書ける。", "p": ["「（過去のあるとき）～していました」は **was / were ＋ 動詞の ing 形** で表します。", "現在進行形の am・is を **was**、are を **were** にかえるだけです。I **am** reading. → I **was** reading.", "否定文は **wasn't / weren't ＋ ～ing**、疑問文は **Was / Were ＋ 主語 ＋ ～ing?**", "then / at that time（そのとき）、at nine last night（昨夜9時に）などがよく使われます。"], "ex": [["was ＋ ing", "I **was reading** a book then.", "私はそのとき本を読んでいました。"], ["were ＋ ing", "We **were having** lunch at noon.", "私たちは正午に昼食を食べていました。"], ["疑問文", "**Were** you **sleeping**? — No, I **wasn't**.", "眠っていましたか。— いいえ。"], ["疑問詞つき", "What **were** you **doing** at eight?", "8時に何をしていましたか。"]], "tip": "過去形は「した」、過去進行形は「していた（とちゅう）」。昨夜9時など、ある時点のようすを表します。", "kind": "day","A":[
+{"k": "ch", "en": "She ___ cooking at that time.", "ja": "彼女はそのとき料理をしていました。", "o": ["is", "was", "were"], "a": ["was"], "h": "at that time は過去。主語は She です。", "x": "She → was ＋ ～ing。"},
+{"k": "ch", "en": "They were ___ in the river.", "ja": "彼らは川で泳いでいました。", "o": ["swam", "swim", "swimming"], "a": ["swimming"], "h": "were があります。うしろの形は？", "x": "were ＋ ～ing。"},
+{"k": "ch", "en": "___ you studying at ten last night?", "ja": "昨夜10時に勉強していましたか。", "o": ["Did", "Were", "Are"], "a": ["Were"], "h": "studying（ing 形）があり、過去のことです。", "x": "Were you ～ing?"},
+{"k": "ch", "en": "I ___ TV then.", "ja": "私はそのときテレビを見ていませんでした。", "o": ["didn't watching", "wasn't watching", "wasn't watch"], "a": ["wasn't watching"], "h": "「～していなかった」。be動詞の過去 ＋ not ＋ ～ing。", "x": "wasn't ＋ watching。"},
+{"k": "fi", "en": "We ___ playing cards then.", "ja": "私たちはそのときトランプをしていました。", "a": ["were"], "h": "主語は We。過去の be動詞です。", "x": "We were ＋ ～ing。"},
+{"k": "fi", "en": "He was ___ a bath at nine.", "ja": "彼は9時におふろに入っていました。", "a": ["taking"], "h": "e で終わる動詞です。", "x": "take → taking。", "cue": "take"},
+{"k": "fi", "en": "Was it raining this morning? — Yes, it ___.", "ja": "今朝は雨が降っていましたか。— はい。", "a": ["was"], "h": "Was で聞かれています。", "x": "Yes, it was."},
+{"k": "fi", "en": "What were you ___ then? — I was writing a letter.", "ja": "そのとき何をしていましたか。— 手紙を書いていました。", "a": ["doing"], "h": "「する」の ing 形です。", "x": "What were you doing?", "cue": "do"}],"B":[
+{"k": "or", "ja": "私の父はそのとき車を洗っていました。", "a": ["My father was washing his car then.", "Then my father was washing his car.", "My father was then washing his car."], "h": "主語 → was → ～ing → 何を → いつ。", "x": "was washing ＋ his car。"},
+{"k": "or", "ja": "あなたは昨夜8時に何をしていましたか。", "a": ["What were you doing at eight last night?"], "h": "疑問詞 → were you → ～ing。", "x": "What were you doing ～?"},
+{"k": "or", "ja": "彼らは公園で走っていませんでした。", "a": ["They were not running in the park."], "h": "were のうしろに not。", "x": "were not ＋ running。"},
+{"k": "wr", "inst": "文の最後に then を加えて、「そのとき～していました」という文にする", "p": "I am listening to music.", "a": ["I was listening to music then."], "h": "am を過去形にかえます。", "x": "am → was。"},
+{"k": "wr", "inst": "疑問文にする", "p": "She was making a cake.", "a": ["Was she making a cake?"], "h": "was を主語の前に出します。", "x": "Was she making ～?"},
+{"k": "wr", "inst": "日本語に合う英文を書く", "p": "私たちはそのとき英語を勉強していました。（then を使って）", "a": ["We were studying English then.", "Then we were studying English.", "We were studying English at that time."], "h": "We ＋ 過去の be動詞 ＋ ～ing。", "x": "were studying。"}]},
+{"d": 28, "t": "There is / are ～ と場所の前置詞", "g": "「～に…があります（います）」が言える・書ける。", "p": ["「（場所）に～があります・います」は **There is ＋ 単数** / **There are ＋ 複数** で表します。場所は最後に。", "否定文は There **isn't / aren't** ～.、疑問文は **Is / Are there** ～?。答えは Yes, there **is**. など。", "過去のときは There **was / were** ～. です。", "場所の前置詞：**in**（中に）、**on**（上に・くっついて）、**under**（下に）、**by**（そばに）、**near**（近くに）、**in front of**（前に）"], "ex": [["単数", "**There is** a cat **under** the table.", "テーブルの下にねこがいます。"], ["複数", "**There are** two parks **in** this town.", "この町には公園が2つあります。"], ["疑問文", "**Is there** a bank **near** here?", "この近くに銀行はありますか。"], ["否定文", "**There aren't** any books **on** the desk.", "机の上に本は1冊もありません。"]], "tip": "be動詞は「うしろの名詞」に合わせます。There is / are のすぐあとの名詞が1つか2つ以上かを見よう。", "kind": "day","A":[
+{"k": "ch", "en": "There ___ a clock on the wall.", "ja": "かべに時計がかかっています。", "o": ["is", "are", "am"], "a": ["is"], "h": "うしろの名詞 a clock は1つです。", "x": "単数 → There is。"},
+{"k": "ch", "en": "There ___ five people in my family.", "ja": "私の家族は5人です。", "o": ["is", "are", "have"], "a": ["are"], "h": "five people は複数です。", "x": "複数 → There are。"},
+{"k": "ch", "en": "___ there a post office near here?", "ja": "この近くに郵便局はありますか。", "o": ["Does", "Is", "Are"], "a": ["Is"], "h": "a post office は1つです。", "x": "Is there ～?"},
+{"k": "ch", "en": "Is there a pen on the desk? — Yes, ___ is.", "ja": "机の上にペンはありますか。— はい、あります。", "o": ["it", "there", "this"], "a": ["there"], "h": "Is there ～? で聞かれたら？", "x": "Yes, there is."},
+{"k": "fi", "en": "There is a dog ___ the tree.", "ja": "木の下に犬がいます。", "a": ["under"], "h": "「～の下に」を表す前置詞です。", "x": "under ＝ ～の下に。"},
+{"k": "fi", "en": "There ___ some eggs in the box.", "ja": "箱の中にたまごがいくつかあります。", "a": ["are"], "h": "some eggs は複数です。", "x": "複数 → are。"},
+{"k": "fi", "en": "There is a picture ___ the wall.", "ja": "かべに絵がかかっています。", "a": ["on"], "h": "「くっついている」ときの前置詞です。", "x": "on は上だけでなく、面にくっついていれば使えます。"},
+{"k": "fi", "en": "How many students ___ there in your class?", "ja": "あなたのクラスには生徒が何人いますか。", "a": ["are"], "h": "students は複数です。", "x": "How many ＋ 複数形 ＋ are there ～?"}],"B":[
+{"k": "or", "ja": "私たちの学校の近くに大きな公園があります。", "a": ["There is a big park near our school."], "h": "There is → 何が → どこに。", "x": "near ＝ ～の近くに。"},
+{"k": "or", "ja": "この部屋にはいすが1つもありません。", "a": ["There aren't any chairs in this room."], "h": "There aren't any ＋ 複数形。", "x": "not any ＝ 1つも～ない。"},
+{"k": "or", "ja": "かばんの中に本がありますか。", "a": ["Are there any books in the bag?"], "h": "Are から始めます。疑問文なので any。", "x": "Are there any ＋ 複数形?"},
+{"k": "wr", "inst": "疑問文にする", "p": "There is a library in this town.", "a": ["Is there a library in this town?"], "h": "is を there の前に出します。", "x": "Is there ～?"},
+{"k": "wr", "inst": "a を「2つの」にかえて全文を書く", "p": "There is a ball in the box.（a → two）", "a": ["There are two balls in the box."], "h": "名詞の形と be動詞の両方がかわります。", "x": "There are ＋ two balls。"},
+{"k": "wr", "inst": "日本語に合う英文を書く", "p": "机の上にりんごが1つあります。（There で始めて、the desk を使って）", "a": ["There is an apple on the desk.", "There is one apple on the desk."], "h": "「1つ」なので There is。apple の前は a ではなく？", "x": "There is an apple on the desk."}]},
+{"d": 29, "t": "テスト④ 過去形・過去進行形・There is", "g": "23〜28日目のまとめ。20問・100点満点です。", "kind": "test","A":[
+{"k": "ch", "en": "We ___ to Hokkaido last summer.", "ja": "私たちは昨年の夏、北海道へ旅行しました。", "o": ["travel", "traveled", "traveling"], "a": ["traveled"], "h": "last summer は過去のことです。", "x": "travel → traveled。", "u": 23},
+{"k": "ch", "en": "He ___ a famous actor in Tokyo.", "ja": "彼は東京で有名な俳優を見ました。", "o": ["sees", "seed", "saw"], "a": ["saw"], "h": "see の過去形です。", "x": "see → saw。", "u": 24},
+{"k": "ch", "en": "I didn't ___ my umbrella.", "ja": "私はかさを持ってきませんでした。", "o": ["brought", "bring", "brings"], "a": ["bring"], "h": "didn't のうしろの形は？", "x": "didn't ＋ 原形。", "u": 25},
+{"k": "ch", "en": "You ___ very kind yesterday.", "ja": "あなたは昨日とても親切でした。", "o": ["was", "were", "did"], "a": ["were"], "h": "主語は You。過去の be動詞です。", "x": "You → were。", "u": 26},
+{"k": "ch", "en": "What ___ Ken doing at six?", "ja": "ケンは6時に何をしていましたか。", "o": ["did", "was", "were"], "a": ["was"], "h": "doing（ing 形）があります。主語は Ken。", "x": "過去進行形 → was ＋ ～ing。", "u": 27},
+{"k": "ch", "en": "There ___ many people in the park yesterday.", "ja": "昨日公園にはたくさんの人がいました。", "o": ["was", "were", "are"], "a": ["were"], "h": "many people は複数。yesterday は過去です。", "x": "複数・過去 → There were。", "u": 28},
+{"k": "fi", "en": "She ___ English for two hours last night.", "ja": "彼女は昨夜2時間英語を勉強しました。", "a": ["studied"], "h": "y を i にかえます。", "x": "study → studied。", "cue": "study", "u": 23},
+{"k": "fi", "en": "I ___ a letter to my teacher.", "ja": "私は先生に手紙を書きました。", "a": ["wrote"], "h": "不規則動詞です。5文字。", "x": "write → wrote。", "cue": "write", "u": 24},
+{"k": "fi", "en": "___ your brother come home early yesterday?", "ja": "お兄さんは昨日早く帰ってきましたか。", "a": ["Did"], "h": "come が原形になっています。過去の疑問文です。", "x": "Did ＋ 主語 ＋ 原形。", "u": 25},
+{"k": "fi", "en": "Were you tired? — No, I ___.", "ja": "つかれていましたか。— いいえ。", "a": ["wasn't", "was not"], "h": "主語は I になります。1語で。", "x": "No, I wasn't.", "u": 26},
+{"k": "fi", "en": "My mother was ___ dinner then.", "ja": "母はそのとき夕食を作っていました。", "a": ["making"], "h": "e で終わる動詞です。", "x": "make → making。", "cue": "make", "u": 27},
+{"k": "fi", "en": "There is a cat ___ the box.", "ja": "箱の中にねこがいます。", "a": ["in", "inside"], "h": "「～の中に」を表す2文字の前置詞です。", "x": "in ＝ ～の中に。", "u": 28}],"B":[
+{"k": "or", "ja": "私たちは先週その問題について話しました。", "a": ["We talked about the problem last week.", "Last week we talked about the problem."], "h": "talk about ～ ＝ ～について話す。", "x": "talked about ＋ the problem。", "u": 23},
+{"k": "or", "ja": "彼は昨日学校に来ませんでした。", "a": ["He didn't come to school yesterday.", "Yesterday he didn't come to school."], "h": "didn't は動詞の前です。", "x": "didn't come。", "u": 25},
+{"k": "or", "ja": "テニスの試合はどうでしたか。", "a": ["How was the tennis match?"], "h": "How → be動詞の過去 → 主語。", "x": "How was ～? ＝ ～はどうでしたか。", "u": 26},
+{"k": "or", "ja": "この近くに病院はありますか。", "a": ["Is there a hospital near here?"], "h": "Is there から始めます。", "x": "Is there ～ near here?", "u": 28},
+{"k": "wr", "inst": "否定文にする", "p": "I had a phone then.", "a": ["I did not have a phone then."], "h": "had を原形にもどします。", "x": "I didn't have a phone then.", "u": 25},
+{"k": "wr", "inst": "疑問文にする", "p": "You were at school yesterday.", "a": ["Were you at school yesterday?"], "h": "動詞は were。did は使いません。", "x": "Were you ～?", "u": 26},
+{"k": "wr", "inst": "日本語に合う英文を書く", "p": "私は昨日新しい自転車を買いました。（bike を使って）", "a": ["I bought a new bike yesterday.", "Yesterday I bought a new bike.", "I got a new bike yesterday."], "h": "buy の過去形は？", "x": "buy → bought。", "u": 24},
+{"k": "wr", "inst": "日本語に合う英文を書く", "p": "エミはそのときピアノをひいていました。（then を使って）", "a": ["Emi was playing the piano then.", "Then Emi was playing the piano.", "Emi was playing the piano at that time."], "h": "was ＋ ～ing。楽器には the。", "x": "was playing the piano。", "u": 27}]},
+{"d": 30, "t": "総合テスト 中1文法", "g": "中1の文法すべてから25問・100点満点。30日の仕上げです。", "kind": "test","A":[
+{"k": "ch", "en": "Mary and I ___ good friends.", "ja": "メアリーと私は仲のよい友だちです。", "o": ["am", "is", "are"], "a": ["are"], "h": "主語は2人です。最後の I だけを見ないように。", "x": "Mary and I = we → are。", "u": 2},
+{"k": "ch", "en": "I ___ have any brothers.", "ja": "私には兄弟がいません。", "o": ["am not", "don't", "doesn't"], "a": ["don't"], "h": "have は一般動詞、主語は I です。", "x": "I → don't。", "u": 5},
+{"k": "ch", "en": "___ swim in this river.", "ja": "この川で泳いではいけません。", "o": ["Not", "Don't", "Doesn't"], "a": ["Don't"], "h": "「～してはいけない」。", "x": "Don't ＋ 動詞の原形。", "u": 10},
+{"k": "ch", "en": "___ is your birthday? — It's June 10.", "ja": "誕生日はいつですか。— 6月10日です。", "o": ["Where", "When", "What"], "a": ["When"], "h": "答えは日付です。", "x": "いつ＝ When。", "u": 12},
+{"k": "ch", "en": "My brother ___ his bike every day.", "ja": "兄は毎日自転車に乗ります。", "o": ["ride", "rides", "is riding"], "a": ["rides"], "h": "every day はふだんのこと。主語は My brother です。", "x": "三人称単数 → rides。", "u": 20},
+{"k": "ch", "en": "Please listen to ___.", "ja": "私の話を聞いてください。", "o": ["I", "my", "me"], "a": ["me"], "h": "前置詞 to のうしろです。", "x": "前置詞のうしろは me。", "u": 14},
+{"k": "ch", "en": "Did she ___ a cake?", "ja": "彼女はケーキを作りましたか。", "o": ["made", "make", "makes"], "a": ["make"], "h": "Did があるときの動詞の形は？", "x": "Did ＋ 主語 ＋ 原形。", "u": 25},
+{"k": "ch", "en": "We ___ TV at eight last night.", "ja": "私たちは昨夜8時にテレビを見ていました。", "o": ["are watching", "were watching", "was watching"], "a": ["were watching"], "h": "昨夜8時は過去。主語は We です。", "x": "were ＋ ～ing。", "u": 27},
+{"k": "fi", "en": "Is that your teacher? — No, she ___.", "ja": "あちらはあなたの先生ですか。— いいえ、ちがいます。", "a": ["isn't", "is not"], "h": "Is で聞かれて No で答えます。1語で。", "x": "No, she isn't.", "u": 3},
+{"k": "fi", "en": "I have three ___ in my bag.", "ja": "かばんの中に辞書が3冊あります。", "a": ["dictionaries"], "h": "y で終わる語です。", "x": "dictionary → dictionaries。", "cue": "dictionary", "u": 8},
+{"k": "fi", "en": "___ dictionary is this? — It's Tom's.", "ja": "これはだれの辞書ですか。— トムのです。", "a": ["Whose"], "h": "「だれの」。5文字の語です。", "x": "Whose ＋ 名詞。", "u": 13},
+{"k": "fi", "en": "Mr. Kato ___ science.", "ja": "加藤先生は理科を教えています。", "a": ["teaches"], "h": "ch で終わる動詞です。", "x": "teach → teaches。", "cue": "teach", "u": 16},
+{"k": "fi", "en": "Look! Ken is ___ very fast.", "ja": "見て。ケンがとても速く走っています。", "a": ["running"], "h": "最後の文字を重ねます。", "x": "run → running。", "cue": "run", "u": 19},
+{"k": "fi", "en": "I ___ my friend at the station last Sunday.", "ja": "私はこの前の日曜日、駅で友だちに会いました。", "a": ["met", "saw"], "h": "不規則動詞です。母音字の e が1つになります。", "x": "meet → met。", "cue": "meet", "u": 24},
+{"k": "fi", "en": "There ___ two cats on the sofa now.", "ja": "今ソファの上にねこが2匹います。", "a": ["are"], "h": "two cats は複数。now は現在です。", "x": "複数・現在 → are。", "u": 28}],"B":[
+{"k": "or", "ja": "あなたはこの歌を歌えますか。", "a": ["Can you sing this song?"], "h": "Can から始めます。", "x": "Can you sing ～?", "u": 9},
+{"k": "or", "ja": "彼女は朝食に何を食べますか。", "a": ["What does she eat for breakfast?"], "h": "疑問詞 → does → 主語 → 原形。", "x": "What does she eat ～?", "u": 18},
+{"k": "or", "ja": "私は将来アメリカに住みたいです。", "a": ["I want to live in America in the future.", "In the future I want to live in America."], "h": "want to のうしろに原形。「どこに」→「いつ」。", "x": "in the future ＝ 将来。", "u": 21},
+{"k": "or", "ja": "彼らは昨日体育館で何をしましたか。", "a": ["What did they do in the gym yesterday?", "What did they do yesterday in the gym?"], "h": "疑問詞 → did → 主語 → 原形。", "x": "What did they do ～?", "u": 25},
+{"k": "or", "ja": "この町にはたくさんのお寺があります。", "a": ["There are many temples in this town."], "h": "There are → 何が → どこに。", "x": "There are many ＋ 複数形。", "u": 28},
+{"k": "wr", "inst": "疑問文にする", "p": "Tom lives in Kyoto.", "a": ["Does Tom live in Kyoto?"], "h": "lives は三人称単数の形です。", "x": "Does Tom live ～?", "u": 18},
+{"k": "wr", "inst": "否定文にする", "p": "She went to the party.", "a": ["She did not go to the party."], "h": "went を原形にもどします。", "x": "She didn't go to the party.", "u": 25},
+{"k": "wr", "inst": "（　）の部分をたずねる疑問文にする", "p": "He goes to school (by train).", "a": ["How does he go to school?"], "h": "「どうやって」とたずねます。goes に注意。", "x": "How does he go ～?", "u": 13},
+{"k": "wr", "inst": "日本語に合う英文を書く", "p": "私の母は今料理をしています。（cook, now を使って）", "a": ["My mother is cooking now.", "Now my mother is cooking.", "My mother is now cooking.", "My mom is cooking now."], "h": "now があるので be動詞 ＋ ～ing。", "x": "is cooking。", "u": 19},
+{"k": "wr", "inst": "日本語に合う英文を書く", "p": "あなたのお父さんは昨日いそがしかったですか。", "a": ["Was your father busy yesterday?", "Was your dad busy yesterday?"], "h": "busy は動詞ではありません。過去の be動詞で始めます。", "x": "Was your father ～?", "u": 26}]}
+];
+const PROPER=["I", "Ken", "Emi", "Tom", "Mary", "Yuki", "Mr", "Ms", "Sato", "Kato", "Ito", "Suzuki", "Smith", "Brown", "Green", "Tama", "Kyoto", "Osaka", "Tokyo", "Nara", "Kobe", "Nagoya", "Nagano", "Hokkaido", "Hawaii", "Japan", "America", "Canada", "China", "Australia", "English", "Japanese", "Chinese", "French", "TV", "Sunday", "Sundays", "Saturday", "Saturdays", "Monday", "Friday", "May", "June", "July", "August"];
+const KEY='bunpo30-v1';
+const $=id=>document.getElementById(id);
+/* m:判定 f:1回目の結果 in:答え hint:ヒント段階 d:完了 t:テストの結果 mini:ランダムテスト */
+/* log:日ごとの最後に学習した日時 at:最後に保存した日時 bk:最後にひかえを取った日時 */
+const MAPS=['m','f','in','hint','d','t','ov','big','log'];
+const fresh=()=>({m:{},f:{},in:{},hint:{},d:{},t:{},ov:{},big:{},log:{},mini:null,last:1,finger:false,at:0,bk:0});
+let st=fresh();
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)st=Object.assign(st,s)}catch(e){}
+for(const k of MAPS)st[k]=st[k]||{};
+/* 記録は localStorage と IndexedDB の2か所に置く。片方が消えても、もう片方から戻る */
+let mirrorT=0,saveNG=false;
+const mirror=()=>{clearTimeout(mirrorT);mirrorT=0;inkPut('__state',JSON.stringify(st))};
+const save=()=>{st.at=Date.now();
+  try{localStorage.setItem(KEY,JSON.stringify(st));saveNG=false}catch(e){saveNG=true}
+  $('saveNG').hidden=!saveNG;if(!mirrorT)mirrorT=setTimeout(mirror,250)};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const R=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const PROB={};
+const WEEKS=[['第1週','be動詞・一般動詞',1,7],['第2週','名詞・can・命令文・疑問詞・代名詞',8,15],['第3週','三人称単数現在・現在進行形・want to',16,22],['第4週','過去形・There is・総合テスト',23,30]];
+
+/* ---------- 音声 ---------- */
+const canSay='speechSynthesis' in window;
+if(!canSay)document.body.classList.add('nosay');
+let enVoice=null;
+function pickVoice(){try{const vs=speechSynthesis.getVoices();enVoice=vs.find(v=>/^en[-_]US/i.test(v.lang)&&v.localService)||vs.find(v=>/^en/i.test(v.lang))||null}catch(e){}}
+if(canSay){pickVoice();try{speechSynthesis.addEventListener('voiceschanged',pickVoice)}catch(e){}}
+function say(t){if(!canSay)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/\*\*/g,'').replace(/[→—\/]/g,'. '));u.lang='en-US';u.rate=.85;if(enVoice)u.voice=enVoice;speechSynthesis.speak(u)}catch(e){}}
+const sayBtn=t=>`<button class="say" data-say="${esc(t)}" aria-label="英文を聞く">🔊</button>`;
+
+/* ---------- 判定（このページの中だけで行う） ---------- */
+const NUM='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split(' ');
+const clean=s=>String(s||'').normalize('NFKC').replace(/[’‘`´′＇]/g,"'").replace(/[。．]/g,'.').replace(/[、，]/g,',').replace(/\s*'\s*(?=(m|re|s|t|ll|d|ve)\b)/gi,"'").replace(/\s+/g,' ').trim();
+function words(s){
+  return clean(s).replace(/[.,?!"“”:;]/g,' ').toLowerCase()
+    .replace(/\bcan't\b|\bcannot\b/g,'can not').replace(/\bwon't\b/g,'will not').replace(/n't\b/g,' not')
+    .replace(/\blet's\b/g,'let us').replace(/\b(i)'m\b/g,'$1 am').replace(/'re\b/g,' are').replace(/'ll\b/g,' will').replace(/\b(i|you|he|she|it|we|they)'d\b/g,'$1 would')
+    .replace(/\b(he|she|it|that|there|what|who|where|when|how)'s\b/g,'$1 is')
+    .split(/\s+/).filter(Boolean).map(w=>/^\d+$/.test(w)&&NUM[+w]?NUM[+w]:w);
+}
+const same=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i]);
+/* 時を表すことばは文の最初に置いても正しいので、自動で別解に加える */
+const TIMES=['yesterday','every day','every morning','every night','every sunday','last night','last week','last sunday','last summer','two days ago','three days ago','on sundays','on saturdays','after school','then','at that time','now'].map(t=>t.split(' '));
+function accepted(q){
+  const out=[];
+  for(const s of q.a){const w=words(s);out.push(w);
+    if(!/\?$/.test(s))for(const t of TIMES)if(w.length>t.length+1&&same(w.slice(-t.length),t))out.push([...t,...w.slice(0,-t.length)]);}
+  return out;
+}
+function lev(a,b){const m=a.length,n=b.length,d=Array.from({length:m+1},(_,i)=>[i]);for(let j=1;j<=n;j++)d[0][j]=j;
+  for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d}
+const SET=s=>new Set(s.split(' '));
+const BE=SET('am are is was were be'),DO=SET('do does did'),ART=SET('a an the'),PRE=SET('at on in by to for with from of under near'),
+  PRO=SET('i my me mine you your yours he his him she her hers it its we our us ours they their them theirs');
+const IRR=['go goes went going','have has had having','get gets got getting','see sees saw seeing','come comes came coming','make makes made making','eat eats ate eating','take takes took taking','buy buys bought buying','write writes wrote writing','give gives gave giving','run runs ran running','swim swims swam swimming','speak speaks spoke speaking','say says said','study studies studied studying','stop stops stopped stopping','meet meets met meeting','sit sits sat sitting','bring brings brought'].map(SET);
+const family=(a,b)=>IRR.some(s=>s.has(a)&&s.has(b))||[[a,b],[b,a]].some(([x,y])=>y.length>2&&['s','es','d','ed','ing'].some(e=>x===y+e||x===y.replace(/e$/,'')+e));
+function advise(u,ans){
+  let best=null,D=null;for(const a of ans){const d=lev(u,a),v=d[u.length][a.length];if(!best||v<best.v){best={v,a};D=d}}
+  const a=best.a;
+  if(u.length===a.length&&same([...u].sort(),[...a].sort()))return ['使っている語は全部合っています。語の順番を見直そう。'];
+  const out=[];let i=u.length,j=a.length;
+  while(i>0||j>0){
+    if(i&&j&&u[i-1]===a[j-1]&&D[i][j]===D[i-1][j-1]){i--;j--;continue}
+    if(i&&j&&D[i][j]===D[i-1][j-1]+1){const x=u[--i],y=a[--j];
+      if(BE.has(x)&&BE.has(y))out.push('be動詞の形を、主語と「現在か過去か」に合わせよう。');
+      else if(DO.has(x)&&DO.has(y))out.push('do・does・did のどれを使うか、主語と「現在か過去か」を見直そう。');
+      else if((BE.has(x)&&DO.has(y))||(DO.has(x)&&BE.has(y)))out.push('be動詞の文か、一般動詞の文かを確かめよう。');
+      else if(ART.has(x)&&ART.has(y))out.push('a・an・the の使い分けを見直そう。');
+      else if(PRO.has(x)&&PRO.has(y))out.push(`代名詞「${x}」の形を見直そう。`);
+      else if(PRE.has(x)&&PRE.has(y))out.push(`前置詞「${x}」を見直そう。`);
+      else if(IRR.some(f=>f.has(y)&&['ed','d'].some(e=>x.endsWith(e)&&f.has(x.slice(0,-e.length)))))out.push(`「${x}」は ed をつける動詞ではありません（不規則動詞）。`);
+      else if(family(x,y))out.push(`「${x}」の形を見直そう（もとの形・s・ing・過去形・複数形のどれかな）。`);
+      else if(x.length>2&&lev(x,y)[x.length][y.length]<=(y.length>6?2:1))out.push(`「${x}」のつづりを見直そう。`);
+      else out.push(`「${x}」のところを見直そう。`);
+    }else if(i&&(!j||D[i][j]===D[i-1][j]+1)){const x=u[--i];out.push(`「${x}」はいらないかもしれません。`)}
+    else{const y=a[--j];out.push(ART.has(y)?'a・an・the が足りないところがあります。':BE.has(y)?'be動詞が足りません。':DO.has(y)?'do・does・did が必要な文です。':y==='to'?'to が足りないところがあります。':y==='not'?'「～ない」を表す not が足りません。':'足りない語があります。')}
+  }
+  return [...new Set(out.reverse())].slice(0,2).map(t=>t.replace('「i」','「I」'));
+}
+const fillSent=(q,w)=>q.en.replace('___',/^×/.test(w)?'':w).replace(/ {2,}/g,' ');
+function judgeText(q,raw){
+  const s=clean(raw);if(!s)return{r:'empty'};
+  if(/[^\x20-\x7e]/.test(s))return{r:'x',msg:['英語のアルファベットで書いてね。日本語が入っていないか確かめよう。']};
+  let u=words(s);const ans=accepted(q);
+  if(q.k==='fi'&&/Yes, ___/.test(q.en)&&s.includes("'"))return{r:'x',msg:["Yes の答えの最後では、I'm のような短縮形は使えません。2語に分けて書こう。"]};
+  if(ans.some(a=>same(a,u))||(q.k==='fi'&&q.a.some(a=>same(words(fillSent(q,a)),u)))){
+    const note=[];
+    if(q.k==='wr'){
+      if(/^[a-z]/.test(s))note.push('文の最初の文字は大文字にしよう。');
+      const e=(q.a.find(a=>same(words(a),u))||q.a[0]).slice(-1);if(!s.endsWith(e)&&!(e==='.'&&s.endsWith('!')))note.push(e==='?'?'疑問文の最後には ? をつけよう。':'文の最後にはピリオド（.）をつけよう。');
+      const mine=s.replace(/[.,?!]/g,'').split(' ').slice(1);
+      const caps=[...new Set(q.a.join(' ').replace(/[.,?!]/g,'').split(' ').filter(w=>PROPER.includes(w.replace(/'.*/,''))))];
+      const low=caps.filter(c=>mine.includes(c.toLowerCase())&&c.toLowerCase()!==c);
+      if(low.length)note.push(`${low.join('・')} は、いつも大文字で始めます。`);
+    }else if(/^[A-Z]/.test(q.a[0])&&/^[a-z]/.test(s))note.push('ここは文の最初なので、大文字で始めよう。');
+    return{r:'o',note};
+  }
+  const squash=x=>x.toLowerCase().replace(/[^a-z]/g,'');
+  const forms=q.a.flatMap(a=>[a,a.replace(/\b(is|are|was|were|do|does|did) not\b/gi,"$1n't"),a.replace(/\bcannot\b/gi,"can't")]);
+  if(forms.some(a=>a.includes("'")&&squash(a)===squash(s)))return{r:'x',msg:["おしい！ アポストロフィ（'）と、語と語の間のスペースを確かめよう。"]};
+  if(q.k==='fi'&&ans.every(a=>a.length===1)&&u.length===1){
+    const m=advise(u,ans).filter(t=>!/のところを/.test(t));return{r:'x',msg:m};
+  }
+  return{r:'x',msg:advise(u,ans)};
+}
+/* 並べかえ */
+const lowFirst=w=>PROPER.includes(w.replace(/'.*/,''))?w:w[0].toLowerCase()+w.slice(1);
+function tiles(q){
+  if(q.tl)return q.tl;
+  const w=q.a[0].replace(/[.?!,]/g,'').split(' ');w[0]=lowFirst(w[0]);
+  let seed=[...q.a[0]].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7);const rnd=()=>(seed=(seed*1664525+1013904223)>>>0)/4294967296;
+  let t;do{t=w.slice();for(let i=t.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[t[i],t[j]]=[t[j],t[i]]}}while(same(t,w)||t[0]===w[0]);
+  return q.tl=t;
+}
+const joinTiles=(q,ix)=>ix.map(i=>tiles(q)[i]).join(' ');
+function judgeOrder(q,ix){
+  if(!ix||!ix.length)return{r:'empty'};
+  const u=words(joinTiles(q,ix)),ans=accepted(q);
+  if(ix.length<tiles(q).length)return{r:'x',msg:[`まだ使っていない語が ${tiles(q).length-ix.length} 個あります。全部使って文を作ろう。`],part:true};
+  if(ans.some(a=>same(a,u)))return{r:'o',note:[]};
+  let n=0;while(n<u.length&&ans.some(a=>same(a.slice(0,n+1),u.slice(0,n+1))))n++;
+  return{r:'x',msg:[n?`はじめの ${n} 語は合っています。そのあとの順番を見直そう。`:'最初の語から見直そう。だれが（主語）？ 疑問文かな？']};
+}
+function judge(q,v){
+  if(q.k==='ch')return !v?{r:'empty'}:v===q.a[0]?{r:'o',note:[]}:{r:'x',msg:[]};
+  return q.k==='or'?judgeOrder(q,v):judgeText(q,v);
+}
+window.__drill={judge,tiles,D,words,accepted,advise};
+
+/* ---------- ヒント ---------- */
+const HMAX={ch:2,fi:3,or:3,wr:3};
+const pat=(w,f)=>[...w].map((c,i)=>/[A-Za-z]/.test(c)&&!f(i)?'_':c).join(' ');
+function hintHTML(q,lv){
+  const a=q.a[0];const L=[`${esc(q.h)}`];
+  if(q.k==='ch'){const w=q.o.filter(o=>o!==a);L.push(`「<b class="en">${esc(w[w.length-1])}</b>」はちがいます。残りの ${q.o.length-1} つから選ぼう。`)}
+  if(q.k==='fi'){
+    const n=a.replace(/[^A-Za-z]/g,'').length,ap=a.includes("'")?`（アポストロフィ ' も使います）`:'';
+    L.push(`答えは <b>${n}文字</b>${a.includes(' ')?'・2語':''}です${ap}。${n>3?`最初の文字は <b class="en">${esc(a[0])}</b>。`:''}`);
+    L.push(`<span class="pat en">${esc(n>3?pat(a,i=>i%2===0):pat(a,i=>i===0))}</span>`);
+  }
+  if(q.k==='or'){const w=q.a[0].split(' ');L.push(`最初の語は <b class="en">${esc(w[0])}</b> です。`);L.push(`<b class="en">${esc(w.slice(0,Math.max(2,Math.ceil(w.length/2))).join(' '))} …</b> と続きます。`)}
+  if(q.k==='wr'){const w=a.split(' ');L.push(`全部で <b>${w.length}語</b>。最初の語は <b class="en">${esc(w[0])}</b> です。${/n't| not|cannot/.test(a)?'（短縮形を使うと1語少なくなります）':''}`);L.push(`<span class="pat en" style="font-size:20px;letter-spacing:.08em">${w.map(x=>esc([...x].map((c,i)=>i&&/[A-Za-z]/.test(c)?'_':c).join(''))).join('　')}</span>`)}
+  return L.slice(0,lv).map((t,i)=>`<p><span class="lab">ヒント${i+1}</span>${t}</p>`).join('');
+}
+
+/* ---------- 問題の表示 ---------- */
+const markSent=(q,w)=>esc(q.en).replace('___',w==null?`<span class="bl">　</span>`:`<span class="bl f">${esc(w)}</span>`);
+function bodyHTML(q){
+  if(q.k==='ch'||q.k==='fi'){const n=q.k==='fi'&&!/語で/.test(q.ja)&&q.a[0].includes(' ')?'<span class="cue">（2語）</span>':'';
+    return `<span class="qen2 en">${markSent(q)}${q.cue?` <span class="cue">（ ${esc(q.cue)} ）</span>`:''}</span>${n}<span class="qj">${esc(q.ja)}</span>`}
+  if(q.k==='or')return `<span class="qj big">${esc(q.ja)}</span>`;
+  const jp=/[ぁ-ん]/.test(q.p);
+  return `<span class="inst">${esc(q.inst)}</span><span class="${jp?'qj big':'qen2 en'}" style="display:block">${jp?esc(q.p):esc(q.p).replace(/\(([^)]+)\)/,'(<u>$1</u>)')}</span>`;
+}
+function ctrlHTML(id){
+  const {q}=PROB[id],v=st.in[id];
+  if(q.k==='ch')return `<div class="opts" role="group">${q.o.map((o,i)=>`<button class="opt en" data-opt="${id}" data-i="${i}">${esc(o)}</button>`).join('')}</div>`;
+  if(q.k==='or')return `<div class="line en" data-line="${id}"></div><div class="pool" data-pool="${id}"></div>`;
+  const at=`data-in="${id}" id="i-${id}" lang="en" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="答え"`;
+  return `<label class="af">${q.k==='fi'?`<input type="text" ${at} value="${esc(v||'')}" placeholder="英語で書く">`:`<textarea ${at} rows="2" placeholder="英文で書く">${esc(v||'')}</textarea>`}</label>`;
+}
+function probHTML(q,id,num,mode){
+  PROB[id]={q,mode};
+  const keys=q.k==='fi'?["'"]:q.k==='wr'?["'",'.','?']:[];
+  return `<div class="q" id="${id}"><div class="qh"><span class="qn">(${num})</span><div class="qb">${bodyHTML(q)}</div></div>
+  <div class="ansbox">${ctrlHTML(id)}
+  <div class="tb"><button class="gr" data-judge="${id}">判定</button><button class="ha" data-hint="${id}">ヒント</button><button class="ha ans" data-ans="${id}">答えを見る</button>${keys.map(k=>`<button class="ky en" data-key="${esc(k)}" data-id="${id}" aria-label="${k==="'"?'アポストロフィ':k==='.'?'ピリオド':'クエスチョンマーク'}を入れる">${esc(k)}</button>`).join('')}<button class="rs" data-reset="${id}">リセット</button></div>
+  <div class="res" id="r-${id}" hidden></div><div class="hintb" id="h-${id}" hidden></div><div class="sol" id="s-${id}" hidden></div></div></div>`;
+}
+const filled=id=>{const v=st.in[id];return Array.isArray(v)?v.length>0:!!String(v||'').trim()};
+const locked=id=>PROB[id].mode==='test'; /* 採点前のテスト */
+function paint(id){
+  const box=$(id);if(!box)return;const {q}=PROB[id],v=st.in[id],t=locked(id),r=st.m[id];
+  if(q.k==='ch')box.querySelectorAll('.opt').forEach(b=>{const o=q.o[b.dataset.i],on=o===v;b.className='opt en'+(on?(t||!r?' on':r==='o'?' right':' wrong'):'');b.setAttribute('aria-pressed',on)});
+  if(q.k==='or'){const ix=v||[],tl=tiles(q),end=q.a[0].slice(-1);
+    box.querySelector('.line').innerHTML=(ix.length?ix.map((i,p)=>`<button class="tile en" data-back="${id}" data-p="${p}">${esc(p===0?tl[i][0].toUpperCase()+tl[i].slice(1):tl[i])}</button>`).join(''):'<span class="ph">下の語を順番にタップ</span>')+`<span>${end}</span>`;
+    box.querySelector('.pool').innerHTML=tl.map((w,i)=>ix.includes(i)?'':`<button class="tile en" data-add="${id}" data-i="${i}">${esc(w)}</button>`).join('')}
+  const inp=box.querySelector('[data-in]');if(inp){inp.classList.toggle('wrong',!t&&r==='x');inp.classList.toggle('right',!t&&r==='o')}
+  const lv=st.hint[id]||0,mx=HMAX[q.k],hb=$('h-'+id);
+  hb.hidden=!lv;if(lv)hb.innerHTML=hintHTML(q,lv);
+  box.querySelector('[data-hint]').textContent=lv===0?'ヒント':lv<mx?`次のヒント（${lv}/${mx}）`:'ヒントをとじる';
+  const jb=box.querySelector('[data-judge]');jb.hidden=t||q.k==='ch';
+  const ab=box.querySelector('[data-ans]'),sol=$('s-'+id);
+  ab.hidden=t||!(filled(id)||lv>=mx||r);if(ab.hidden)sol.hidden=true;ab.textContent=sol.hidden?'答えを見る':'答えをとじる';
+}
+function solHTML(id){
+  const {q}=PROB[id];const full=q.en?fillSent(q,q.a[0]):q.a[0];
+  let h=`<p><span class="lab">答え</span></p><div class="big en">${q.en?(/^×/.test(q.a[0])?esc(full):markSent(q,q.a[0])):esc(full)} ${sayBtn(full)}</div>`;
+  if(q.k!=='wr')h+=`<p class="exj">${esc(q.ja)}</p>`;
+  h+=`<p>${R(q.x)}</p>`;
+  if(q.a.length>1)h+=`<p class="yours">ほかの正解：${q.a.slice(1,4).map(a=>`<span class="en">${esc(a)}</span>`).join('　／　')}</p>`;
+  return h;
+}
+function showRes(id,j){
+  const b=$('r-'+id);if(!b)return;const {q}=PROB[id];
+  if(j.r==='empty'){b.className='res';b.innerHTML='<div class="vd">答えを入れてから「判定」を押してね。</div>'}
+  else if(j.r==='o'){b.className='res ok';b.innerHTML=`<div class="vd">${j.note&&j.note.length?'○ 正解！（あと少し）':'○ 正解！'}</div>${(j.note||[]).map(n=>`<p class="note">${esc(n)}</p>`).join('')}${j.self?'<p>答えを確かめて、自分で○にしました。</p>':`<p>${R(q.x)}</p>`}`}
+  else{b.className='res ng';b.innerHTML=`<div class="vd">${j.blank?'× 答えが入っていません。':'× ちがいます。'}</div>${(j.msg||[]).map(n=>`<p>${esc(n)}</p>`).join('')}<p class="pre">ヒントを見て、もう一度答えてみよう。</p>`}
+  b.hidden=false;
+}
+function doJudge(id){
+  const j=judge(PROB[id].q,st.in[id]);delete st.ov[id];
+  if(j.r!=='empty'&&!j.part)setMark(id,j.r);
+  showRes(id,j);paint(id);
+}
+function restore(id){
+  if(locked(id)){paint(id);return}
+  if(st.m[id]){const j=st.ov[id]?{r:'o',self:1}:judge(PROB[id].q,st.in[id]);showRes(id,j.r===st.m[id]?j:{r:st.m[id],blank:j.r==='empty',msg:[],note:[]})}
+  paint(id);
+}
+function setMark(id,v){
+  if(v){st.m[id]=v;if(!st.f[id])st.f[id]=v;const p=parse(id);if(p)st.log[p.n]=Date.now()}else{delete st.m[id];delete st.f[id]}
+  save();drawScore();nav(curNav);
+}
+function resetProb(id){
+  for(const k of ['in','hint','ov','m','f'])delete st[k][id];
+  const inp=$('i-'+id);if(inp)inp.value='';
+  for(const p of ['r-','s-']){const e=$(p+id);if(e)e.hidden=true}
+  save();if($(id))paint(id);
+}
+const armed={};
+function twoStep(btn,msg,fn){
+  if(armed.b===btn){clearTimeout(armed.t);armed.b=null;btn.classList.remove('arm');btn.textContent=btn.dataset.lab;fn();return}
+  if(armed.b){clearTimeout(armed.t);armed.b.classList.remove('arm');armed.b.textContent=armed.b.dataset.lab}
+  btn.dataset.lab=btn.textContent;btn.classList.add('arm');btn.textContent=msg;armed.b=btn;
+  armed.t=setTimeout(()=>{btn.classList.remove('arm');btn.textContent=btn.dataset.lab;armed.b=null},3500);
+}
+
+/* ---------- 画面 ---------- */
+let curNav=1,IDS=[];
+function nav(cur){
+  curNav=cur;
+  $('weeks').innerHTML=WEEKS.map(([wk,s,a,b])=>`<div class="wk"><span><b>${wk}</b>${s}</span><div class="cells">${
+    D.slice(a-1,b).map(d=>`<button class="cell${d.kind==='test'?' t':''}${d.d===cur?' on':''}${st.d[d.d]?' done':''}" data-go="${d.d}" aria-label="${d.d}日目 ${esc(d.t)}${st.d[d.d]?' 完了':''}">${d.d}</button>`).join('')}</div></div>`).join('');
+  const n=Object.values(st.d).filter(Boolean).length;
+  $('pbar').style.width=(n/30*100)+'%';$('ptext').textContent=n+' / 30日';
+  $('revBtn').textContent=`まちがえた問題を見る（${wrongIds().length}）`;
+}
+const parse=id=>{const m=id.match(/^d(\d+)-([AB])(\d+)$/);return m&&{n:+m[1],g:m[2],i:m[3]-1}};
+const qOf=id=>{const p=parse(id);return p&&D[p.n-1]&&D[p.n-1][p.g][p.i]};
+const wrongIds=()=>Object.keys(st.m).filter(i=>st.m[i]==='x'&&qOf(i)).sort((a,b)=>{const x=parse(a),y=parse(b);return x.n-y.n||x.g.localeCompare(y.g)||x.i-y.i});
+function drawScore(){
+  if(!$('score'))return;const o=IDS.filter(i=>st.m[i]==='o').length,x=IDS.filter(i=>st.m[i]==='x').length,f=IDS.filter(i=>st.f[i]==='o').length;
+  $('score').innerHTML=`${o}<small> / ${IDS.length} 問 正解</small>`;
+  $('left').textContent=`1回目で正解：${f}問　`+(IDS.length-o-x?`まだの問題：${IDS.length-o-x}問`:'全問判定ずみ');
+}
+const pager=n=>`<div class="pn"><button class="pill" data-go="${n-1}" ${n<2?'disabled':''}>← ${n>1?n-1+'日目':''}</button><button class="pill" data-go="${n+1}" ${n>29?'disabled':''}>${n<30?n+1+'日目':''} →</button></div>`;
+const GL={ch:'（　）に合う語を選ぼう',fi:'空所に合う語を書こう',or:'日本語に合うように、語を並べかえよう',wr:'指示に合わせて英文を書こう'};
+/* 種類ごとに見出しをつけて並べる */
+function groups(items,mode,labels){
+  let h='',k=0,i=0;
+  while(i<items.length){const t=items[i].q.k;const g=[];while(i<items.length&&items[i].q.k===t)g.push(items[i++]);
+    h+=`<section class="box"><h3>${labels[k]||''}${labels[k]?'　':''}${GL[t]}</h3>${g.map(x=>probHTML(x.q,x.id,x.no,mode)).join('')}</section>`;k++}
+  return h;
+}
+const itemsOf=d=>[...d.A.map((q,i)=>({q,id:`d${d.d}-A${i+1}`})),...d.B.map((q,i)=>({q,id:`d${d.d}-B${i+1}`}))].map((x,i)=>({...x,no:i+1}));
+function dayView(n){
+  const d=D[n-1];st.last=n;save();
+  if(d.kind==='test'){testView('d'+n,itemsOf(d),d);return}
+  const items=itemsOf(d);IDS=items.map(x=>x.id);nav(n);
+  $('view').innerHTML=`<div class="dh"><span class="dn">${n}日目</span><h2>${esc(d.t)}</h2></div><p class="goal">${esc(d.g)}${n>=23?'<br><span class="pre">多くの学校で3学期に習う内容です。まだ習っていなければ予習として使えます。</span>':''}</p>
+  <ul class="plan">${['ポイント・例文 7分','書き写し 5分','練習A 6分','練習B 10分','解き直し 2分'].map(x=>`<li>${x}</li>`).join('')}</ul>
+  <section class="box pts"><h3>ポイント</h3>${d.p.map(p=>`<p>${R(p)}</p>`).join('')}</section>
+  <section class="box"><h3>例文</h3><ul class="exs">${d.ex.map(([l,e,j])=>`<li><span class="lb">${esc(l)}</span><span><span class="en">${R(e)}</span><span class="exj">${esc(j)}</span></span>${sayBtn(e)}</li>`).join('')}</ul></section>
+  <section class="box"><h3>例文を書き写す</h3><p class="pre">上の例文を1回ずつ書こう。赤い線の上に文字をのせます。文の最初は大文字、最後はピリオドか ? です。</p>
+  <div class="padw" data-pad="d${n}-pad" style="height:${st.big['d'+n]?624:312}px"><canvas></canvas><span class="hint">Apple Pencil で書く</span></div>
+  <div class="tb"><button class="on" data-tool="pen" data-id="d${n}-pad">ペン</button><button data-tool="eraser" data-id="d${n}-pad">消しゴム</button><button data-undo="d${n}-pad">戻す</button><button data-clear="d${n}-pad">全部消す</button><button data-big="${n}">${st.big['d'+n]?'欄をせまく':'欄を広げる'}</button></div></section>
+  ${groups(items,'day',['練習A-1','練習A-2','練習B-1','練習B-2'])}
+  <section class="box tip"><h3>ワンポイント</h3><p style="margin:0">${R(d.tip)}</p></section>
+  <section class="box sum"><div><div class="score" id="score"></div><div class="pre" id="left"></div></div><button class="rs" id="dayReset">この日をすべてリセット</button>${doneBtn(n)}</section>${pager(n)}`;
+  IDS.forEach(restore);drawScore();initPads();
+}
+const doneBtn=n=>`<button class="done${st.d[n]?' is':''}" id="doneBtn" data-n="${n}">${st.d[n]?'完了ずみ（取り消す）':'この日を完了にする'}</button>`;
+let TEST=null;
+function testView(key,items,d){
+  const T=st.t[key]=st.t[key]||{hist:[]},g=!!T.done;TEST={key,items,d};IDS=items.map(x=>x.id);nav(d?d.d:0);
+  const pt=100/items.length;
+  let top='';
+  if(g){
+    const by={};items.forEach(x=>{const u=x.u||x.q.u;(by[u]=by[u]||[]).push(T.res[x.id]==='o')});
+    top=`<section class="box"><h3>結果</h3><div class="score">${T.score}<small> 点 ／ 100点（${T.ok} / ${items.length} 問正解${T.hint?`・ヒントを使った問題 ${T.hint}問`:''}）</small></div>
+    <p class="pre">${T.score>=80?'よくできました。×の問題だけ解き直せば仕上がりです。':T.score>=60?'あと少し。下の表で、正解が少ない単元の「ポイント」を読み直そう。':'だいじょうぶ。下の表で、正解が少ない単元の日にもどって、練習Aからやり直そう。'}</p>
+    <ul class="units">${Object.keys(by).sort((a,b)=>a-b).map(u=>{const c=by[u].filter(Boolean).length;return `<li><a href="#day-${u}">${u}日目　${esc(D[u-1].t)}</a><span class="ub"><i style="width:${c/by[u].length*100}%"></i></span><span class="r">${c} / ${by[u].length}</span></li>`}).join('')}</ul>
+    ${T.hist.length?`<p class="pre">これまでの点数：${T.hist.map(h=>h+'点').join(' → ')} → ${T.score}点</p>`:''}
+    <div class="tb"><button class="rs" id="retake">もう一度テストを受ける</button>${d?doneBtn(d.d):''}</div></section>`;
+  }else top=`<section class="box pts"><h3>テストの受け方</h3><p>教科書や前の日のページを見ないで解こう。目安は${items.length>20?30:items.length>10?25:12}分。1問${pt}点です。</p><p>全部答えたら、最後の「採点する」を押します。○×はそれまで出ません。</p><p>わからないときは「ヒント」を使えます。ヒントを使った問題の数は結果に出ます。</p></section>`;
+  $('view').innerHTML=`<div class="dh"><span class="dn">${d?d.d+'日目':'ランダム'}</span><h2>${esc(d?d.t:'ランダムテスト')}</h2></div><p class="goal">${esc(d?d.g:'練習問題から'+items.length+'問を選びました。')}</p>${top}
+  ${groups(items,g?'graded':'test',['問題1','問題2','問題3','問題4'])}
+  ${g?'':`<section class="box sum"><div class="pre" id="tleft"></div><button class="bigbtn" id="gradeBtn">採点する</button></section>`}
+  ${d?pager(d.d):'<div class="pn"><button class="pill" id="newMini">範囲を選んで新しく作る</button></div>'}`;
+  IDS.forEach(restore);tleft();initPads();
+}
+function tleft(){const e=$('tleft');if(e){const n=IDS.filter(i=>!filled(i)).length;e.textContent=n?`まだ答えていない問題：${n}問`:'全部答えました。見直しができたら採点しよう。'}}
+function grade(){
+  const {key,items,d}=TEST,T=st.t[key];T.res={};let ok=0;
+  items.forEach(x=>{const j=judge(x.q,st.in[x.id]),r=j.r==='o'?'o':'x';T.res[x.id]=r;st.m[x.id]=r;st.f[x.id]=r;if(r==='o')ok++});
+  T.ok=ok;T.score=Math.round(ok*100/items.length);T.hint=items.filter(x=>st.hint[x.id]).length;T.done=1;T.at=Date.now();if(d)st.log[d.d]=T.at;items.forEach(x=>delete st.hint[x.id]);
+  save();testView(key,items,d);top_();
+}
+function retake(){
+  const {key,items,d}=TEST,T=st.t[key];T.hist=[...T.hist,T.score].slice(-8);T.done=0;T.res={};items.forEach(x=>resetProb(x.id));save();testView(key,items,d);top_();
+}
+const RANGES=[[1,6],[8,14],[16,21],[23,28]];
+function miniItems(){return st.mini.refs.map((r,i)=>({q:qOf(r),id:'m-'+(i+1),no:i+1,u:parse(r).n})).filter(x=>x.q)}
+function miniView(){
+  if(st.mini){testView('mini',miniItems(),null);return}
+  nav(0);IDS=[];
+  $('view').innerHTML=`<div class="dh"><span class="dn">ランダム</span><h2>ランダムテストを作る</h2></div><p class="goal">選んだ範囲の練習問題から、毎回ちがう組み合わせで出題します。定期テストの前の確認に使えます。</p>
+  <section class="box"><h3>範囲</h3><div class="pick">${WEEKS.map((w,i)=>`<label><input type="checkbox" class="rg" id="rg${i}" value="${i}" ${i===0?'checked':''}><span><b>${w[0]}</b>　${esc(w[1].replace('・総合テスト',''))}（${RANGES[i][0]}〜${RANGES[i][1]}日目）</span></label>`).join('')}</div>
+  <h3>問題数</h3><div class="pick"><label><input type="radio" name="cnt" id="c10" value="10" checked><span>10問（約12分）</span></label><label><input type="radio" name="cnt" id="c20" value="20"><span>20問（約25分）</span></label></div>
+  <button class="bigbtn" id="makeMini">テストを作る</button><p class="note" id="miniMsg"></p></section>`;
+}
+function makeMini(){
+  const rg=[...document.querySelectorAll('.rg:checked')].map(e=>RANGES[e.value]);if(!rg.length){$('miniMsg').textContent='範囲を1つ以上選んでね。';return}
+  const n=$('c20').checked?20:10,plan=n===20?{ch:6,fi:6,or:4,wr:4}:{ch:3,fi:3,or:2,wr:2},refs=[];
+  const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  for(const k of ['ch','fi','or','wr'])refs.push(...shuf(D.filter(d=>d.kind==='day'&&rg.some(([a,b])=>d.d>=a&&d.d<=b)).flatMap(d=>itemsOf(d).filter(x=>x.q.k===k).map(x=>x.id))).slice(0,plan[k]));
+  clearMini();st.mini={refs};save();miniView();top_();
+}
+function clearMini(){for(const k of ['in','m','f','hint','ov'])for(const i in st[k])if(/^m-/.test(i))delete st[k][i];delete st.t.mini;st.mini=null}
+function reviewView(){
+  const ids=wrongIds();IDS=[];nav(0);
+  let h=`<div class="dh"><span class="dn">復習</span><h2>まちがえた問題</h2></div><p class="goal">×になった問題だけを集めました。もう一度答えて正解すると、次に開いたときにこのリストから消えます。</p>`;
+  if(!ids.length)h+='<p class="empty box">まだ×の問題はありません。</p>';
+  else{let cur=0;h+='<section class="box rv">';ids.forEach((id,i)=>{const n=parse(id).n;if(n!==cur){cur=n;h+=`<h4><a href="#day-${n}">${n}日目　${esc(D[n-1].t)}</a></h4>`}
+    h+=probHTML(qOf(id),id,i+1,'day')});h+='</section>'}
+  $('view').innerHTML=h;ids.forEach(restore);initPads();
+}
+/* ---------- handwriting pad ---------- */
+const idb=new Promise(res=>{try{const q=indexedDB.open('bunpo30ink',1);q.onupgradeneeded=()=>q.result.createObjectStore('ink');q.onsuccess=()=>res(q.result);q.onerror=()=>res(null)}catch(e){res(null)}});
+const inkGet=async id=>{const db=await idb;if(!db)return null;return new Promise(r=>{try{const t=db.transaction('ink').objectStore('ink').get(id);t.onsuccess=()=>r(t.result||null);t.onerror=()=>r(null)}catch(e){r(null)}})};
+const inkPut=async(id,v)=>{const db=await idb;if(!db)return;try{db.transaction('ink','readwrite',{durability:'strict'}).objectStore('ink').put(v,id)}catch(e){}};
+const PADS={};let padRO=null;
+function initPads(){
+  if(padRO)padRO.disconnect();for(const k in PADS)delete PADS[k];
+  padRO=new ResizeObserver(es=>es.forEach(e=>{const P=PADS[e.target.dataset.pad];if(P)sizePad(P)}));
+  document.querySelectorAll('.padw').forEach(w=>{const id=w.dataset.pad,cv=w.querySelector('canvas');
+    const P={id,w,cv,ctx:cv.getContext('2d'),S:[],U:[],tool:'pen',cur:null,W:1};PADS[id]=P;padRO.observe(w);bindPad(P);
+    inkGet(id).then(v=>{if(v&&Array.isArray(v.s)){P.S=v.s;redraw(P)}})});
+}
+function sizePad(P){const r=P.w.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);P.W=r.width;P.cv.width=Math.round(r.width*d);P.cv.height=Math.round(r.height*d);P.ctx.setTransform(d,0,0,d,0,0);redraw(P)}
+function seg(c,a,b,W){c.lineWidth=1.2+2.2*(b[2]||.5);c.beginPath();c.moveTo(a[0]*W,a[1]*W);c.lineTo(b[0]*W,b[1]*W);c.stroke()}
+function drawStroke(c,s,W){c.strokeStyle='#1b2333';c.lineCap='round';c.lineJoin='round';
+  if(s.length===1){c.fillStyle='#1b2333';c.beginPath();c.arc(s[0][0]*W,s[0][1]*W,1.8,0,7);c.fill();return}
+  for(let i=1;i<s.length;i++)seg(c,s[i-1],s[i],W)}
+function redraw(P){const c=P.ctx;c.clearRect(0,0,P.cv.width,P.cv.height);P.S.forEach(s=>drawStroke(c,s,P.W));P.w.querySelector('.hint').style.display=P.S.length?'none':''}
+function pt(P,e){const r=P.cv.getBoundingClientRect();const pr=e.pointerType==='pen'?e.pressure:.5;return[+((e.clientX-r.left)/P.W).toFixed(4),+((e.clientY-r.top)/P.W).toFixed(4),+(pr||.5).toFixed(2)]}
+function snap(P){P.U.push(P.S.slice());if(P.U.length>40)P.U.shift()}
+const saveT={};
+function persist(P){clearTimeout(saveT[P.id]);saveT[P.id]=setTimeout(()=>flushPad(P),120)}
+const flushPad=P=>{clearTimeout(saveT[P.id]);saveT[P.id]=0;return inkPut(P.id,{s:P.S,t:Date.now()})};
+function eraseAt(P,p){const R=14/P.W;const keep=P.S.filter(s=>!s.some(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<R));if(keep.length!==P.S.length){P.S=keep;redraw(P);P.dirty=true}}
+const canDraw=e=>e.pointerType==='pen'||e.pointerType==='mouse'||(e.pointerType==='touch'&&st.finger);
+function bindPad(P){
+  const cv=P.cv;
+  const stopStylus=e=>{for(const t of e.touches||[])if(t.touchType==='stylus'||st.finger){e.preventDefault();return}};
+  cv.addEventListener('touchstart',stopStylus,{passive:false});cv.addEventListener('touchmove',stopStylus,{passive:false});
+  cv.addEventListener('pointerdown',e=>{if(!canDraw(e))return;e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}
+    snap(P);P.dirty=false;const p=pt(P,e);
+    if(P.tool==='eraser'){P.cur='erase';eraseAt(P,p);return}
+    P.cur=[p];P.S.push(P.cur);drawStroke(P.ctx,P.cur,P.W);P.w.querySelector('.hint').style.display='none'});
+  cv.addEventListener('pointermove',e=>{if(!P.cur)return;e.preventDefault();
+    const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];
+    for(const ev of(evs.length?evs:[e])){const p=pt(P,ev);
+      if(P.cur==='erase'){eraseAt(P,p);continue}
+      const l=P.cur[P.cur.length-1];if(Math.hypot(p[0]-l[0],p[1]-l[1])*P.W<.8)continue;
+      P.cur.push(p);P.ctx.strokeStyle='#1b2333';P.ctx.lineCap='round';seg(P.ctx,l,p,P.W)}});
+  const end=()=>{if(!P.cur)return;if(P.cur==='erase'&&!P.dirty)P.U.pop();P.cur=null;persist(P)};
+  cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+}
+
+/* ---------- 学習の記録とひかえ ---------- */
+const STANDALONE=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+const dstr=t=>{if(!t||t===true)return '';const d=new Date(t);return `${d.getMonth()+1}月${d.getDate()}日`};
+const stamp=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`};
+const backup=()=>JSON.stringify({app:'bunpo30',v:1,date:stamp(),st});
+const summary=s=>`完了 ${Object.values(s.d).filter(Boolean).length}日・解いた問題 ${Object.keys(s.m).filter(i=>qOf(i)).length}問`;
+let pending=null;
+function recordView(){
+  nav(0);IDS=[];pending=null;
+  const ids=Object.keys(st.m).filter(i=>qOf(i)),f=ids.filter(i=>st.f[i]==='o').length,done=Object.values(st.d).filter(Boolean).length;
+  const rows=D.map(d=>{const it=itemsOf(d).map(x=>x.id),n=it.filter(i=>st.m[i]).length,o=it.filter(i=>st.m[i]==='o').length,T=st.t['d'+d.d];
+    if(!n&&!st.d[d.d]&&!(T&&T.hist.length))return '';
+    const sc=T?[...T.hist,...(T.done?[T.score]:[])]:[];
+    return `<li><a href="#day-${d.d}">${d.d}日目　${esc(d.t)}</a><span>${d.kind==='test'?(sc.length?sc.map(x=>+x+'点').join(' → '):'採点前'):`正解 ${o} / ${it.length}`}</span><span class="pre">${dstr(st.log[d.d]||st.d[d.d])}${st.d[d.d]?'　完了':''}</span></li>`}).join('');
+  $('view').innerHTML=`<div class="dh"><span class="dn">記録</span><h2>学習の記録</h2></div>
+  <section class="box nums"><div><b>${done}</b><span>/ 30日 完了</span></div><div><b>${ids.length}</b><span>問 解いた</span></div><div><b>${ids.length?Math.round(f*100/ids.length):0}</b><span>% 1回目で正解</span></div></section>
+  <section class="box"><h3>日ごとの記録</h3>${rows?`<ul class="recs">${rows}</ul>`:'<p class="empty">まだ記録はありません。1日目から始めよう。</p>'}</section>
+  <section class="box"><h3>ひかえを取る</h3><p>記録はこのiPadの中だけにあります。アイコンを消したときや、故障・初期化のときは消えるので、テストの日ごとにひかえを取っておくと安心です。</p>
+  <p class="pre" id="bkAt">${st.bk?`最後に取った日：${dstr(st.bk)}`:'まだ取っていません。'}（例文の書き写しの手書きは、ひかえに入りません）</p>
+  <div class="tb"><button class="ha ans" id="bkFile">ファイルに保存</button><button class="ha" id="bkCopy">コピー</button></div><p class="note" id="bkMsg" role="status"></p>
+  <textarea class="bkt" id="bkText" readonly hidden aria-label="ひかえの文字"></textarea></section>
+  <section class="box"><h3>ひかえから戻す</h3><p>保存したファイルを選ぶか、コピーしたひかえを下に貼ります。今の記録は、ひかえの内容に置きかわります。</p>
+  <div class="tb"><label class="ha filel">ファイルを選ぶ<input type="file" id="rsFile" accept=".json,.txt,application/json,text/plain"></label></div>
+  <textarea class="bkt" id="rsText" rows="3" placeholder="ここにひかえを貼る" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="ひかえを貼る欄"></textarea>
+  <p class="note" id="rsMsg" role="status"></p><div class="tb"><button class="gr" id="rsGo" hidden>この記録に戻す</button>${hasPrev()?'<button class="rs" id="rsUndo">1つ前の記録に戻す</button>':''}</div></section>`;
+}
+const hasPrev=()=>{try{return !!localStorage.getItem(KEY+'-prev')}catch(e){return false}};
+/* ひかえは外から来る文字なので、知っている形のものだけを取り出す */
+function readBackup(txt){
+  let o;try{o=JSON.parse(String(txt).trim())}catch(e){return null}
+  if(!o||o.app!=='bunpo30'||!o.st||typeof o.st!=='object')return null;
+  const s=o.st,out=fresh(),obj=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{},num=x=>Number.isFinite(+x)?+x:0;
+  const refs=s.mini&&Array.isArray(s.mini.refs)?s.mini.refs.filter(r=>typeof r==='string'&&qOf(r)).slice(0,20):null;
+  const q=id=>qOf(id)||(refs&&/^m-\d+$/.test(id)&&refs[id.slice(2)-1]&&qOf(refs[id.slice(2)-1]));
+  const each=(k,fn)=>{for(const [i,v] of Object.entries(obj(s[k]))){const r=fn(i,v);if(r!==undefined)out[k][i]=r}};
+  const ox=(i,v)=>q(i)&&(v==='o'||v==='x')?v:undefined,day=i=>+i>=1&&+i<=30;
+  each('m',ox);each('f',ox);each('ov',i=>q(i)?1:undefined);
+  each('hint',(i,v)=>q(i)&&num(v)>0?Math.min(HMAX[q(i).k],num(v)):undefined);
+  each('in',(i,v)=>{const x=q(i);if(!x)return;if(x.k==='or')return Array.isArray(v)?[...new Set(v)].filter(n=>Number.isInteger(n)&&n>=0&&n<tiles(x).length):undefined;return typeof v==='string'?v.slice(0,400):undefined});
+  each('d',(i,v)=>day(i)&&v?(num(v)||true):undefined);each('log',(i,v)=>day(i)&&num(v)?num(v):undefined);
+  each('big',(i,v)=>/^d\d+$/.test(i)&&v?true:undefined);
+  each('t',(i,v)=>{if(!/^(d\d+|mini)$/.test(i)||!v)return;const t={hist:(Array.isArray(v.hist)?v.hist:[]).map(num).slice(-8)};
+    if(v.done){t.done=1;t.score=num(v.score);t.ok=num(v.ok);t.hint=num(v.hint);t.at=num(v.at);t.res={};for(const [a,b] of Object.entries(obj(v.res)))if(q(a)&&(b==='o'||b==='x'))t.res[a]=b}return t});
+  if(refs&&refs.length)out.mini={refs};
+  out.last=day(s.last)?+s.last:1;out.finger=!!s.finger;out.bk=num(s.bk);
+  return {st:out,date:/^\d{4}-\d\d-\d\d$/.test(o.date)?o.date:''};
+}
+function checkRestore(txt){
+  pending=txt.trim()?readBackup(txt):null;$('rsGo').hidden=!pending;
+  $('rsMsg').textContent=pending?`${pending.date?pending.date+' の':''}ひかえです（${summary(pending.st)}）。`:txt.trim()?'ひかえとして読めませんでした。最初から最後まで全部貼れているか確かめてください。':'';
+}
+function applyState(s){
+  try{localStorage.setItem(KEY+'-prev',JSON.stringify(st))}catch(e){}
+  st=Object.assign(fresh(),s);save();mirror();document.body.classList.toggle('finger',!!st.finger);$('fingerT').checked=!!st.finger;
+  recordView();$('rsMsg').textContent='記録を戻しました。';
+}
+const marked=()=>{st.bk=Date.now();save();$('bkAt').textContent='最後に取った日：'+dstr(st.bk)};
+async function recordClick(t){
+  if(t.id==='bkFile'){
+    const name=`中1英文法の記録_${stamp()}.json`,txt=backup();
+    try{const f=new File([txt],name,{type:'application/json'});
+      if(navigator.canShare&&navigator.canShare({files:[f]})&&navigator.maxTouchPoints>0){await navigator.share({files:[f]});marked();$('bkMsg').textContent='「“ファイル”に保存」を選んだら、ひかえは完了です。';return}
+    }catch(e){if(e&&e.name==='AbortError'){$('bkMsg').textContent='保存をやめました。';return}}
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+    marked();$('bkMsg').textContent='ダウンロードに保存しました。';
+  }
+  if(t.id==='bkCopy'){const txt=backup();
+    try{await navigator.clipboard.writeText(txt);marked();$('bkMsg').textContent='コピーしました。メモなどに貼って残してください。'}
+    catch(e){const b=$('bkText');b.hidden=false;b.value=txt;b.focus();b.select();$('bkMsg').textContent='下の文字を全部選んで、コピーしてください。'}}
+  if(t.id==='rsGo'&&pending)twoStep(t,'もう一度押すと置きかえます',()=>applyState(pending.st));
+  if(t.id==='rsUndo')twoStep(t,'もう一度押すと戻します',()=>{try{const s=JSON.parse(localStorage.getItem(KEY+'-prev'));if(s)applyState(s)}catch(e){}});
+}
+document.addEventListener('input',e=>{if(e.target.id==='rsText')checkRestore(e.target.value)});
+document.addEventListener('change',async e=>{if(e.target.id!=='rsFile'||!e.target.files[0])return;const f=e.target.files[0];if(f.size>3e6){$('rsMsg').textContent='このファイルは大きすぎます。';return}checkRestore(await f.text())});
+/* ---------- 移動と操作 ---------- */
+const top_=()=>scrollTo({top:$('view').offsetTop-8,behavior:'smooth'});
+function route(){
+  const m=location.hash.match(/^#day-(\d+)$/);
+  if(location.hash==='#review')reviewView();else if(location.hash==='#random')miniView();else if(location.hash==='#record')recordView();
+  else dayView(m&&+m[1]>=1&&+m[1]<=30?+m[1]:(st.last||1));
+}
+function goHash(h){if(location.hash==='#'+h)route();else location.hash=h;top_()}
+function setIn(id,v){
+  const had=st.m[id];if(v&&v.length)st.in[id]=v;else delete st.in[id];
+  if(!locked(id)&&had){delete st.m[id];delete st.ov[id];$('r-'+id).hidden=true;$('s-'+id).hidden=true;
+    if(had==='x'){st.m[id]='x'}} /* ×は、正解するまで復習リストに残す */
+  save();if(locked(id))tleft();
+}
+document.addEventListener('click',e=>{
+  const on=a=>e.target.closest(`[data-${a}]`);let b;
+  if(b=on('say')){say(b.dataset.say);return}
+  if(b=on('go')){goHash('day-'+b.dataset.go);return}
+  if(b=on('opt')){const id=b.dataset.opt,o=PROB[id].q.o[b.dataset.i];
+    if(locked(id)){setIn(id,st.in[id]===o?'':o);paint(id)}else{setIn(id,o);doJudge(id)}return}
+  if(b=on('add')){const id=b.dataset.add;setIn(id,[...(st.in[id]||[]),+b.dataset.i]);paintEdit(id);return}
+  if(b=on('back')){const id=b.dataset.back,a=[...st.in[id]];a.splice(+b.dataset.p,1);setIn(id,a);paintEdit(id);return}
+  if(b=on('judge')){doJudge(b.dataset.judge);return}
+  if(b=on('hint')){const id=b.dataset.hint,lv=st.hint[id]||0;st.hint[id]=lv>=HMAX[PROB[id].q.k]?0:lv+1;if(locked(id)&&!st.hint[id])st.hint[id]=1;save();paint(id);return}
+  if(b=on('ans')){const id=b.dataset.ans,s=$('s-'+id);if(s.hidden){s.innerHTML=solHTML(id)+(['or','wr'].includes(PROB[id].q.k)&&st.m[id]==='x'&&filled(id)?`<button class="ov" data-ov="${id}">先生や教科書で確かめて、合っていた（○にする）</button>`:'');s.hidden=false}else s.hidden=true;paint(id);return}
+  if(b=on('ov')){const id=b.dataset.ov;st.ov[id]=1;setMark(id,'o');b.remove();showRes(id,{r:'o',self:1});paint(id);return}
+  if(b=on('key')){const t=$('i-'+b.dataset.id),k=b.dataset.key,p=t.selectionStart??t.value.length,q=t.selectionEnd??p;t.value=t.value.slice(0,p)+k+t.value.slice(q);t.focus();t.setSelectionRange(p+1,p+1);t.dispatchEvent(new Event('input',{bubbles:true}));return}
+  if(b=on('reset')){const id=b.dataset.reset;twoStep(b,'もう一度押すとリセット',()=>{resetProb(id);drawScore();tleft();nav(curNav)});return}
+  if(b=on('tool')){const P=PADS[b.dataset.id];if(P){P.tool=b.dataset.tool;b.parentNode.querySelectorAll('[data-tool]').forEach(x=>x.classList.toggle('on',x===b))}return}
+  if(b=on('undo')){const P=PADS[b.dataset.undo];if(P&&P.U.length){P.S=P.U.pop();redraw(P);persist(P)}return}
+  if(b=on('clear')){const P=PADS[b.dataset.clear];if(P&&P.S.length){snap(P);P.S=[];redraw(P);persist(P)}return}
+  if(b=on('big')){const k='d'+b.dataset.big;st.big[k]=!st.big[k];save();PADS[k+'-pad'].w.style.height=(st.big[k]?624:312)+'px';b.textContent=st.big[k]?'欄をせまく':'欄を広げる';return}
+  const t=e.target;
+  if(t.id==='fingerT'){st.finger=t.checked;save();document.body.classList.toggle('finger',st.finger)}
+  if(t.id==='doneBtn'){const n=t.dataset.n;st.d[n]=st.d[n]?false:Date.now();save();t.classList.toggle('is',!!st.d[n]);t.textContent=st.d[n]?'完了ずみ（取り消す）':'この日を完了にする';nav(curNav)}
+  if(t.id==='dayReset')twoStep(t,'もう一度押すとリセット',()=>{IDS.forEach(resetProb);drawScore();nav(curNav)});
+  if(t.id==='gradeBtn'){const n=IDS.filter(i=>!filled(i)).length;if(n)twoStep(t,`空らんが${n}問。もう一度押すと採点`,grade);else grade()}
+  if(t.id==='retake')twoStep(t,'もう一度押すと始めます',retake);
+  if(t.id==='revBtn')goHash('review');
+  if(t.id==='rndBtn')goHash('random');
+  if(t.id==='recBtn')goHash('record');
+  recordClick(t);
+  if(t.id==='makeMini')makeMini();
+  if(t.id==='newMini')twoStep(t,'もう一度押すと今のテストを消します',()=>{clearMini();save();miniView();top_()});
+});
+function paintEdit(id){paint(id)}
+addEventListener('hashchange',route);
+document.addEventListener('input',e=>{const id=e.target.dataset&&e.target.dataset.in;if(!id)return;setIn(id,e.target.value.trim()?e.target.value:'');paint(id);e.target.classList.remove('wrong','right')});
+document.addEventListener('keydown',e=>{const id=e.target.dataset&&e.target.dataset.in;if(e.key==='Enter'&&!e.isComposing&&id){e.preventDefault();if(!locked(id))doJudge(id)}});
+/* 画面を閉じる前に、まだ保存していない分を書き出す */
+const flushAll=()=>{if(mirrorT)mirror();for(const k in PADS)if(saveT[k])flushPad(PADS[k])};
+addEventListener('pagehide',flushAll);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flushAll()});
+async function boot(){
+  const c=await Promise.race([inkGet('__state'),new Promise(r=>setTimeout(r,1500,null))]);
+  if(c)try{const s=JSON.parse(c);if((s.at||0)>(st.at||0)){st=Object.assign(fresh(),s);save()}}catch(e){}
+  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){}
+  document.body.classList.toggle('finger',!!st.finger);$('fingerT').checked=!!st.finger;
+  $('install').hidden=STANDALONE;
+  route();
+}
+boot();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>{});
+
+}
+</script>
+</body>
+</html>

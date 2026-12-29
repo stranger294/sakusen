@@ -1,0 +1,23 @@
+{
+ "id": "./",
+ "name": "中1英文法 30日ドリル",
+ "short_name": "中1英文法",
+ "lang": "ja",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#fbfcfe",
+ "theme_color": "#fbfcfe",
+ "icons": [
+  {
+   "src": "icon-180.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
