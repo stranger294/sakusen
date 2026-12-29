@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>1ねんせいの そうふくしゅう</title>
+<meta name="claude:search" content="A Japanese first-grade (小学1年生) year-end review app covering math, Japanese and life studies in 31 short units. Children answer ten mixed questions a day with big buttons, handwritten numbers or handwritten kanji, get hints instead of crosses, and move along a 30-step road to second grade. Includes practice by unit, 100-point summary tests, a redo box for missed questions, stickers and a parent report. Looks like a teal notebook with a smiling school-bag character.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="そうふくしゅう">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0c857b">
+<style>:root{--c:#0c857b;--cd:#07625a;--ct:#076a61;--cs:#e4f6f3;--cl:#74dccf;--on:#ffffff}
+%%CORE_CSS%%
+%%STYLE%%
+</style>
+</head>
+<body class="tabbed">
+
+<section id="v-home">
+  <header class="cover"><div class="wrap">
+    <div><div class="label"><span class="grade">1ねんせい</span><h1>そうふくしゅう</h1></div><p class="say" id="hiSay"></p></div>
+    <div id="hiMas"></div>
+  </div></header>
+  <div class="wrap">
+    <button class="cta" id="cta"><span class="play"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></span><span><b id="ctaT">きょうの 10もん</b><span id="ctaS"></span></span><span id="ctaN"></span></button>
+    <div class="menu sub3">
+      <button class="tile" data-go="erabu"><svg viewBox="0 0 86 86"><rect x="8" y="10" width="32" height="32" rx="9" fill="#2b67b8"/><rect x="46" y="10" width="32" height="32" rx="9" fill="#c43f69"/><rect x="8" y="48" width="32" height="32" rx="9" fill="#2f7d50"/><rect x="46" y="48" width="32" height="32" rx="9" fill="#ffd54a"/><path d="M24 19v14M17 26h14" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M54 21h16M62 16v5M55 34q8-3 12-13M69 34q-8-3-12-13" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M24 73V62M24 64q-9 0-10-8 9 0 10 8zM24 64q9 0 10-8-9 0-10 8z" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M62 54l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z" fill="#fff"/></svg><div><b>えらぶ</b><span>たんげんごとに 5もん</span></div></button>
+      <button class="tile" data-go="test"><svg viewBox="0 0 86 86"><rect x="12" y="6" width="62" height="74" rx="11" fill="#fff" stroke="#0c857b" stroke-width="4"/><path d="M24 22h38M24 34h38M24 46h20" stroke="#bfe3de" stroke-width="5" stroke-linecap="round"/><path d="M44 62l8 8 16-20" stroke="#e2483d" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>テスト</b><span>100てんに ちょうせん</span></div></button>
+      <button class="tile" id="goMis"><i class="bdg num" id="misB" hidden style="font-style:normal"></i><svg viewBox="0 0 86 86"><path d="M18 44a26 26 0 1 1 8 18" fill="none" stroke="#ee7a2f" stroke-width="9" stroke-linecap="round"/><path d="M6 36l12 14 13-13z" fill="#ee7a2f"/><path d="M38 44l6 7 12-15" stroke="#0c857b" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>なおし</b><span id="misT"></span></div></button>
+    </div>
+    <div class="box"><div class="boxh"><h2>2ねんせいへの みち</h2><b id="roadN" class="sub"></b></div><div class="road" id="road"></div><p class="sub" id="dayBox" style="margin-top:12px"></p></div>
+    <button class="btn" data-go="ouchi" style="margin:0 0 20px">おうちの かたへ（様子・設定）</button>
+  </div>
+</section>
+
+<section id="v-erabu" hidden>
+  <div class="topb"><div class="wrap"><button class="back" data-go="home" aria-label="ホームへ"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2>たんげんを えらぼう</h2></div></div>
+  <div class="wrap"><div class="chips" id="sTabs" style="margin-top:16px"></div><div class="ugrid" id="ug"></div><p class="note" style="margin-bottom:16px">ほし 1こ：とりくんだ　2こ：よく できた　3こ：ちがう ひにも できた</p></div>
+</section>
+
+<section id="v-test" hidden>
+  <div class="topb"><div class="wrap"><button class="back" data-go="home" aria-label="ホームへ"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2>テスト</h2></div></div>
+  <div class="wrap">
+    <div class="menu" style="margin-top:18px">
+      <button class="tile" data-test="all"><svg viewBox="0 0 86 86"><rect x="12" y="6" width="62" height="74" rx="11" fill="#fff" stroke="#0c857b" stroke-width="4"/><text x="43" y="42" text-anchor="middle" font-size="25" font-weight="800" fill="#e2483d">100</text><path d="M26 48h34M29 53h28" stroke="#e2483d" stroke-width="3" stroke-linecap="round"/><path d="M26 66h34" stroke="#0c857b" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/></svg><div><b>まとめテスト</b><span>ぜんぶの きょうか　25もん</span></div></button>
+      <button class="tile" data-test="m"><svg viewBox="0 0 86 86"><rect x="12" y="6" width="62" height="74" rx="11" fill="#fff" stroke="#2b67b8" stroke-width="4"/><text x="43" y="42" text-anchor="middle" font-size="25" font-weight="800" fill="#e2483d">100</text><path d="M26 48h34M29 53h28" stroke="#e2483d" stroke-width="3" stroke-linecap="round"/><path d="M26 66h34" stroke="#2b67b8" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/></svg><div><b style="color:light-dark(#2b67b8,#93b8ff)">さんすう</b><span>20もん</span></div></button>
+      <button class="tile" data-test="k"><svg viewBox="0 0 86 86"><rect x="12" y="6" width="62" height="74" rx="11" fill="#fff" stroke="#c43f69" stroke-width="4"/><text x="43" y="42" text-anchor="middle" font-size="25" font-weight="800" fill="#e2483d">100</text><path d="M26 48h34M29 53h28" stroke="#e2483d" stroke-width="3" stroke-linecap="round"/><path d="M26 66h34" stroke="#c43f69" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/></svg><div><b style="color:light-dark(#c43f69,#ff9dbb)">こくご</b><span>20もん</span></div></button>
+    </div>
+    <div class="box"><h2>テストの やくそく</h2><p>ヒントは でないよ。 じかんは はからないから、ゆっくり かんがえてね。 まるつけは さいごに まとめて するよ。</p></div>
+    <div class="box"><h2>これまでの テスト</h2><ul class="rlist" id="tHist"></ul></div>
+  </div>
+</section>
+
+<section id="v-seal" hidden>
+  <div class="topb"><div class="wrap"><button class="back" data-go="home" aria-label="ホームへ"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2>シールちょう</h2></div></div>
+  <div class="wrap">
+    <div class="box"><h2>がんばった ひ</h2><div class="cal" id="cal"></div></div>
+    <div class="box"><h2>たんげんの シール</h2><p class="sub" id="stN" style="margin-bottom:12px"></p><div class="stkb" id="stk"></div></div>
+    <button class="btn" data-go="ouchi" style="margin:0 0 20px">おうちの かたへ（様子・設定）</button>
+  </div>
+</section>
+
+<section id="v-ouchi" class="pt" hidden>
+  <div class="topb"><div class="wrap"><button class="back" data-go="home" aria-label="ホームへ"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2>おうちの かたへ</h2></div></div>
+  <div class="wrap">
+    <div class="box"><h2>単元ごとの様子</h2><p id="oSum"></p><div id="oBars"></div></div>
+    <div class="box"><h2>今、家でできること</h2><div class="tips" id="oTips"></div></div>
+    <div class="box"><h2>設定</h2>
+      <div class="setrow"><span>1回の問題数</span><div class="chips" id="oNum"></div></div>
+      <div class="setrow"><span>数字の答え方</span><div class="chips" id="oInp"></div></div>
+      <button class="sw" id="swVoice" role="switch"><i></i>問題を声で読み上げる</button>
+      <h3>記録のひかえ</h3>
+      <p>記録は、この端末の中だけに保存します。外部には送りません。履歴の消去や端末の故障で消えることがあるので、ときどきひかえを取ってください。</p>
+      <div class="chips" style="margin:10px 0"><button class="btn" id="bkCopy">ひかえをコピー</button><button class="btn" id="bkFile">ファイルに保存</button></div>
+      <textarea id="bkText" aria-label="ひかえ" placeholder="コピーしたひかえをここに貼る"></textarea>
+      <div class="chips" style="margin-top:8px"><button class="btn" id="bkLoad">貼ったひかえで元に戻す</button><button class="btn" id="rs">記録をすべて消す</button><button class="btn" id="rs2" hidden style="color:var(--red)">本当に消す（元に戻せません）</button></div>
+      <p class="sub" id="bkMsg" aria-live="polite"></p>
+    </div>
+    <div class="box"><h2>このアプリの考え方</h2>
+      <h3>思い出す練習と、間をあけた復習</h3>
+      <p>読み返すより、思い出して答えるほうが記憶に残りやすいことは、小学生を対象にした実験でも確かめられています［1］。1年生では、思い出した直後に正解を確かめる形が最もよい結果でした［2］。そこで、答えた直後に確かめ、まちがえた問題は、その回の最後と別の日にもう一度出します。</p>
+      <h3>教科と単元をまぜる</h3>
+      <p>「きょうの もんだい」は、同じ種類が続かないようにまぜています。まぜる練習は、算数の後々の定着によいと報告されています［3］［4］。ただし、参照した実験は小学3年生以上が対象で、1年生にも同じ効果があるとは言い切れません。苦手な単元は、先に「えらぶ」でまとめて練習してください。</p>
+      <h3>×をつけず、足場をかける</h3>
+      <p>1回目のまちがいでは、答えの代わりにブロックの図などのヒントを出します。具体物から図、式へと進む学習の流れに合わせています。</p>
+      <h3>結果より、取り組み方をほめる</h3>
+      <p>米国心理学会は、能力ではなく努力や工夫をほめることをすすめています［5］。一方で、効果がはっきり出なかった実験もあります［6］。</p>
+      <h3>小さな手と、文字を習いたての目に合わせる</h3>
+      <p>幼い子どもには2cm四方以上のボタンがすすめられています［7］。答えのボタンを大きくし、問題は読み上げで聞けます。時間制限と順位はありません。</p>
+      <h3>問題の範囲</h3>
+      <p>文部科学省の学習指導要領（算数・国語・生活）と教科書会社の年間計画をもとに31単元に分けました。構成は、市販の総復習ドリルで公開されている情報（1回ごとの復習と仕上げテスト）を参考にしています。問題文とイラストは、すべてこのアプリのために作りました。発音を聞き分ける問題や作文、観察などの体験は、アプリでは扱えません。</p>
+      <h3>出典</h3>
+      <ol class="src">
+        <li>Karpicke ほか（2016）小学生の想起練習 <a href="https://www.frontiersin.org/articles/10.3389/fpsyg.2016.00350/full">frontiersin.org</a></li>
+        <li>Ma ほか（2020）1年生の想起練習（The Learning Scientists による紹介） <a href="https://www.learningscientists.org/blog/2024/5/16-1">learningscientists.org</a></li>
+        <li>Nemeth ほか（2019）小学3年生の交互練習 <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6385790/">ncbi.nlm.nih.gov</a></li>
+        <li>Rohrer・Hartwig　間隔をあけ、まぜる算数の練習 <a href="https://www.unh.edu/teaching-learning-resource-hub/sites/default/files/media/2023-06/itow-spaced-and-interleaved-mathematics-practice-rohrer-hartwig.pdf">unh.edu</a></li>
+        <li>American Psychological Association　ほめ方の手引き <a href="https://www.apa.org/education-career/k12/using-praise">apa.org</a></li>
+        <li>ほめ方と粘り強さの実験（平均8歳・150人） <a href="https://par.nsf.gov/biblio/10572660">par.nsf.gov</a></li>
+        <li>Nielsen Norman Group　子どもの身体発達と画面設計 <a href="https://www.nngroup.com/articles/children-ux-physical-development/">nngroup.com</a></li>
+        <li>文部科学省　小学校学習指導要領解説 算数編 <a href="https://www.mext.go.jp/content/20211102-mxt_kyoiku02-100002607_04.pdf">mext.go.jp</a>／国語編 <a href="https://www.mext.go.jp/content/20220606-mxt_kyoiku02-100002607_002.pdf">mext.go.jp</a></li>
+      </ol>
+      <p class="note">書き順データ：KanjiVG（© Ulrich Apel, CC BY-SA 3.0）／ 書体：M PLUS Rounded 1c・Klee One（SIL Open Font License 1.1）</p>
+    </div>
+  </div>
+</section>
+
+<nav class="tabs" id="tabs">
+  <button data-go="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>ホーム</button>
+  <button data-go="erabu"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.500"/><rect x="13" y="4" width="7" height="7" rx="1.500"/><rect x="4" y="13" width="7" height="7" rx="1.500"/><rect x="13" y="13" width="7" height="7" rx="1.500"/></svg>えらぶ</button>
+  <button data-go="test"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 12l2 2 4-4"/></svg>テスト</button>
+  <button data-go="seal"><svg viewBox="0 0 24 24"><path d="M12 3l2.600 5.400 5.900.8-4.300 4.100 1 5.900L12 16.400 6.800 19.200l1-5.900L3.500 9.200l5.900-.8z"/></svg>シール</button>
+</nav>
+
+<section class="full" id="qz" hidden>
+  <div class="topb"><div class="wrap"><button class="back" id="quit" aria-label="やめる"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="pips" id="pips" role="img"></div></div></div>
+  <div class="qs" id="qscroll">
+    <div class="qcard">
+      <div class="tagrow"><span class="tag" id="qtag"></span><button class="spk" id="spk" aria-label="もんだいを よみあげる"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16.500 8.500a5 5 0 0 1 0 7M19 6a8.500 8.500 0 0 1 0 12"/></svg></button></div>
+      <p class="ask" id="qask"></p><div class="vis" id="qvis"></div><p class="asksub" id="qsub"></p>
+      <div class="hintbox" id="hint" aria-live="polite" hidden></div>
+    </div>
+    <div class="ans-col" style="display:grid;gap:14px">
+      <div class="ans" id="ans"></div>
+      <div class="buddy"><div class="bub" id="budB"></div><div id="budM"></div></div>
+      <button class="btn helpb" id="helpB">ヒントを みる</button>
+    </div>
+  </div>
+  <div class="sheetb" id="sheet" hidden></div>
+</section>
+<div class="modal" id="ask" hidden><div style="width:min(420px,100%);text-align:center"><h2>テストを やめますか？</h2><p class="sub" style="margin:8px 0 16px">とちゅうの こたえは のこりません。</p><div class="chips" style="justify-content:center"><button class="go" id="askNo">つづける</button><button class="btn" id="askYes">やめる</button></div></div></div>
+
+<section class="fin" id="fin" hidden>
+  <header class="cover"><div class="wrap"><div><div class="label" id="fHead"></div><p class="say" id="fSay"></p></div><div id="fMas"></div></div></header>
+  <div class="wrap">
+    <div class="box" id="fFace"><h2>やって みて どうだった？</h2><div class="faces" id="faces"></div><p class="sub" id="fFaceT" aria-live="polite" style="margin-top:8px"></p></div>
+    <div class="box" id="fHard" hidden><h2>もう すこし れんしゅう しよう</h2><div class="chips" id="fHardL"></div></div>
+    <div class="box"><h2>とりくんだ もんだい</h2><ul class="rlist" id="fList"></ul></div>
+    <div class="acts"><button class="go" id="fHome">ホームへ</button><button class="btn" id="fAgain"></button></div>
+  </div>
+</section>
+<svg id="meas" width="0" height="0" style="position:absolute" aria-hidden="true"></svg>
+
+<script type="application/json" id="model">%%MODEL%%</script>
+<script type="application/json" id="data">%%DATA%%</script>
+<script>%%CORE_JS%%</script>
+<script>%%RECO%%</script>
+<script>const DATA = JSON.parse(document.getElementById('data').textContent);
+%%PICS%%
+%%BANK%%
+%%UNITS%%</script>
+<script>%%MAIN%%</script>
+</body>
+</html>

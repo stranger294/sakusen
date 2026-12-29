@@ -43,10 +43,19 @@ const ONE = (() => {
     // かずブロック（けいさん）
     block: () => `<path d="M36 50l20-20h88l-20 20z" fill="#9cc2ff"/><path d="M124 50l20-20v88l-20 20z" fill="#2c64c4"/>
       <rect x="34" y="48" width="92" height="92" rx="14" fill="#4d8bf0"/>
-      <g fill="#fff" opacity=".9"><circle cx="70" cy="40" r="4.5"/><circle cx="90" cy="40" r="4.5"/><circle cx="110" cy="40" r="4.5"/></g>`
+      <g fill="#fff" opacity=".9"><circle cx="70" cy="40" r="4.5"/><circle cx="90" cy="40" r="4.5"/><circle cx="110" cy="40" r="4.5"/></g>`,
+    // ランドセル（そうふくしゅう）
+    bag: () => `<path d="M62 38q0-16 18-16t18 16" fill="none" stroke="#8f3a28" stroke-width="7" stroke-linecap="round"/>
+      <rect x="28" y="84" width="16" height="44" rx="8" fill="#a8452f"/><rect x="116" y="84" width="16" height="44" rx="8" fill="#a8452f"/>
+      <rect x="36" y="36" width="88" height="108" rx="18" fill="#c9583d"/><rect x="42" y="118" width="76" height="26" rx="10" fill="#a8452f"/>
+      <path d="M36 54a18 18 0 0 1 18-18h52a18 18 0 0 1 18 18v56a16 16 0 0 1-16 16H52a16 16 0 0 1-16-16z" fill="#e2755a"/>
+      <path d="M44 56a12 12 0 0 1 12-12h48a12 12 0 0 1 12 12v50a12 12 0 0 1-12 12H56a12 12 0 0 1-12-12z" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="5 4" opacity=".6"/>
+      <rect x="71" y="119" width="18" height="15" rx="4" fill="#ffd54a" stroke="#c99a1c" stroke-width="2"/>
+      <path d="M46 34q4-26 34-26t34 26z" fill="#ffd21f"/><path d="M38 34h84q8 0 8 5t-8 5H38q-8 0-8-5t8-5z" fill="#f5b70a"/><circle cx="80" cy="8" r="4.500" fill="#f5b70a"/>`
   };
   const GEO = { pencil: {cx: 80, cy: 86, lx: 50, rx: 110, ay: 104, ly: 160, lx2: 68, rx2: 92, vh: 184},
-                block:  {cx: 80, cy: 92, lx: 36, rx: 145, ay: 100, ly: 138, lx2: 64, rx2: 98, vh: 166} };
+                block:  {cx: 80, cy: 92, lx: 36, rx: 145, ay: 100, ly: 138, lx2: 64, rx2: 98, vh: 166},
+                bag:    {cx: 80, cy: 80, lx: 34, rx: 126, ay: 92, ly: 142, lx2: 66, rx2: 94, vh: 168} };
   function mascot(kind, pose = 'stand', cls = 'mas') {
     const g = GEO[kind];
     return `<svg class="${cls}" viewBox="-20 -10 200 ${g.vh + 12}" aria-hidden="true"><ellipse cx="80" cy="${g.vh}" rx="46" ry="7" fill="#000" opacity=".15"/>${limbs(pose, g.lx, g.rx, g.ay, g.ly, g.lx2, g.rx2)}${BODY[kind]()}${face(pose, g.cx, g.cy)}</svg>`;

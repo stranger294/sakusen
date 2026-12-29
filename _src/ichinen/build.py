@@ -5,12 +5,14 @@ from fontTools.ttLib import TTFont
 ROOT = os.path.dirname(os.path.abspath(__file__))
 CORE_CSS = open(f"{ROOT}/core/core.css", encoding="utf-8").read()
 CORE_JS = open(f"{ROOT}/core/core.js", encoding="utf-8").read()
-SRC_ROUND = "/home/claude/sakusen/fonts"
+SRC_ROUND = f"{ROOT}/../../fonts"
 SRC_KLEE = f"{ROOT}/npm/package/files/klee-one-japanese-600-normal.woff2"
 SRC_KLEE_L = f"{ROOT}/npm/package/files/klee-one-latin-600-normal.woff2"
 APPS = {
   "kakijun": dict(name="1ねんせいの かきじゅん", short="かきじゅん", color="#ee7a2f", dark="#c2581a", kind="pencil"),
   "keisan":  dict(name="けいさん 40もん チャレンジ", short="けいさん", color="#2f6fdf", dark="#1d4fb0", kind="block", klee="0123456789"),
+  "fukushu": dict(name="1ねんせいの そうふくしゅう", short="そうふくしゅう", color="#0c857b", dark="#07625a", kind="bag", model="keisan",
+                  parts={"STYLE": "style.css", "RECO": "reco.js", "PICS": "pics.js", "BANK": "bank.js", "UNITS": "units.js", "MAIN": "main.js"}),
 }
 def sub(src, dst, text, keep_latin=False):
     opt = subset.Options(); opt.flavor = "woff2"; opt.layout_features = ["*"]; opt.name_IDs = ["*"]; opt.notdef_outline = True
@@ -24,13 +26,15 @@ def build(app):
     if os.path.exists(f"{src}/data.json"): rep["%%DATA%%"] = open(f"{src}/data.json", encoding="utf-8").read()
     for extra in ("model.json",):
         if os.path.exists(f"{src}/{extra}"): rep["%%MODEL%%"] = open(f"{src}/{extra}", encoding="utf-8").read()
+    if cfg.get("model"): rep["%%MODEL%%"] = open(f"{ROOT}/apps/{cfg['model']}/model.json", encoding="utf-8").read()
+    for k, f in cfg.get("parts", {}).items(): rep[f"%%{k}%%"] = open(f"{src}/{f}", encoding="utf-8").read()
     for k, v in rep.items(): html = html.replace(k, v)
     # static svg snippets rendered by node from core.js
     for m in set(re.findall(r"%%(HANA|ST\d)%%", html)):
         js = CORE_JS + f"\nconsole.log({'ONE.hanamaru()' if m=='HANA' else 'ONE.sticker(%s,%r)' % (m[2], ['#ee7a2f','#d94f78','#2f72c4'][int(m[2])])})"
         svg = subprocess.run(["node", "-e", "globalThis.navigator={};globalThis.location={protocol:'file:'};globalThis.document={addEventListener(){}};" + js], capture_output=True, text=True).stdout.strip()
         html = html.replace(f"%%{m}%%", svg)
-    assert "%%" not in html, re.findall(r"%%\w+%%", html)
+    assert not re.findall(r"%%\w+%%", html), re.findall(r"%%\w+%%", html)
     open(f"{out}/index.html", "w", encoding="utf-8").write(html)
     text = set(html) | set("0123456789")
     jp = "".join(sorted(c for c in text if ord(c) > 0xff))

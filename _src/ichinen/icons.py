@@ -1,6 +1,8 @@
 from playwright.sync_api import sync_playwright
 import json
-APPS={"kakijun":("#ee7a2f","#c2581a","pencil"),"keisan":("#2f6fdf","#1d4fb0","block")}
+APPS={"kakijun":("#ee7a2f","#c2581a","pencil"),"keisan":("#2f6fdf","#1d4fb0","block"),"fukushu":("#0c857b","#07625a","bag")}
+import sys
+if sys.argv[1:]: APPS={a:APPS[a] for a in sys.argv[1:]}
 core=open('/home/claude/ichinen/core/core.js',encoding='utf-8').read()
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path="/opt/pw-browsers/chromium-1243/chrome-linux64/chrome")
