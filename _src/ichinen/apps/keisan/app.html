@@ -78,6 +78,27 @@
 .cards .w{grid-column:1/-1;font-size:14px;color:var(--sub)}
 .cards li.fix .mk{color:var(--red)}
 .cards button{all:unset;display:contents}
+/* きせかえ（よみとりと おなじ しくみ・みため） */
+.road{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;align-items:center;margin:4px 0 2px}
+.road i{position:relative;font-style:normal;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:var(--soft);color:var(--sub);font-weight:800;font-size:18px}
+.road i:not(:last-child)::before{content:"";position:absolute;left:100%;width:10px;height:6px;background:var(--line)}
+.road i.on{background:none;color:#fff}.road i svg{position:absolute;inset:-6%;width:112%;height:112%}.road i span{position:relative}
+.road i.now{background:#ffd54a;color:#2c2734;outline:4px solid var(--t);outline-offset:2px}
+.road .gift{background:#ffd54a;color:#2c2734;border-radius:24%;font-size:clamp(22px,4vw,34px)}.road .gift .wpic{position:static;width:82%;height:82%}
+.wpic{display:block;overflow:visible}
+.kiseh{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.kiseh h2{margin:0}
+.kiseh .btn{min-height:48px}
+#roadS{margin-top:12px;font-weight:800;color:var(--t)}
+.kbox{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:24px;align-items:center}.kbox .mas{width:min(100%,240px);margin:auto}
+#kMas{background:#fff0c2;border-radius:24px;padding:36px 12px 14px}
+.ask{font-size:clamp(21px,2.7vw,27px);font-weight:800;line-height:1.5}
+.wgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0}
+.wit{display:grid;justify-items:center;align-content:space-between;gap:4px;min-height:172px;background:var(--card);border:3px solid var(--line);border-bottom:8px solid var(--ed);border-radius:24px;padding:14px 8px;font-size:17px;font-weight:800;line-height:1.35;text-align:center}.wit .wpic{height:80px;width:100%}.wit small{font-size:14px;color:var(--sub);font-weight:500}
+.wit:active{transform:translateY(5px);border-bottom-width:3px;margin-bottom:5px}.wit[aria-pressed=true]{border-color:var(--c);background:light-dark(#fff0c2,#4a4020)}
+.wit.off{border:3px dashed var(--line);background:none;color:var(--sub);align-content:center;transform:none;margin:0}.wit.off i{font-style:normal;font-size:44px;font-weight:800;line-height:1.2}
+.giftp{width:min(260px,70%);margin:24px auto 8px}.giftp .wpic{width:100%;height:170px}
+#dayBox{margin-top:0}
+@media (max-width:600px){.road{gap:6px}.road i:not(:last-child)::before{width:6px}.wgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.kbox{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -114,6 +135,7 @@
           </div></div>
       </div>
       <button id="start" class="go">スタート ▶</button>
+      <div class="box"><div class="kiseh"><h2>きせかえ</h2><button class="btn" id="goKise">きせかえ ルーム ▶</button></div><p class="sub" style="margin:4px 0 10px">40もんを さいごまで やった ひは、 シールが 1まい。 6まいで アイテムが もらえるよ。</p><div class="road" id="road"></div><p id="roadS"></p></div>
       <div class="box"><div class="best"><span>じこベスト（ごうかく）</span><strong id="best">まだ なし</strong></div><div class="hist" id="hist1"></div></div>
     </div>
     <div>
@@ -167,6 +189,11 @@
 </section>
 <div id="cd" hidden></div>
 
+<section id="kise" hidden>
+  <div class="topb"><div class="wrap"><button class="back" id="kBack" aria-label="もどる"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2>きせかえ ルーム</h2></div></div>
+  <div class="wrap"><div class="box kbox"><div id="kMas"></div><div><p class="ask" id="kT"></p><p class="sub" style="margin-top:6px">アイテムを タップすると、 つけたり はずしたり できるよ。</p></div></div><div id="kL"></div></div>
+</section>
+<div class="modal" id="giftM" hidden><div id="giftB"></div></div>
 <section id="result" hidden>
   <header class="cover" id="rhead"><div class="wrap">
     <div>
@@ -178,6 +205,7 @@
   </div></header>
   <div class="wrap">
     <div class="acts" style="margin-top:-24px;position:relative"><button class="go" id="again">もういちど</button><button class="btn" id="home-btn">さいしょの がめん</button></div>
+    <div class="box" id="dayBox"><div class="kiseh"><h2 id="dayT"></h2></div><div class="road" id="road2"></div><p class="sub" id="dayS" style="margin-top:10px"></p></div>
     <div class="box"><h2>こたえあわせ</h2>
       <p class="note" id="fixnote" style="margin-bottom:8px">おうちの方へ：正しく書けているのに読み間違えた問題は、タップすると ○ に直せます。</p>
       <ol class="cards" id="cards"></ol></div>
@@ -359,7 +387,7 @@ function renderHist(el){
   if(!H.length){el.innerHTML='';return}
   el.innerHTML='<h2>さいきんの きろく</h2><ol>'+H.map(h=>{const d=new Date(h.at);
     return `<li><span class="m ${passOf(h)?'pass':''}">${passOf(h)?'○':'△'}</span><span class="d">${d.getMonth()+1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}</span><span>${fmt(h.ms)}</span><span>${h.score}/${N}</span></li>`}).join('')+'</ol>'}
-function renderBest(){$('hiMas').innerHTML=ONE.mascot('block',store.get(KEY+'.hist',[]).some(passOf)?'yay':'hi');
+function renderBest(){$('hiMas').innerHTML=mas(store.get(KEY+'.hist',[]).some(passOf)?'yay':'hi');rRoad($('road'),$('roadS'));
   const H=store.get(KEY+'.hist',[]).filter(passOf);
   $('best').textContent=H.length?fmt(Math.min(...H.map(h=>h.ms))):'まだ なし';
   renderHist($('hist1'))}
@@ -378,7 +406,7 @@ const quizPad=makePad($('pad'),ev=>{
   if(Q.set.adv>0)advT=setTimeout(()=>{if(quizPad.busy)return;const r=R.read(quizPad.strokes);if(r&&r.conf>=0.55)submit(r)},Q.set.adv)});
 function showRead(){const r=R.read(quizPad.strokes),el=$('read');
   el.querySelector('b').textContent=r?r.text:'―';el.classList.toggle('low',!!r&&r.conf<0.55)}
-function show(id){for(const s of['home','quiz','result'])$(s).hidden=s!==id;window.scrollTo(0,0)}
+function show(id){for(const s of['home','quiz','result','kise'])$(s).hidden=s!==id;window.scrollTo(0,0)}
 function start(){
   const set=readSettings();store.set(KEY+'.set',set);
   Q={set,list:makeSet(set),i:0,t0:0,res:[]};
@@ -413,12 +441,13 @@ function finish(){
   const h={at:Date.now(),ms:Math.round(ms),limit:Q.set.limit,need:Q.set.need,score:0,op:Q.set.op};
   last={h,res:Q.res};Q=null;
   const H=store.get(KEY+'.hist',[]);H.push(h);store.set(KEY+'.hist',H.slice(-100));
-  renderResult();show('result')}
+  const c=countDay();renderResult();rDay(c);show('result');
+  if(c.gift)setTimeout(()=>gift(c.gift),1100)}
 function renderResult(){
   const {h,res}=last;h.score=res.filter(r=>r.got===r.ans||r.fix).length;
   const H=store.get(KEY+'.hist',[]);const k=H.findIndex(x=>x.at===h.at);if(k>=0){H[k]=h;store.set(KEY+'.hist',H)}
   const ok=passOf(h),over=h.ms-h.limit*1000,miss=N-h.score;
-  $('rhead').className='cover'+(ok?' pass':'');$('verdict').textContent=ok?'ごうかく！':'あと すこし！';$('rMas').innerHTML=ok?'<div class="hw pop">'+ONE.hanamaru('#fff')+'</div>'+ONE.mascot('block','yay'):ONE.mascot('block','think');if(ok)ONE.say('ごうかく！ よく がんばったね');
+  $('rhead').className='cover'+(ok?' pass':'');$('verdict').textContent=ok?'ごうかく！':'あと すこし！';$('rMas').innerHTML=ok?'<div class="hw pop">'+ONE.hanamaru('#fff')+'</div>'+mas('yay'):mas('think');if(ok)ONE.say('ごうかく！ よく がんばったね');
   $('rtime').textContent=fmt(h.ms);$('rscore').textContent=`${h.score} / ${N}`;
   const why=[];if(over>0)why.push(`じかんが あと ${(over/1000).toFixed(1)}びょう はやければ ごうかく`);
   if(h.score<h.need)why.push(`まちがいを あと ${h.need-h.score}もん へらそう`);
@@ -432,6 +461,56 @@ function renderResult(){
 $('cards').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const r=last.res[+b.dataset.i];r.fix=!r.fix;renderResult()});
 $('again').onclick=start;$('start').onclick=start;
 $('home-btn').onclick=()=>{show('home');renderBest()};
+
+/* ---------- きせかえ（40もんを さいごまで やった ひを かぞえ、6にちごとに アイテム） ---------- */
+// からだは かずブロック。 てに もつ ものは、 ての いちを 0,0 に して かく
+const WEAR=[
+ {id:'hachimaki',n:'あかい はちまき',s:'head',vb:'28 22 150 48',d:'<path d="M33 51h93v12H33z" fill="#e5483d"/><path d="M126 51l18-18v12l-18 18z" fill="#b9302a"/><path d="M143 38q13-10 27-9-7 6-4 15-13-3-23-2zM143 42q13 5 19 18-8-2-15 2-1-10-4-14z" fill="#e5483d"/><circle cx="143" cy="40" r="5.500" fill="#b9302a"/>'},
+ {id:'medal',n:'きんメダル',s:'neck',vb:'50 104 60 48',d:'<path d="M58 112l16 17h12l16-17" fill="none" stroke="#2f72c4" stroke-width="7" stroke-linejoin="round"/><circle cx="80" cy="135" r="12" fill="#ffd23c" stroke="#e0a520" stroke-width="3"/><path d="M77 130l4-3v15" fill="none" stroke="#c98a00" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/>'},
+ {id:'watch',n:'ストップウォッチ',s:'hand',vb:'-28 -44 52 56',d:'<g transform="translate(-6 -8)"><rect x="-4" y="-34" width="8" height="8" rx="2" fill="#ee7a2f"/><circle cx="0" cy="-12" r="15" fill="#fff" stroke="#ee7a2f" stroke-width="5"/><path d="M0-12V-22M0-12l7 4" stroke="#2a2333" stroke-width="3" stroke-linecap="round"/><path d="M12-26l4-4" stroke="#ee7a2f" stroke-width="4" stroke-linecap="round"/></g>'},
+ {id:'megane',n:'あかい めがね',s:'face',vb:'30 72 100 32',d:'<g fill="#fff" fill-opacity=".25" stroke="#ff6b3d" stroke-width="4"><circle cx="65" cy="88" r="13"/><circle cx="95" cy="88" r="13"/></g><path d="M78 87h4M52 86l-16-3M108 86l16-3" stroke="#ff6b3d" stroke-width="4" stroke-linecap="round"/>'},
+ {id:'jet',n:'ロケット',s:'back',vb:'4 30 170 126',d:'<path d="M14 126h20l-10 26z" fill="#ff9a2e"/><path d="M19 126h10l-5 14z" fill="#ffd54a"/><path d="M144 110h20l-10 26z" fill="#ff9a2e"/><path d="M149 110h10l-5 14z" fill="#ffd54a"/><rect x="12" y="66" width="24" height="62" rx="10" fill="#d9dde6" stroke="#8a93a6" stroke-width="3"/><rect x="142" y="50" width="24" height="62" rx="10" fill="#d9dde6" stroke="#8a93a6" stroke-width="3"/><path d="M12 76q0-22 12-30 12 8 12 30zM142 60q0-22 12-30 12 8 12 30z" fill="#e5483d"/>'},
+ {id:'hakase',n:'はかせの ぼうし',s:'head',vb:'30 0 136 60',d:'<path d="M64 42q28 9 58 0V28H64z" fill="#2a2333"/><path d="M34 24 92 6l66 16-58 21z" fill="#3a3346"/><circle cx="96" cy="23" r="4" fill="#ffd23c"/><path d="M96 23q24 4 40 12v14" fill="none" stroke="#ffd23c" stroke-width="3"/><path d="M132 48h8l2 12h-12z" fill="#ffd23c"/>'},
+ {id:'ribbon',n:'ピンクの リボン',s:'neck',vb:'52 106 56 38',d:'<path d="M80 124 55 110v29zM80 124l25-14v29z" fill="#d94f78"/><circle cx="80" cy="124" r="7" fill="#ffd54a"/>'},
+ {id:'soroban',n:'そろばん',s:'hand',vb:'-30 -44 58 44',d:'<g transform="translate(-4 -4)"><rect x="-24" y="-36" width="48" height="32" rx="5" fill="#a9764a"/><rect x="-19" y="-31" width="38" height="22" rx="2" fill="#f3e3c8"/><path d="M-19-24h38" stroke="#7a5230" stroke-width="2.500"/>'+[-13,-4,5,14].map(x=>`<path d="M${x}-31v22" stroke="#7a5230" stroke-width="1.500"/><circle cx="${x}" cy="-27.500" r="3.400" fill="#2f72c4"/><circle cx="${x}" cy="-18" r="3.400" fill="#2f72c4"/><circle cx="${x}" cy="-12" r="3.400" fill="#2f72c4"/>`).join('')+'</g>'},
+ {id:'sangurasu',n:'サングラス',s:'face',vb:'30 74 100 30',d:'<path d="M50 80h29v9q0 11-14.500 11T50 89zM81 80h29v9q0 11-14.500 11T81 89z" fill="#2a2333"/><path d="M79 83h2M36 82h14M110 82h14" stroke="#2a2333" stroke-width="4" stroke-linecap="round"/><path d="M55 84l6-0M86 84l6 0" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/>'},
+ {id:'mant',n:'きいろい マント',s:'back',vb:'-12 36 188 128',d:'<path d="M42 50Q2 100-6 154l16 8 16-8 16 8 16-8 16 8 16-8 16 8 16-8 16 8 16-8 16 8 16-8Q162 100 134 44z" fill="#ffd23c"/><path d="M-6 154l16 8 16-8 16 8 16-8 16 8 16-8 16 8 16-8 16 8 16-8 16 8 16-8" fill="none" stroke="#e0a520" stroke-width="4" stroke-linejoin="round"/>'},
+ {id:'hata',n:'ゴールの はた',s:'hand',vb:'-8 -70 52 82',d:'<path d="M0 8V-64" stroke="#8a5a3a" stroke-width="5" stroke-linecap="round"/><rect x="0" y="-64" width="36" height="24" fill="#fff" stroke="#2a2333" stroke-width="2"/><path d="M0-64h9v8H0zM18-64h9v8h-9zM9-56h9v8H9zM27-56h9v8h-9zM0-48h9v8H0zM18-48h9v8h-9z" fill="#2a2333"/>'},
+ {id:'kanmuri',n:'けいさんおうの かんむり',s:'head',vb:'42 -4 92 48',d:'<path d="M52 38 46 4l20 14 22-20 22 20 20-14-6 34z" fill="#ffd23c" stroke="#e0a520" stroke-width="3" stroke-linejoin="round"/><path d="M52 30h76v9H52z" fill="#f5b70a"/><circle cx="88" cy="-1" r="5" fill="#e5483d"/><circle cx="66" cy="17" r="4" fill="#2f72c4"/><circle cx="110" cy="17" r="4" fill="#2f72c4"/>'}
+];
+const SLOT={head:'あたま',face:'めがね',neck:'むね',hand:'てに もつ',back:'せなか'};
+const HAND={hi:[26,126],stand:[26,126],think:[26,126],yay:[20,62],oops:[28,82],point:[2,90]};
+const COL=['#ee7a2f','#d94f78','#2f72c4','#3a8a5c','#0c857b'];
+const KS=()=>{const k=store.get(KEY+'.kise',null);const o=k&&typeof k==='object'?k:{};return{d:Math.max(0,o.d|0),last:typeof o.last==='string'?o.last:'',wear:o.wear&&typeof o.wear==='object'?o.wear:{}}};
+const items=k=>Math.min(WEAR.length,Math.floor(k.d/6));
+function mas(pose,k=KS()){
+  const on=Object.entries(k.wear).map(([sl,id])=>WEAR.findIndex(w=>w.id===id&&w.s===sl)).filter(i=>i>=0&&i<items(k)).map(i=>WEAR[i]);
+  const g=sl=>on.filter(w=>w.s===sl).map(w=>w.d).join(''),[hx,hy]=HAND[pose]||HAND.hi,h=g('hand');
+  return ONE.mascot('block',pose).replace(/(<ellipse[^>]*opacity="\.15"\/>)/,'$1'+g('back')).replace(/<\/svg>$/,g('neck')+g('face')+g('head')+(h?`<g transform="translate(${hx} ${hy})">${h}</g>`:'')+'</svg>')}
+const itemPic=w=>`<svg class="wpic" viewBox="${w.vb}" aria-hidden="true">${w.d}</svg>`;
+// きょう はじめて 40もんを おえたら 1にち ふやす（やすんでも へらない）
+function countDay(){const k=KS(),t=ONE.today();if(k.last===t)return{k,add:false};
+  k.d++;k.last=t;store.set(KEY+'.kise',k);const n=k.d/6;return{k,add:true,gift:Number.isInteger(n)&&n<=WEAR.length?WEAR[n-1]:null}}
+function rRoad(el,txt,k=KS()){
+  const today=k.last===ONE.today(),pos=k.d>0&&k.d%6===0&&today?6:k.d%6,all=items(k)>=WEAR.length;
+  const got=pos===6?WEAR[k.d/6-1]:null,next=WEAR[Math.min(items(k),WEAR.length-1)];
+  el.innerHTML=[0,1,2,3,4,5].map(i=>i<pos?`<i class="on">${ONE.sticker(i,COL[i%5])}<span>${i+1}</span></i>`:`<i class="${i===pos&&!today?'now':''}"><span>${i+1}</span></i>`).join('')+`<i class="gift" title="ごほうび">${got?itemPic(got):all?'★':'？'}</i>`;
+  txt.textContent=all&&pos!==6?'アイテムが ぜんぶ そろったよ！':got?`「${got.n}」を てに いれたよ！`:(today?'きょうの シールは もらったよ。 ':'')+`あと ${6-pos}にちで、 きせかえアイテムが もらえるよ。`}
+function rDay(c){const k=c.k;$('dayT').textContent=c.add?'きょうの シール ゲット！':'きょうの シールは もう もらったよ';
+  rRoad($('road2'),$('dayS'),k);if(!c.add)$('dayS').textContent='シールは 1にち 1まい。 また あした やろうね。'}
+function rKise(){const k=KS(),n=items(k);
+  $('kMas').innerHTML=mas('yay',k);
+  $('kT').textContent=n>=WEAR.length?'アイテムが ぜんぶ そろったよ！':n?`アイテムは ${n}こ。 つぎまで あと ${6-k.d%6}にち`:`さいしょの アイテムまで あと ${6-k.d%6}にち`;
+  $('kL').innerHTML=`<div class="wgrid">${WEAR.map((x,i)=>i<n?`<button class="wit" data-w="${x.id}" aria-pressed="${k.wear[x.s]===x.id}">${itemPic(x)}${x.n}<small>${k.wear[x.s]===x.id?'つけて いるよ':SLOT[x.s]}</small></button>`:`<div class="wit off"><i>？</i>${(i+1)*6}にちめ</div>`).join('')}</div>`}
+$('kL').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;const k=KS(),x=WEAR.find(v=>v.id===b.dataset.w);if(!x)return;
+  if(k.wear[x.s]===x.id)delete k.wear[x.s];else k.wear[x.s]=x.id;store.set(KEY+'.kise',k);rKise()};
+function gift(x){$('giftM').hidden=false;
+  $('giftB').innerHTML=`<h2 style="text-align:center">6にち できたね！ アイテムを てに いれたよ</h2><div class="giftp pop">${itemPic(x)}</div><p class="ask" style="text-align:center">${x.n}</p><div class="chips" style="justify-content:center;margin-top:8px"><button class="go" id="gY">つけて みる</button><button class="btn" id="gN">あとで</button></div>`;
+  ONE.say(`6にち できたね！ ${x.n}を てに いれたよ`);
+  $('gY').onclick=()=>{const k=KS();k.wear[x.s]=x.id;store.set(KEY+'.kise',k);$('giftM').hidden=true;rKise();show('kise')};
+  $('gN').onclick=()=>{$('giftM').hidden=true}}
+$('goKise').onclick=()=>{rKise();show('kise')};
+$('kBack').onclick=()=>{show('home');renderBest()};
 
 /* ---------- boot ---------- */
 function boot(d){applySettings(d&&d.set||store.get(KEY+'.set',null));renderBest()}
@@ -448,7 +527,7 @@ const sw = () => $('swVoice').setAttribute('aria-checked', voice());
 $('swVoice').onclick = () => { try { localStorage.setItem(KEY + '.voice', JSON.stringify(!voice())); } catch (e) {} sw(); };
 sw();
 try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
-const backup = () => JSON.stringify({app: APP, set: get(KEY + '.set'), hist: get(KEY + '.hist') || [], voice: voice(), at: Date.now()});
+const backup = () => JSON.stringify({app: APP, set: get(KEY + '.set'), hist: get(KEY + '.hist') || [], kise: get(KEY + '.kise'), voice: voice(), at: Date.now()});
 const msg = t => { $('bkMsg').textContent = t; };
 $('bkCopy').onclick = async () => msg(await ONE.copyText(backup()) ? 'コピーしました。メモなどに貼って残してください。' : 'コピーできませんでした。');
 $('bkFile').onclick = () => { ONE.saveFile(`keisan-hikae-${ONE.today()}.json`, backup()); msg('「ファイル」に保存する画面を開きました。'); };
@@ -458,6 +537,7 @@ $('bkLoad').onclick = () => {
     if (o.set) localStorage.setItem(KEY + '.set', JSON.stringify(o.set));
     localStorage.setItem(KEY + '.hist', JSON.stringify(o.hist || []));
     if (o.voice !== undefined) localStorage.setItem(KEY + '.voice', JSON.stringify(o.voice));
+    if (o.kise) localStorage.setItem(KEY + '.kise', JSON.stringify(o.kise));
     msg('元に戻しました。'); setTimeout(() => location.reload(), 600);
   } catch (e) { msg('戻せませんでした：ひかえの形が正しくありません'); }
 };
