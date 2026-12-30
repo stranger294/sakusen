@@ -1,0 +1,23 @@
+{
+ "id": "./",
+ "name": "世界の国と首都",
+ "short_name": "世界地図",
+ "lang": "ja",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#7d9a2c",
+ "theme_color": "#7d9a2c",
+ "icons": [
+  {
+   "src": "icon-180.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
