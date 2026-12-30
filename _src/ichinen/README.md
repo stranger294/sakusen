@@ -6,3 +6,5 @@
 - `build.py` … 共通部分を差し込み、使う文字だけの書体・アイコン・manifest・sw.js を作って `out/<名前>/` に出力
 
 新しいアプリを足すときは、`APPS` に色とキャラクターを1行足し、`core.js` の `BODY` と `GEO` に体を1つ足します。
+
+`yomitori` は、見た目と絵の一部を `apps/fukushu/`（`style.css`・`pics.js`）から読み込みます。fukushu 側を直したら yomitori も組み立て直してください。文章は `apps/yomitori/stories0.js` と `stories1〜3.txt`（1〜3か月目）で直し、`yomitori_text.py` で `stories.js` を作ってから組み立てます（fugashi・unidic-lite が必要）。

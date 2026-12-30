@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>1ねんせいの よみとり</title>
+<meta name="claude:search" content="A Japanese first-grade (小学1年生) reading comprehension app as a 12-week plan with sixty short original stories and explanations, one step a day except Sundays. Children read sentence by sentence, drag pictures to match what the text says, then answer questions in three moves: what is being asked, where it is written (underline with a finger or pencil), and an answer in the matching form. They put picture cards in order and retell the story. Every six days they earn an item to dress up the book character. Looks like a pink notebook with a smiling green book character.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="よみとり">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#c43f69">
+<style>:root{--c:#c43f69;--cd:#962a4d;--ct:#a83058;--cs:#fdeff3;--cl:#ff9dbb;--on:#ffffff}
+@font-face{font-family:"M PLUS Rounded 1c";font-weight:500;font-display:swap;src:url(fonts/round-500.woff2) format("woff2")}
+@font-face{font-family:"M PLUS Rounded 1c";font-weight:800;font-display:swap;src:url(fonts/round-800.woff2) format("woff2")}
+@font-face{font-family:"M PLUS Rounded 1c";font-weight:500;font-display:swap;src:url(fonts/round-latin-500.woff2) format("woff2");unicode-range:U+0000-00FF,U+2010-2027,U+2190-21FF}
+@font-face{font-family:"M PLUS Rounded 1c";font-weight:800;font-display:swap;src:url(fonts/round-latin-800.woff2) format("woff2");unicode-range:U+0000-00FF,U+2010-2027,U+2190-21FF}
+@font-face{font-family:"Klee One";font-weight:600;font-display:swap;src:url(fonts/klee-600.woff2) format("woff2")}
+/* 1ねんせい シリーズ共通デザイン：「じゆうちょうの ひょうし」と「がっこうの なかま」。
+   書体はまるいゴシック（M PLUS Rounded 1c）、おてほんの もじは教科書に近い Klee One。
+   アプリで変えるのは --c（ひょうし）--cd（こい色）--ct（文字用）--cs（うすい色）--cl（夜の文字用）--on（ひょうしの上の文字）と、キャラクターだけ。 */
+:root{color-scheme:light dark;--bg:light-dark(var(--cs),#16171d);--card:light-dark(#fff,#22242d);--ink:light-dark(#2c2734,#f0eef5);--sub:light-dark(#6b6475,#aeabba);--line:light-dark(#ebe5dc,#383b48);--ed:light-dark(#dcd3c6,#121318);
+--t:light-dark(var(--ct),var(--cl));--soft:light-dark(var(--cs),#2c2f3c);--red:light-dark(#e0412f,#ff8a7a);--redbg:light-dark(#fff0ec,#3d2224);--ok:light-dark(#2e9e5b,#6fd69a);--gold:#f5b70a;--paper:#fffdf6;--pink:#d94f78;--blue:#2f72c4;--green:#3a8a5c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{background:var(--c);-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:500 18px/1.65 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+h1,h2,h3,b,strong{font-weight:800}h1,h2,h3{line-height:1.3;margin:0}p{margin:0}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation;border:0;background:none}
+:focus-visible{outline:3px solid var(--t);outline-offset:3px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-right)) 0 max(18px,env(safe-area-inset-left))}
+.kt{font-family:"Klee One","Hiragino Mincho ProN",serif;font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ひょうし（ホームの いちばん上） */
+.cover{position:relative;background:var(--c);color:var(--on);padding:calc(env(safe-area-inset-top) + 24px) 0 64px;overflow:hidden}
+.cover::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,var(--cd) 0 5px,transparent 6px) 0 0/46px 46px;opacity:.35}
+.cover::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:26px;background:radial-gradient(circle at 22px 30px,var(--bg) 22px,transparent 23px) 0 0/44px 26px repeat-x}
+.cover .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) clamp(120px,24vw,200px);gap:14px;align-items:end}
+.label{justify-self:start;background:#fff;color:#2c2734;border:4px solid var(--cd);border-radius:24px;padding:12px 22px 14px;max-width:100%;box-shadow:0 6px 0 var(--cd)}
+.label .grade{display:inline-block;background:var(--c);color:var(--on);border-radius:999px;padding:0 14px;font-size:15px;font-weight:800}
+.label h1{font-size:clamp(32px,6.4vw,52px);line-height:1.15;margin-top:4px;text-wrap:balance}
+.say{position:relative;justify-self:start;margin-top:16px;background:#fff;color:var(--ct);border-radius:20px;padding:10px 18px;font-weight:800;font-size:17px;line-height:1.5}
+.say::after{content:"";position:absolute;right:-14px;bottom:16px;border:8px solid transparent;border-left-color:#fff}
+.mas{display:block;width:100%;height:auto;overflow:visible}
+.cover .mas{animation:bob 3s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-7px)}}
+
+/* ボタン */
+.btn,.chip{border:2px solid var(--line);border-bottom:5px solid var(--ed);background:var(--card);border-radius:18px;min-height:52px;padding:6px 18px;font-weight:800;font-size:17px;line-height:1.35;transition:transform .06s}
+.btn:active,.chip:active,.tile:active{transform:translateY(3px);border-bottom-width:2px;margin-bottom:3px}
+.go{background:var(--c);color:var(--on);border:0;border-bottom:7px solid var(--cd);border-radius:22px;min-height:66px;padding:8px 30px;font-weight:800;font-size:22px;line-height:1.3}
+.go:active{transform:translateY(5px);border-bottom-width:2px;margin-bottom:5px}
+.chip{--k:var(--t);color:var(--k);border-color:var(--line)}
+.chip[aria-pressed=true]{background:var(--k);border-color:var(--k);border-bottom-color:rgba(0,0,0,.25);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+button:disabled{opacity:.35;pointer-events:none}
+.sw{display:flex;align-items:center;gap:12px;min-height:48px;font-size:17px;text-align:left}
+.sw i{flex:none;width:52px;height:32px;border-radius:16px;background:var(--line);position:relative;transition:background .2s}
+.sw i::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;transition:transform .2s}
+.sw[aria-checked=true] i{background:var(--ok)}.sw[aria-checked=true] i::after{transform:translateX(20px)}
+
+/* カード・メニュー */
+.box{background:var(--card);border:2px solid var(--line);border-bottom-width:6px;border-radius:26px;padding:18px 20px;margin:16px 0}
+.box h2{font-size:21px;color:var(--t);margin-bottom:10px}
+.sub{color:var(--sub);font-size:15px}
+.menu{position:relative;margin-top:-30px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px}
+.tile{display:grid;justify-items:center;gap:6px;text-align:center;background:var(--card);border:3px solid var(--line);border-bottom:8px solid var(--ed);border-radius:26px;padding:16px 14px 14px}
+.tile svg{width:clamp(72px,12vw,96px);height:auto}
+.tile b{white-space:nowrap}
+.tile b{display:block;font-size:24px;color:var(--t);line-height:1.25}.tile span{display:block;font-size:15px;color:var(--sub);line-height:1.45}
+
+/* した の タブ と うえ の バー */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:2px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:6px}
+.tabs button{flex:1;max-width:200px;border-radius:18px;min-height:60px;display:grid;place-items:center;font-size:14px;font-weight:800;color:var(--sub);padding:4px}
+.tabs svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.tabs button.on{background:var(--soft);color:var(--t)}
+body.tabbed{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+.topb{position:sticky;top:0;z-index:5;background:var(--c);color:var(--on);padding:calc(env(safe-area-inset-top) + 8px) 0 10px}
+.topb .wrap{max-width:none;display:flex;gap:12px;align-items:center}
+.topb .back{flex:none;background:var(--cd);color:#fff;border-radius:16px;width:52px;height:52px;display:grid;place-items:center}
+.topb .back svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.topb h2{font-size:21px;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topb .btn{white-space:nowrap;flex:none;min-height:48px;border:0;border-bottom:4px solid var(--cd);background:#fff;color:var(--ct)}
+.pbar{flex:1;max-width:280px;height:16px;border-radius:999px;background:var(--cd);overflow:hidden}.pbar i{display:block;height:100%;width:0;border-radius:999px;background:#fff;transition:width .35s}
+
+/* キャラクターの ふきだし（れんしゅう中） */
+.buddy{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:6px;align-items:end}
+.buddy .bub{position:relative;background:var(--soft);color:var(--t);border-radius:20px;padding:10px 16px;font-weight:800;font-size:19px;line-height:1.45;min-height:3.4em;display:flex;align-items:center}
+.buddy .bub::after{content:"";position:absolute;right:-14px;bottom:18px;border:8px solid transparent;border-left-color:var(--soft)}
+.buddy .bub.bad{background:var(--redbg);color:var(--red)}.buddy .bub.bad::after{border-left-color:var(--redbg)}
+.buddy .mas.jump{animation:jump .5s}@keyframes jump{40%{transform:translateY(-14px)}}
+.buddy .mas.shake{animation:shk .45s}@keyframes shk{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+
+/* シール */
+.stk{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px}
+.stk>div{position:relative;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;border:2.5px dashed light-dark(#d6cfc3,#4a4d5c);font-size:13px;color:var(--sub);font-weight:800}
+.stk>div.on{border:0}.stk>div.on svg{position:absolute;inset:0;width:100%;height:100%}
+.stk>div span{position:relative}
+.stk>div.on span{color:#fff;font-size:24px;text-shadow:0 1px 0 #0003}
+
+/* はなまる・けっか */
+.hana{width:100%;height:auto;display:block}
+.pop{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}@keyframes pop{0%{transform:scale(.3);opacity:0}100%{transform:none;opacity:1}}
+.modal{position:fixed;inset:0;z-index:8;background:rgba(20,16,30,.45);display:grid;place-items:center;padding:16px}
+.modal>div{width:min(880px,100%);max-height:100%;overflow:auto;background:var(--card);border-radius:30px;padding:20px 22px;border-bottom:8px solid var(--ed)}
+.note{color:var(--sub);font-size:13px;line-height:1.6}
+textarea{width:100%;min-height:90px;border:2px solid var(--line);border-radius:14px;padding:10px;font-size:14px;background:var(--bg);-webkit-user-select:text;user-select:text}
+
+/* ---- そうふくしゅう だけの ぶぶん ---- */
+:root{--k:var(--c)}
+.num{font-variant-numeric:tabular-nums;font-weight:800}
+.cta{position:relative;z-index:1;margin-top:-34px;width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;text-align:left;background:#ffd54a;color:#2c2734;border-bottom:9px solid #d9a50f;border-radius:28px;padding:16px 22px;min-height:112px}
+.cta:active{transform:translateY(5px);border-bottom-width:3px;margin-bottom:6px}
+.cta b{display:block;font-size:clamp(26px,4.4vw,36px);line-height:1.2}.cta span{font-size:16px;line-height:1.5}
+.cta .play{width:64px;height:64px;border-radius:50%;background:#2c2734;display:grid;place-items:center}.cta .play svg{width:30px;fill:#ffd54a}
+.cta .cnt{font-size:40px;font-weight:800;line-height:1}
+.menu.sub3{margin-top:16px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.tile{position:relative;align-content:start}
+.bdg{position:absolute;top:-10px;right:-6px;min-width:36px;height:36px;border-radius:18px;background:#e0412f;color:#fff;font-weight:800;font-size:18px;display:grid;place-items:center;padding:0 8px}
+.road{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:12px 6px}
+.road i{position:relative;font-style:normal;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:var(--soft);color:var(--sub);font-weight:800;font-size:16px}
+.road i:not(:nth-child(10n))::before{content:"";position:absolute;left:98%;width:16%;height:6px;background:var(--line)}
+.road i.on{background:none;color:#fff}.road i svg{position:absolute;inset:-6%;width:112%;height:112%}.road i span{position:relative}
+.road i.now{background:#ffd54a;color:#2c2734;outline:4px solid var(--t);outline-offset:2px}
+.road i.goal{background:var(--c);color:#fff;font-size:13px;line-height:1.1;text-align:center}
+.boxh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+/* たんげん */
+.ugrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px;margin:14px 0}
+.unit{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;text-align:left;background:var(--card);border:2.5px solid var(--line);border-bottom:6px solid var(--ed);border-radius:22px;padding:12px 16px;min-height:92px}
+.unit:active{transform:translateY(3px);border-bottom-width:3px;margin-bottom:3px}
+.unit b{font-size:20px;line-height:1.3;color:var(--k)}.unit span{font-size:14px;color:var(--sub);line-height:1.4}
+.unit .stars{grid-column:2;grid-row:1/3;display:flex;gap:2px}.stars svg{width:26px;height:26px}
+.stars svg path{fill:light-dark(#ece6dc,#3a3d4a)}.stars svg.f path{fill:#f5b70a}
+.night .unit b,.unit b{color:color-mix(in srgb,var(--k) 78%,var(--ink))}
+/* もんだいの がめん */
+.full{position:fixed;inset:0;z-index:7;background:var(--bg);display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.pips{flex:1;display:flex;gap:5px;align-items:center}.pips i{flex:1;max-width:44px;height:14px;border-radius:8px;background:rgba(255,255,255,.28)}
+.pips i.g2{background:#ffd54a}.pips i.g1{background:#bfe9e1}.pips i.g0{background:rgba(255,255,255,.55)}.pips i.cur{box-shadow:0 0 0 3px #fff}
+.pips i.t{background:#fff}
+.qs{overflow:auto;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;align-items:start;align-content:safe center;padding:16px max(18px,env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));max-width:1240px;width:100%;margin:0 auto}
+.qcard{background:var(--card);border:3px solid var(--line);border-bottom-width:7px;border-radius:28px;padding:16px 20px 20px;display:grid;gap:14px}
+.tagrow{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.tag{background:var(--k);color:#fff;border-radius:999px;padding:2px 14px;font-size:14px;font-weight:800}
+.spk{width:52px;height:52px;border-radius:50%;background:var(--soft);color:var(--t);display:grid;place-items:center;flex:none}.spk svg{width:28px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.ask{font-size:clamp(21px,2.7vw,27px);font-weight:800;line-height:1.5}
+.asksub{font-size:18px;font-weight:800;color:var(--t)}
+.vis{display:grid;justify-items:center;gap:10px}.vis:empty{display:none}
+.big{font-size:clamp(38px,6vw,64px);line-height:1.2;text-align:center}
+.sq{color:var(--t)}
+.series{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.series span{min-width:1.9em;text-align:center;border:3px solid var(--line);border-radius:16px;font-size:clamp(26px,4vw,40px);padding:6px 8px;line-height:1.2}.series .q{border-color:var(--k);border-style:dashed;color:var(--t)}
+.line{font-size:clamp(28px,4vw,40px);line-height:1.6;text-align:center}.line em,.why em{font-style:normal;color:light-dark(#d6331f,#ff9a8a);border-bottom:4px solid currentColor}
+.things{display:grid;grid-template-columns:repeat(5,minmax(0,64px));gap:6px;justify-content:center;width:100%}.pic{width:100%;height:auto;display:block}
+.frames{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.frame{display:grid;grid-template-columns:repeat(5,minmax(0,34px));gap:3px;padding:5px;border:3px solid #a79f93;border-radius:10px;background:#fffdf6}
+.frame i{aspect-ratio:1;width:34px;max-width:100%;border-radius:6px;border:1.5px dashed #d5cdbf}.frame i.a{background:#4d8bf0;border:0}.frame i.b{background:#f5a524;border:0}
+.frame i.x{background:linear-gradient(45deg,transparent 44%,#e0412f 45% 55%,transparent 56%),linear-gradient(-45deg,transparent 44%,#e0412f 45% 55%,transparent 56%),#e3ecfb;border:0}
+.rods{display:flex;gap:7px;align-items:flex-end;flex-wrap:wrap;justify-content:center}.rods b{display:grid;gap:2px}.rods i{width:17px;height:13px;border-radius:3px;background:#4d8bf0}.rod{padding:2px;background:#2c5fb8;border-radius:5px}.rod.x{opacity:.28}.ones{margin-left:8px}.ones i{background:#f5a524;height:14px}
+hr{width:100%;border:0;border-top:3px dashed var(--line);margin:2px 0}
+.clock{width:min(100%,300px);height:auto;display:block;touch-action:none}
+.wide{width:100%;height:auto}
+.cups{display:flex;gap:18px;justify-content:center}.cup{margin:0;width:88px;text-align:center;font-weight:800;font-size:22px}
+.cupline{display:flex;gap:10px;align-items:center;justify-self:start}.cupline b{font-size:24px}.cupline div{display:flex;flex-wrap:wrap;gap:4px}.cupline svg{width:40px}
+.cells{display:grid;grid-template-columns:repeat(6,minmax(0,48px));gap:3px;background:#fff;padding:6px;border-radius:10px;border:3px solid #a79f93}.cells i{aspect-ratio:1;width:48px;max-width:100%}.cells .a,.dot.a{background:#4d8bf0}.cells .b,.dot.b{background:#f5a524}
+.dot{display:inline-block;width:26px;height:26px;border-radius:6px;margin-right:8px;vertical-align:-4px}
+.solid{width:min(100%,112px);height:auto;display:block;margin:0 auto}
+.itas{display:flex;gap:26px;align-items:center;justify-content:center}.ita{width:min(230px,46vw);max-height:230px}.one{text-align:center}.one svg{width:66px}.one small{display:block;font-size:14px;color:var(--sub)}
+.graph{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;max-width:460px;border-bottom:4px solid #a79f93}
+.graph>div{display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center}.graph span{display:flex;flex-direction:column-reverse;align-self:end;width:min(100%,44px);gap:3px}.graph b{font-size:14px;padding:4px 0;border-top:4px solid #a79f93;width:100%;text-align:center;white-space:nowrap}
+.hero .pic{width:128px}
+.story{background:#fffdf6;color:#2c2734;border-radius:18px;padding:16px 20px;font-size:clamp(20px,2.3vw,24px);line-height:1.9;width:100%}.story h3{font-size:22px;margin-bottom:6px;font-weight:600}.story p{margin:0 0 4px;border-radius:8px;padding:0 6px}.story p.hot{background:#ffe58a}
+/* こたえる ところ */
+.ans{display:grid;gap:14px}
+.opts{display:grid;gap:12px}.opts.c2,.opts.c4{grid-template-columns:repeat(2,minmax(0,1fr))}.opts.c3w{grid-template-columns:repeat(3,minmax(0,1fr))}.opts.long{grid-template-columns:minmax(0,1fr)}
+.opt{background:var(--card);border:3px solid var(--line);border-bottom:8px solid var(--ed);border-radius:24px;min-height:104px;padding:12px 14px;font-size:clamp(24px,3vw,32px);font-weight:800;line-height:1.35;display:grid;place-items:center;align-content:center;gap:6px;text-align:center}
+.opts.kt .opt{font-family:"Klee One","Hiragino Mincho ProN",serif;font-weight:600;font-size:clamp(26px,3.3vw,36px)}
+.opts.long .opt,.opts.kt.long .opt{font-size:clamp(20px,2.4vw,25px);min-height:84px}
+.opt:active:not(:disabled){transform:translateY(5px);border-bottom-width:3px;margin-bottom:5px}
+.opt .pic{width:64px}.opt .things .pic{width:100%}.opt .things{grid-template-columns:repeat(5,minmax(0,40px));gap:4px}.xl{font-size:44px}
+.opt.no{opacity:.4}.opt.yes{border-color:var(--ok);background:light-dark(#e9f8ef,#1f3a2b)}
+.opt:disabled{opacity:1}.opt.no:disabled{opacity:.38}
+.padbox{display:grid;gap:10px}
+#pad{width:100%;aspect-ratio:2/1.05;max-height:46vh;border-radius:24px;background:#fffdf6;border:3px solid var(--k);touch-action:none;display:block}
+.readrow{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.read{font-size:17px;font-weight:800;color:var(--sub)}.read b{display:inline-block;min-width:1.6em;font-size:44px;line-height:1.1;color:var(--t);font-variant-numeric:tabular-nums;margin-left:8px;text-align:center}
+.keys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}.keys button{min-height:74px;border-radius:20px;background:var(--card);border:3px solid var(--line);border-bottom:7px solid var(--ed);font-size:32px;font-weight:800}
+.keys button:active{transform:translateY(4px);border-bottom-width:3px;margin-bottom:4px}
+.go.k{background:var(--k);border-bottom-color:color-mix(in srgb,var(--k) 70%,#000)}
+.two{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px}.two .btn{min-height:66px}
+.swap{justify-self:center;font-size:15px;font-weight:800;color:var(--t);min-height:44px;padding:4px 14px;text-decoration:underline;text-underline-offset:4px}
+.picks{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px;width:100%}.picks>b{font-size:18px;color:var(--t)}
+.picks>div{order:3;width:100%;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px}.picks button{border:3px solid transparent;border-radius:16px;padding:8px 1px;min-height:84px;background:var(--soft)}.picks button[aria-pressed=true]{border-color:var(--k);background:#ffe58a}
+.slots{display:flex;flex-wrap:wrap;gap:10px;min-height:92px;border:3px dashed var(--k);border-radius:22px;padding:10px;align-items:center}
+.tiles{display:flex;flex-wrap:wrap;gap:10px;min-height:92px}
+.tl{background:#fffdf6;color:#2c2734;border:3px solid var(--k);border-bottom-width:7px;border-radius:18px;padding:8px 16px;min-height:70px;font-size:26px;display:grid;justify-items:center;align-content:center;font-weight:800;line-height:1.3}.tl .pic{width:60px}.tl.pc{font-size:16px;padding:6px 8px;min-width:88px}
+.board{position:relative;width:min(100%,52vh,440px);aspect-ratio:1;background:#fffdf6;border:5px solid var(--k);border-radius:14px;touch-action:none;overflow:hidden;justify-self:center}.board svg,.board canvas{position:absolute;inset:0;width:100%;height:100%}.board .fx{pointer-events:none}
+.hintbox{background:light-dark(#fff6d6,#3a3420);border-radius:20px;padding:12px 16px;display:grid;gap:10px}.hintbox p{font-size:18px;font-weight:800;line-height:1.6}.hintbox .frames,.hintbox .rods{justify-self:center}
+.buddy{grid-template-columns:minmax(0,1fr) 84px}.buddy .bub{font-size:17px;min-height:3em}
+.helpb{justify-self:start}.qs .bub{background:var(--card)}.qs .bub::after{border-left-color:var(--card)}.go{white-space:nowrap}
+/* こたえの シート */
+.sheetb{position:relative;z-index:2;background:light-dark(#e6f8ee,#1d3428);border-top:5px solid var(--ok);padding:14px max(20px,env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));animation:up .25s ease-out;max-height:74vh;overflow:auto}
+.sheetb.see{background:light-dark(#fff3d2,#3a3420);border-color:#f5b70a}
+@keyframes up{0%{transform:translateY(40%)}100%{transform:none}}
+.sheetb>div{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:16px;align-items:center}
+.sheetb h3{font-size:clamp(22px,3vw,30px)}.why{font-size:20px;font-weight:800;line-height:1.6}.why .line{text-align:left;font-size:28px}.why .num{font-size:30px}.why .frames,.why .rods{justify-content:flex-start;margin-top:6px}.why .clock{width:150px}
+.mark{width:96px}
+/* けっか */
+.fin{position:fixed;inset:0;z-index:8;background:var(--bg);overflow:auto}
+.fin .cover .wrap{align-items:center}
+.score{font-size:clamp(48px,9vw,84px);font-weight:800;line-height:1;color:var(--ct)}.score small{font-size:.38em}
+.rlist{list-style:none;margin:0;padding:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}.rlist li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;background:var(--soft);border-radius:16px;padding:8px 14px;font-weight:800;font-size:17px}.rlist .m{width:34px;height:34px}.rlist small{display:block;font-weight:500;font-size:14px;color:var(--sub)}
+.faces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.faces button{background:var(--soft);border:3px solid transparent;border-radius:20px;padding:10px;font-weight:800;font-size:16px;min-height:104px}.faces button[aria-pressed=true]{border-color:var(--t);background:#ffe58a;color:#2c2734}.faces svg{width:56px;display:block;margin:0 auto 4px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 30px}.acts>*{flex:1 1 220px}
+/* おうちの かたへ */
+.pt{word-break:normal}.pt p,.pt li{font-size:15px;line-height:1.75}.pt h3{font-size:18px;margin:20px 0 6px}
+.bars{display:grid;gap:7px}.bars>div{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 6.4em;gap:10px;align-items:center;font-size:14px}.bars i{display:block;height:16px;border-radius:8px;background:var(--soft);overflow:hidden}.bars i b{display:block;height:100%;border-radius:8px;background:var(--k)}.bars span:last-child{text-align:right;color:var(--sub)}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}.tips div{background:var(--soft);border-radius:18px;padding:12px 16px}.tips b{color:var(--t)}
+.src{padding-left:1.2em}.src a{color:var(--t);overflow-wrap:anywhere}
+.setrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}.setrow>span{font-weight:800;font-size:15px;min-width:9em}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;max-width:520px}.cal div{position:relative;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:800;color:var(--sub);border:2px dashed var(--line)}.cal div.on{border:0;color:#fff}.cal div.on svg{position:absolute;inset:0;width:100%;height:100%}.cal div span{position:relative}.cal div.td{outline:3px solid var(--t);outline-offset:2px}.cal .wd{border:0;aspect-ratio:auto;font-size:13px}
+.stkb{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px}.stkb>div{text-align:center;font-size:13px;line-height:1.35;font-weight:800;color:var(--sub)}.stkb svg,.stkb i{width:72px;height:72px;display:block;margin:0 auto 4px}.stkb i{border:3px dashed light-dark(#d6cfc3,#4a4d5c);border-radius:50%}
+@media (max-width:820px){.qs{grid-template-columns:minmax(0,1fr);align-content:start}.sheetb>div{grid-template-columns:64px minmax(0,1fr)}.mark{width:64px}.sheetb .go{grid-column:1/-1}}
+@media (max-width:600px){.road{grid-template-columns:repeat(6,minmax(0,1fr))}.road i:not(:nth-child(10n))::before{display:none}.menu.sub3{gap:10px}.sub3 .tile{padding:12px 6px}.sub3 .tile b{font-size:17px}.sub3 .tile span{font-size:13px}.sub3 .tile svg{width:54px}.cta{padding:14px 16px;gap:10px;min-height:96px}.cta .play{width:52px;height:52px}.opt{min-height:84px}.keys button{min-height:62px}.picks button{min-height:66px}.bars>div{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 5.6em}.buddy{grid-template-columns:minmax(0,1fr) 66px}.qs{gap:14px}.qcard{padding:12px 14px 16px}.hero .pic{width:92px}.itas{gap:14px}.solid{width:min(100%,84px)}}
+@media (max-width:600px){#v-home .label{max-width:none;width:max-content;padding:10px 18px 12px}#v-home h1{font-size:31px;white-space:nowrap}.c3w .opt{font-size:19px;padding:10px 4px}.two .go{padding:8px 12px;font-size:19px}.two .btn{padding:6px 12px;font-size:16px}}
+.opts.c3w .opt{white-space:nowrap}
+.bars span{word-break:keep-all}
+
+/* ---- よみとり だけの ぶぶん（ほかは そうふくしゅうと おなじ） ---- */
+.road{grid-template-columns:repeat(8,minmax(0,1fr))}.road i:nth-child(8n)::before{display:none}
+.road i .pic{position:relative;inset:auto;width:62%;height:auto}
+.cta .pic{width:76px;background:#fffdf6;border-radius:50%;padding:8px}
+.road i.now{background:#fffdf6}
+.lv{margin:20px 0 0;font-size:20px;color:var(--t)}
+.unit{grid-template-columns:64px minmax(0,1fr) auto}.unit .pic{width:64px}.unit .stars{grid-column:3;grid-row:1}
+.pips i{max-width:none}
+.steps{display:flex;gap:6px;flex-wrap:wrap}.steps span{display:flex;gap:6px;align-items:center;border-radius:999px;padding:3px 12px 3px 4px;font-size:14px;font-weight:800;background:var(--soft);color:var(--sub)}
+.steps b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--card);line-height:1}
+.steps .on{background:var(--c);color:#fff}.steps .on b{background:#fff;color:var(--ct)}.steps .ok b{background:var(--ok);color:light-dark(#fff,#16171d)}
+.story{position:relative;font-size:clamp(22px,2.4vw,27px);line-height:2}
+.story p{padding:2px 10px;margin:0 0 6px;border-radius:12px;transition:opacity .2s}
+.story p.dim{opacity:.28}.story p.now,.story p.near{background:#fff0c2}.story p.hot{background:#ffe58a}
+.story p.hit{text-decoration:underline;text-decoration-color:#e0412f;text-decoration-thickness:4px;text-underline-offset:8px}
+.story u{text-decoration:underline dotted #c43f69 3px;text-underline-offset:7px;cursor:pointer}
+.story.pen{touch-action:none;cursor:crosshair;outline:4px dashed var(--c);outline-offset:4px}
+.story.pen u{text-decoration:none}
+.story svg.ink{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.mean{background:light-dark(#fff6d6,#3a3420);border-radius:16px;padding:10px 16px;font-weight:800;font-size:18px}
+.stage{position:relative;width:100%;aspect-ratio:600/340;border-radius:22px;overflow:hidden;border:4px solid var(--c);background:#fff}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%}
+.spot{position:absolute;width:17%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:4px dashed #2c2734;background:rgba(255,255,255,.5);display:grid;place-items:center;padding:0}
+.spot .pic{width:88%}.spot.glow{background:#ffd54a;animation:gl 1s infinite alternate}@keyframes gl{to{box-shadow:0 0 0 10px #ffd54a99}}
+.spot.done{border-color:transparent;background:none}
+.stage.fin .spot:not(.done){display:none}
+.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.item{touch-action:none;background:var(--card);border:3px solid var(--line);border-bottom:8px solid var(--ed);border-radius:24px;padding:12px;display:grid;justify-items:center;font-weight:800;font-size:20px}
+.item .pic{width:88px;pointer-events:none}.item[aria-pressed=true]{border-color:var(--c);background:light-dark(#fff0c2,#4a4020)}
+.ghost{position:fixed;z-index:20;width:92px;transform:translate(-50%,-60%);pointer-events:none}
+.kinds .opt{min-height:120px;font-size:20px}.kinds .opt .pic{width:60px}
+.ord{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ord>div{display:grid;gap:6px;align-content:start;text-align:center;font-weight:800;color:var(--t);font-size:16px}
+.cardp{display:grid;justify-items:center;align-content:center;gap:6px;width:100%;min-height:150px;border-radius:20px;background:#fffdf6;color:#2c2734;border:3px solid var(--c);border-bottom-width:7px;padding:10px 6px;font-weight:800;font-size:17px;line-height:1.4;text-align:center}
+.cardp .pic{width:70px}.cardp.nil{border:3px dashed var(--c);background:none}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.qs.one{grid-template-columns:minmax(0,1fr);max-width:900px}
+.go:disabled{opacity:.4}
+.ex{display:grid;gap:14px}.ex .story{font-size:26px}.ex .stage{width:min(100%,460px);margin:auto}.ex em{font-style:normal;color:light-dark(#b0305a,#ff9dbb)}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:10px 0}.flow>div{position:relative;background:var(--soft);border-radius:18px;padding:12px 14px;font-size:15px;line-height:1.6}
+.flow>div:not(:last-child)::after{content:"";position:absolute;right:-19px;top:50%;margin-top:-10px;border:10px solid transparent;border-left:14px solid var(--c)}
+.flow b{display:block;color:var(--t);font-size:17px}.flow strong{display:block;font-size:26px;line-height:1.3}
+.faces .pic{width:56px;margin:0 auto 4px}
+.why b{color:light-dark(#b0305a,#ff9dbb)}
+@media (max-width:600px){.road{grid-template-columns:repeat(4,minmax(0,1fr))}.flow{grid-template-columns:minmax(0,1fr)}.flow>div:not(:last-child)::after{display:none}.steps span{font-size:14px;padding-right:9px}.cardp{font-size:15px;min-height:128px}.cta .pic{display:none}.unit{grid-template-columns:48px minmax(0,1fr) auto}.unit .pic{width:48px}}
+.unit b{font-size:18px}
+.road{grid-template-columns:repeat(7,minmax(0,1fr))}.road i:nth-child(8n):not(:last-child)::before{display:block}.road i:nth-child(6)::before,.road i:last-child::before{display:none}
+.road .gift{background:#ffd54a;color:#2c2734;border-radius:24%;font-size:clamp(22px,4vw,34px)}.road .gift .wpic{position:static;width:82%;height:82%}
+.wpic{display:block;overflow:visible}
+.story.lng{font-size:clamp(19px,2vw,23px);line-height:1.8}
+.extra{background:#fff0c2;color:#2c2734;border-radius:14px;padding:8px 16px;font-size:clamp(20px,2.2vw,25px)}
+.unit.off{grid-template-columns:40px minmax(0,1fr);border-style:dashed;border-bottom-width:2.5px;background:none}.unit.off b{color:var(--sub)}.lock{width:30px;fill:none;stroke:var(--sub);stroke-width:2.4;stroke-linecap:round}.unit:disabled{opacity:.6}
+.kbox{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:24px;align-items:center;padding-top:44px}.kbox .mas{width:min(100%,240px);margin:auto}
+.wgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0}
+.wit{display:grid;justify-items:center;align-content:space-between;gap:4px;min-height:172px;background:var(--card);border:3px solid var(--line);border-bottom:8px solid var(--ed);border-radius:24px;padding:14px 8px;font-size:17px;line-height:1.35;text-align:center}.wit .wpic{height:80px;width:100%}.wit small{font-size:14px;color:var(--sub)}
+.wit:active{transform:translateY(5px);border-bottom-width:3px;margin-bottom:5px}.wit[aria-pressed=true]{border-color:var(--c);background:light-dark(#fff0c2,#4a4020)}
+.wit.off{border:3px dashed var(--line);background:none;color:var(--sub);align-content:center;transform:none;margin:0}.wit.off i{font-style:normal;font-size:44px;font-weight:800;line-height:1.2}
+.giftp{width:min(260px,70%);margin:24px auto 8px}.giftp .wpic{width:100%;height:170px}
+.ex .opt{font-size:22px}
+@media (max-width:600px){.road{grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.wgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.kbox{grid-template-columns:minmax(0,1fr)}}
+#exM{z-index:90}
+@font-face{font-family:"Klee Num";font-weight:600;font-display:swap;src:url(fonts/klee-num.woff2) format("woff2")}
+.kt,.opts.kt .opt{font-family:"Klee Num","Klee One","Hiragino Mincho ProN",serif}
+#kMas{background:#fff0c2;border-radius:24px;padding:36px 12px 14px}
+.extra+.story{margin-top:12px}
+
+</style>
+</head>
+<body class="tabbed">
+
+<section id="v-home">
+  <header class="cover"><div class="wrap">
+    <div><div class="label"><span class="grade">1ねんせい</span><h1>よみとり</h1></div><p class="say" id="hiSay"></p></div>
+    <div id="hiMas"></div>
+  </div></header>
+  <div class="wrap">
+    <button class="cta" id="cta"><span class="play"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></span><span><b id="ctaT"></b><span id="ctaS"></span></span><span id="ctaN"></span></button>
+    <div class="menu sub3">
+      <button class="tile" data-go="erabu"><svg viewBox="0 0 86 86"><path d="M43 20Q26 8 8 14v54q18-6 35 6 17-12 35-6V14Q60 8 43 20z" fill="#fff" stroke="#c43f69" stroke-width="5" stroke-linejoin="round"/><path d="M43 20v54M17 30q9-2 17 2M17 42q9-2 17 2M52 32q8-4 17-2M52 44q8-4 17-2" stroke="#c43f69" stroke-width="4" stroke-linecap="round" fill="none"/></svg><div><b>えらぶ</b><span>よんだ ぶんしょう</span></div></button>
+      <button class="tile" id="goEx"><svg viewBox="0 0 86 86"><rect x="8" y="14" width="70" height="52" rx="12" fill="#fff6d6" stroke="#f5b70a" stroke-width="5"/><path d="M20 32h36M20 46h20" stroke="#2c2734" stroke-width="5" stroke-linecap="round"/><path d="M20 53h22" stroke="#e0412f" stroke-width="4" stroke-linecap="round"/><path d="M48 60l22-24 9 8-22 24-12 3z" fill="#ffc83d" stroke="#2c2734" stroke-width="3" stroke-linejoin="round"/></svg><div><b>れい</b><span>よみかたの コツ</span></div></button>
+      <button class="tile" id="goMis"><i class="bdg num" id="misB" hidden style="font-style:normal"></i><svg viewBox="0 0 86 86"><path d="M18 44a26 26 0 1 1 8 18" fill="none" stroke="#ee7a2f" stroke-width="9" stroke-linecap="round"/><path d="M6 36l12 14 13-13z" fill="#ee7a2f"/><path d="M38 44l6 7 12-15" stroke="#c43f69" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>なおし</b><span id="misT"></span></div></button>
+    </div>
+    <div class="box"><div class="boxh"><h2 id="roadT"></h2><b id="roadN" class="sub"></b></div><div class="road" id="road"></div><p class="sub" id="roadS" style="margin-top:12px"></p></div>
+    <button class="btn" data-go="ouchi" style="margin:0 0 20px">おうちの かたへ（様子・設定）</button>
+  </div>
+</section>
+
+<section id="v-erabu" hidden>
+  <div class="topb"><div class="wrap"><button class="back" data-go="home" aria-label="ホームへ"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2>ぶんしょうを えらぼう</h2></div></div>
+  <div class="wrap"><div class="chips" id="mTabs" style="margin-top:16px"></div><div id="ug"></div><p class="note" style="margin-bottom:16px">ほし 1こ：さいごまで よんだ　2こ：もんだいが ぜんぶ じぶんで できた　3こ：べつの ひにも よんだ</p></div>
+</section>
+
+<section id="v-kise" hidden>
+  <div class="topb"><div class="wrap"><button class="back" data-go="home" aria-label="ホームへ"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2>きせかえ</h2></div></div>
+  <div class="wrap kise"><div class="box kbox"><div id="kMas"></div><p class="ask" id="kT"></p></div><div id="kL"></div></div>
+</section>
+
+<section id="v-seal" hidden>
+  <div class="topb"><div class="wrap"><button class="back" data-go="home" aria-label="ホームへ"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2>シールちょう</h2></div></div>
+  <div class="wrap">
+    <div class="box"><h2>がんばった ひ</h2><div class="cal" id="cal"></div></div>
+    <div class="box"><h2>さくせん シール</h2><p class="sub" id="stN" style="margin-bottom:12px"></p><div class="stkb" id="stk"></div></div>
+    <button class="btn" data-go="ouchi" style="margin:0 0 20px">おうちの かたへ（様子・設定）</button>
+  </div>
+</section>
+
+<section id="v-ouchi" class="pt" hidden>
+  <div class="topb"><div class="wrap"><button class="back" data-go="home" aria-label="ホームへ"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2>おうちの かたへ</h2></div></div>
+  <div class="wrap">
+    <div class="box"><h2>3か月の予定</h2><div class="flow" id="oPlan"></div><p class="sub">日曜日は休みで、1日に1歩だけ進みます。1週間は、新しい文章5本と「たしかめの ひ」です。休んだ日があっても、進んだ分は減りません。毎週6日取り組むと12週間、間があけばその分だけ延びます。</p></div>
+    <div class="box"><h2>どこで止まりやすいか</h2><p id="oSum"></p><div class="flow" id="oFlow"></div><p class="sub">数字は、最近10回のうち、ヒントや間違いなしでできた割合です。問題数が少ないので、目安として見てください。</p></div>
+    <div class="box"><h2>今、家でできること</h2><div class="tips" id="oTips"></div></div>
+    <div class="box"><h2>問いの種類ごとの様子</h2><div id="oBars"></div></div>
+    <div class="box"><h2>設定</h2>
+      <button class="sw" id="swVoice" role="switch"><i></i>問いと声かけを声で読み上げる</button>
+      <h3>記録のひかえ</h3>
+      <p>記録は、この端末の中だけに保存します。外部には送りません。履歴の消去や端末の故障で消えることがあるので、ときどきひかえを取ってください。</p>
+      <div class="chips" style="margin:10px 0"><button class="btn" id="bkCopy">ひかえをコピー</button><button class="btn" id="bkFile">ファイルに保存</button></div>
+      <textarea id="bkText" aria-label="ひかえ" placeholder="コピーしたひかえをここに貼る"></textarea>
+      <div class="chips" style="margin-top:8px"><button class="btn" id="bkLoad">貼ったひかえで元に戻す</button><button class="btn" id="rs">記録をすべて消す</button><button class="btn" id="rs2" hidden style="color:var(--red)">本当に消す（元に戻せません）</button></div>
+      <p class="sub" id="bkMsg" aria-live="polite"></p>
+    </div>
+    <div class="box"><h2>このアプリの考え方</h2>
+      <h3>1回の流れ</h3>
+      <div class="flow"><div><b>1. つかむ</b>1文ずつ読み、文のとおりに絵を動かします。</div><div><b>2. こたえる</b>何を聞かれたかを選び、証拠の文に線を引き、聞かれた形で答えます。</div><div><b>3. たしかめる</b>絵カードを順番に並べ、自分の言葉で話します。</div></div>
+      <h3>絵を動かすのは、文と場面を結びつけるため</h3>
+      <p>文に合わせて人形などを動かす、または動かす様子を想像すると、読み返すだけの場合より、記憶と理解がよくなったという実験があります［1］。英語での研究なので、日本語でも同じ大きさの効果があるとは言い切れません。</p>
+      <h3>答える前に「何を聞かれたか」を選ぶ</h3>
+      <p>「どこ」と聞かれて人の名前を答えるような間違いは、文章が分かっていても起こります。そこで、答えの選択肢には「中身の間違い」と「形の間違い」を1つずつ入れ、分けて記録します。米国教育省の手引きは、低学年に読み方の作戦を教えることを、最も強い根拠の段階ですすめています［2］。ただし、この3手順そのものの効果を確かめた研究ではありません。</p>
+      <h3>証拠の文に線を引く</h3>
+      <p>学習指導要領では、1・2年生の「読むこと」に「文章の中の重要な語や文を考えて選び出すこと」があります［3］。勘で当てるのではなく、本文に戻る習慣をつけます。</p>
+      <h3>順番に並べて話す</h3>
+      <p>同じく「時間的な順序や事柄の順序などを考えながら、内容の大体を捉えること」に当たります［3］。話の組み立てを使って内容をつかむことは、手引きでもすすめられています［2］。</p>
+      <h3>3か月で、少しずつ自分の力へ</h3>
+      <p>1か月目は1つの文から答えを見つけ、2か月目は「それ」や2つの文をつなげて考えます。3か月目は「〜ではありません」「はじめは〜、でも〜」のような引っかけに気づく練習です。間違えたときは、どこに気をつけるかをその場で伝えます。1日1歩にしたのは、小学1・2年生の理科の授業で、まとめて学ぶより日を分けたほうが、学びを別の場面に使いやすかったという実験があるためです［5］。1グループ12人の小さな研究で、読解を調べたものではありません。</p>
+      <h3>ごほうびは、点数ではなく取り組みに</h3>
+      <p>あらかじめ約束した物のごほうびは、取り組みに対して渡しても、自分からやりたい気持ちを弱めることがあり、その傾向は子どもで強いと報告されています［6］。そこで、着せ替えは飾りだけにし、間違えても必ず進み、休んでも失わず、何を着せるかは自分で選べるようにしました。「どう読んだか」をほめる言葉を主役にしてください。</p>
+      <h3>できたら足場をはずす</h3>
+      <p>「何を聞かれたか」を続けて6回選べたら、その手順は自動で省きます。3か月目と「たしかめの ひ」は、初めから省きます。聞かれたことと形の違う答えを選んだら、また出ます。</p>
+      <h3>見た目の理由</h3>
+      <p>赤みの色は「そうふくしゅう」の「こくご」と同じにし、教科を色で思い出せるようにしました。本文は教科書に近い書体と広い行間にし、色をつけるのは今読む文だけにして、目を向ける場所を1つに絞っています。幼い子どもには2cm四方以上のボタンがすすめられているため［4］、押す場所は大きくしています。時間制限と順位はありません。</p>
+      <h3>出典</h3>
+      <ol class="src">
+        <li>Glenberg ほか（2004）文に合わせた操作と読解（Journal of Educational Psychology） <a href="https://asu.elsevierpure.com/en/publications/activity-and-imagined-activity-can-enhance-young-childrens-readin">asu.elsevierpure.com</a></li>
+        <li>米国教育省 WWC　幼稚園から3年生の読解指導の手引き <a href="https://ies.ed.gov/ncee/wwc/PracticeGuide/14">ies.ed.gov</a></li>
+        <li>文部科学省　小学校学習指導要領（平成29年告示）解説 国語編 <a href="https://www.mext.go.jp/content/20220606-mxt_kyoiku02-100002607_002.pdf">mext.go.jp</a></li>
+        <li>Nielsen Norman Group　子どもの身体発達と画面設計 <a href="https://www.nngroup.com/articles/children-ux-physical-development/">nngroup.com</a></li>
+        <li>Vlach・Sandhofer（2012）小学1・2年生の間隔をあけた学習 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3399982">pmc.ncbi.nlm.nih.gov</a></li>
+        <li>Deci・Koestner・Ryan（1999）ごほうびと意欲の128研究のまとめ <a href="https://pure.ewha.ac.kr/en/publications/a-meta-analytic-review-of-experiments-examining-the-effects-of-ex/">pure.ewha.ac.kr</a></li>
+      </ol>
+      <p class="note">文章と絵は、すべてこのアプリのために作りました。／ 書体：M PLUS Rounded 1c・Klee One（SIL Open Font License 1.1）</p>
+    </div>
+  </div>
+</section>
+
+<nav class="tabs" id="tabs">
+  <button data-go="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>ホーム</button>
+  <button data-go="erabu"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.500"/><rect x="13" y="4" width="7" height="7" rx="1.500"/><rect x="4" y="13" width="7" height="7" rx="1.500"/><rect x="13" y="13" width="7" height="7" rx="1.500"/></svg>えらぶ</button>
+  <button data-go="kise"><svg viewBox="0 0 24 24"><path d="M9 3l-6 4 2 5 3-1v10h8V11l3 1 2-5-6-4q-3 4-6 0z"/></svg>きせかえ</button>
+  <button data-go="seal"><svg viewBox="0 0 24 24"><path d="M12 3l2.600 5.400 5.900.8-4.300 4.100 1 5.900L12 16.400 6.800 19.200l1-5.900L3.500 9.200l5.900-.8z"/></svg>シール</button>
+</nav>
+
+<section class="full" id="qz" hidden>
+  <div class="topb"><div class="wrap"><button class="back" id="quit" aria-label="やめる"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="pips" id="pips" role="img"></div></div></div>
+  <div class="qs" id="qscroll">
+    <div class="qcard" id="qL"></div>
+    <div class="ans-col" style="display:grid;gap:14px">
+      <div class="ans" id="qR" style="touch-action:manipulation"></div>
+      <div class="hintbox" id="hint" aria-live="polite" hidden></div>
+      <div class="buddy"><div class="bub" id="budB"></div><div id="budM"></div></div>
+    </div>
+  </div>
+  <div class="sheetb" id="sheet" hidden></div>
+</section>
+<div class="modal" id="exM" hidden><div class="ex" id="exB"></div></div>
+
+<section class="fin" id="fin" hidden>
+  <header class="cover"><div class="wrap"><div><div class="label" id="fHead"></div><p class="say" id="fSay"></p></div><div id="fMas"></div></div></header>
+  <div class="wrap">
+    <div class="box" id="fFace"><h2>どの さくせんが やくに たった？</h2><div class="faces" id="faces"></div><p class="sub" id="fFaceT" aria-live="polite" style="margin-top:8px"></p></div>
+    <div class="box"><h2>とりくんだ もんだい</h2><ul class="rlist" id="fList"></ul></div>
+    <div class="acts"><button class="go" id="fHome">ホームへ</button><button class="btn" id="fAgain"></button></div>
+  </div>
+</section>
+
+<script>/* 1ねんせい シリーズ共通：キャラクター・はなまる・シール・きろくの保存とひかえ・こえ */
+const ONE = (() => {
+  const INK = '#2a2333';
+  // ---- かお（全キャラ共通。かおの まんなか cx,cy だけ キャラごとに かえる） ----
+  function face(pose, cx, cy) {
+    const L = cx - 15, R = cx + 15, ey = cy - 4;
+    let eyes;
+    if (pose === 'yay') eyes = `<path d="M${L-6} ${ey+2}q6-9 12 0M${R-6} ${ey+2}q6-9 12 0" fill="none" stroke="${INK}" stroke-width="4.2" stroke-linecap="round"/>`;
+    else if (pose === 'oops') eyes = `<path d="M${L-6} ${ey-5}l12 5-12 5M${R+6} ${ey-5}l-12 5 12 5" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
+    else {
+      const dx = pose === 'think' ? -2 : pose === 'point' ? -3 : 0, dy = pose === 'think' ? -2 : 0;
+      eyes = `<g fill="${INK}"><ellipse cx="${L}" cy="${ey}" rx="5.6" ry="7.4"/><ellipse cx="${R}" cy="${ey}" rx="5.6" ry="7.4"/></g><g fill="#fff"><circle cx="${L+dx+1.6}" cy="${ey+dy-3}" r="2.3"/><circle cx="${R+dx+1.6}" cy="${ey+dy-3}" r="2.3"/></g>`;
+    }
+    const my = cy + 10;
+    const mouth = {
+      yay: `<path d="M${cx-10} ${my-2}h20q-1 13-10 13t-10-13z" fill="#e2574c" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/>`,
+      oops: `<path d="M${cx-8} ${my+4}q4-5 8 0t8 0" fill="none" stroke="${INK}" stroke-width="3.6" stroke-linecap="round"/>`,
+      think: `<path d="M${cx-5} ${my+3}h10" stroke="${INK}" stroke-width="3.8" stroke-linecap="round"/>`
+    }[pose] || `<path d="M${cx-8} ${my}q8 8 16 0" fill="none" stroke="${INK}" stroke-width="3.8" stroke-linecap="round"/>`;
+    const blush = `<g fill="#ff8fa3" opacity=".55"><ellipse cx="${L-9}" cy="${cy+8}" rx="7" ry="4.5"/><ellipse cx="${R+9}" cy="${cy+8}" rx="7" ry="4.5"/></g>`;
+    const sweat = pose === 'oops' ? `<path d="M${R+20} ${ey-20}q6 9 0 12-6-3 0-12z" fill="#8fd0ff" stroke="${INK}" stroke-width="2"/>` : '';
+    return blush + eyes + mouth + sweat;
+  }
+  // ---- うで・あし（全キャラ共通） ----
+  function limbs(pose, lx, rx, ay, ly, lx2, rx2) {
+    const A = {
+      hi: `M${lx} ${ay}q-14 10-10 26M${rx} ${ay}q20-8 18-36`,
+      yay: `M${lx} ${ay}Q${lx-20} ${ay-12} ${lx-16} ${ay-38}M${rx} ${ay}Q${rx+20} ${ay-12} ${rx+16} ${ay-38}`,
+      oops: `M${lx} ${ay}q-14 2-8-18M${rx} ${ay}q14 2 8-18`,
+      think: `M${lx} ${ay}q-14 10-10 26M${rx} ${ay}q16 10-2 22-12 4-20-6`,
+      point: `M${lx} ${ay}q-18-4-34-10M${rx} ${ay}q14 10 10 26`,
+      stand: `M${lx} ${ay}q-14 10-10 26M${rx} ${ay}q14 10 10 26`
+    }[pose] || '';
+    return `<g fill="none" stroke="${INK}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="${A}"/><path d="M${lx2} ${ly}v14h-8M${rx2} ${ly}v14h8"/></g>`;
+  }
+  // ---- からだ（キャラごと） ----
+  const BODY = {
+    // えんぴつ（かきじゅん）
+    pencil: () => `<path d="M80 6 50 46h60z" fill="#f4d3a2"/><path d="M80 6 70 19h20z" fill="${INK}"/>
+      <path d="M50 46h60v86H50z" fill="#ffc83d"/><path d="M50 46h16v86H50zM94 46h16v86H94z" fill="#f5a524"/>
+      <path d="M48 132h64v10H48z" fill="#b9bcc8"/><path d="M48 142h64v8a12 12 0 0 1-12 12H60a12 12 0 0 1-12-12z" fill="#ff8fab"/>
+      <path d="M50 46l10 6 10-6 10 6 10-6 10 6 10-6" fill="none" stroke="#e0b57a" stroke-width="3" stroke-linejoin="round"/>`,
+    // かずブロック（けいさん）
+    block: () => `<path d="M36 50l20-20h88l-20 20z" fill="#9cc2ff"/><path d="M124 50l20-20v88l-20 20z" fill="#2c64c4"/>
+      <rect x="34" y="48" width="92" height="92" rx="14" fill="#4d8bf0"/>
+      <g fill="#fff" opacity=".9"><circle cx="70" cy="40" r="4.5"/><circle cx="90" cy="40" r="4.5"/><circle cx="110" cy="40" r="4.5"/></g>`,
+    // ランドセル（そうふくしゅう）
+    bag: () => `<path d="M62 38q0-16 18-16t18 16" fill="none" stroke="#8f3a28" stroke-width="7" stroke-linecap="round"/>
+      <rect x="28" y="84" width="16" height="44" rx="8" fill="#a8452f"/><rect x="116" y="84" width="16" height="44" rx="8" fill="#a8452f"/>
+      <rect x="36" y="36" width="88" height="108" rx="18" fill="#c9583d"/><rect x="42" y="118" width="76" height="26" rx="10" fill="#a8452f"/>
+      <path d="M36 54a18 18 0 0 1 18-18h52a18 18 0 0 1 18 18v56a16 16 0 0 1-16 16H52a16 16 0 0 1-16-16z" fill="#e2755a"/>
+      <path d="M44 56a12 12 0 0 1 12-12h48a12 12 0 0 1 12 12v50a12 12 0 0 1-12 12H56a12 12 0 0 1-12-12z" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="5 4" opacity=".6"/>
+      <rect x="71" y="119" width="18" height="15" rx="4" fill="#ffd54a" stroke="#c99a1c" stroke-width="2"/>
+      <path d="M46 34q4-26 34-26t34 26z" fill="#ffd21f"/><path d="M38 34h84q8 0 8 5t-8 5H38q-8 0-8-5t8-5z" fill="#f5b70a"/><circle cx="80" cy="8" r="4.500" fill="#f5b70a"/>`,
+    // ほん（よみとり）
+    book: () => `<path d="M42 24h80a8 8 0 0 1 8 8v104H42z" fill="#2f8a57"/><path d="M40 122h84v16H40z" fill="#fff8e6"/><path d="M44 127h80M44 133h80" stroke="#d9cba8" stroke-width="2"/>
+      <path d="M32 34a14 14 0 0 1 14-14h70a8 8 0 0 1 8 8v94H46a10 10 0 0 0 0 20h78v4H46a14 14 0 0 1-14-14z" fill="#4db378"/><path d="M32 34a14 14 0 0 1 14-14h4v102h-4a14 14 0 0 0-14 8z" fill="#2f8a57"/>
+      <rect x="58" y="29" width="58" height="19" rx="7" fill="#fff8e6"/><path d="M66 38.500h42" stroke="#4db378" stroke-width="4" stroke-linecap="round"/><path d="M100 122h14v34l-7-7-7 7z" fill="#ffd21f"/>`
+  };
+  const GEO = { pencil: {cx: 80, cy: 86, lx: 50, rx: 110, ay: 104, ly: 160, lx2: 68, rx2: 92, vh: 184},
+                block:  {cx: 80, cy: 92, lx: 36, rx: 145, ay: 100, ly: 138, lx2: 64, rx2: 98, vh: 166},
+                bag:    {cx: 80, cy: 80, lx: 34, rx: 126, ay: 92, ly: 142, lx2: 66, rx2: 94, vh: 168},
+                book:   {cx: 87, cy: 82, lx: 32, rx: 128, ay: 94, ly: 146, lx2: 62, rx2: 92, vh: 172} };
+  function mascot(kind, pose = 'stand', cls = 'mas') {
+    const g = GEO[kind];
+    return `<svg class="${cls}" viewBox="-20 -10 200 ${g.vh + 12}" aria-hidden="true"><ellipse cx="80" cy="${g.vh}" rx="46" ry="7" fill="#000" opacity=".15"/>${limbs(pose, g.lx, g.rx, g.ay, g.ly, g.lx2, g.rx2)}${BODY[kind]()}${face(pose, g.cx, g.cy)}</svg>`;
+  }
+  // ---- はなまる ----
+  function hanamaru(color = '#e2483d') {
+    let p = '';
+    const n = 9, R = 36, r = 12;
+    for (let i = 0; i < n; i++) {
+      const a1 = i / n * Math.PI * 2 - Math.PI / 2, a2 = (i + 1) / n * Math.PI * 2 - Math.PI / 2;
+      const x1 = 60 + R * Math.cos(a1), y1 = 60 + R * Math.sin(a1), x2 = 60 + R * Math.cos(a2), y2 = 60 + R * Math.sin(a2);
+      p += (i ? '' : `M${x1.toFixed(1)} ${y1.toFixed(1)}`) + `A${r} ${r} 0 1 1 ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+    }
+    return `<svg class="hana" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="${color}" stroke-width="5" stroke-linecap="round"><path d="${p}"/><path d="M60 34a26 26 0 1 1-26 26 18 18 0 0 1 18-18 12 12 0 0 1 12 12"/></g></svg>`;
+  }
+  const batsu = (color = '#3b6fd4') => `<svg class="hana" viewBox="0 0 120 120" aria-hidden="true"><path d="M30 30l60 60M90 30l-60 60" stroke="${color}" stroke-width="13" stroke-linecap="round"/></svg>`;
+  // ---- シール（ほし・はな・ハート・まる） ----
+  const SHAPES = [
+    c => `<path d="M50 6l13 27 30 4-22 21 5 30-26-14-26 14 5-30L7 37l30-4z" fill="${c}" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>`,
+    c => `<g fill="${c}" stroke="#fff" stroke-width="4">${[0,72,144,216,288].map(a => `<circle cx="${50+24*Math.sin(a*Math.PI/180)}" cy="${50-24*Math.cos(a*Math.PI/180)}" r="20"/>`).join('')}</g><circle cx="50" cy="50" r="15" fill="#ffd54a" stroke="#fff" stroke-width="4"/>`,
+    c => `<path d="M50 88C18 64 8 46 14 30c6-16 28-18 36 0 8-18 30-16 36 0 6 16-4 34-36 58z" fill="${c}" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>`,
+    c => `<circle cx="50" cy="50" r="42" fill="${c}" stroke="#fff" stroke-width="5"/><circle cx="36" cy="36" r="8" fill="#fff" opacity=".5"/>`
+  ];
+  const sticker = (i, color) => `<svg viewBox="0 0 100 100" aria-hidden="true">${SHAPES[i % SHAPES.length](color)}</svg>`;
+
+  // ---- きろく（このiPadの中だけ。外には送らない） ----
+  function store(key, defaults) {
+    let s;
+    try { s = JSON.parse(localStorage.getItem(key)) || {}; } catch (e) { s = {}; }
+    for (const k in defaults) if (s[k] === undefined) s[k] = structuredClone(defaults[k]);
+    const save = () => { try { s.at = Date.now(); localStorage.setItem(key, JSON.stringify(s)); } catch (e) {} };
+    try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
+    return {
+      get data() { return s; }, save,
+      backup: () => JSON.stringify({app: key, ...s}),
+      restore(txt) {
+        const o = JSON.parse(txt);
+        if (!o || o.app !== key) throw new Error('ちがう アプリの ひかえです');
+        delete o.app; s = Object.assign(structuredClone(defaults), o); save();
+      },
+      reset() { s = structuredClone(defaults); save(); }
+    };
+  }
+  const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
+
+  // ---- こえ ----
+  let voiceOn = () => true;
+  function say(t) {
+    if (!voiceOn() || !('speechSynthesis' in window)) return;
+    try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'ja-JP'; u.rate = 1.02; speechSynthesis.speak(u); } catch (e) {}
+  }
+  // ---- ひかえ（コピー・ファイル・はりつけ） ----
+  async function copyText(t) {
+    try { await navigator.clipboard.writeText(t); return true; }
+    catch (e) { const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (_) {} a.remove(); return ok; }
+  }
+  function saveFile(name, text) {
+    const url = URL.createObjectURL(new Blob([text], {type: 'application/json'}));
+    const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+  }
+  // ---- 通信なしで ひらけるように ----
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost'))
+    try { navigator.serviceWorker.register('sw.js', {scope: './', updateViaCache: 'none'}).then(r => r.update()).catch(() => {}); } catch (e) {}
+  document.addEventListener('gesturestart', e => e.preventDefault());
+  const esc = s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  return { mascot, hanamaru, batsu, sticker, store, today, say, setVoice: f => voiceOn = f, copyText, saveFile, esc };
+})();
+</script>
+<script>/* え（すべて この アプリの ための オリジナル。64×64） */
+const PIC = (() => {
+  const K = '#2a2333';
+  const eye = (x, y, r = 2.6) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${K}"/>`;
+  const petals = (n, cx, cy, d, r, f) => Array.from({length: n}, (_, i) => { const a = i / n * Math.PI * 2 - Math.PI / 2; return `<circle cx="${(cx + d * Math.cos(a)).toFixed(1)}" cy="${(cy + d * Math.sin(a)).toFixed(1)}" r="${r}" fill="${f}"/>`; }).join('');
+  const head = (c, ears, extra = '') => `${ears}<circle cx="32" cy="36" r="22" fill="${c}"/>${eye(24, 34, 3)}${eye(40, 34, 3)}<path d="M28 43q4 4 8 0" fill="none" stroke="${K}" stroke-width="2.4" stroke-linecap="round"/>${extra}`;
+  const leaf = '#4fae5b', stem = '#3a8a5c';
+  const P = {
+    apple: `<path d="M32 18c-6-7-22-5-22 13 0 14 9 25 16 25 3 0 4-1 6-1s3 1 6 1c7 0 16-11 16-25 0-18-16-20-22-13z" fill="#e5483d"/><path d="M32 18q0-8 5-11" stroke="#7a4a2b" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M37 12q9-7 14 0-8 6-14 0z" fill="${leaf}"/><path d="M17 28q1-6 6-7" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/>`,
+    mikan: `<circle cx="32" cy="36" r="22" fill="#ff9a2e"/><path d="M32 16q-8-8-14-3 6 7 14 3z" fill="${leaf}"/><circle cx="32" cy="18" r="3" fill="${stem}"/><path d="M18 30q2-6 7-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/>`,
+    berry: `<path d="M32 58C14 48 8 32 14 22c6-8 30-8 36 0 6 10 0 26-18 36z" fill="#ee4b5e"/><path d="M14 20q10 6 18 0 8 6 18 0-6-10-18-10T14 20z" fill="${leaf}"/><g fill="#ffe08a"><circle cx="24" cy="30" r="1.8"/><circle cx="40" cy="30" r="1.8"/><circle cx="32" cy="36" r="1.8"/><circle cx="25" cy="42" r="1.8"/><circle cx="39" cy="42" r="1.8"/><circle cx="32" cy="49" r="1.8"/></g>`,
+    fish: `<path d="M44 32 60 18v28z" fill="#2f86c9"/><ellipse cx="27" cy="32" rx="22" ry="15" fill="#54b4ee"/>${eye(15, 29, 3)}<path d="M28 24q6 8 0 16" fill="none" stroke="#2f86c9" stroke-width="3" stroke-linecap="round"/>`,
+    ball: `<circle cx="32" cy="32" r="24" fill="#fff"/><path d="M32 8a24 24 0 0 1 24 24H32z" fill="#e5483d"/><path d="M32 56A24 24 0 0 1 8 32h24z" fill="#2f86c9"/><circle cx="32" cy="32" r="24" fill="none" stroke="${K}" stroke-width="2.5"/>`,
+    star: `<path d="M32 6l8 17 18 2-13 13 3 18-16-9-16 9 3-18L6 25l18-2z" fill="#f7b81c"/>`,
+    car: `<path d="M8 40v-8q0-4 5-5l5-1 6-9q2-3 6-3h12q4 0 6 3l5 9 3 1q4 1 4 5v8z" fill="#e5483d"/><path d="M24 26l5-7h6v7zM39 19h6l4 7H39z" fill="#dff1ff"/><g fill="${K}"><circle cx="20" cy="42" r="7"/><circle cx="46" cy="42" r="7"/></g><g fill="#c9ccd6"><circle cx="20" cy="42" r="3"/><circle cx="46" cy="42" r="3"/></g>`,
+    pencil: `<g transform="rotate(35 32 32)"><path d="M26 16h12v32H26z" fill="#ffc83d"/><path d="M26 16l6-12 6 12z" fill="#f4d3a2"/><path d="M29.500 9l2.500-5 2.500 5z" fill="${K}"/><path d="M26 48h12v4H26z" fill="#b9bcc8"/><path d="M26 52h12v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4z" fill="#ff8fab"/></g>`,
+    rabbit: head('#fbeef2', '<path d="M22 20Q14-2 24 2q8 6 6 18zM42 20Q50-2 40 2q-8 6-6 18z" fill="#fbeef2" stroke="#e7b9c7" stroke-width="2"/><path d="M24 16q-3-10 1-10M40 16q3-10-1-10" stroke="#ffb3c4" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="32" cy="36" r="23" fill="#e7b9c7"/>'),
+    cat: head('#f4b45c', '<path d="M12 32 14 8l16 10zM52 32 50 8 34 18z" fill="#f4b45c"/>', `<path d="M8 38h9M8 44h9M47 38h9M47 44h9" stroke="${K}" stroke-width="1.8" stroke-linecap="round"/>`),
+    dog: head('#d9a878', '', '<path d="M12 22Q2 26 6 44q8 4 10-10zM52 22q10 4 6 22-8 4-10-10z" fill="#8a5a3a"/>'),
+    frog: `<circle cx="20" cy="18" r="9" fill="#5cbf5a"/><circle cx="44" cy="18" r="9" fill="#5cbf5a"/><ellipse cx="32" cy="38" rx="24" ry="19" fill="#5cbf5a"/><circle cx="20" cy="17" r="5" fill="#fff"/><circle cx="44" cy="17" r="5" fill="#fff"/>${eye(20, 17)}${eye(44, 17)}<path d="M20 42q12 9 24 0" fill="none" stroke="${K}" stroke-width="2.6" stroke-linecap="round"/>`,
+    bear: head('#a9744a', '<circle cx="16" cy="18" r="8" fill="#a9744a"/><circle cx="48" cy="18" r="8" fill="#a9744a"/>', '<ellipse cx="32" cy="42" rx="9" ry="7" fill="#e9cfae"/><circle cx="32" cy="39" r="2.8" fill="#2a2333"/>'),
+    pig: head('#ffb0c0', '<path d="M12 26 14 8l16 8zM52 26 50 8l-16 8z" fill="#ff8fa6"/>', '<ellipse cx="32" cy="42" rx="9" ry="6.500" fill="#ff8fa6"/><circle cx="29" cy="42" r="1.900" fill="#8a3a4c"/><circle cx="35" cy="42" r="1.900" fill="#8a3a4c"/>'),
+    panda: `<circle cx="15" cy="18" r="8" fill="${K}"/><circle cx="49" cy="18" r="8" fill="${K}"/><circle cx="32" cy="36" r="22" fill="#fff" stroke="#cfc9c0" stroke-width="2"/><ellipse cx="23" cy="34" rx="6" ry="7.500" fill="${K}" transform="rotate(20 23 34)"/><ellipse cx="41" cy="34" rx="6" ry="7.500" fill="${K}" transform="rotate(-20 41 34)"/><circle cx="24" cy="33" r="2.200" fill="#fff"/><circle cx="40" cy="33" r="2.200" fill="#fff"/><ellipse cx="32" cy="43" rx="3.400" ry="2.400" fill="${K}"/><path d="M28 48q4 3 8 0" stroke="${K}" stroke-width="2.200" fill="none" stroke-linecap="round"/>`,
+    chick: `<circle cx="32" cy="34" r="22" fill="#ffd54a"/>${eye(24, 30, 3)}${eye(40, 30, 3)}<path d="M27 37h10l-5 7z" fill="#ff8a2e"/><path d="M26 58v-4M38 58v-4" stroke="#ff8a2e" stroke-width="3.4" stroke-linecap="round"/>`,
+    tulip: `<path d="M32 34v26" stroke="${stem}" stroke-width="4" stroke-linecap="round"/><path d="M32 56q-14-2-16-16 12 2 16 16zM32 56q14-2 16-16-12 2-16 16z" fill="${leaf}"/><path d="M16 10l8 7 8-11 8 11 8-7q3 28-16 28T16 10z" fill="#ee4b6e"/>`,
+    sakura: petals(5, 32, 32, 15, 11, '#ffb3c9') + `<circle cx="32" cy="32" r="7" fill="#ff86a8"/>`,
+    dandelion: `<path d="M32 30v30" stroke="${stem}" stroke-width="4" stroke-linecap="round"/><path d="M32 60q-16 0-20-10 14-2 20 10zM32 60q16 0 20-10-14-2-20 10z" fill="${leaf}"/>${petals(12, 32, 22, 12, 5, '#ffcb2e')}<circle cx="32" cy="22" r="10" fill="#f5a81c"/>`,
+    himawari: petals(12, 32, 30, 19, 7, '#ffc928') + `<circle cx="32" cy="30" r="14" fill="#8a5a2b"/><path d="M32 50v12" stroke="${stem}" stroke-width="5" stroke-linecap="round"/>`,
+    kabuto: `<path d="M32 22V6m0 6l-8-7m8 7l8-7" stroke="#6b3f22" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M14 30l-9-5M13 40H4M16 50l-8 6M50 30l9-5M51 40h9M48 50l8 6" stroke="#4d2c17" stroke-width="3.4" stroke-linecap="round"/><ellipse cx="32" cy="40" rx="18" ry="20" fill="#8a4f2a"/><path d="M16 32q16-9 32 0M32 30v30" stroke="#4d2c17" stroke-width="3" fill="none"/>`,
+    suika: `<path d="M6 24h52a26 26 0 0 1-52 0z" fill="#2f8f4a"/><path d="M11 24h42a21 21 0 0 1-42 0z" fill="#ef4f58"/><g fill="${K}"><ellipse cx="24" cy="31" rx="1.8" ry="3"/><ellipse cx="32" cy="36" rx="1.8" ry="3"/><ellipse cx="40" cy="31" rx="1.8" ry="3"/></g>`,
+    momiji: `<path d="M32 5l5 13 11-6-3 13 14 2-10 9 5 9-14-1-6 5v11h-4V49l-6-5-14 1 5-9L5 27l14-2-3-13 11 6z" fill="#e8562f"/><path d="M32 50V24M32 42l-11-9M32 42l11-9" stroke="#b53a1b" stroke-width="2" stroke-linecap="round"/>`,
+    donguri: `<path d="M14 28h36q0 22-18 32-18-10-18-32z" fill="#c98a45"/><path d="M10 28q2-16 22-16t22 16z" fill="#7a5230"/><path d="M32 12V6" stroke="#7a5230" stroke-width="4" stroke-linecap="round"/><path d="M22 34q0 8 5 14" stroke="#fff" stroke-width="3" opacity=".5" fill="none" stroke-linecap="round"/>`,
+    tombo: `<g fill="#cfe8f7" stroke="#7fb4d4" stroke-width="1.6"><ellipse cx="17" cy="22" rx="14" ry="5" transform="rotate(12 17 22)"/><ellipse cx="47" cy="22" rx="14" ry="5" transform="rotate(-12 47 22)"/><ellipse cx="18" cy="32" rx="13" ry="4.500" transform="rotate(-10 18 32)"/><ellipse cx="46" cy="32" rx="13" ry="4.500" transform="rotate(10 46 32)"/></g><path d="M32 22v36" stroke="#d8432e" stroke-width="6" stroke-linecap="round"/><circle cx="32" cy="15" r="8" fill="#b8331f"/>${eye(28, 13)}${eye(36, 13)}`,
+    yukidaruma: `<circle cx="32" cy="45" r="16" fill="#fff" stroke="#b9cfe2" stroke-width="2.500"/><circle cx="32" cy="22" r="12" fill="#fff" stroke="#b9cfe2" stroke-width="2.500"/><path d="M20 14l24-3-3-9-17 2z" fill="#2f86c9"/>${eye(28, 21)}${eye(36, 21)}<path d="M20 32q12 6 24 0l-1 5q-11 5-22 0z" fill="#e5483d"/><path d="M32 24l6 2-6 1z" fill="#ff8a2e"/>`,
+    kotatsu: `<path d="M4 50q4-20 10-24h36q6 4 10 24-6 5-11 0-6 5-11 0-6 5-11 0-6 5-12 0-6 5-11 0z" fill="#e5483d"/><path d="M10 22h44v5H10z" fill="#a9744a"/><circle cx="32" cy="16" r="6" fill="#ff9a2e"/><path d="M32 11q4-4 7-1" stroke="${leaf}" stroke-width="3" fill="none" stroke-linecap="round"/><g fill="#ffd6cf"><circle cx="20" cy="38" r="3"/><circle cx="32" cy="42" r="3"/><circle cx="44" cy="38" r="3"/></g>`,
+    seed: `<path d="M20 44q-4-20 12-28 16 8 12 28-12 8-24 0z" fill="#4a3526"/><path d="M26 38q-1-10 5-15" stroke="#8d6b52" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+    futaba: `<path d="M6 54h52v6H6z" fill="#a9744a"/><path d="M32 54V34" stroke="${leaf}" stroke-width="5" stroke-linecap="round"/><path d="M32 36Q12 40 8 20q8 4 12-2 12 4 12 18zM32 36q20 4 24-16-8 4-12-2-12 4-12 18z" fill="#6cc46a"/>`,
+    tsuru: `<path d="M6 56h52v5H6z" fill="#a9744a"/><path d="M32 6v50" stroke="#c9a26a" stroke-width="4" stroke-linecap="round"/><path d="M32 56q14-6 0-13t0-13 0-13 4-11" stroke="${leaf}" stroke-width="3.6" fill="none" stroke-linecap="round"/><g fill="#5cb85c"><path d="M38 47q12-7 15 4-10 4-15-4zM26 35Q14 27 11 38q10 5 15-3zM38 24q12-7 15 4-10 4-15-4z"/></g>`,
+    asagao: `<path d="M32 50v12" stroke="${stem}" stroke-width="4" stroke-linecap="round"/><path d="M32 58q-14 2-18-8 14-4 18 8z" fill="${leaf}"/><circle cx="32" cy="29" r="23" fill="#7a63d6"/><path d="M32 29V8M32 29l20-6M32 29l12 17M32 29L20 46M32 29l-20-6" stroke="#fff" stroke-width="4.500" stroke-linecap="round" opacity=".85"/><circle cx="32" cy="29" r="8" fill="#fff"/><circle cx="32" cy="29" r="3" fill="#ffd54a"/>`,
+    tane2: `<path d="M32 60V34" stroke="#a98a5a" stroke-width="4" stroke-linecap="round"/><path d="M32 38q-14-2-18-10 8 0 18 4 10-4 18-4-4 8-18 10z" fill="#c2a05e"/><circle cx="32" cy="24" r="14" fill="#c9a062"/><path d="M32 10v28M22 14q-4 12 6 22M42 14q4 12-6 22" stroke="#9a7638" stroke-width="2" fill="none"/>`,
+    house: `<path d="M12 30h40v28H12z" fill="#ffe3b0"/><path d="M32 6 4 32h56z" fill="#d8573f"/><path d="M27 40h11v18H27z" fill="#a9744a"/>`,
+    sun: Array.from({length: 8}, (_, i) => `<path d="M32 10V3" stroke="#f7a51c" stroke-width="5" stroke-linecap="round" transform="rotate(${i * 45} 32 32)"/>`).join('') + '<circle cx="32" cy="32" r="16" fill="#ffc928"/>'
+  };
+  return (k, cls = '') => `<svg class="pic ${cls}" viewBox="0 0 64 64" aria-hidden="true">${P[k]}</svg>`;
+})();
+
+/* ばめんの え と、 この アプリだけの え（オリジナル） */
+const P2 = {
+  tree: '<path d="M27 34h10v26H27z" fill="#8a5a3a"/><circle cx="20" cy="26" r="13" fill="#4fae5b"/><circle cx="44" cy="26" r="13" fill="#4fae5b"/><circle cx="32" cy="17" r="14" fill="#63c06b"/>',
+  wind: '<g fill="none" stroke="#4aa3d8" stroke-width="5" stroke-linecap="round"><path d="M6 24h34q10 0 10-8t-8-8-8 6"/><path d="M6 36h46q8 0 8 7t-7 7-7-5"/><path d="M6 48h24q7 0 7 6t-6 5"/></g>',
+  box: '<path d="M8 24h48v34H8z" fill="#d49a5c"/><path d="M14 30h36v22H14z" fill="#7a4f2a"/><path d="M8 24 2 12h24l6 12zM56 24l6-12H38l-6 12z" fill="#e8b878"/>',
+  leaf: '<path d="M4 40Q8 8 58 8q2 44-34 46-14 0-20-14z" fill="#4fae5b"/><path d="M6 58Q22 32 52 14M24 38l-2-14M34 28l14 4" stroke="#2f7d43" stroke-width="3.4" fill="none" stroke-linecap="round"/>',
+  heart: '<path d="M32 56C12 40 6 30 9 19c4-11 18-12 23-1 5-11 19-10 23 1 3 11-3 21-23 37z" fill="#e8537a"/>',
+  desk: '<path d="M4 22h56v9H4z" fill="#c98a4b"/><path d="M9 31h7v28H9zM48 31h7v28h-7z" fill="#a06a35"/><path d="M34 31h14v12H34z" fill="#b5793f"/>',
+  bag: '<path d="M22 20q0-12 10-12t10 12" fill="none" stroke="#28518f" stroke-width="5"/><rect x="8" y="18" width="48" height="40" rx="9" fill="#3f78c9"/><path d="M14 24h36v12H14z" fill="#1f3f73"/><rect x="18" y="42" width="28" height="11" rx="4" fill="#6b9ce0"/>',
+  root: '<path d="M4 18h56v42H4z" fill="#b98556"/><path d="M4 14h56v7H4z" fill="#6cc46a"/><path d="M22 24h20q0 12-10 17-10-5-10-17z" fill="#c98a45"/><path d="M20 26q2-8 12-8t12 8z" fill="#7a5230"/><path d="M32 40v16M32 46l-8 7M32 48l8 6" stroke="#fff3d9" stroke-width="3.400" stroke-linecap="round"/>',
+  snow: '<circle cx="32" cy="32" r="24" fill="#fff" stroke="#a9c6df" stroke-width="3"/><path d="M18 40q6 9 16 8" fill="none" stroke="#cfe0ee" stroke-width="4" stroke-linecap="round"/>',
+  two: '<circle cx="32" cy="43" r="17" fill="#fff" stroke="#a9c6df" stroke-width="3"/><circle cx="32" cy="18" r="12" fill="#fff" stroke="#a9c6df" stroke-width="3"/>',
+  clock: '<circle cx="32" cy="32" r="26" fill="#fff" stroke="#2f72c4" stroke-width="5"/><path d="M32 16v16l11 7" fill="none" stroke="#2a2333" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>',
+  hate: '<circle cx="32" cy="32" r="28" fill="#ffd54a"/><path d="M23 25q0-10 9-10t9 9q0 6-6 9-3 2-3 7" fill="none" stroke="#2a2333" stroke-width="5.500" stroke-linecap="round"/><circle cx="32" cy="50" r="3.600" fill="#2a2333"/>',
+  run: '<circle cx="39" cy="11" r="7" fill="#ee7a2f"/><path d="M36 21 27 37l12 7-4 15M27 37l-7 13H9M35 23l-15 1-6 9M37 25l8 9 10-2" fill="none" stroke="#ee7a2f" stroke-width="6.500" stroke-linecap="round" stroke-linejoin="round"/>'
+};
+/* どうぶつの かお（かおの かたちは そろえて、みみと もようを かえる） */
+{
+  const K = '#2a2333', ey = (x, y, r = 3) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${K}"/>`;
+  const hd = (c, back, front = '', mouth = '<path d="M28 44q4 4 8 0" fill="none" stroke="#2a2333" stroke-width="2.4" stroke-linecap="round"/>') => `${back}<circle cx="32" cy="36" r="22" fill="${c}"/>${front}${ey(24, 34)}${ey(40, 34)}${mouth}`;
+  const st = (d, c, w = 4) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const bird = (c, wing, belly, extra = '') => `<path d="M6 40Q6 18 28 18q4-10 14-8 10 2 10 12l8 4-9 3q-1 25-25 25-13 0-20-14z" fill="${c}"/><path d="M16 44q12 12 30-4-2 14-20 14-6 0-10-10z" fill="${belly}"/><path d="M12 32q14-6 24 4-10 12-24-4z" fill="${wing}"/>${ey(44, 19, 2.6)}${extra}`;
+  const wheels = (a, b, y, r = 7) => `<g fill="${K}"><circle cx="${a}" cy="${y}" r="${r}"/><circle cx="${b}" cy="${y}" r="${r}"/></g><g fill="#c9ccd6"><circle cx="${a}" cy="${y}" r="${r * .4}"/><circle cx="${b}" cy="${y}" r="${r * .4}"/></g>`;
+  Object.assign(P2, {
+    kame: `<path d="M8 44a24 22 0 0 1 48 0z" fill="#4a9a5a"/><path d="M20 42l6-12h12l6 12M26 30l-6-4M38 30l6-4M32 30v12" stroke="#2f7340" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M6 44h44v5H6z" fill="#cfe39a"/><circle cx="55" cy="38" r="8" fill="#9ccf6a"/>${ey(57, 36, 2.2)}<path d="M14 49h9v7h-9zM36 49h9v7h-9z" fill="#9ccf6a"/>`,
+    saru: hd('#a8683c', '<circle cx="9" cy="36" r="8" fill="#a8683c"/><circle cx="55" cy="36" r="8" fill="#a8683c"/><circle cx="9" cy="36" r="4" fill="#f6cfa6"/><circle cx="55" cy="36" r="4" fill="#f6cfa6"/>', '<path d="M32 26c-6-7-17-3-16 8 0 6 3 8 3 11 2 8 24 8 26 0 0-3 3-5 3-11 1-11-10-15-16-8z" fill="#f6cfa6"/>'),
+    kitsune: hd('#ef9440', '<path d="M12 32 12 4l18 12zM52 32 52 4 34 16z" fill="#ef9440"/><path d="M16 22v-9l7 6zM48 22v-9l-7 6z" fill="#5a3422"/>', '<path d="M11 41q10-3 21 6 11-9 21-6-4 17-21 17T11 41z" fill="#fff6ea"/>', '<ellipse cx="32" cy="46" rx="3.400" ry="2.600" fill="#2a2333"/>'),
+    tanuki: hd('#a98a68', '<circle cx="15" cy="17" r="8" fill="#6d543e"/><circle cx="49" cy="17" r="8" fill="#6d543e"/>', '<ellipse cx="22" cy="35" rx="9" ry="8" fill="#5a4434"/><ellipse cx="42" cy="35" rx="9" ry="8" fill="#5a4434"/><circle cx="24" cy="34" r="5" fill="#fff"/><circle cx="40" cy="34" r="5" fill="#fff"/><ellipse cx="32" cy="46" rx="8" ry="6" fill="#f0e0c8"/>', '<circle cx="32" cy="43" r="2.800" fill="#2a2333"/>'),
+    nezumi: hd('#b4b9c6', '<circle cx="13" cy="17" r="12" fill="#b4b9c6"/><circle cx="51" cy="17" r="12" fill="#b4b9c6"/><circle cx="13" cy="17" r="7" fill="#ffc4d0"/><circle cx="51" cy="17" r="7" fill="#ffc4d0"/>', '', '<circle cx="32" cy="42" r="3" fill="#ff7f98"/><path d="M8 40h9M8 46h9M47 40h9M47 46h9" stroke="#2a2333" stroke-width="1.800" stroke-linecap="round"/>'),
+    zou: hd('#9fb6cf', '<ellipse cx="9" cy="33" rx="10" ry="15" fill="#86a0bc"/><ellipse cx="55" cy="33" rx="10" ry="15" fill="#86a0bc"/>', '', '<path d="M32 40v12q0 7 8 7" fill="none" stroke="#7d97b3" stroke-width="9" stroke-linecap="round"/>'),
+    risu: hd('#c97b42', '<path d="M14 24 12 4l12 9zM50 24 52 4 40 13z" fill="#a85f2c"/>', '<path d="M29 14h6v14h-6z" fill="#7a4322"/><circle cx="19" cy="44" r="7" fill="#ffe6cc"/><circle cx="45" cy="44" r="7" fill="#ffe6cc"/>'),
+    hitsuji: `<g fill="#fffaf0" stroke="#d8cdb8" stroke-width="2"><circle cx="17" cy="20" r="11"/><circle cx="32" cy="14" r="12"/><circle cx="47" cy="20" r="11"/><circle cx="11" cy="36" r="10"/><circle cx="53" cy="36" r="10"/><circle cx="19" cy="50" r="10"/><circle cx="45" cy="50" r="10"/></g><ellipse cx="32" cy="38" rx="16" ry="18" fill="#f3d8bd"/>${ey(25, 36)}${ey(39, 36)}${st('M28 46q4 4 8 0', K, 2.4)}`,
+    yagi: hd('#fbf6ec', '<path d="M20 18Q10 14 9 2q14 0 18 14zM44 18Q54 14 55 2q-14 0-18 14z" fill="#b89b72"/><path d="M12 28 0 24q2 12 13 12zM52 28l12-4q-2 12-13 12z" fill="#e6dac4"/><circle cx="32" cy="36" r="23.500" fill="#cdbfa5"/>', '', '<path d="M28 44q4 4 8 0" fill="none" stroke="#2a2333" stroke-width="2.400" stroke-linecap="round"/><path d="M26 53h12l-6 11z" fill="#d9c9a8"/>'),
+    ushi: hd('#fff', '<path d="M16 18Q6 14 8 4q10 2 16 10zM48 18q10-4 8-14-10 2-16 10z" fill="#e3c48c"/><path d="M12 28 0 26q3 10 12 9zM52 28l12-2q-3 10-12 9z" fill="#3c3640"/><circle cx="32" cy="36" r="23.500" fill="#c9c2bb"/>', '<path d="M36 15q18 2 17 24-14 2-17-10z" fill="#3c3640"/><circle cx="40" cy="34" r="5" fill="#fff"/><ellipse cx="32" cy="48" rx="13" ry="8" fill="#ffc0c8"/>', '<circle cx="27" cy="48" r="2" fill="#8a3a4c"/><circle cx="37" cy="48" r="2" fill="#8a3a4c"/>'),
+    obaa: hd('#ffdcbc', '<circle cx="32" cy="10" r="9" fill="#d9d6de"/><circle cx="32" cy="32" r="25" fill="#d9d6de"/>', '<path d="M11 32q4-16 21-16t21 16q-10-3-21-9-11 6-21 9z" fill="#d9d6de"/><g fill="#ff9dab" opacity=".6"><circle cx="18" cy="43" r="4"/><circle cx="46" cy="43" r="4"/></g>'),
+    hat: '<path d="M14 40q0-26 18-26t18 26z" fill="#3f78c9"/><path d="M14 34h36v8H14z" fill="#ffd54a"/><ellipse cx="32" cy="43" rx="28" ry="6" fill="#2c5ba0"/>',
+    pan: '<path d="M12 28q-8-4-3-13 5-8 23-8t23 8q5 9-3 13v28H12z" fill="#c98544"/><path d="M17 27q-7-3-3-10 5-5 18-5t18 5q4 7-3 10v24H17z" fill="#ffe3b0"/>',
+    cup: '<path d="M10 18h36v26q0 12-18 12T10 44z" fill="#fff" stroke="#c43f69" stroke-width="4"/><path d="M46 24q14-2 12 10-2 9-13 8" fill="none" stroke="#c43f69" stroke-width="5"/><path d="M14 24h28v6H14z" fill="#8fc07a"/>',
+    tegami: '<rect x="6" y="14" width="52" height="38" rx="5" fill="#fff" stroke="#c9a57a" stroke-width="3"/><path d="M8 17l24 20 24-20" fill="none" stroke="#c9a57a" stroke-width="3"/><path d="M32 46c-9-6-11-10-9-14 2-4 7-3 9 1 2-4 7-5 9-1 2 4 0 8-9 14z" fill="#e8537a"/>',
+    kai: '<path d="M32 56 8 34Q4 10 32 8q28 2 24 26z" fill="#ffe7ee" stroke="#e59ab0" stroke-width="3" stroke-linejoin="round"/><path d="M32 54V12M31 52 18 16M33 52l13-36M30 52 10 28M34 52l20-24" stroke="#e59ab0" stroke-width="2.600" stroke-linecap="round"/>',
+    moon: '<circle cx="32" cy="32" r="25" fill="#ffd95c"/><g fill="#f0bd35"><circle cx="24" cy="24" r="5"/><circle cx="42" cy="34" r="6"/><circle cx="27" cy="44" r="4"/></g>',
+    ninjin: `<path d="M20 22q12-8 24 0 0 22-12 40-12-18-12-40z" fill="#f5832a"/>${st('M24 32h8M34 40h7M27 48h6', '#c95f12', 3)}${st('M32 20V4M30 19Q22 14 19 5M34 19q8-5 11-14', '#4fae5b', 6)}`,
+    mizu: '<ellipse cx="32" cy="42" rx="28" ry="13" fill="#5fb4e6"/><ellipse cx="32" cy="40" rx="18" ry="7" fill="#a9dcf7"/><path d="M32 4q11 13 0 20-11-7 0-20z" fill="#5fb4e6"/>',
+    kutsu: '<path d="M8 20h18l6 14 20 5q8 3 7 12H8z" fill="#e5483d"/><path d="M6 49h54v7H6z" fill="#fff" stroke="#c9c2bb" stroke-width="2"/><path d="M30 28l-7 4M34 34l-6 5" stroke="#fff" stroke-width="4" stroke-linecap="round"/>',
+    te: '<path d="M18 60V40L7 28q-3-5 3-6l10 8V11q0-5 4-5t4 5V8q0-5 4-5t4 5v3q0-5 4-5t4 5v8q0-4 4-4t4 5v22q0 10-8 18z" fill="#ffd3ae" stroke="#d99b6c" stroke-width="2.600" stroke-linejoin="round"/>',
+    onigiri: '<path d="M32 6q7 0 11 8l15 28q4 14-10 14H16Q2 56 6 42l15-28q4-8 11-8z" fill="#fff" stroke="#d8d2c8" stroke-width="3"/><path d="M20 36h24v20H20z" fill="#2c3a33"/>',
+    nori: '<path d="M10 10h44v44H10z" fill="#2c4a3a"/><path d="M16 20h14M34 28h14M18 40h16M38 46h10" stroke="#4b7a60" stroke-width="3" stroke-linecap="round"/>',
+    tako: '<path d="M32 2l22 22-22 22-22-22z" fill="#e5483d"/><path d="M32 2v44M10 24h44" stroke="#ffd54a" stroke-width="4"/><path d="M32 46q-10 6 0 9t2 9" stroke="#2f72c4" stroke-width="3.400" fill="none" stroke-linecap="round"/>',
+    ari: `<circle cx="14" cy="36" r="10" fill="#4a3a44"/><circle cx="31" cy="36" r="7.500" fill="#4a3a44"/><circle cx="48" cy="32" r="10" fill="#4a3a44"/>${st('M26 42l-6 13M32 43v13M37 42l6 13M46 23l-4-11M53 24l6-10', '#4a3a44', 3)}<circle cx="51" cy="30" r="3" fill="#fff"/>`,
+    hachi: '<ellipse cx="24" cy="18" rx="11" ry="13" fill="#d8efff" transform="rotate(-20 24 18)"/><ellipse cx="40" cy="17" rx="9" ry="12" fill="#d8efff" transform="rotate(20 40 17)"/><ellipse cx="32" cy="38" rx="24" ry="16" fill="#ffc928"/><path d="M24 23q-5 15 0 30h7q-4-15 0-31zM11 30q-5 8 1 17l5 3q-4-13 0-24z" fill="#4a3426"/><circle cx="46" cy="35" r="3" fill="#2a2333"/><path d="M44 42q4 3 7 0" stroke="#2a2333" stroke-width="2.200" fill="none"/>',
+    kagi: '<circle cx="18" cy="32" r="13" fill="none" stroke="#e0a520" stroke-width="7"/><path d="M31 32h28M48 32v11M57 32v9" stroke="#e0a520" stroke-width="7" stroke-linecap="round"/>',
+    shashin: '<path d="M8 6h48v52H8z" fill="#fff" stroke="#c9c2bb" stroke-width="3"/><path d="M14 12h36v32H14z" fill="#cdeafb"/><circle cx="32" cy="26" r="8" fill="#ffd3ae"/><path d="M18 44q2-10 14-10t14 10z" fill="#4a9a5a"/><path d="M24 23q8-9 16 0z" fill="#d9d6de"/>',
+    kago: '<path d="M14 28q0-20 18-20t18 20" fill="none" stroke="#a06a35" stroke-width="5"/><path d="M5 28h54l-7 28H12z" fill="#d49a5c"/><path d="M10 37h45M12 46h41M22 29l4 26M42 29l-4 26" stroke="#a06a35" stroke-width="3"/>',
+    egg: '<path d="M32 6c12 0 20 18 20 30a20 20 0 0 1-40 0C12 24 20 6 32 6z" fill="#fff8ea" stroke="#dcc9a4" stroke-width="3"/>',
+    densha: `<rect x="5" y="10" width="54" height="40" rx="9" fill="#4db378"/><path d="M11 18h12v13H11zM26 18h12v13H26zM41 18h12v13H41z" fill="#e4f5ff"/><path d="M5 38h54v5H5z" fill="#ffd54a"/>${wheels(18, 46, 52, 6)}`,
+    bus: `<rect x="4" y="12" width="56" height="38" rx="8" fill="#ee7a2f"/><path d="M10 19h12v12H10zM26 19h12v12H26z" fill="#e4f5ff"/><path d="M42 19h12v26H42z" fill="#fff3e0"/><path d="M4 36h36v4H4z" fill="#fff"/>${wheels(17, 47, 51, 7)}`,
+    ki2: `<rect x="4" y="30" width="56" height="5" rx="2" fill="#b98550"/><circle cx="16" cy="18" r="8" fill="#ffd3ae"/><circle cx="46" cy="18" r="8" fill="#ffd3ae"/><path d="M6 56V38q0-10 10-10t10 10v18z" fill="#2f72c4"/><path d="M36 56V38q0-10 10-10t10 10v18z" fill="#d94f78"/>`,
+    tsubame: `<path d="M2 14q18 2 26 18Q34 10 62 6 50 20 42 34l12 26-16-12-14 12 2-20Q12 34 2 14z" fill="#33476e"/><path d="M30 36q4 8 10 10-6 4-14 2z" fill="#fff"/><circle cx="33" cy="30" r="5" fill="#d8573f"/>`,
+    kasa: '<path d="M4 34a28 28 0 0 1 56 0q-5-6-9 0-5-6-10 0-4-6-9 0-5-6-10 0-4-6-9 0-4-6-9 0z" fill="#2f86c9"/><path d="M32 32v20q0 7 7 7t6-7" fill="none" stroke="#6b4a33" stroke-width="4" stroke-linecap="round"/><path d="M32 6V2" stroke="#6b4a33" stroke-width="4" stroke-linecap="round"/>',
+    cloud: '<path d="M16 44a12 12 0 0 1 0-24 17 17 0 0 1 32-2 13 13 0 0 1 2 26z" fill="#8b98a8"/><path d="M20 50l-3 9M33 50l-3 9M46 50l-3 9" stroke="#5fa8dc" stroke-width="4" stroke-linecap="round"/>',
+    scarf: '<path d="M8 18q24 14 48 0v13q-24 14-48 0z" fill="#e5483d"/><path d="M36 34l14-4 5 28H40z" fill="#c93528"/><path d="M42 58v5M48 58v5M54 57v5" stroke="#e5483d" stroke-width="3" stroke-linecap="round"/>',
+    keito: '<circle cx="28" cy="36" r="22" fill="#e5483d"/><path d="M10 28q18-10 34 4M8 38q20-8 38 6M16 52q10-22 24-32M26 57q14-14 16-32" fill="none" stroke="#ffb0a4" stroke-width="3" stroke-linecap="round"/><path d="M48 46q8 10 14 6" fill="none" stroke="#e5483d" stroke-width="4" stroke-linecap="round"/>',
+    shabon: '<g fill="#d5f0ff" fill-opacity=".8" stroke="#6bb9e6" stroke-width="3"><circle cx="26" cy="36" r="20"/><circle cx="50" cy="14" r="9"/><circle cx="54" cy="46" r="6"/></g><path d="M14 32q2-8 9-10" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>',
+    straw: '<path d="M12 26h30v30H12z" fill="#d5f0ff" stroke="#6bb9e6" stroke-width="4"/><path d="M14 38h26v16H14z" fill="#8fd0f5"/><path d="M26 48 40 8l14-3" fill="none" stroke="#e8537a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>',
+    cake: '<path d="M6 32h52v24H6z" fill="#ffe3b0"/><path d="M6 41h52v6H6z" fill="#ee6a80"/><path d="M4 24h56v10q-5 6-9 0-5 7-10 0-4 6-9 0-5 7-10 0-4 6-9 0-5 5-9 0z" fill="#fff" stroke="#eadfd0" stroke-width="2"/><path d="M32 24q-9-7-6-14 6-4 12 0 3 7-6 14z" fill="#e5483d"/>',
+    ishi: '<path d="M10 44 14 24 30 10l18 6 10 20-8 16H18z" fill="#8f7be0"/><path d="M30 10 26 30 14 24zM26 30l24 22 8-16zM26 30l22-14" fill="#c4b8fa"/><path d="M50 4v10M45 9h10" stroke="#ffd54a" stroke-width="3.400" stroke-linecap="round"/>',
+    koori: '<path d="M8 20 32 8l24 12v26L32 58 8 46z" fill="#c9ecfb" stroke="#7cc0e2" stroke-width="3" stroke-linejoin="round"/><path d="M8 20l24 12 24-12M32 32v26" stroke="#7cc0e2" stroke-width="3" fill="none"/><path d="M15 30v9" stroke="#fff" stroke-width="4" stroke-linecap="round"/>',
+    kujira: `<path d="M4 38Q6 18 30 18q18 0 22 14 0-12-6-16 10 0 11 7 5-5 6-1 0 32-33 32Q6 54 4 38z" fill="#3f78a8"/><path d="M5 42q14 6 32 0 4 10-12 12Q9 53 5 42z" fill="#e6f1f8"/>${ey(16, 35, 2.6)}${st('M24 14V7M24 8q-7-6-9 0M24 8q7-6 9 0', '#6bb9e6', 3.4)}`,
+    boat: '<path d="M6 40h52l-9 16H15z" fill="#c9583d"/><path d="M31 6h4v34h-4z" fill="#8a5a3a"/><path d="M37 10l18 26H37zM29 14v22H13z" fill="#fff" stroke="#c9c2bb" stroke-width="2"/>',
+    jitensha: '<g fill="none" stroke="#2a2333" stroke-width="4"><circle cx="15" cy="44" r="12"/><circle cx="49" cy="44" r="12"/></g><path d="M15 44l10-20h18l6 20M25 24l9 20H15M34 44l9-20M22 18h8M43 24l-2-9h9" fill="none" stroke="#e5483d" stroke-width="4.400" stroke-linecap="round" stroke-linejoin="round"/>',
+    penguin: `<ellipse cx="32" cy="34" rx="20" ry="26" fill="#34405a"/><ellipse cx="32" cy="40" rx="13" ry="18" fill="#fff"/><circle cx="25" cy="22" r="6" fill="#fff"/><circle cx="39" cy="22" r="6" fill="#fff"/>${ey(26, 22, 2.4)}${ey(38, 22, 2.4)}<path d="M27 28h10l-5 7zM18 58h12v4H18zM34 58h12v4H34z" fill="#ff9a2e"/><path d="M13 30Q2 40 6 50l9-8zM51 30q11 10 7 20l-9-8z" fill="#34405a"/>`,
+    rakuda: `<path d="M8 58V38q0-8 8-8 2-14 11-14t11 14h8q2 0 2-6V14q0-6 6-6h6q3 0 3 5t-7 6v21q0 6-7 6v12h-6V46H16v12z" fill="#dba765"/><path d="M20 24q7-10 14 0" stroke="#b98240" stroke-width="3" fill="none"/>${ey(57, 12, 1.8)}`,
+    yama2: '<path d="M4 56V42q8-6 14-6 4-6 10-6t10 6q12 0 22 8v12z" fill="#dba765"/><path d="M22 34q6-7 12 0" stroke="#b98240" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M28 6v14M21 14l7 8 7-8" stroke="#e5483d" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+    niji: ['#e5483d', '#ff9a2e', '#ffd54a', '#5cb85c', '#3f8fd0'].map((c, i) => `<path d="M${6 + i * 5} 50a${26 - i * 5} ${26 - i * 5} 0 0 1 ${52 - i * 10} 0" fill="none" stroke="${c}" stroke-width="5.400"/>`).join('') + '<g fill="#fff" stroke="#cfd8e2" stroke-width="2"><ellipse cx="14" cy="52" rx="12" ry="7"/><ellipse cx="50" cy="52" rx="12" ry="7"/></g>',
+    suzu: '<path d="M8 16q24-10 48 0" stroke="#e5483d" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="32" cy="36" r="20" fill="#ffc928" stroke="#d99b12" stroke-width="3"/><path d="M13 36h38" stroke="#d99b12" stroke-width="3"/><circle cx="32" cy="43" r="4" fill="#6b4a12"/><path d="M32 46v9" stroke="#6b4a12" stroke-width="3"/>',
+    kabuto: `<path d="M32 18V4M32 6l-8-4M32 6l8-4" stroke="#5a2f1c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>${st('M16 32 5 25M14 42H3M17 51 7 59M48 32l11-7M50 42h11M47 51l10 8', '#5a2f1c', 3.4)}<path d="M20 26q0-10 12-10t12 10z" fill="#5a2f1c"/><ellipse cx="32" cy="42" rx="19" ry="19" fill="#8a4a2a"/><path d="M32 25v36" stroke="#5a2f1c" stroke-width="2.600"/>`,
+    chizu: '<path d="M4 12l18-5 20 5 18-5v45l-18 5-20-5-18 5z" fill="#f6dfae" stroke="#b98550" stroke-width="3" stroke-linejoin="round"/><path d="M12 44q6-14 16-10t18-12" fill="none" stroke="#8a5a3a" stroke-width="3.400" stroke-dasharray="4 5" stroke-linecap="round"/><path d="M44 16l9 9M53 16l-9 9" stroke="#e5483d" stroke-width="5" stroke-linecap="round"/>',
+    kan: '<path d="M14 12h36v42H14z" fill="#5aa9dc"/><ellipse cx="32" cy="54" rx="18" ry="6" fill="#3f86b8"/><ellipse cx="32" cy="12" rx="18" ry="6" fill="#d5dce4"/><ellipse cx="32" cy="12" rx="6" ry="2.400" fill="#7d8a98"/><path d="M14 28h36v12H14z" fill="#fff"/>',
+    megane: '<g fill="#e4f5ff" stroke="#c43f69" stroke-width="5"><circle cx="17" cy="34" r="12"/><circle cx="47" cy="34" r="12"/></g><path d="M29 32q3-3 6 0M5 30l-3-6M59 30l3-6" stroke="#c43f69" stroke-width="5" fill="none" stroke-linecap="round"/>',
+    hakuchou: `<path d="M8 40q18-22 40-6l6-2q-6-6-8-14Q42 6 50 4q9 0 9 10l-7 1q-2 6 4 12 5 8-2 18-6 9-22 9Q12 54 8 40z" fill="#fff" stroke="#b9c6d2" stroke-width="2.600"/><path d="M58 9l6 3-6 3z" fill="#ff9a2e"/>${ey(53, 10, 2)}<path d="M18 40q12-6 22 2" fill="none" stroke="#b9c6d2" stroke-width="3" stroke-linecap="round"/>`,
+    tebukuro: '<path d="M18 50V26q0-18 16-18t16 18v24z" fill="#e8537a"/><path d="M20 38Q6 36 8 26q6-6 14 6z" fill="#e8537a"/><rect x="14" y="48" width="40" height="11" rx="5" fill="#fff" stroke="#e2c3cc" stroke-width="2"/>',
+    koumori: `<path d="M32 24q-6-4-8-12l-4 6Q8 14 2 28q8-2 10 6 8-4 12 4 4-2 8 8 4-10 8-8 4-8 12-4 2-8 10-6-6-14-18-10l-4-6q-2 8-8 12z" fill="#5a4a78"/><circle cx="32" cy="30" r="10" fill="#7a68a0"/>${ey(28, 29, 2.2)}${ey(36, 29, 2.2)}`,
+    hon: '<path d="M32 16Q20 6 4 10v42q16-4 28 6 12-10 28-6V10Q44 6 32 16z" fill="#fff" stroke="#3a8a5c" stroke-width="4" stroke-linejoin="round"/><path d="M32 16v42M12 22q8-1 13 2M12 32q8-1 13 2M52 22q-8-1-13 2M52 32q-8-1-13 2" stroke="#3a8a5c" stroke-width="3" fill="none" stroke-linecap="round"/>',
+    yubi: '<path d="M4 26h30q-4-10 4-10l10 8h12v24H42q-10 4-16 0-4-4-2-8-4-4 0-8H8q-6-2-4-6z" fill="#ffd3ae" stroke="#d99b6c" stroke-width="3" stroke-linejoin="round"/>',
+    kazu: '<g fill="#fff" stroke="#2f72c4" stroke-width="3"><rect x="3" y="24" width="26" height="34" rx="6"/><rect x="35" y="24" width="26" height="34" rx="6"/><rect x="19" y="4" width="26" height="34" rx="6"/></g><g fill="none" stroke="#2f72c4" stroke-width="4.400" stroke-linecap="round" stroke-linejoin="round"><path d="M29 14l4-3v20"/><path d="M11 43q5-6 9 0 0 4-9 10h10"/><path d="M43 42h9l-5 5q6 1 4 6-4 4-8 1"/></g>',
+    batsu: '<circle cx="32" cy="32" r="26" fill="#fff" stroke="#e5483d" stroke-width="7"/><path d="M14 14l36 36" stroke="#e5483d" stroke-width="7"/>'
+  });
+  P2.star = '<path d="M32 4l8.500 18 19.500 2.500-14.500 13.500L49 58 32 48 15 58l3.500-20L4 24.500 23.500 22z" fill="#ffd23c" stroke="#e0a520" stroke-width="2.500" stroke-linejoin="round"/>';
+  P2.narabi = [2, 23, 44].map(x => `<svg x="${x}" y="20" width="20" height="24" viewBox="0 0 64 64">${P2.ari}</svg>`).join('');
+}
+const E = (k, cls = '') => P2[k] ? `<svg class="pic ${cls}" viewBox="0 0 64 64" aria-hidden="true">${P2[k]}</svg>` : PIC(k, cls);
+const SCENE = (() => {
+  const at = (k, x, y, s) => k[0] === '%' ? `<!--${k === '%1' ? 1 : 0},${x},${y},${s}-->` : pic(k, x, y, s);
+  const pic = (k, x, y, s) => E(k).replace('<svg class="pic "', `<svg x="${x - s / 2}" y="${y - s / 2}" width="${s}" height="${s}"`);
+  const base = (sky, gr, y) => `<path d="M0 0h600v340H0z" fill="${sky}"/><path d="M0 ${y}q150-22 300-6t300-6v220H0z" fill="${gr}"/>`;
+  const day = (y = 210) => base('#cdeafb', '#a6d98a', y);
+  const tree = (x, y) => `<path d="M${x - 13} ${y - 160}h26v162h-26z" fill="#8a5a3a"/><g fill="#4fae5b"><circle cx="${x - 48}" cy="${y - 145}" r="46"/><circle cx="${x + 48}" cy="${y - 145}" r="46"/><circle cx="${x}" cy="${y - 175}" r="52"/></g>`;
+  const pond = (x, y, r = 82) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * .42}" fill="#5fb4e6"/><path d="M${x - 34} ${y}q10-8 20 0t20 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>`;
+  const sun = '<circle cx="545" cy="50" r="28" fill="#ffc928"/>';
+  const room = '<path d="M0 0h600v340H0z" fill="#fdeccb"/><path d="M0 248h600v92H0z" fill="#d9ab74"/><path d="M0 244h600v7H0z" fill="#b98550"/>';
+  const tana = '<path d="M130 24h340v300H130z" fill="#c98a4b"/><path d="M146 36h308v82H146zM146 132h308v82H146zM146 228h308v82H146z" fill="#8a5a33"/>';
+  const S = {
+    ki: day() + sun + tree(180, 272) + pond(480, 288),
+    hako: room + '<path d="M214 160h172v128H214z" fill="#d49a5c"/><path d="M232 178h136v94H232z" fill="#7a4f2a"/><path d="M214 160l-34-26h86l34 26zM386 160l34-26h-86l-34 26z" fill="#e8b878"/>' + at('%hako', 90, 238, 116),
+    michi: day(150) + sun + '<path d="M0 238q300-24 600 0v78q-300-22-600 0z" fill="#ecd3a2"/>' + at('house', 120, 142, 156) + pond(470, 192, 74),
+    futari: day() + tree(300, 262) + at('%0', 120, 196, 124) + at('%1', 480, 190, 124),
+    ame: base('#bccbd8', '#8fc07a', 214) + tree(92, 282) + pond(500, 292) + at('chick', 300, 208, 124) + '<g stroke="#6f93b3" stroke-width="4" stroke-linecap="round" opacity=".7">' + [[190, 40], [250, 70], [360, 34], [420, 84], [480, 40], [550, 100], [220, 150], [400, 160], [560, 190], [30, 200], [470, 180]].map(([x, y]) => `<path d="M${x} ${y}l-7 22"/>`).join('') + '</g>',
+    heya: room + at('desk', 112, 236, 156) + at('%heya', 300, 186, 164) + at('bag', 492, 238, 150),
+    tsuchi: base('#cdeafb', '#b98556', 206) + '<path d="M0 203q150-22 300-6t300-6v14q-150-10-300 6t-300 6z" fill="#6cc46a"/>' + tree(120, 210) + sun,
+    yuki: base('#c4dcf0', '#f7fbff', 230) + '<circle cx="300" cy="228" r="80" fill="#fff" stroke="#a9c6df" stroke-width="5"/><g fill="#fff">' + [[60, 50], [150, 110], [210, 40], [400, 60], [470, 130], [550, 50], [40, 160]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="7"/>`).join('') + '</g>',
+    umi: base('#cdeafb', '#5fb4e6', 150) + sun + '<path d="M0 262q160-34 330 4t270 74H0z" fill="#f3dfae"/><path d="M40 200q14-10 28 0t28 0M210 182q14-10 28 0t28 0M330 236q14-10 28 0t28 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>' + at('boat', 470, 170, 150),
+    yama: base('#cdeafb', '#a6d98a', 190) + '<path d="M20 214 150 60l130 154z" fill="#6fae74"/><path d="M118 98 150 60l32 38-16 10-16-10-14 10z" fill="#fff"/><path d="M330 192q60 60-10 148h170q30-90-60-150z" fill="#5fb4e6"/><path d="M286 222q110-54 226 0v18q-116-52-226 0z" fill="#b5793f"/><path d="M300 214v-26M352 198v-28M404 194v-28M456 200v-28M500 214v-26M300 190q100-40 200 0" stroke="#8a5a3a" stroke-width="6" fill="none"/>',
+    tana: room + tana,
+    niwa: day(190) + at('house', 90, 150, 130) + '<path d="M414 210h132v14H414zM428 224h12v46h-12zM520 224h12v46h-12zM414 176h132v12H414z" fill="#b5793f"/><path d="M430 188h8v24h-8zM522 188h8v24h-8z" fill="#8a5a3a"/><path d="M262 250h92l-12 62h-68z" fill="#d8573f"/><path d="M254 238h108v18H254z" fill="#b9402b"/>' + at('tulip', 308, 200, 88) + '<path d="M30 316v-46l44-36 44 36v46z" fill="#b98550"/><path d="M54 316v-34q20-20 40 0v34z" fill="#5a3a22"/>',
+    yoru: base('#27355c', '#3f6b52', 214) + '<g fill="#fff3b8">' + [[60, 40], [170, 70], [250, 30], [420, 60], [560, 40], [540, 130]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4"/>`).join('') + '</g><circle cx="330" cy="80" r="38" fill="#ffd95c"/>' + at('house', 130, 210, 170) + tree(496, 262),
+    tsukue: room + '<path d="M60 176h250v20H60zM78 196h18v104H78zM274 196h18v104h-18z" fill="#a06a35"/><path d="M390 220h112v16H390zM398 236h13v62h-13zM481 236h13v62h-13zM486 120h16v104h-16z" fill="#c98a4b"/><path d="M400 24h130v80H400z" fill="#cdeafb" stroke="#b98550" stroke-width="8"/>'
+  };
+  const D = {hako: ['dog'], futari: ['bear', 'rabbit'], heya: ['pig']};
+  return k => { const [b, a] = k.split(':'), v = a ? a.split(',') : D[b] || []; return `<svg viewBox="0 0 600 340" aria-hidden="true">${S[b].replace(/<!--(\w+),(\d+),(\d+),(\d+)-->/g, (_, t, x, y, s) => pic(v[t === '1' ? 1 : 0], +x, +y, +s))}</svg>`; };
+})();
+/* ばめんごとの ばしょ [なまえ, x, y] */
+const SPOT = {
+  ki: [['きの した', 262, 262], ['きの うえ', 180, 78], ['いけの なか', 480, 272]], hako: [['はこの うえ', 300, 88], ['はこの なか', 300, 226], ['はこの よこ', 492, 256]],
+  michi: [['やねの うえ', 120, 60], ['いけの なか', 470, 176], ['みち', 300, 276]], futari: [['%0の まえ', 120, 284], ['きの した', 300, 284], ['%1の まえ', 480, 284]],
+  heya: [['つくえの うえ', 112, 146], ['かばんの なか', 492, 240], ['あたまの うえ', 300, 72]], umi: [['うみの なか', 280, 196], ['すなの うえ', 130, 290], ['ふねの うえ', 470, 84]],
+  yama: [['やまの うえ', 150, 56], ['かわの なか', 420, 292], ['はしの うえ', 400, 176]], tana: [['うえの たな', 300, 76], ['まんなかの たな', 300, 172], ['したの たな', 300, 268]],
+  niwa: [['うえきばちの はな', 308, 160], ['ベンチの うえ', 480, 168], ['いぬごやの なか', 76, 286]], yoru: [['つきの よこ', 238, 84], ['やねの うえ', 130, 116], ['きの した', 420, 280]], tsukue: [['つくえの うえ', 184, 136], ['いすの うえ', 442, 180], ['ゆか', 340, 292]]
+};
+const NAME = {cat: 'ねこ', dog: 'いぬ', apple: 'りんご', ball: 'ボール', dandelion: 'たんぽぽ', tulip: 'チューリップ', mikan: 'みかん', leaf: 'はっぱ', berry: 'いちご', pencil: 'えんぴつ', hat: 'ぼうし', kutsu: 'くつ', pan: 'パン', cup: 'コップ', tegami: 'てがみ', kai: 'かい', fish: 'さかな', rabbit: 'うさぎ', bear: 'くま', chick: 'ひよこ', mizu: 'みずたまり', tako: 'たこ', nori: 'のり', ari: 'あり', kame: 'かめ', hachi: 'みつばち', kagi: 'かぎ', egg: 'たまご', saru: 'さる', tsubame: 'つばめ', kasa: 'かさ', risu: 'りす', scarf: 'マフラー', shabon: 'しゃぼんだま', sun: 'たいよう', cake: 'ケーキ', ishi: 'ひかる いし', yagi: 'やぎ', koori: 'こおり', kujira: 'くじら', car: 'くるま', jitensha: 'じてんしゃ', boat: 'ふね', star: 'ほし', penguin: 'ペンギン', clock: 'とけい', koumori: 'こうもり', hon: 'ほん', tebukuro: 'てぶくろ', bus: 'バス', rakuda: 'らくだ', niji: 'にじ', kabuto: 'かぶとむし', kan: 'あきかん', megane: 'めがね', hakuchou: 'はくちょう', kitsune: 'きつね', nezumi: 'ねずみ', ninjin: 'にんじん', zou: 'ぞう', obaa: 'おばあさん', tanuki: 'たぬき'};
+const spotsOf = X => { if (X.mv.spots) return X.mv.spots; const [b, a = ''] = X.mv.bg.split(':'), v = a.split(','); return SPOT[b].map(([n, x, y]) => [n.replace(/%(\d)/, (_, i) => NAME[v[i]]), x, y]); };
+/* きせかえ（ほんの キャラクターに かさねる）。1しゅう（6にち）で 1つ */
+const WEAR = [
+  {id: 'cap', n: 'あかい ぼうし', s: 'head', d: '<path d="M50 24q2-30 36-30t36 30z" fill="#e5483d"/><path d="M44 20h84q8 0 8 5t-8 5H44z" fill="#b9302a"/><circle cx="86" cy="-6" r="5" fill="#ffd54a"/>'},
+  {id: 'ribbon', n: 'ちょうネクタイ', s: 'neck', d: '<path d="M87 116 62 103v26zM87 116l25-13v26z" fill="#2f72c4"/><circle cx="87" cy="116" r="6.500" fill="#ffd54a"/>'},
+  {id: 'maru', n: 'まるめがね', s: 'face', d: '<g fill="#fff" fill-opacity=".25" stroke="#7a3fb0" stroke-width="4"><circle cx="72" cy="78" r="13"/><circle cx="102" cy="78" r="13"/></g><path d="M85 77h4M59 76l-8-4M115 76l8-4" stroke="#7a3fb0" stroke-width="4" stroke-linecap="round"/>'},
+  {id: 'loupe', n: 'むしめがね', s: 'hand', d: '<path d="M22 132l10 22" stroke="#8a5a3a" stroke-width="8" stroke-linecap="round"/><circle cx="14" cy="116" r="17" fill="#d8f1ff" fill-opacity=".85" stroke="#e0a520" stroke-width="6"/><path d="M5 112q2-7 8-8" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>'},
+  {id: 'tantei', n: 'たんてい ぼうし', s: 'head', d: '<path d="M52 24Q54-6 87-6t35 30z" fill="#a9764a"/><path d="M87-6v30M68-1q-4 12-3 25M106-1q4 12 3 25M54 12h66" stroke="#7a5230" stroke-width="3" fill="none"/><path d="M36 24q50-14 102 0l-8 9q-42-10-86 0z" fill="#8a5c36"/><circle cx="87" cy="-7" r="5" fill="#ffd54a"/>'},
+  {id: 'muffler', n: 'しましま マフラー', s: 'neck', d: '<path d="M30 106q56 20 100 0v15q-46 18-100 0z" fill="#ee7a2f"/><path d="M50 112v15M72 116v14M96 116v13M116 111v14" stroke="#fff3d9" stroke-width="6"/><path d="M104 120h20l6 34h-20z" fill="#d9601a"/><path d="M107 134h20M109 145h20" stroke="#fff3d9" stroke-width="5"/>'},
+  {id: 'wand', n: 'えんぴつの つえ', s: 'hand', d: '<g transform="rotate(-12 18 110)"><path d="M12 66h13v80H12z" fill="#ffc83d"/><path d="M12 66l6.500-18L25 66z" fill="#f4d3a2"/><path d="M16 55l2.500-7 2.500 7z" fill="#2a2333"/><path d="M12 146h13v10H12z" fill="#ff8fab"/></g>'},
+  {id: 'cape', n: 'あおい マント', s: 'back', d: '<path d="M34 36Q-4 90-8 162q22-12 40 0 24-12 48 0 26-12 48 0 20-12 42 0Q164 90 128 36z" fill="#2f72c4"/><path d="M-8 162q22-12 40 0 24-12 48 0 26-12 48 0 20-12 42 0" fill="none" stroke="#ffd54a" stroke-width="6"/>'},
+  {id: 'hoshi', n: 'ほしの めがね', s: 'face', d: [72, 102].map(x => `<path transform="translate(${x - 19} 58) scale(.6)" d="M32 4l8.500 18 19.500 2.500-14.500 13.500L49 58 32 48 15 58l3.500-20L4 24.500 23.500 22z" fill="#fff2a8" fill-opacity=".5" stroke="#e8537a" stroke-width="7" stroke-linejoin="round"/>`).join('')},
+  {id: 'magic', n: 'まほうの ぼうし', s: 'head', d: '<path d="M54 22 84-34q14 2 18 14l-8 2 26 40z" fill="#5a3f9e"/><ellipse cx="87" cy="23" rx="52" ry="9" fill="#42297f"/><path d="M58 14h60l4 8H54z" fill="#ffd54a"/><path d="M84-10l3 6 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z" fill="#ffd54a"/>'},
+  {id: 'nijicape', n: 'にじの マント', s: 'back', d: ['#e5483d', '#ff9a2e', '#ffd54a', '#5cb85c', '#3f8fd0', '#7a5bd0'].map((c, i) => `<path d="M${34 + i * 2} 36Q${-8 + i * 8} 90 ${-12 + i * 15} 164h${184 - i * 30}Q${168 - i * 8} 90 ${128 - i * 2} 36z" fill="${c}"/>`).join('')},
+  {id: 'crown', n: 'めいじんの かんむり', s: 'head', d: '<path d="M50 24 44-14l24 16L87-24l19 26 24-16-6 38z" fill="#ffd23c" stroke="#e0a520" stroke-width="3" stroke-linejoin="round"/><path d="M50 14h74v12H50z" fill="#f5b70a"/><circle cx="87" cy="6" r="6" fill="#e5483d"/><circle cx="64" cy="9" r="4.500" fill="#3f8fd0"/><circle cx="110" cy="9" r="4.500" fill="#5cb85c"/><circle cx="87" cy="-25" r="5" fill="#e5483d"/>'}
+];
+const SLOT = {head: 'あたま', face: 'めがね', neck: 'くび', hand: 'てに もつ', back: 'せなか'};
+
+/* おはなし（すべて この アプリの ための オリジナル）
+   b: [ひょうじ, よみあげ用]  {ことば|いみ} は タップすると いみが でる
+   mv: えを うごかす  n=よむ ぶん  items=えらべる え  ok=[え, ばしょ]  spots=[なまえ, x, y]（600×340）
+   q: [しゅるい, といかけ, よみあげ用, こたえ, かたちが ちがう こたえ, なかみが ちがう こたえ, しょうこの ぶん, りゆう]
+   o: ならべる えカード（ただしい じゅんばん） */
+const STORY = [
+  {id: 'neko', lv: 1, t: 'ねこの おひるね', p: 'cat', bg: 'ki',
+    b: [['ねこが、 きの したに きました。', '猫が、木の下に来ました。'], ['「ここは {すずしい|あつくなくて、 きもちが いい}な。」と、 ねこが いいました。', '「ここは、すずしいな。」と、猫が言いました。'], ['ねこは、 まるく なって ねました。', '猫は、丸くなって寝ました。']],
+    mv: {n: 0, items: ['cat', 'dog'], ok: ['cat', 0], spots: [['きの した', 262, 262], ['きの うえ', 180, 78], ['いけの なか', 480, 272]]},
+    q: [['who', 'きの したに きたのは、 だれですか。', '木の下に来たのは、誰ですか。', 'ねこ', 'きの した', 'いぬ', [0], '「ねこが、 きの したに きました。」と かいて あるね。'],
+        ['where', 'ねこは、 どこに きましたか。', '猫は、どこに来ましたか。', 'きの した', 'ねこ', 'いけの そば', [0], '「きの したに きました。」と かいて あるね。'],
+        ['why', 'ねこは、 どうして きの したで ねたのでしょう。', '猫は、どうして木の下で寝たのでしょう。', 'すずしいから。', 'まるく なって。', 'さむいから。', [1], '「ここは すずしいな。」と いって いるね。']],
+    o: [['tree', 'きの したに きた'], ['wind', '「すずしいな。」と いった'], ['cat', 'まるく なって ねた']]},
+  {id: 'inu', lv: 1, t: 'いぬの ボール', p: 'ball', bg: 'hako',
+    b: [['いぬが、 ボールを さがして います。', '犬が、ボールを探しています。'], ['ボールは、 はこの なかに ありました。', 'ボールは、箱の中にありました。'], ['いぬは、 ボールを {くわえて|くちで もって} はしりました。', '犬は、ボールをくわえて走りました。']],
+    mv: {n: 1, items: ['apple', 'ball'], ok: ['ball', 1], spots: [['はこの うえ', 300, 88], ['はこの なか', 300, 226], ['はこの よこ', 492, 256]]},
+    q: [['what', 'いぬが さがして いるのは、 なんですか。', '犬が探しているのは、何ですか。', 'ボール', 'はこの なか', 'ほね', [0], '「ボールを さがして います。」と かいて あるね。'],
+        ['where', 'ボールは、 どこに ありましたか。', 'ボールは、どこにありましたか。', 'はこの なか', 'いぬ', 'はこの うえ', [1], '「はこの なかに ありました。」と かいて あるね。'],
+        ['how', 'いぬは、 ボールを くわえて どう しましたか。', '犬は、ボールをくわえて、どうしましたか。', 'はしりました。', 'ボール', 'ねました。', [2], '「ボールを くわえて はしりました。」と かいて あるね。']],
+    o: [['dog', 'ボールを さがす'], ['box', 'はこの なかで みつける'], ['ball', 'くわえて はしる']]},
+  {id: 'hiyoko', lv: 1, t: 'ひよこの さんぽ', p: 'chick', bg: 'michi',
+    b: [['あさ、 ひよこが さんぽに いきました。', '朝、ひよこが散歩に行きました。'], ['みちに、 たんぽぽが さいて いました。', '道に、たんぽぽが咲いていました。'], ['「{おひさまみたい|おひさまに にて いる}だな。」と、 ひよこは おもいました。', '「お日さまみたいだな。」と、ひよこは思いました。']],
+    mv: {n: 1, items: ['dandelion', 'tulip'], ok: ['dandelion', 2], spots: [['やねの うえ', 120, 60], ['いけの なか', 470, 176], ['みち', 300, 276]]},
+    q: [['when', 'ひよこは、 いつ さんぽに いきましたか。', 'ひよこは、いつ散歩に行きましたか。', 'あさ', 'さんぽ', 'よる', [0], '「あさ、 ひよこが さんぽに いきました。」と かいて あるね。'],
+        ['what', 'みちに さいて いたのは、 なんですか。', '道に咲いていたのは、何ですか。', 'たんぽぽ', 'みち', 'チューリップ', [1], '「たんぽぽが さいて いました。」と かいて あるね。'],
+        ['what', 'ひよこが 「おひさまみたい」と おもったのは、 なんですか。', 'ひよこが「お日さまみたい」と思ったのは、何ですか。', 'たんぽぽ', 'さんぽに いったから。', 'ボール', [1, 2], 'みちに さいて いた たんぽぽを みて、 そう おもったんだね。']],
+    o: [['chick', 'さんぽに いった'], ['dandelion', 'たんぽぽを みつけた'], ['sun', '「おひさまみたい。」と おもった']]},
+  {id: 'kuma', lv: 2, t: 'くまの りんご', p: 'bear', bg: 'futari',
+    b: [['くまが、 りんごを 3こ ひろいました。', '熊が、りんごを三個拾いました。'], ['{かえりみち|いえに かえる みち}で、 うさぎが ないて いました。', '帰り道で、うさぎが泣いていました。'], ['「おなかが すいたよ。」と、 うさぎが いいました。', '「おなかがすいたよ。」と、うさぎが言いました。'], ['くまは、 うさぎに りんごを 1こ あげました。', '熊は、うさぎに、りんごを一個あげました。'], ['うさぎは、 にっこり わらいました。', 'うさぎは、にっこり笑いました。']],
+    mv: {n: 3, items: ['apple', 'mikan'], ok: ['apple', 2], spots: [['くまの まえ', 120, 284], ['きの した', 300, 284], ['うさぎの まえ', 480, 284]]},
+    q: [['why', 'うさぎは、 どうして ないて いたのでしょう。', 'うさぎは、どうして泣いていたのでしょう。', 'おなかが すいたから。', 'かえりみちで。', 'ころんだから。', [2], '「おなかが すいたよ。」と いって いるね。'],
+        ['who', 'りんごを あげたのは、 だれですか。', 'りんごをあげたのは、誰ですか。', 'くま', 'りんごを 1こ', 'うさぎ', [3], '「くまは」と かいて あるね。 うさぎは もらった ほうだよ。'],
+        ['feel', 'りんごを もらった うさぎは、 どんな きもちでしょう。', 'りんごをもらったうさぎは、どんな気持ちでしょう。', 'うれしい きもち', 'りんごを 1こ', 'かなしい きもち', [4], '「にっこり わらいました。」から、 うれしい きもちが わかるね。']],
+    o: [['bear', 'りんごを ひろった'], ['rabbit', 'うさぎが ないて いた'], ['apple', 'りんごを 1こ あげた']]},
+  {id: 'kaeru', lv: 2, t: 'かえるの かさ', p: 'frog', bg: 'ame',
+    b: [['あめの ひに、 かえるが さんぽに いきました。', '雨の日に、かえるが散歩に行きました。'], ['みちで、 ひよこが {ぬれて|みずが かかって} いました。', '道で、ひよこが濡れていました。'], ['かえるは、 おおきな はっぱを とって きました。', 'かえるは、大きな葉っぱを取って来ました。'], ['「これを かさに してね。」と、 かえるが いいました。', '「これを傘にしてね。」と、かえるが言いました。'], ['「ありがとう。 もう ぬれないよ。」と、 ひよこが いいました。', '「ありがとう。もう濡れないよ。」と、ひよこが言いました。']],
+    mv: {n: 3, items: ['leaf', 'berry'], ok: ['leaf', 0], spots: [['ひよこの あたまの うえ', 300, 92], ['いけの なか', 500, 276], ['きの した', 146, 276]]},
+    q: [['when', 'かえるは、 いつ さんぽに いきましたか。', 'かえるは、いつ散歩に行きましたか。', 'あめの ひ', 'みちで', 'ゆきの ひ', [0], '「あめの ひに」と かいて あるね。'],
+        ['why', 'かえるは、 どうして はっぱを とって きたのでしょう。', 'かえるは、どうして葉っぱを取って来たのでしょう。', 'ひよこが ぬれて いたから。', 'おおきな はっぱ。', 'おなかが すいたから。', [1, 3], 'ぬれて いる ひよこの、 かさに するためだね。'],
+        ['feel', 'はっぱを もらった ひよこは、 どんな きもちでしょう。', '葉っぱをもらったひよこは、どんな気持ちでしょう。', 'うれしい きもち', 'はっぱの かさ', 'おこった きもち', [4], '「ありがとう。」と いって いるから、 うれしい きもちが わかるね。']],
+    o: [['chick', 'ひよこが ぬれて いた'], ['leaf', 'はっぱを とって きた'], ['heart', '「ありがとう。」と いった']]},
+  {id: 'buta', lv: 2, t: 'ぶたの えんぴつ', p: 'pig', bg: 'heya',
+    b: [['ぶたが、 えんぴつを さがして います。', '豚が、鉛筆を探しています。'], ['はじめに、 つくえの うえを みました。', '初めに、机の上を見ました。'], ['つぎに、 かばんの なかを みました。', '次に、かばんの中を見ました。'], ['「みみの うえに あるよ。」と、 ねこが いいました。', '「耳の上にあるよ。」と、猫が言いました。'], ['えんぴつは、 ほんとうに みみの うえに ありました。', '鉛筆は、本当に耳の上にありました。']],
+    mv: {n: 4, items: ['pencil', 'berry'], ok: ['pencil', 2], spots: [['つくえの うえ', 112, 146], ['かばんの なか', 492, 240], ['みみの うえ', 352, 72]]},
+    q: [['where', 'ぶたが はじめに みたのは、 どこですか。', '豚が初めに見たのは、どこですか。', 'つくえの うえ', 'えんぴつ', 'かばんの なか', [1], '「はじめに、 つくえの うえを みました。」と かいて あるね。'],
+        ['who', 'えんぴつの ばしょを おしえたのは、 だれですか。', '鉛筆の場所を教えたのは、誰ですか。', 'ねこ', 'みみの うえ', 'ぶた', [3], '「ねこが いいました。」と かいて あるね。'],
+        ['where', 'えんぴつは、 ほんとうは どこに ありましたか。', '鉛筆は、本当は、どこにありましたか。', 'みみの うえ', 'ねこ', 'つくえの うえ', [3, 4], '「みみの うえに ありました。」と かいて あるね。']],
+    o: [['desk', 'つくえの うえを みた'], ['bag', 'かばんの なかを みた'], ['pencil', 'みみの うえで みつけた']]},
+  {id: 'donguri', lv: 3, t: 'どんぐりが そだつまで', p: 'donguri', bg: 'tsuchi',
+    b: [['どんぐりは、 きの みです。', 'どんぐりは、木の実です。'], ['あきに なると、 きから おちます。', '秋になると、木から落ちます。'], ['はじめに、 つちの なかへ {ね|つちの なかで みずを すう ところ}を のばします。', '初めに、土の中へ、根を伸ばします。'], ['つぎに、 つちの うえに {め|これから はっぱに なる ところ}を だします。', '次に、土の上に、芽を出します。'], ['なんねんも かかって、 おおきな きに そだちます。', '何年もかかって、大きな木に育ちます。']],
+    mv: {n: 3, items: ['donguri', 'futaba'], ok: ['futaba', 1], spots: [['きの うえ', 120, 62], ['つちの うえ', 360, 152], ['つちの なか', 360, 276]], names: {futaba: 'め', donguri: 'どんぐり'}},
+    q: [['when', 'どんぐりは、 いつ きから おちますか。', 'どんぐりは、いつ木から落ちますか。', 'あき', 'つちの なか', 'なつ', [1], '「あきに なると、 きから おちます。」と かいて あるね。'],
+        ['what', 'どんぐりが はじめに のばすのは、 なんですか。', 'どんぐりが初めに伸ばすのは、何ですか。', 'ね', 'つちの なか', 'め', [2], '「はじめに」の ぶんに、 「ねを のばします。」と かいて あるね。'],
+        ['where', 'めは、 どこに でますか。', '芽は、どこに出ますか。', 'つちの うえ', 'おおきな き', 'つちの なか', [3], '「つちの うえに めを だします。」と かいて あるね。']],
+    o: [['root', 'ねを のばす'], ['futaba', 'めを だす'], ['tree', 'おおきな きに そだつ']]},
+  {id: 'yuki', lv: 3, t: 'ゆきだるまの つくりかた', p: 'yukidaruma', bg: 'yuki',
+    b: [['はじめに、 ゆきの たまを {ころがします|くるくる まわして うごかす}。', '初めに、雪の玉を転がします。'], ['ころがすと、 ゆきが ついて おおきく なります。', '転がすと、雪が付いて、大きくなります。'], ['つぎに、 ちいさい たまも つくります。', '次に、小さい玉も作ります。'], ['ちいさい たまを、 おおきい たまの うえに のせます。', '小さい玉を、大きい玉の上に載せます。'], ['さいごに、 めと くちを つけます。', '最後に、目と口を付けます。']],
+    mv: {n: 3, items: ['snow', 'mikan'], ok: ['snow', 1], spots: [['おおきい たまの ひだり', 120, 262], ['おおきい たまの うえ', 300, 92], ['おおきい たまの みぎ', 480, 262]], names: {snow: 'ちいさい たま'}},
+    q: [['how', 'はじめに、 ゆきの たまを どう しますか。', '初めに、雪の玉をどうしますか。', 'ころがします。', 'ゆきの たま', 'めを つけます。', [0], '「ゆきの たまを ころがします。」と かいて あるね。'],
+        ['why', 'ころがすと、 どうして おおきく なるのですか。', '転がすと、どうして大きくなるのですか。', 'ゆきが つくから。', 'おおきい たま。', 'みずを のむから。', [1], '「ゆきが ついて おおきく なります。」と かいて あるね。'],
+        ['where', 'ちいさい たまは、 どこに のせますか。', '小さい玉は、どこに載せますか。', 'おおきい たまの うえ', 'ちいさい たま', 'おおきい たまの した', [3], '「おおきい たまの うえに のせます。」と かいて あるね。']],
+    o: [['snow', 'ゆきの たまを ころがす'], ['two', 'たまを 2つ かさねる'], ['yukidaruma', 'めと くちを つける']]}
+];
+/* たしかめの ひ だけに でる 4もんめ */
+Object.entries({
+  neko: ['what', 'ねこは、 なんと いいましたか。', '猫は、何と言いましたか。', '「すずしいな。」', 'きの した', '「さむいな。」', [1]],
+  inu: ['who', 'ボールを くわえたのは、 だれですか。', 'ボールをくわえたのは、誰ですか。', 'いぬ', 'ボール', 'ねこ', [2]],
+  hiyoko: ['who', 'さんぽに いったのは、 だれですか。', '散歩に行ったのは、誰ですか。', 'ひよこ', 'さんぽ', 'いぬ', [0]],
+  kuma: ['num', 'くまは、 りんごを なんこ ひろいましたか。', '熊は、りんごを何個拾いましたか。', '3こ', 'りんご', '1こ', [0]],
+  kaeru: ['what', 'かえるが とって きたのは、 なんですか。', 'かえるが取って来たのは、何ですか。', 'はっぱ', 'ひよこの あたま', 'きのこ', [2]],
+  buta: ['where', 'ぶたが つぎに みたのは、 どこですか。', '豚が次に見たのは、どこですか。', 'かばんの なか', 'ねこ', 'つくえの うえ', [2]],
+  donguri: ['how', 'なんねんも かかって、 どう なりますか。', '何年もかかって、どうなりますか。', 'おおきな きに なります。', 'きの み', 'ちいさく なります。', [4]],
+  yuki: ['how', 'さいごに、 どう しますか。', '最後に、どうしますか。', 'めと くちを つけます。', 'おおきい たま', 'たまを ころがします。', [4]]
+}).forEach(([k, q]) => STORY.find(s => s.id === k).q.push([...q, '', '']));
+/* きかれて いる こと と、 こたえる かたち。r=といかけの なかの ことば */
+const KIND = {
+  who:   {w: 'だれ', n: 'ひと・どうぶつ', p: 'rabbit', r: /だれ/, f: 'なまえで こたえる', x: '「ぞう」のように、 なまえで こたえよう。'},
+  what:  {w: 'なに', n: 'もの・こと', p: 'apple', r: /なんと|なん|なに|どの|どんな|どちら/, f: 'ものの なまえで こたえる', x: '「りんご」のように、 ものの なまえで こたえよう。'},
+  where: {w: 'どこ', n: 'ばしょ', p: 'house', r: /どこ/, f: 'ばしょで こたえる', x: '「いえの なか」のように、 ばしょで こたえよう。'},
+  when:  {w: 'いつ', n: 'とき', p: 'clock', r: /いつ|どんな とき|どんな ひ/, f: 'ときで こたえる', x: '「よる」や「なつ」のように、 ときで こたえよう。'},
+  why:   {w: 'どうして', n: 'わけ', p: 'hate', r: /どうして/, f: 'わけを こたえる', x: '「〜から。」や 「〜ため。」を つけて、 わけを こたえよう。'},
+  how:   {w: 'どう', n: 'する こと・ようす', p: 'run', r: /どう/, f: 'する ことや ようすで こたえる', x: '「あるきました。」 「あかく なります。」のように こたえよう。'},
+  feel:  {w: 'どんな きもち', n: 'きもち', p: 'heart', r: /どんな きもち|きもち/, f: 'きもちで こたえる', x: '「たのしい」のように、 きもちの ことばで こたえよう。'},
+  sore:  {w: 'それ', n: 'さして いる もの', p: 'yubi', r: /「(それ|そこ|これ)」/, f: 'さして いる ものを こたえる', x: 'すぐ まえの ぶんから、 さして いる ものを さがそう。'},
+  num:   {w: 'なんこ', n: 'かず', p: 'kazu', r: /なん(こ|ぼん|かい|にん)/, f: 'かずで こたえる', x: '「10こ」のように、 かずで こたえよう。'},
+  not:   {w: 'ない', n: 'ちがう もの', p: 'batsu', r: /(いれ|いて い)ない/, f: 'ちがう ものを こたえる', x: '「ない」と きかれて いるよ。 あてはまらない ものを えらぼう。'},
+  mean:  {w: 'どう いう こと', n: 'ことばの いみ', p: 'hon', r: /どう いう こと/, f: 'いみを こたえる', x: 'ことばを べつの いいかたに して みよう。'}
+};
+/* 3かげつの よてい: 1しゅう = あたらしい ぶんしょう 5ほん ＋ たしかめの ひ */
+const WEEK = ['neko inu kame hiyoko pan', 'tegami kaigara tsuki yuki onigiri', 'kuma kutsu sakana donguri ari', 'kaeru buta tako ninjin hachi',
+  'kagi kaimono himitsu tsubame densha', 'kasa2 keito meiro shabon tanjoubi', 'hashi torikae kage kuji jitensha', 'awate hoshi yubin koori tane',
+  'hako3 kyousou yakusoku pengin okashi', 'kaisha tebukuro koumori basu gekiyaku', 'niji kaeru2 rakuda nakama kisetsu', 'takara hikkoshi gomi kabutomushi saigo'].map(w => w.split(' '));
+const STAGE = [{n: 'みならい', w: 'きほんを おぼえる'}, {n: 'たんてい', w: 'ならった ことを つかう'}, {n: 'めいじん', w: 'ひっかけを みやぶる'}];
+
+/* ここから下は yomitori_text.py が stories1〜3.txt から作る */
+STORY.push(...[
+{"id":"kame","lv":1,"t":"かめの ぼうし","p":"kame","b":[["かめが、 かわの そばを あるいて いました。","亀が、川のそばを歩いていました。"],["つよい かぜで、 ぼうしが とびました。","強い風で、帽子が飛びました。"],["ぼうしは、 はしの うえに おちました。","帽子は、橋の上に落ちました。"],["かめは、 ぼうしを ひろって かぶりました。","亀は、帽子を拾ってかぶりました。"]],"q":[["why","ぼうしは、 どうして とんだのでしょう。","帽子は、どうして飛んだのでしょう。","かぜが ふいたから。","はしの うえ。","かめが なげたから。",[1],"",""],["where","ぼうしは、 どこに おちましたか。","帽子は、どこに落ちましたか。","はしの うえ","かめ","かわの なか",[2],"",""],["how","かめは、 ぼうしを ひろって どう しましたか。","亀は、帽子を拾ってどうしましたか。","かぶりました。","ぼうし","あらいました。",[3],"",""],["who","かわの そばを あるいて いたのは、 だれですか。","川のそばを歩いていたのは、誰ですか。","かめ","ぼうし","かえる",[0],"",""]],"o":[["wind","ぼうしが とんだ"],["hat","はしに おちた"],["kame","ひろって かぶった"]],"mv":{"n":2,"bg":"yama","items":["hat","kutsu"],"ok":["hat",2]}},
+{"id":"pan","lv":1,"t":"さるの あさごはん","p":"pan","b":[["あさ、 さるが パンを やきました。","朝、猿がパンを焼きました。"],["パンを、 つくえの うえに おきました。","パンを、机の上に置きました。"],["さるは、 はちみつを {ぬって|うすく ひろげて つけて} たべました。","猿は、蜂蜜をぬって食べました。"]],"q":[["when","さるは、 いつ パンを やきましたか。","猿は、いつパンを焼きましたか。","あさ","つくえの うえ","よる",[0],"",""],["where","パンを、 どこに おきましたか。","パンを、どこに置きましたか。","つくえの うえ","さる","いすの うえ",[1],"",""],["what","さるが パンに ぬった ものは、 なんですか。","猿がパンにぬったものは、なんですか。","はちみつ","つくえ","ジャム",[2],"",""],["who","パンを やいたのは、 だれですか。","パンを焼いたのは、誰ですか。","さる","パン","くま",[0],"",""]],"o":[["pan","パンを やく"],["desk","つくえに おく"],["saru","はちみつを ぬって たべる"]],"mv":{"n":1,"bg":"tsukue","items":["pan","cup"],"ok":["pan",0]}},
+{"id":"tegami","lv":1,"t":"きつねの てがみ","p":"tegami","b":[["きつねが、 てがみを かきました。","狐が、手紙を書きました。"],["てがみを、 ねずみの いえへ とどけました。","手紙を、鼠の家へ届けました。"],["「あした、 あそぼう。」と かいて ありました。","「明日、遊ぼう。」と書いてありました。"],["ねずみは、 うれしくて おどりました。","鼠は、うれしくて踊りました。"]],"q":[["who","てがみを かいたのは、 だれですか。","手紙を書いたのは、誰ですか。","きつね","てがみ","ねずみ",[0],"",""],["what","きつねが かいた ものは、 なんですか。","狐が書いたものは、なんですか。","てがみ","ねずみの いえ","ほん",[0],"",""],["why","ねずみは、 どうして おどったのでしょう。","鼠は、どうして踊ったのでしょう。","うれしかったから。","ねずみの いえ。","さむかったから。",[3],"",""],["when","きつねは、 いつ あそぼうと いって いますか。","狐は、いつ遊ぼうと言っていますか。","あした","ねずみの いえ","きのう",[2],"",""]],"o":[["tegami","てがみを かいた"],["house","ねずみの いえへ とどけた"],["nezumi","ねずみが おどった"]],"mv":{"n":1,"bg":"futari:kitsune,nezumi","items":["tegami","ball"],"ok":["tegami",2]}},
+{"id":"kaigara","lv":1,"t":"うみの かい","p":"kai","b":[["なつの ひ、 ぞうが うみへ いきました。","夏の日、象が海へ行きました。"],["すなの うえに、 しろい かいが ありました。","砂の上に、白い貝がありました。"],["みみに あてると、 なみの ような おとが しました。","耳に当てると、波のような音がしました。"],["ぞうは、 かいを だいじに もって かえりました。","象は、貝を大事に持って帰りました。"]],"q":[["when","ぞうは、 いつ うみへ いきましたか。","象は、いつ海へ行きましたか。","なつの ひ","しろい かい","ふゆの ひ",[0],"",""],["where","かいは、 どこに ありましたか。","貝は、どこにありましたか。","すなの うえ","ぞう","ふねの うえ",[1],"",""],["how","ぞうは、 かいを どう しましたか。","象は、貝をどうしましたか。","もって かえりました。","しろい かい","うみに なげました。",[3],"",""],["what","みみに あてると、 どんな おとが しましたか。","耳に当てると、どんな音がしましたか。","なみの ような おと","すなの うえ","かぜの ような おと",[2],"",""]],"o":[["zou","うみへ いった"],["kai","かいを みつけた"],["house","もって かえった"]],"mv":{"n":1,"bg":"umi","items":["kai","fish"],"ok":["kai",1]}},
+{"id":"tsuki","lv":1,"t":"つきを みる うさぎ","p":"moon","b":[["よる、 うさぎが やねの うえに のぼりました。","夜、兎が屋根の上に登りました。"],["そらに、 まるい つきが でて いました。","空に、丸い月が出ていました。"],["「つきに いって みたいな。」と、 うさぎは おもいました。","「月に行ってみたいな。」と、兎は思いました。"]],"q":[["when","うさぎは、 いつ やねに のぼりましたか。","兎は、いつ屋根に登りましたか。","よる","やねの うえ","あさ",[0],"",""],["what","そらに でて いたのは、 なんですか。","空に出ていたのは、なんですか。","つき","うさぎ","ほし",[1],"",""],["where","うさぎは、 どこに いって みたいのですか。","兎は、どこに行ってみたいのですか。","つき","うさぎ","うみ",[2],"",""],["where","うさぎは、 どこに のぼりましたか。","兎は、どこに登りましたか。","やねの うえ","つき","きの うえ",[0],"",""]],"o":[["house","やねに のぼった"],["moon","つきを みた"],["rabbit","いって みたいと おもった"]],"mv":{"n":0,"bg":"yoru","items":["rabbit","dog"],"ok":["rabbit",1]}},
+{"id":"ninjin","lv":2,"t":"おおきな にんじん","p":"ninjin","b":[["うさぎが、 はたけで にんじんを ひっぱりました。","兎が、畑で人参を引っ張りました。"],["おもくて、 なかなか ぬけません。","重くて、なかなか抜けません。"],["そこへ、 くまが きて てつだいました。","そこへ、熊が来て手伝いました。"],["ふたりで ひっぱると、 すぽんと ぬけました。","二人で引っ張ると、すぽんと抜けました。"],["うさぎと くまは、 はんぶんずつ たべました。","兎と熊は、半分ずつ食べました。"]],"q":[["why","にんじんは、 どうして なかなか ぬけなかったのでしょう。","人参は、どうしてなかなか抜けなかったのでしょう。","おもかったから。","はたけの なか。","ちいさかったから。",[1],"",""],["who","てつだいに きたのは、 だれですか。","手伝いに来たのは、誰ですか。","くま","にんじん","うさぎ",[2],"",""],["how","ぬけた にんじんを、 どう しましたか。","抜けた人参を、どうしましたか。","はんぶんずつ たべました。","うさぎと くま","くまが ぜんぶ たべました。",[4],"",""],["where","にんじんは、 どこに ありましたか。","人参は、どこにありましたか。","はたけ","くま","うみ",[0],"",""]],"o":[["ninjin","ひとりで ひっぱった"],["bear","くまが てつだった"],["rabbit","はんぶんずつ たべた"]],"mv":{"n":2,"bg":"futari:rabbit,ninjin","items":["bear","chick"],"ok":["bear",0],"x":["くまが、 うさぎの まえに きました。","熊が、兎の前に来ました。"]}},
+{"id":"kutsu","lv":2,"t":"あたらしい くつ","p":"kutsu","b":[["いぬが、 あたらしい くつを はいて でかけました。","犬が、新しい靴をはいて出かけました。"],["みちに、 {みずたまり|あめの みずが たまった ところ}が ありました。","道に、水たまりがありました。"],["いぬは、 くつを ぬいで わたりました。","犬は、靴をぬいで渡りました。"],["「くつを よごしたく ないからね。」と、 いぬが いいました。","「靴を汚したくないからね。」と、犬が言いました。"]],"q":[["what","みちに あったのは、 なんですか。","道にあったのは、なんですか。","みずたまり","いぬ","いし",[1],"",""],["how","いぬは、 みずたまりの まえで どう しましたか。","犬は、水たまりの前でどうしましたか。","くつを ぬぎました。","あたらしい くつ","いえに かえりました。",[2],"",""],["why","いぬは、 どうして くつを ぬいだのでしょう。","犬は、どうして靴をぬいだのでしょう。","よごしたく なかったから。","あたらしい くつ。","あしが いたかったから。",[3],"",""],["what","いぬが はいて いたのは、 どんな くつですか。","犬がはいていたのは、どんな靴ですか。","あたらしい くつ","みずたまり","ふるい くつ",[0],"",""]],"o":[["kutsu","くつを はいた"],["mizu","みずたまりが あった"],["dog","くつを ぬいで わたった"]],"mv":{"n":1,"bg":"michi","items":["mizu","ball"],"ok":["mizu",2]}},
+{"id":"sakana","lv":2,"t":"いけの さかな","p":"fish","b":[["ねずみが、 いけで つりを して いました。","鼠が、池で釣りをしていました。"],["あかい さかなが、 いっぴき つれました。","赤い魚が、一匹釣れました。"],["「おかあさんの ところへ かえりたい。」と、 さかなが いいました。","「お母さんのところへ帰りたい。」と、魚が言いました。"],["ねずみは、 さかなを いけに もどしました。","鼠は、魚を池に戻しました。"],["さかなは、 うれしそうに はねました。","魚は、うれしそうに跳ねました。"]],"q":[["who","「かえりたい。」と いったのは、 だれですか。","「帰りたい。」と言ったのは、誰ですか。","さかな","おかあさんの ところ","ねずみ",[2],"",""],["how","ねずみは、 さかなを どう しましたか。","鼠は、魚をどうしましたか。","いけに もどしました。","あかい さかな","たべました。",[3],"",""],["feel","いけに もどった さかなは、 どんな きもちでしょう。","池に戻った魚は、どんな気持ちでしょう。","うれしい きもち","あかい さかな","かなしい きもち",[4],"",""],["where","ねずみは、 どこで つりを しましたか。","鼠は、どこで釣りをしましたか。","いけ","さかな","うみ",[0],"",""]],"o":[["fish","さかなが つれた"],["heart","かえりたいと いった"],["mizu","いけに もどした"]],"mv":{"n":3,"bg":"ki","items":["fish","kai"],"ok":["fish",2]}},
+{"id":"tako","lv":2,"t":"たこあげ","p":"tako","b":[["かぜの つよい ひ、 さると いぬが たこを あげました。","風の強い日、猿と犬が凧をあげました。"],["さるの たこは、 たかく あがりました。","猿の凧は、高くあがりました。"],["いぬの たこは、 きに ひっかかりました。","犬の凧は、木に引っかかりました。"],["さるは、 きに のぼって とって あげました。","猿は、木に登って取ってあげました。"],["「ありがとう。」と、 いぬが いいました。","「ありがとう。」と、犬が言いました。"]],"q":[["when","ふたりは、 いつ たこを あげましたか。","二人は、いつ凧をあげましたか。","かぜの つよい ひ","きの うえ","あめの ひ",[0],"",""],["where","いぬの たこは、 どこに ひっかかりましたか。","犬の凧は、どこに引っかかりましたか。","き","さる","やね",[2],"",""],["who","きに のぼったのは、 だれですか。","木に登ったのは、誰ですか。","さる","たこ","いぬ",[3],"",""],["feel","たこを とって もらった いぬは、 どんな きもちでしょう。","凧を取ってもらった犬は、どんな気持ちでしょう。","うれしい きもち","きの うえ","おこった きもち",[4],"",""]],"o":[["tako","たこを あげた"],["tree","きに ひっかかった"],["saru","のぼって とった"]],"mv":{"n":2,"bg":"ki","items":["tako","hat"],"ok":["tako",1]}},
+{"id":"onigiri","lv":3,"t":"おにぎりの つくりかた","p":"onigiri","b":[["はじめに、 てを きれいに あらいます。","初めに、手をきれいに洗います。"],["つぎに、 てに すこし しおを つけます。","次に、手に少し塩をつけます。"],["それから、 ごはんを てに のせて にぎります。","それから、ご飯を手にのせてにぎります。"],["さいごに、 のりを まきます。","最後に、海苔を巻きます。"]],"q":[["how","はじめに、 どう しますか。","初めに、どうしますか。","てを あらいます。","ごはん","のりを まきます。",[0],"",""],["what","てに つける ものは、 なんですか。","手につけるものは、なんですか。","しお","ての うえ","さとう",[1],"",""],["how","さいごに、 どう しますか。","最後に、どうしますか。","のりを まきます。","きれいな て","しおを つけます。",[3],"",""],["where","にぎる ごはんは、 どこに のせますか。","にぎるご飯は、どこにのせますか。","て","しお","あたま",[2],"",""]],"o":[["te","てを あらう"],["onigiri","ごはんを にぎる"],["nori","のりを まく"]],"mv":{"n":3,"bg":"tsukue","items":["nori","apple"],"ok":["nori",0],"x":["のりを、 つくえの うえに おきます。","海苔を、机の上に置きます。"]}},
+{"id":"ari","lv":3,"t":"ありの ぎょうれつ","p":"ari","b":[["ありは、 えさを みつけると、 すへ かえります。","蟻は、餌を見つけると、巣へ帰ります。"],["かえる とき、 みちに においを つけます。","帰るとき、道に匂いをつけます。"],["ほかの ありは、 においを たどって あるきます。","ほかの蟻は、匂いをたどって歩きます。"],["だから、 ながい ぎょうれつが できるのです。","だから、長い行列ができるのです。"]],"q":[["where","えさを みつけた ありは、 どこへ かえりますか。","餌を見つけた蟻は、どこへ帰りますか。","す","におい","いけ",[0],"",""],["what","かえる とき、 ありが みちに つける ものは、 なんですか。","帰るとき、蟻が道につけるものは、なんですか。","におい","すの なか","みず",[1],"",""],["why","どうして ながい ぎょうれつが できるのですか。","どうして長い行列ができるのですか。","においを たどって あるくから。","ながい ぎょうれつ。","みちが せまいから。",[2,3],"ほかの ありが においを たどって あるくから、 ぎょうれつが できるんだね。",""],["who","においを たどって あるくのは、 だれですか。","匂いをたどって歩くのは、誰ですか。","ほかの あり","におい","ちいさい とり",[2],"",""]],"o":[["ari","えさを みつける"],["house","においを つけて かえる"],["narabi","ほかの ありが ならぶ"]],"mv":{"n":1,"bg":"michi","items":["ari","kame"],"ok":["ari",2],"x":["ありが、 みちを あるいて います。","蟻が、道を歩いています。"]}},
+{"id":"hachi","lv":3,"t":"みつばちの しごと","p":"hachi","b":[["みつばちは、 はなから はなへ とびます。","蜜蜂は、花から花へ飛びます。"],["はなの なかで、 あまい みつを あつめます。","花の中で、甘い蜜を集めます。"],["あつめた みつは、 すに はこびます。","集めた蜜は、巣に運びます。"],["みつばちは、 みつから はちみつを つくります。","蜜蜂は、蜜から蜂蜜を作ります。"]],"q":[["what","みつばちが あつめる ものは、 なんですか。","蜜蜂が集めるものは、なんですか。","みつ","はなの なか","はっぱ",[1],"",""],["where","あつめた みつを、 どこに はこびますか。","集めた蜜を、どこに運びますか。","す","みつばち","いけ",[2],"",""],["what","みつから つくる ものは、 なんですか。","蜜から作るものは、なんですか。","はちみつ","はなから はな","さとう",[3],"",""],["where","みつは、 どこに ありますか。","蜜は、どこにありますか。","はなの なか","みつばち","つちの なか",[1],"",""]],"o":[["tulip","はなへ とぶ"],["hachi","みつを あつめる"],["house","すに はこぶ"]],"mv":{"n":0,"bg":"niwa","items":["hachi","kame"],"ok":["hachi",0],"x":["みつばちが、 うえきばちの はなに きました。","蜜蜂が、植木鉢の花に来ました。"]}},
+{"id":"kagi","lv":2,"t":"かぎの かかった はこ","p":"kagi","b":[["ねこが、 にわで ちいさい かぎを みつけました。","猫が、庭で小さい鍵を見つけました。"],["ねこは、 それを ポケットに いれました。","猫は、それをポケットに入れました。"],["いえに かえると、 ふるい はこが ありました。","家に帰ると、古い箱がありました。"],["はこには、 かぎが かかって いました。","箱には、鍵がかかっていました。"],["ねこが かぎを さすと、 はこが ひらきました。","猫が鍵を差すと、箱が開きました。"],["なかには、 おじいさんの しゃしんが はいって いました。","中には、おじいさんの写真が入っていました。"]],"q":[["sore","「それを ポケットに いれました。」の 「それ」は、 なんですか。","「それをポケットに入れました。」の「それ」は、なんですか。","ちいさい かぎ","にわで","ふるい はこ",[0,1],"「それ」は、 すぐ まえの ぶんの 「ちいさい かぎ」を さして いるね。",""],["why","はこは、 どうして ひらいたのでしょう。","箱は、どうして開いたのでしょう。","かぎを さしたから。","ふるい はこ。","はこが こわれたから。",[4],"",""],["what","はこの なかに はいって いたのは、 なんですか。","箱の中に入っていたのは、なんですか。","しゃしん","おじいさん","おかね",[5],"",""],["where","ねこは、 どこで かぎを みつけましたか。","猫は、どこで鍵を見つけましたか。","にわ","ちいさい かぎ","はこの なか",[0],"",""]],"o":[["kagi","かぎを みつけた"],["box","はこに さした"],["shashin","しゃしんが でて きた"]],"mv":{"n":0,"bg":"niwa","items":["kagi","ball"],"ok":["kagi",1],"x":["ちいさい かぎは、 ベンチの うえに ありました。","小さい鍵は、ベンチの上にありました。"]}},
+{"id":"kaimono","lv":2,"t":"たぬきの かいもの","p":"kago","b":[["たぬきは、 みせで たまごと ぎゅうにゅうを かいました。","狸は、店で卵と牛乳を買いました。"],["かえりみちで、 ころんで しまいました。","帰り道で、転んでしまいました。"],["ぎゅうにゅうは だいじょうぶでしたが、 たまごは われて いました。","牛乳はだいじょうぶでしたが、卵は割れていました。"],["たぬきは、 しょんぼりして かえりました。","狸は、しょんぼりして帰りました。"],["おかあさんは、 「けがが なくて よかった。」と いいました。","お母さんは、「けががなくてよかった。」と言いました。"]],"q":[["what","われて いたのは、 なんですか。","割れていたのは、なんですか。","たまご","かえりみち","ぎゅうにゅう",[2],"",""],["why","たまごは、 どうして われたのでしょう。","卵は、どうして割れたのでしょう。","ころんだから。","かえりみちで。","ふるかったから。",[1,2],"かえりみちで ころんだから、 たまごが われたんだね。",""],["feel","かえる とき、 たぬきは どんな きもちでしょう。","帰るとき、狸はどんな気持ちでしょう。","かなしい きもち","たまごと ぎゅうにゅう","たのしい きもち",[3],"「しょんぼりして」は、 げんきが ない ようすだよ。",""],["who","「けがが なくて よかった。」と いったのは、 だれですか。","「けががなくてよかった。」と言ったのは、誰ですか。","おかあさん","たまご","たぬき",[4],"",""]],"o":[["kago","かいものを した"],["egg","ころんで われた"],["heart","おかあさんが あんしんした"]],"mv":{"n":0,"bg":"tana","items":["egg","ball"],"ok":["egg",1],"x":["たまごは、 まんなかの たなに ありました。","卵は、真ん中の棚にありました。"]}},
+{"id":"densha","lv":2,"t":"でんしゃの せき","p":"densha","b":[["さるが、 でんしゃで すわって いました。","猿が、電車で座っていました。"],["つぎの えきで、 おばあさんが のって きました。","次の駅で、おばあさんが乗ってきました。"],["せきは、 ひとつも あいて いません。","席は、一つも空いていません。"],["さるは、 すっと たちました。","猿は、すっと立ちました。"],["「どうぞ。」と、 さるが いいました。","「どうぞ。」と、猿が言いました。"],["おばあさんは、 にこにこして すわりました。","おばあさんは、にこにこして座りました。"]],"q":[["why","さるは、 どうして たったのでしょう。","猿は、どうして立ったのでしょう。","せきを ゆずる ため。","つぎの えきで。","えきに ついた ため。",[3,4],"せきが あいて いなかったから、 「どうぞ。」と ゆずったんだね。",""],["who","「どうぞ。」と いったのは、 だれですか。","「どうぞ。」と言ったのは、誰ですか。","さる","せき","おばあさん",[4],"",""],["feel","すわった おばあさんは、 どんな きもちでしょう。","座ったおばあさんは、どんな気持ちでしょう。","うれしい きもち","さるの せき","さびしい きもち",[5],"",""],["when","おばあさんは、 いつ のって きましたか。","おばあさんは、いつ乗ってきましたか。","つぎの えきに ついた とき","さるの せき","でんしゃを おりた とき",[1],"",""]],"o":[["densha","でんしゃに のって いた"],["obaa","おばあさんが のって きた"],["saru","せきを ゆずった"]],"mv":{"n":5,"bg":"tsukue","items":["saru","dog"],"ok":["saru",2],"x":["さるは、 ゆかに たちました。","猿は、床に立ちました。"]}},
+{"id":"tsubame","lv":3,"t":"つばめの す","p":"tsubame","b":[["つばめは、 はるに なると にほんへ きます。","燕は、春になると日本へ来ます。"],["どろや かれくさを つかって、 すを つくります。","泥や枯れ草を使って、巣を作ります。"],["すは、 いえの やねの したに よく あります。","巣は、家の屋根の下によくあります。"],["そこは、 あめが かからず、 てきも きにくいからです。","そこは、雨がかからず、敵も来にくいからです。"],["ひなは、 そこで おおきく そだちます。","雛は、そこで大きく育ちます。"]],"q":[["when","つばめは、 いつ にほんへ きますか。","燕は、いつ日本へ来ますか。","はる","やねの した","ふゆ",[0],"",""],["sore","「そこは、 あめが かからず」の 「そこ」は、 どこですか。","「そこは、雨がかからず」の「そこ」は、どこですか。","やねの した","つばめの ひな","きの うえ",[2,3],"「そこ」は、 まえの ぶんの 「やねの した」を さして いるね。",""],["why","つばめは、 どうして やねの したに すを つくるのですか。","燕は、どうして屋根の下に巣を作るのですか。","てきが きにくいから。","どろや かれくさ。","ひとが いないから。",[3],"",""],["what","つばめは、 なにで すを つくりますか。","燕は、なにで巣を作りますか。","どろや かれくさ","やねの した","いしや すな",[1],"",""]],"o":[["tsubame","にほんへ くる"],["house","すを つくる"],["chick","ひなが そだつ"]],"mv":{"n":0,"bg":"yoru","items":["tsubame","fish"],"ok":["tsubame",1],"x":["つばめが、 やねの うえに とまりました。","燕が、屋根の上に止まりました。"]}},
+{"id":"kasa2","lv":2,"t":"にほんの かさ","p":"kasa","b":[["あさ、 そらが くらく なって きました。","朝、空が暗くなってきました。"],["ねずみは、 かさを にほん もって でかけました。","鼠は、傘を二本持って出かけました。"],["ひるに、 あめが ふって きました。","昼に、雨が降ってきました。"],["みせの まえで、 ねこが こまって いました。","店の前で、猫が困っていました。"],["ねずみは、 「これ、 つかって。」と、 いっぽん かしました。","鼠は、「これ、使って。」と、一本貸しました。"],["ふたりは、 ならんで かえりました。","二人は、並んで帰りました。"]],"q":[["why","ねずみは、 どうして かさを もって でかけたのでしょう。","鼠は、どうして傘を持って出かけたのでしょう。","あめが ふりそうだったから。","かさを にほん。","はれて いたから。",[0,1],"そらが くらく なって きたから、 あめが ふりそうだと おもったんだね。",""],["sore","「これ、 つかって。」の 「これ」は、 なんですか。","「これ、使って。」の「これ」は、なんですか。","かさ","みせの まえ","ぼうし",[4],"「いっぽん かしました。」と あるね。 にほん もって いた かさだよ。",""],["num","ねずみは、 かさを なんぼん かしましたか。","鼠は、傘を何本貸しましたか。","いっぽん","かさ","にほん",[4],"もって いたのは にほん、 かしたのは いっぽんだね。",""],["where","ねこは、 どこで こまって いましたか。","猫は、どこで困っていましたか。","みせの まえ","あめ","いえの なか",[3],"",""]],"o":[["cloud","そらが くらく なった"],["kasa","かさを かした"],["cat","ならんで かえった"]],"mv":{"n":4,"bg":"futari:nezumi,cat","items":["kasa","ball"],"ok":["kasa",2],"x":["ねこの まえに、 かさを おきました。","猫の前に、傘を置きました。"]}},
+{"id":"himitsu","lv":2,"t":"ひみつの ばしょ","p":"tree","b":[["りすは、 あきに きの みを たくさん あつめました。","栗鼠は、秋に木の実をたくさん集めました。"],["それを、 きの あなに かくしました。","それを、木の穴に隠しました。"],["ふゆに なり、 ゆきが つもりました。","冬になり、雪が積もりました。"],["たべものが みつからず、 りすは おなかが すきました。","食べ物が見つからず、栗鼠はお腹がすきました。"],["りすは、 あの あなを おもいだしました。","栗鼠は、あの穴を思い出しました。"],["そして、 はるまで げんきに すごしました。","そして、春まで元気に過ごしました。"]],"q":[["sore","「それを、 きの あなに かくしました。」の 「それ」は、 なんですか。","「それを、木の穴に隠しました。」の「それ」は、なんですか。","きの み","あきに","ゆき",[0,1],"「それ」は、 すぐ まえの ぶんの 「きの み」だね。",""],["why","りすは、 どうして あなを おもいだしたのでしょう。","栗鼠は、どうして穴を思い出したのでしょう。","おなかが すいたから。","きの あな。","ねむかったから。",[3,4],"",""],["when","たべものが みつからなかったのは、 いつですか。","食べ物が見つからなかったのは、いつですか。","ふゆ","きの あな","あき",[2,3],"",""],["what","きの あなに あったのは、 なんですか。","木の穴にあったのは、なんですか。","きの み","りす","ゆき",[0,1],"「それ」は きの みの ことだったね。",""]],"o":[["donguri","きの みを あつめた"],["tree","あなに かくした"],["snow","ゆきが つもった"]],"mv":{"n":1,"bg":"ki","items":["risu","fish"],"ok":["risu",1],"x":["りすは、 きの うえに のぼりました。","栗鼠は、木の上に登りました。"]}},
+{"id":"keito","lv":2,"t":"けいとの マフラー","p":"scarf","b":[["やぎの おばあさんが、 あかい けいとを あんで います。","山羊のおばあさんが、赤い毛糸を編んでいます。"],["「だれに あげるの。」と、 ひつじが ききました。","「誰にあげるの。」と、羊が聞きました。"],["「かぜを ひいて いる きつねさんにね。」","「風邪をひいている狐さんにね。」"],["つぎの ひ、 きつねの くびに あかい マフラーが ありました。","次の日、狐の首に赤いマフラーがありました。"],["「あたたかい。 もう せきが でないよ。」と、 きつねが いいました。","「暖かい。もう咳が出ないよ。」と、狐が言いました。"]],"q":[["who","マフラーを もらったのは、 だれですか。","マフラーをもらったのは、誰ですか。","きつね","あかい けいと","ひつじ",[2,3],"「きつねさんにね。」と あるね。",""],["who","マフラーを あんだのは、 だれですか。","マフラーを編んだのは、誰ですか。","やぎの おばあさん","あかい マフラー","きつね",[0,3],"あかい けいとを あんで いたのは、 おばあさんだね。",""],["why","おばあさんは、 どうして きつねに あんだのでしょう。","おばあさんは、どうして狐に編んだのでしょう。","かぜを ひいて いたから。","あかい けいと。","たんじょうびだったから。",[2],"",""],["what","おばあさんが あんで いたのは、 なんですか。","おばあさんが編んでいたのは、なんですか。","マフラー","きつねの くび","ぼうし",[0,3],"",""]],"o":[["keito","けいとを あんだ"],["scarf","きつねに あげた"],["kitsune","せきが とまった"]],"mv":{"n":3,"bg":"futari:yagi,kitsune","items":["scarf","hat"],"ok":["scarf",2],"x":["あかい マフラーを、 きつねの まえに おきました。","赤いマフラーを、狐の前に置きました。"]}},
+{"id":"shabon","lv":3,"t":"しゃぼんだま","p":"shabon","b":[["せっけんを みずに とかすと、 しゃぼんだまの えきが できます。","石鹸を水に溶かすと、しゃぼん玉の液ができます。"],["ストローに えきを つけて、 そっと ふきます。","ストローに液をつけて、そっと吹きます。"],["つよく ふくと、 ちいさい たまが たくさん できます。","強く吹くと、小さい玉がたくさんできます。"],["ゆっくり ふくと、 おおきい たまが できます。","ゆっくり吹くと、大きい玉ができます。"],["ふく ときは、 えきを すわないように きを つけます。","吹くときは、液を吸わないように気をつけます。"]],"q":[["how","おおきい たまを つくりたい ときは、 どう ふきますか。","大きい玉を作りたいときは、どう吹きますか。","ゆっくり ふきます。","おおきい たま","つよく ふきます。",[3],"",""],["what","みずに とかす ものは、 なんですか。","水に溶かすものは、なんですか。","せっけん","みずの なか","しお",[0],"",""],["how","ふく ときは、 どう しますか。","吹くときは、どうしますか。","えきを すわないように します。","ストロー","えきを のみます。",[4],"",""],["what","つよく ふくと、 どんな たまが できますか。","強く吹くと、どんな玉ができますか。","ちいさい たま","ストロー","おおきい たま",[2],"",""]],"o":[["mizu","せっけんを とかす"],["straw","えきを つける"],["shabon","そっと ふく"]],"mv":{"n":3,"bg":"yama","items":["shabon","fish"],"ok":["shabon",0],"x":["しゃぼんだまが、 やまの うえに とびました。","しゃぼん玉が、山の上に飛びました。"]}},
+{"id":"meiro","lv":2,"t":"まいごの ひよこ","p":"chick","b":[["ひろばで、 ひよこが ないて いました。","広場で、ひよこが泣いていました。"],["「おかあさんと はぐれたの。」と、 ひよこが いいました。","「お母さんとはぐれたの。」と、ひよこが言いました。"],["ぞうは、 ひよこを あたまの うえに のせました。","象は、ひよこを頭の上にのせました。"],["そこからは、 とおくまで よく みえました。","そこからは、遠くまでよく見えました。"],["「あ、 おかあさんだ。」 ひよこは、 はねを ふりました。","「あ、お母さんだ。」ひよこは、羽を振りました。"],["おかあさんが、 はしって きました。","お母さんが、走ってきました。"]],"q":[["sore","「そこからは、 とおくまで」の 「そこ」は、 どこですか。","「そこからは、遠くまで」の「そこ」は、どこですか。","ぞうの あたまの うえ","ひよこの おかあさん","ひろばの そと",[2,3],"「そこ」は、 まえの ぶんの 「あたまの うえ」だね。",""],["why","ぞうは、 どうして ひよこを あたまに のせたのでしょう。","象は、どうしてひよこを頭にのせたのでしょう。","おかあさんを さがす ため。","ひろばで。","はやく かえる ため。",[1,2,3],"たかい ところなら、 はぐれた おかあさんを みつけやすいね。",""],["feel","ないて いた とき、 ひよこは どんな きもちでしょう。","泣いていたとき、ひよこはどんな気持ちでしょう。","さびしい きもち","ひろばの なか","たのしい きもち",[0,1],"",""],["who","ひよこを たすけたのは、 だれですか。","ひよこを助けたのは、誰ですか。","ぞう","あたまの うえ","おかあさん",[2],"",""]],"o":[["chick","まいごに なった"],["zou","あたまに のせた"],["heart","おかあさんに あえた"]],"mv":{"n":2,"bg":"heya:zou","items":["chick","ball"],"ok":["chick",2]}},
+{"id":"kage","lv":3,"t":"かげの ながさ","p":"sun","b":[["はれた ひ、 そとに たつと かげが できます。","晴れた日、外に立つと影ができます。"],["かげは、 たいようと はんたいの ほうに できます。","影は、太陽と反対のほうにできます。"],["あさや ゆうがたは、 たいようが ひくいので、 かげが ながく なります。","朝や夕方は、太陽が低いので、影が長くなります。"],["ひるは、 たいようが たかいので、 かげが みじかく なります。","昼は、太陽が高いので、影が短くなります。"],["だから、 かげの ながさは、 いちにちで かわるのです。","だから、影の長さは、一日で変わるのです。"]],"q":[["where","かげは、 どこに できますか。","影は、どこにできますか。","たいようと はんたいの ほう","ながい かげ","たいようと おなじ ほう",[1],"",""],["when","かげが みじかく なるのは、 いつですか。","影が短くなるのは、いつですか。","ひる","たいよう","ゆうがた",[3],"",""],["why","あさの かげは、 どうして ながいのですか。","朝の影は、どうして長いのですか。","たいようが ひくいから。","あさや ゆうがた。","たいようが たかいから。",[2],"",""],["when","かげが できるのは、 どんな ひですか。","影ができるのは、どんな日ですか。","はれた ひ","かげの ながさ","あめの ひ",[0],"",""]],"o":[["sun","あさの かげは ながい"],["himawari","ひるの かげは みじかい"],["moon","ゆうがたの かげは ながい"]],"mv":{"n":3,"bg":"yama","items":["sun","ball"],"ok":["sun",0],"x":["たいようが、 やまの うえに でました。","太陽が、山の上に出ました。"]}},
+{"id":"tanjoubi","lv":2,"t":"たんじょうびの ケーキ","p":"cake","b":[["きょうは、 ぞうの たんじょうびです。","今日は、象の誕生日です。"],["ねずみは いちごを、 さるは たまごを もって きました。","鼠は苺を、猿は卵を持ってきました。"],["ふたりは、 ぞうに みつからないように ケーキを やきました。","二人は、象に見つからないようにケーキを焼きました。"],["ゆうがた、 ぞうが ドアを あけました。","夕方、象がドアを開けました。"],["「おめでとう。」 へやが きゅうに あかるく なりました。","「おめでとう。」部屋が急に明るくなりました。"],["ぞうは、 びっくりして、 それから わらいました。","象は、びっくりして、それから笑いました。"]],"q":[["who","いちごを もって きたのは、 だれですか。","苺を持ってきたのは、誰ですか。","ねずみ","ケーキ","さる",[1],"",""],["why","ふたりは、 どうして みつからないように したのでしょう。","二人は、どうして見つからないようにしたのでしょう。","びっくりさせたかったから。","たんじょうびの ケーキ。","おこられるから。",[2,4,5],"「びっくりして、 それから わらいました。」と あるね。 おどろかせたかったんだね。",""],["when","ぞうは、 いつ ドアを あけましたか。","象は、いつドアを開けましたか。","ゆうがた","へや","あさ",[3],"",""],["who","たんじょうびだったのは、 だれですか。","誕生日だったのは、誰ですか。","ぞう","いちご","ねずみ",[0],"",""]],"o":[["berry","いちごを もって きた"],["cake","ケーキを やいた"],["zou","ぞうが わらった"]],"mv":{"n":2,"bg":"tsukue","items":["cake","ishi"],"ok":["cake",0],"x":["ケーキを、 つくえの うえに おきました。","ケーキを、机の上に置きました。"]}},
+{"id":"hashi","lv":2,"t":"いっぽんばし","p":"ishi","b":[["やぎと うしが、 ほそい はしの まんなかで あいました。","山羊と牛が、細い橋の真ん中で会いました。"],["はしは、 ひとりずつしか わたれません。","橋は、一人ずつしか渡れません。"],["やぎは、 「おさきに どうぞ。」と いって、 うしろに さがりました。","山羊は、「お先にどうぞ。」と言って、後ろに下がりました。"],["うしは、 おれいを いって わたりました。","牛は、お礼を言って渡りました。"],["むこうぎしで、 うしは やぎを まって いました。","向こう岸で、牛は山羊を待っていました。"],["「いっしょに おちゃを のもう。」","「一緒にお茶を飲もう。」"]],"q":[["who","うしろに さがったのは、 だれですか。","後ろに下がったのは、誰ですか。","やぎ","ほそい はし","うし",[2],"",""],["why","やぎは、 どうして さがったのでしょう。","山羊は、どうして下がったのでしょう。","ひとりずつしか わたれないから。","はしの まんなか。","はしが こわかったから。",[1,2],"ふたりでは わたれないから、 さきに ゆずったんだね。",""],["who","「おちゃを のもう。」と いったのは、 だれでしょう。","「お茶を飲もう。」と言ったのは、誰でしょう。","うし","むこうぎし","やぎ",[4,5],"まって いたのは うしだから、 うしの ことばだと わかるね。",""],["where","うしは、 どこで まって いましたか。","牛は、どこで待っていましたか。","むこうぎし","やぎ","はしの まんなか",[4],"",""]],"o":[["yagi","はしで あった"],["ushi","うしが さきに わたった"],["cup","おちゃに さそった"]],"mv":{"n":0,"bg":"yama","items":["yagi","fish"],"ok":["yagi",2],"x":["やぎが、 はしの うえに きました。","山羊が、橋の上に来ました。"]}},
+{"id":"koori","lv":3,"t":"こおりの ふしぎ","p":"koori","b":[["みずを とても つめたく すると、 こおりに なります。","水をとても冷たくすると、氷になります。"],["ふゆの あさ、 いけに こおりが はる ことが あります。","冬の朝、池に氷が張ることがあります。"],["こおりは、 みずに うきます。","氷は、水に浮きます。"],["だから、 こおりは いけの うえに でき、 したには みずが のこります。","だから、氷は池の上にでき、下には水が残ります。"],["その おかげで、 さかなは ふゆも およいで いられます。","そのおかげで、魚は冬も泳いでいられます。"]],"q":[["how","みずを とても つめたく すると、 どう なりますか。","水をとても冷たくすると、どうなりますか。","こおりに なります。","ふゆの あさ","おゆに なります。",[0],"",""],["where","こおりは、 いけの どこに できますか。","氷は、池のどこにできますか。","うえ","みず","そこ",[3],"",""],["why","ふゆも さかなが およげるのは、 どうしてですか。","冬も魚が泳げるのは、どうしてですか。","こおりの したに みずが のこるから。","ふゆの あさ。","いけが あたたかいから。",[3,4],"こおりの したに みずが あるから、 さかなは およげるんだね。",""],["when","いけに こおりが はるのは、 いつですか。","池に氷が張るのは、いつですか。","ふゆの あさ","いけの うえ","なつの ひる",[1],"",""]],"o":[["mizu","つめたく なる"],["koori","こおりが はる"],["fish","したで さかなが およぐ"]],"mv":{"n":2,"bg":"ki","items":["koori","ishi"],"ok":["koori",2],"x":["こおりを、 いけの なかに いれました。","氷を、池の中に入れました。"]}},
+{"id":"torikae","lv":2,"t":"とりかえっこ","p":"ball","b":[["いぬは あおい ボール、 ねこは あかい ボールを もって いました。","犬は青いボール、猫は赤いボールを持っていました。"],["「その あおいの、 いいな。」と、 ねこが いいました。","「その青いの、いいな。」と、猫が言いました。"],["ふたりは、 ボールを とりかえました。","二人は、ボールを取り替えました。"],["つぎの ひ、 ねこは あおい ボールで あそびました。","次の日、猫は青いボールで遊びました。"],["いぬも、 たのしそうに ボールを おいかけました。","犬も、楽しそうにボールを追いかけました。"]],"q":[["what","いま、 いぬが もって いるのは、 どんな ボールですか。","今、犬が持っているのは、どんなボールですか。","あかい ボール","つぎの ひ","あおい ボール",[0,2],"とりかえたから、 いぬの ボールは あかに かわったね。",""],["who","はじめに あかい ボールを もって いたのは、 だれですか。","初めに赤いボールを持っていたのは、誰ですか。","ねこ","あおい ボール","いぬ",[0],"",""],["why","ふたりは、 どうして とりかえたのでしょう。","二人は、どうして取り替えたのでしょう。","ねこが あおい ボールを ほしかったから。","つぎの ひ。","ボールが こわれたから。",[1,2],"",""],["feel","あそんで いる いぬは、 どんな きもちでしょう。","遊んでいる犬は、どんな気持ちでしょう。","たのしい きもち","あかい ボール","くやしい きもち",[4],"",""]],"o":[["dog","いぬは あお、 ねこは あか"],["ball","とりかえた"],["cat","ねこが あおで あそんだ"]],"mv":{"n":0,"bg":"futari:dog,cat","items":["ball","apple"],"ok":["ball",0],"x":["あおい ボールは、 いぬの まえに あります。","青いボールは、犬の前にあります。"]}},
+{"id":"kuji","lv":3,"t":"くじらの いき","p":"kujira","b":[["くじらは、 うみに すんで いますが、 さかなでは ありません。","鯨は、海に住んでいますが、魚ではありません。"],["ひとと おなじように、 くうきを すって います。","人と同じように、空気を吸っています。"],["だから、 ときどき うみの うえに かおを だします。","だから、時々海の上に顔を出します。"],["その とき、 あたまの あなから いきを はきます。","そのとき、頭の穴から息を吐きます。"],["それが、 しろい ふんすいの ように みえるのです。","それが、白い噴水のように見えるのです。"]],"q":[["why","くじらは、 どうして うみの うえに かおを だすのですか。","鯨は、どうして海の上に顔を出すのですか。","くうきを すう ため。","ときどき。","さかなを とる ため。",[1,2],"くうきを すって いるから、 うみの うえに でて くるんだね。",""],["sore","「それが、 しろい ふんすいの ように」の 「それ」は、 なんですか。","「それが、白い噴水のように」の「それ」は、なんですか。","はいた いき","うみの うえ","うみの みず",[3,4],"「それ」は、 まえの ぶんの 「あたまの あなから はいた いき」だね。",""],["where","くじらは、 どこから いきを はきますか。","鯨は、どこから息を吐きますか。","あたまの あな","しろい ふんすい","しっぽ",[3],"",""],["where","くじらは、 どこに すんで いますか。","鯨は、どこに住んでいますか。","うみ","さかな","かわ",[0],"",""]],"o":[["kujira","うみの なかに いる"],["wind","かおを だす"],["mizu","いきを はく"]],"mv":{"n":0,"bg":"umi","items":["kujira","car"],"ok":["kujira",0],"x":["くじらは、 うみの なかに すんで います。","鯨は、海の中に住んでいます。"]}},
+{"id":"jitensha","lv":2,"t":"じてんしゃの れんしゅう","p":"jitensha","b":[["ひつじは、 じてんしゃに のる れんしゅうを して います。","羊は、自転車に乗る練習をしています。"],["いちにちめは、 ごかいも ころびました。","一日目は、五回も転びました。"],["「もう やめようかな。」と、 ひつじは おもいました。","「もうやめようかな。」と、羊は思いました。"],["つぎの ひ、 おにいさんが うしろを ささえて くれました。","次の日、お兄さんが後ろを支えてくれました。"],["ひつじは、 すこし すすめるように なりました。","羊は、少し進めるようになりました。"],["みっかめ、 きが つくと、 おにいさんは てを はなして いました。","三日目、気がつくと、お兄さんは手を離していました。"]],"q":[["num","いちにちめは、 なんかい ころびましたか。","一日目は、何回転びましたか。","ごかい","じてんしゃ","さんかい",[1],"",""],["feel","いちにちめ、 ひつじは どんな きもちに なりましたか。","一日目、羊はどんな気持ちになりましたか。","あきらめたい きもち","ごかい","とくいな きもち",[2],"「もう やめようかな。」と おもって いるね。",""],["how","みっかめ、 ひつじは どう なりましたか。","三日目、羊はどうなりましたか。","ひとりで のれました。","おにいさん","もっと ころびました。",[5],"おにいさんが てを はなして いたから、 ひとりで のれて いたんだね。",""],["who","うしろを ささえたのは、 だれですか。","後ろを支えたのは、誰ですか。","おにいさん","じてんしゃ","おとうさん",[3],"",""]],"o":[["jitensha","ごかい ころんだ"],["te","ささえて もらった"],["hitsuji","ひとりで のれた"]],"mv":{"n":0,"bg":"michi","items":["jitensha","boat"],"ok":["jitensha",2],"x":["ひつじの じてんしゃが、 みちに あります。","羊の自転車が、道にあります。"]}},
+{"id":"tane","lv":3,"t":"たねの たび","p":"dandelion","b":[["しょくぶつは、 あるく ことが できません。","植物は、歩くことができません。"],["それでも、 たねは とおくへ いけます。","それでも、種は遠くへ行けます。"],["たんぽぽの たねは、 かぜに のって とびます。","蒲公英の種は、風にのって飛びます。"],["とりに たべられて、 ふんと いっしょに おちる たねも あります。","鳥に食べられて、糞と一緒に落ちる種もあります。"],["どうぶつの けに ついて、 はこばれる たねも あります。","動物の毛について、運ばれる種もあります。"],["ついた ばしょで、 あたらしい めが でます。","着いた場所で、新しい芽が出ます。"]],"q":[["how","たんぽぽの たねは、 どう やって とおくへ いきますか。","蒲公英の種は、どうやって遠くへ行きますか。","かぜに のります。","あたらしい め","あるきます。",[2],"",""],["what","けに ついた たねを はこぶのは、 なんですか。","毛についた種を運ぶのは、なんですか。","どうぶつ","とおくへ","かぜ",[4],"",""],["where","あたらしい めは、 どこに でますか。","新しい芽は、どこに出ますか。","ついた ばしょ","あたらしい め","とりの おなか",[5],"",""],["why","たねを とおくへ はこんで もらうのは、 どうしてですか。","種を遠くへ運んでもらうのは、どうしてですか。","しょくぶつは あるけないから。","かぜや どうぶつ。","たねが おもいから。",[0],"",""]],"o":[["wind","かぜに のる"],["ishi","とおくに つく"],["futaba","めが でる"]],"mv":{"n":2,"bg":"yama","items":["dandelion","ishi"],"ok":["dandelion",0],"x":["たんぽぽの たねは、 やまの うえに つきました。","蒲公英の種は、山の上に着きました。"]}},
+{"id":"yubin","lv":3,"t":"ゆうびんやさんの いちにち","p":"tegami","b":[["ゆうびんやさんは、 あさ、 てがみを あつめます。","郵便屋さんは、朝、手紙を集めます。"],["つぎに、 それを まちごとに わけます。","次に、それを町ごとに分けます。"],["わけた てがみを、 バイクで くばります。","分けた手紙を、バイクで配ります。"],["さかの うえの いえにも、 あめの ひにも とどけます。","坂の上の家にも、雨の日にも届けます。"],["ゆうがた、 からに なった かばんを もって かえります。","夕方、空になった鞄を持って帰ります。"]],"q":[["sore","「それを まちごとに わけます。」の 「それ」は、 なんですか。","「それを町ごとに分けます。」の「それ」は、なんですか。","あつめた てがみ","あさ","かばん",[0,1],"「それ」は、 まえの ぶんの 「てがみ」だね。",""],["why","ゆうがた、 かばんは どうして からなのですか。","夕方、鞄はどうして空なのですか。","ぜんぶ くばったから。","バイクで。","てがみを なくしたから。",[2,4],"てがみを くばりおわったから、 からに なったんだね。",""],["how","わけた あと、 てがみを どう しますか。","分けたあと、手紙をどうしますか。","くばります。","まちごと","あつめます。",[2],"",""],["when","ゆうびんやさんは、 いつ てがみを あつめますか。","郵便屋さんは、いつ手紙を集めますか。","あさ","てがみ","ゆうがた",[0],"",""]],"o":[["tegami","てがみを あつめる"],["narabi","まちごとに わける"],["house","いえに とどける"]],"mv":{"n":0,"bg":"heya:dog","items":["tegami","apple"],"ok":["tegami",1],"x":["てがみを、 かばんの なかに いれました。","手紙を、鞄の中に入れました。"]}},
+{"id":"hoshi","lv":2,"t":"ながれぼし","p":"star","b":[["なつの よる、 かえると かめは おかに のぼりました。","夏の夜、蛙と亀は丘に登りました。"],["ながれぼしに おねがいを する ためです。","流れ星にお願いをするためです。"],["ながい こと まっても、 ほしは ながれません。","長いこと待っても、星は流れません。"],["かえるは、 ねむって しまいました。","蛙は、眠ってしまいました。"],["その とき、 ひかりが すうっと ながれました。","そのとき、光がすうっと流れました。"],["かめは、 かえるの ぶんも おねがいを しました。","亀は、蛙のぶんもお願いをしました。"]],"q":[["why","ふたりは、 どうして おかに のぼったのでしょう。","二人は、どうして丘に登ったのでしょう。","おねがいを する ため。","なつの よる。","ねむる ため。",[1],"",""],["who","ながれぼしを みたのは、 だれですか。","流れ星を見たのは、誰ですか。","かめ","おかの うえ","かえる",[3,4,5],"かえるは ねむって いたから、 みたのは かめだけだね。",""],["what","すうっと ながれた 「ひかり」は、 なんですか。","すうっと流れた「光」は、なんですか。","ながれぼし","かえる","でんき",[1,4],"ほしを まって いたから、 ひかりは ながれぼしだと わかるね。",""],["when","ふたりは、 いつ おかに のぼりましたか。","二人は、いつ丘に登りましたか。","なつの よる","ながれぼし","ふゆの あさ",[0],"",""]],"o":[["moon","おかに のぼった"],["frog","かえるが ねむった"],["star","ほしが ながれた"]],"mv":{"n":4,"bg":"yoru","items":["star","apple"],"ok":["star",0],"x":["ほしが、 つきの よこで ひかりました。","星が、月の横で光りました。"]}},
+{"id":"awate","lv":2,"t":"あわてんぼうの くま","p":"bear","b":[["あさ、 くまは とけいを みて とびおきました。","朝、熊は時計を見て飛び起きました。"],["「たいへん、 がっこうに おくれる。」","「たいへん、学校に遅れる。」"],["くまは、 ぼうしも かぶらずに はしりました。","熊は、帽子もかぶらずに走りました。"],["でも、 がっこうの もんは しまって いました。","でも、学校の門は閉まっていました。"],["とおりかかった うさぎが、 くすくす わらいました。","通りかかった兎が、くすくす笑いました。"],["「きょうは、 にちようびだよ。」","「今日は、日曜日だよ。」"]],"q":[["why","もんは、 どうして しまって いたのでしょう。","門は、どうして閉まっていたのでしょう。","にちようびだったから。","がっこうの もん。","あめだったから。",[3,5],"がっこうが やすみの にちようびだから、 しまって いたんだね。",""],["why","くまは、 どうして はしったのでしょう。","熊は、どうして走ったのでしょう。","おくれると おもったから。","がっこうの まえ。","うさぎに おいかけられたから。",[1,2],"",""],["what","くまが わすれて いた ことは、 なんですか。","熊が忘れていたことは、なんですか。","にちようびだと いう こと","がっこうの もん","がっこうの ばしょ",[5],"",""],["who","「きょうは、 にちようびだよ。」と いったのは、 だれですか。","「今日は、日曜日だよ。」と言ったのは、誰ですか。","うさぎ","がっこう","くま",[4,5],"",""]],"o":[["clock","とびおきた"],["run","がっこうへ はしった"],["rabbit","にちようびだと きいた"]],"mv":{"n":2,"bg":"michi","items":["bear","fish"],"ok":["bear",2],"x":["くまが、 みちを はしって います。","熊が、道を走っています。"]}},
+{"id":"hako3","lv":2,"t":"みっつの はこ","p":"box","b":[["あか、 あお、 きいろの みっつの はこが あります。","赤、青、黄色の三つの箱があります。"],["あかい はこには、 くつが はいって います。","赤い箱には、靴が入っています。"],["たからものは、 あかい はこには ありません。","宝物は、赤い箱にはありません。"],["あおい はこは、 からっぽです。","青い箱は、空っぽです。"],["たぬきは、 のこりの はこを あけました。","狸は、残りの箱を開けました。"],["すると、 きらきら ひかる いしが でて きました。","すると、きらきら光る石が出てきました。"]],"q":[["what","たからものが はいって いたのは、 どの はこですか。","宝物が入っていたのは、どの箱ですか。","きいろい はこ","ひかる いし","あかい はこ",[2,3,4,5],"あかと あおでは ないから、 のこりは きいろだね。","「あかい はこには ありません。」と かいて あるよ。 「ない」に きを つけよう。"],["what","たからものは、 なんでしたか。","宝物は、なんでしたか。","ひかる いし","あおい はこ","くつ",[5],"","くつは、 べつの はこに はいって いたね。"],["how","あおい はこは、 どう なって いましたか。","青い箱は、どうなっていましたか。","からっぽでした。","あおい はこ","いしが ありました。",[3],"","いしが でたのは、 のこりの はこだよ。"],["what","くつが はいって いたのは、 どの はこですか。","靴が入っていたのは、どの箱ですか。","あかい はこ","くつ","きいろい はこ",[1],"",""]],"o":[["kutsu","あかい はこには くつ"],["box","あおい はこは からっぽ"],["ishi","のこりの はこに いし"]],"mv":{"n":5,"bg":"hako:tanuki","items":["ishi","kutsu"],"ok":["ishi",1],"x":["ひかる いしは、 はこの なかに ありました。","光る石は、箱の中にありました。"]}},
+{"id":"okashi","lv":2,"t":"きえた ケーキ","p":"cake","b":[["つくえの うえの ケーキが、 なく なって いました。","机の上のケーキが、なくなっていました。"],["「ぼくは いちごが きらいだよ。」と、 さるが いいました。","「ぼくは苺が嫌いだよ。」と、猿が言いました。"],["ねずみの くちには、 しろい クリームが ついて いました。","鼠の口には、白いクリームがついていました。"],["いぬは、 ずっと にわで ねて いました。","犬は、ずっと庭で寝ていました。"],["「ごめんなさい。 おいしそうで、 つい。」","「ごめんなさい。おいしそうで、つい。」"],["ねずみは、 ちいさい こえで いいました。","鼠は、小さい声で言いました。"]],"q":[["who","ケーキを たべたのは、 だれですか。","ケーキを食べたのは、誰ですか。","ねずみ","しろい クリーム","さる",[2,4,5],"くちの クリームと、 「ごめんなさい。」で わかるね。","さるは 「きらいだよ。」と いって いるね。 ほかに しょうこが ある ひとを さがそう。"],["who","「ごめんなさい。」と いったのは、 だれですか。","「ごめんなさい。」と言ったのは、誰ですか。","ねずみ","ちいさい こえ","いぬ",[4,5],"","「」の ことばは、 つぎの ぶんも よむと、 だれが いったか わかるよ。"],["where","いぬは、 どこに いましたか。","犬は、どこにいましたか。","にわ","いぬ","つくえの うえ",[3],"","つくえの うえに あったのは、 ケーキだよ。"],["who","いちごが きらいなのは、 だれですか。","苺が嫌いなのは、誰ですか。","さる","いちご","ねずみ",[1],"",""]],"o":[["cake","ケーキが きえた"],["nezumi","クリームが ついて いた"],["heart","ねずみが あやまった"]],"mv":{"n":0,"bg":"tsukue","items":["cake","egg"],"ok":["cake",0],"x":["ケーキは、 つくえの うえに ありました。","ケーキは、机の上にありました。"]}},
+{"id":"kyousou","lv":2,"t":"うさぎと かめの やくそく","p":"kame","b":[["うさぎと かめが、 やままで きょうそうしました。","兎と亀が、山まで競争しました。"],["はじめは、 うさぎが さきでした。","初めは、兎が先でした。"],["ところが、 うさぎは とちゅうで ころんで しまいました。","ところが、兎は途中で転んでしまいました。"],["かめは、 とまって うさぎに てを かしました。","亀は、止まって兎に手を貸しました。"],["「きょうそうは、 また こんどに しよう。」","「競争は、また今度にしよう。」"],["ふたりは、 いっしょに やまに つきました。","二人は、一緒に山に着きました。"]],"q":[["who","さきに やまに ついたのは、 だれですか。","先に山に着いたのは、誰ですか。","ふたり いっしょ","やまの うえ","うさぎ",[5],"「ふたりは、 いっしょに つきました。」と かいて あるね。","うさぎが さきだったのは、 「はじめは」だよ。 おわりの ぶんまで よもう。"],["who","とちゅうで ころんだのは、 だれですか。","途中で転んだのは、誰ですか。","うさぎ","やまの とちゅう","かめ",[2],"","かめは、 てを かした ほうだよ。"],["why","かめは、 どうして とまったのでしょう。","亀は、どうして止まったのでしょう。","うさぎを たすける ため。","やまの うえ。","つかれたから。",[2,3],"","「つかれた」とは、 どこにも かいて いないよ。"],["where","ふたりは、 どこまで きょうそうしましたか。","二人は、どこまで競争しましたか。","やま","うさぎ","うみ",[0],"",""]],"o":[["rabbit","うさぎが さきだった"],["te","てを かした"],["kame","いっしょに ついた"]],"mv":{"n":5,"bg":"yama","items":["kame","boat"],"ok":["kame",0],"x":["かめは、 やまの うえに つきました。","亀は、山の上に着きました。"]}},
+{"id":"pengin","lv":3,"t":"とばない とり","p":"penguin","b":[["とりには はねが あり、 そらを とぶ ものが おおいです。","鳥には羽があり、空を飛ぶものが多いです。"],["けれども、 ペンギンは そらを とべません。","けれども、ペンギンは空を飛べません。"],["その かわり、 およぐのが とても じょうずです。","そのかわり、泳ぐのがとても上手です。"],["はねを {オール|ボートを こぐ いた}の ように うごかして、 すすみます。","羽をオールのように動かして、進みます。"],["うみの なかで、 さかなを つかまえて たべます。","海の中で、魚を捕まえて食べます。"]],"q":[["how","ペンギンが じょうずなのは、 どう する ことですか。","ペンギンが上手なのは、どうすることですか。","およぐ こと。","うみの なか","とぶ こと。",[2],"","「そらを とべません。」と かいて あるよ。 「ない」の ぶんに きを つけよう。"],["what","およぐ とき、 ペンギンは なにを うごかしますか。","泳ぐとき、ペンギンはなにを動かしますか。","はね","うみの なか","オール",[3],"「オールの ように」は、 にて いると いう いみだね。","「オールの ように」は たとえだよ。 ほんとうに うごかすのは なにかな。"],["not","ペンギンの ことで、 かいて いないのは どれですか。","ペンギンのことで、書いていないのはどれですか。","こおりの うえを すべる こと","うみの なかで","さかなを たべる こと",[2,4],"しって いても、 この ぶんしょうには かいて いないね。","「さかなを つかまえて たべます。」は、 かいて あるよ。 かいて いない ものを さがそう。"],["where","ペンギンは、 どこで さかなを つかまえますか。","ペンギンは、どこで魚を捕まえますか。","うみの なか","さかな","そらの うえ",[4],"",""]],"o":[["penguin","そらを とべない"],["kai","はねで およぐ"],["fish","さかなを つかまえる"]],"mv":{"n":4,"bg":"umi","items":["penguin","car"],"ok":["penguin",0],"x":["ペンギンは、 うみの なかを およぎます。","ペンギンは、海の中を泳ぎます。"]}},
+{"id":"yakusoku","lv":2,"t":"とけいの やくそく","p":"clock","b":[["きつねと いぬは、 3じに あう やくそくを しました。","狐と犬は、三時に会う約束をしました。"],["きつねは、 2じに いえを でました。","狐は、二時に家を出ました。"],["いぬは、 まだ へやの そうじを して いました。","犬は、まだ部屋の掃除をしていました。"],["いぬが ついたのは、 4じでした。","犬が着いたのは、四時でした。"],["きつねは、 1じかんも まって いました。","狐は、一時間も待っていました。"],["「おくれて ごめんね。」と、 いぬは いいました。","「遅れてごめんね。」と、犬は言いました。"]],"q":[["when","ふたりは、 いつ あう やくそくを しましたか。","二人は、いつ会う約束をしましたか。","3じ","きつねと いぬ","4じ",[0],"","4じは、 いぬが ついた ときだよ。 「やくそく」の ぶんを さがそう。"],["who","おくれて きたのは、 だれですか。","遅れて来たのは、誰ですか。","いぬ","4じ","きつね",[0,3,5],"","きつねは、 まって いた ほうだよ。"],["why","いぬは、 どうして おくれたのでしょう。","犬は、どうして遅れたのでしょう。","そうじを して いたから。","3じの やくそく。","みちに まよったから。",[2],"","「みちに まよった」とは、 どこにも かいて いないよ。"],["when","きつねは、 いつ いえを でましたか。","狐は、いつ家を出ましたか。","2じ","きつねの いえ","3じ",[1],"",""]],"o":[["clock","やくそくを した"],["kitsune","きつねが まった"],["dog","いぬが あやまった"]],"mv":{"n":0,"bg":"futari:kitsune,dog","items":["clock","apple"],"ok":["clock",0],"x":["とけいは、 きつねの まえに あります。","時計は、狐の前にあります。"]}},
+{"id":"kaisha","lv":2,"t":"おつかいの メモ","p":"kago","b":[["おかあさんが、 「パンと ぎゅうにゅうを おねがいね。」と いいました。","お母さんが、「パンと牛乳をお願いね。」と言いました。"],["うさぎは、 みせで パンを みつけました。","兎は、店でパンを見つけました。"],["ぎゅうにゅうは、 うりきれて いました。","牛乳は、売り切れていました。"],["うさぎは、 かわりに おちゃを かおうと しました。","兎は、かわりにお茶を買おうとしました。"],["でも、 やめて、 でんわで ききました。","でも、やめて、電話で聞きました。"],["「じゃあ、 パンだけで いいよ。」","「じゃあ、パンだけでいいよ。」"]],"q":[["what","うさぎが かった ものは、 なんですか。","兎が買ったものは、なんですか。","パンだけ","みせの なか","パンと おちゃ",[4,5],"おちゃは やめて、 「パンだけで いいよ。」と いわれたね。","おちゃは 「かおうと しました。 でも、 やめて」と かいて あるよ。"],["what","たのまれたのに、 みせに なかった ものは、 なんですか。","頼まれたのに、店になかったものは、なんですか。","ぎゅうにゅう","おかあさん","おちゃ",[0,2],"","おちゃは、 たのまれて いないよ。 はじめの ぶんを みよう。"],["who","「パンだけで いいよ。」と いったのは、 だれでしょう。","「パンだけでいいよ。」と言ったのは、誰でしょう。","おかあさん","でんわ","うさぎ",[0,4,5],"たのんだ ひとに でんわを したから、 おかあさんだね。","うさぎは、 でんわで きいた ほうだよ。"],["how","ぎゅうにゅうが ない とき、 うさぎは どう しましたか。","牛乳がないとき、兎はどうしましたか。","でんわで ききました。","ぎゅうにゅう","おちゃを かいました。",[3,4],"",""]],"o":[["kago","かいものを たのまれた"],["cup","ぎゅうにゅうが なかった"],["pan","パンだけ かった"]],"mv":{"n":1,"bg":"tana","items":["pan","ball"],"ok":["pan",0],"x":["パンは、 うえの たなに ありました。","パンは、上の棚にありました。"]}},
+{"id":"koumori","lv":3,"t":"こうもりは とりかな","p":"koumori","b":[["こうもりは、 そらを とびますが、 とりでは ありません。","蝙蝠は、空を飛びますが、鳥ではありません。"],["とりは、 たまごを うみます。","鳥は、卵を産みます。"],["こうもりは、 あかちゃんを うんで、 おちちで そだてます。","蝙蝠は、赤ちゃんを産んで、お乳で育てます。"],["はねに みえる ところは、 うすい かわです。","羽に見えるところは、薄い皮です。"],["ひるは くらい ところで やすみ、 よるに とびまわります。","昼は暗い所で休み、夜に飛び回ります。"]],"q":[["what","たまごを うむのは、 どちらですか。","卵を産むのは、どちらですか。","とり","そらの うえ","こうもり",[1,2],"","こうもりは、 「あかちゃんを うんで」と かいて あるよ。"],["when","こうもりが とびまわるのは、 いつですか。","蝙蝠が飛び回るのは、いつですか。","よる","くらい ところ","ひる",[4],"","ひるは、 やすんで いる ときだよ。 ぶんの おわりまで よもう。"],["what","こうもりの はねに みえる ところは、 なんですか。","蝙蝠の羽に見えるところは、なんですか。","うすい かわ","そらの うえ","とりの はね",[3],"","「はねに みえる」だけで、 ほんとうは ちがうよ。"],["how","こうもりは、 あかちゃんを どう やって そだてますか。","蝙蝠は、赤ちゃんをどうやって育てますか。","おちちで そだてます。","あかちゃん","むしで そだてます。",[2],"",""]],"o":[["koumori","そらを とぶ"],["heart","おちちで そだてる"],["moon","よるに とびまわる"]],"mv":{"n":4,"bg":"yoru","items":["koumori","fish"],"ok":["koumori",0],"x":["こうもりは、 つきの よこを とびました。","蝙蝠は、月の横を飛びました。"]}},
+{"id":"tebukuro","lv":2,"t":"てぶくろは どこ","p":"tebukuro","b":[["ゆきの あさ、 りすの てぶくろが かたほう ありません。","雪の朝、栗鼠の手袋が片方ありません。"],["ひきだしにも、 かばんの なかにも ありませんでした。","引き出しにも、鞄の中にもありませんでした。"],["「きのう、 ゆきだるまを つくった ときかな。」","「昨日、雪だるまを作ったときかな。」"],["にわに でると、 ゆきだるまが てぶくろを はめて いました。","庭に出ると、雪だるまが手袋をはめていました。"],["りすは、 「きみも さむかったんだね。」と わらいました。","栗鼠は、「きみも寒かったんだね。」と笑いました。"],["そして、 もう かたほうも はめて あげました。","そして、もう片方もはめてあげました。"]],"q":[["where","てぶくろは、 どこに ありましたか。","手袋は、どこにありましたか。","ゆきだるまの て","てぶくろの かたほう","かばんの なか",[3],"","かばんの なかは、 「ありませんでした。」と かいて あるよ。"],["who","さいごに てぶくろを はめて いるのは、 だれですか。","最後に手袋をはめているのは、誰ですか。","ゆきだるま","ふたつの てぶくろ","りす",[3,5],"もう かたほうも、 ゆきだるまに はめて あげたね。","りすは、 はめて 「あげた」ほうだよ。"],["why","りすは、 どうして もう かたほうも はめて あげたのでしょう。","栗鼠は、どうしてもう片方もはめてあげたのでしょう。","ゆきだるまが さむそうだったから。","にわの ゆきだるま。","てぶくろが やぶれたから。",[4,5],"","「やぶれた」とは、 どこにも かいて いないよ。"],["when","ゆきだるまを つくったのは、 いつですか。","雪だるまを作ったのは、いつですか。","きのう","ゆきだるま","きょうの あさ",[2],"",""]],"o":[["tebukuro","てぶくろを さがした"],["yukidaruma","ゆきだるまを みつけた"],["risu","かたほうも はめて あげた"]],"mv":{"n":1,"bg":"heya:risu","items":["hon","tebukuro"],"ok":["hon",1],"x":["かばんの なかには、 ほんが ありました。","鞄の中には、本がありました。"]}},
+{"id":"basu","lv":2,"t":"バスの おきゃくさん","p":"bus","b":[["バスに、 おきゃくさんが さんにん のって いました。","バスに、お客さんが三人乗っていました。"],["こうえんの まえで、 ふたり のって きました。","公園の前で、二人乗ってきました。"],["びょういんの まえで、 ひとり おりました。","病院の前で、一人降りました。"],["がっこうの まえでは、 だれも のらず、 だれも おりませんでした。","学校の前では、誰も乗らず、誰も降りませんでした。"],["おわりの えきで、 みんな おりました。","終わりの駅で、みんな降りました。"]],"q":[["num","こうえんの まえで のって きたのは、 なんにんですか。","公園の前で乗ってきたのは、何人ですか。","ふたり","こうえんの まえ","さんにん",[1],"","さんにんは、 はじめに のって いた ひとだよ。"],["where","だれも おりなかったのは、 どこですか。","誰も降りなかったのは、どこですか。","がっこうの まえ","おきゃくさん","びょういんの まえ",[3],"","びょういんの まえでは、 ひとり おりたね。"],["num","おわりの えきで おりたのは、 なんにんですか。","終わりの駅で降りたのは、何人ですか。","よにん","おわりの えき","さんにん",[0,1,2,4],"さんにんに ふたり ふえて、 ひとり へったから、 よにんだね。","さんにんは はじめの かずだよ。 のった ひとと おりた ひとを、 じゅんばんに かぞえよう。"],["where","ひとり おりたのは、 どこですか。","一人降りたのは、どこですか。","びょういんの まえ","ひとり","こうえんの まえ",[2],"",""]],"o":[["ki2","こうえんで ふたり のった"],["house","びょういんで ひとり おりた"],["bus","おわりの えきに ついた"]],"mv":{"n":1,"bg":"michi","items":["bus","boat"],"ok":["bus",2],"x":["バスが、 みちを はしって います。","バスが、道を走っています。"]}},
+{"id":"rakuda","lv":3,"t":"らくだの こぶ","p":"rakuda","b":[["らくだの せなかには、 こぶが あります。","駱駝の背中には、こぶがあります。"],["なかに みずが はいって いると おもう ひとも います。","中に水が入っていると思う人もいます。"],["でも、 はいって いるのは みずでは なく、 しぼうです。","でも、入っているのは水ではなく、脂肪です。"],["たべものが ない とき、 しぼうが からだの ちからに なります。","食べ物がないとき、脂肪が体の力になります。"],["ながい こと たべないと、 こぶは ちいさく なります。","長いこと食べないと、こぶは小さくなります。"]],"q":[["what","こぶの なかに はいって いるのは、 なんですか。","こぶの中に入っているのは、なんですか。","しぼう","せなかの うえ","みず",[2],"","「みずでは なく」と かいて あるよ。 おもわれて いる ことと、 ほんとうの ことは ちがうね。"],["when","しぼうが ちからに なるのは、 どんな ときですか。","脂肪が力になるのは、どんなときですか。","たべものが ない とき","こぶの なか","みずを のんだ とき",[3],"","みずの ことは、 この ぶんには かいて いないよ。"],["how","ながい こと たべないと、 こぶは どう なりますか。","長いこと食べないと、こぶはどうなりますか。","ちいさく なります。","せなか","おおきく なります。",[4],"","ちからを つかうから、 こぶは どう なるかな。 おわりの ぶんを みよう。"],["where","こぶは、 どこに ありますか。","こぶは、どこにありますか。","せなか","しぼう","おなか",[0],"",""]],"o":[["rakuda","たべものが ない"],["heart","しぼうが ちからに なる"],["yama2","こぶが ちいさく なる"]],"mv":{"n":0,"bg":"yama","items":["rakuda","boat"],"ok":["rakuda",0],"x":["らくだが、 やまの うえに います。","駱駝が、山の上にいます。"]}},
+{"id":"gekiyaku","lv":2,"t":"げきの やく","p":"hat","b":[["げきで、 いぬは おうさま、 ねこは まじょに なる はずでした。","劇で、犬は王様、猫は魔女になるはずでした。"],["ところが、 ねこが かぜを ひきました。","ところが、猫が風邪をひきました。"],["「わたしが まじょを やるよ。」と、 うさぎが いいました。","「わたしが魔女をやるよ。」と、兎が言いました。"],["うさぎは、 きの やくでした。","兎は、木の役でした。"],["きの やくは、 せんせいが やって くれました。","木の役は、先生がやってくれました。"],["げきは、 だいせいこうでした。","劇は、大成功でした。"]],"q":[["who","げきで まじょに なったのは、 だれですか。","劇で魔女になったのは、誰ですか。","うさぎ","おうさま","ねこ",[1,2],"ねこが かぜを ひいたので、 うさぎが かわったね。","ねこは、 まじょに 「なる はず」だったよ。 そのあと、 どう なったかな。"],["who","きの やくを やったのは、 だれですか。","木の役をやったのは、誰ですか。","せんせい","きの やく","うさぎ",[4],"","うさぎは、 はじめは きの やくだったけど、 かわったね。"],["why","やくは、 どうして かわったのでしょう。","役は、どうして変わったのでしょう。","ねこが かぜを ひいたから。","げきの やく。","うさぎが おこったから。",[1],"","「おこった」とは、 どこにも かいて いないよ。"],["who","おうさまに なったのは、 だれですか。","王様になったのは、誰ですか。","いぬ","げき","ねこ",[0],"",""]],"o":[["cat","ねこが かぜを ひいた"],["rabbit","うさぎが まじょに なった"],["heart","げきが せいこうした"]],"mv":{"n":0,"bg":"futari:dog,cat","items":["hat","ball"],"ok":["hat",2],"x":["まじょの ぼうしを、 ねこの まえに おきました。","魔女の帽子を、猫の前に置きました。"]}},
+{"id":"niji","lv":3,"t":"にじを みつける ひ","p":"niji","b":[["にじは、 あめの あとに よく みえます。","虹は、雨のあとによく見えます。"],["けれども、 あめが やめば いつでも みえる わけでは ありません。","けれども、雨がやめばいつでも見えるわけではありません。"],["たいようが でて いる ことも ひつようです。","太陽が出ていることも必要です。"],["にじは、 たいようと はんたいの そらに でます。","虹は、太陽と反対の空に出ます。"],["だから、 たいようを せなかに して さがしましょう。","だから、太陽を背中にして探しましょう。"]],"q":[["where","にじは、 どこに でますか。","虹は、どこに出ますか。","たいようと はんたいの そら","あめの あと","たいようの すぐ よこ",[3],"","「はんたい」と かいて あるよ。"],["when","にじが みえやすいのは、 いつですか。","虹が見えやすいのは、いつですか。","あめの あとに たいようが でた とき","はんたいの そら","あめが やんだら いつでも",[0,1,2],"あめの あとと、 たいようの ふたつが ひつようだね。","「いつでも みえる わけでは ありません。」と かいて あるよ。"],["how","にじを さがす ときは、 どう しますか。","虹を探すときは、どうしますか。","たいようを せなかに します。","はんたいの そら","たいようを じっと みます。",[4],"","たいようを じっと みるのは、 めに とても あぶないよ。 おわりの ぶんを みよう。"],["what","あめの ほかに、 にじに ひつような ものは、 なんですか。","雨のほかに、虹に必要なものは、なんですか。","たいよう","はんたいの そら","かぜ",[2],"",""]],"o":[["cloud","あめが やむ"],["sun","たいようが でる"],["niji","はんたいの そらに にじが でる"]],"mv":{"n":3,"bg":"yama","items":["niji","fish"],"ok":["niji",0],"x":["にじが、 やまの うえに でました。","虹が、山の上に出ました。"]}},
+{"id":"nakama","lv":2,"t":"にて いる ふたり","p":"cat","b":[["ミミと モモは、 そっくりな ふたごの ねこです。","ミミとモモは、そっくりな双子の猫です。"],["くびに すずを つけて いるのが、 ミミです。","首に鈴をつけているのが、ミミです。"],["あさ、 すずを つけた ねこが さかなを くわえて いました。","朝、鈴をつけた猫が魚をくわえていました。"],["「こら、 ミミ。」と、 おじさんが いいました。","「こら、ミミ。」と、おじさんが言いました。"],["「ちがうよ。 すずを かりただけ。」と、 ねこが いいました。","「違うよ。鈴を借りただけ。」と、猫が言いました。"]],"q":[["who","さかなを くわえて いたのは、 だれでしょう。","魚をくわえていたのは、誰でしょう。","モモ","そっくりな ふたご","ミミ",[2,4],"すずを かりて いたから、 ミミでは なく モモだね。","すずが あっても ミミとは かぎらないよ。 「かりただけ」の ぶんを よもう。"],["why","おじさんは、 どうして まちがえたのでしょう。","おじさんは、どうして間違えたのでしょう。","モモが すずを つけて いたから。","ふたごの ねこ。","さかなが きらいだから。",[1,2,3],"","おじさんが さかなを きらいとは、 かいて いないよ。"],["what","いつも ミミが つけて いる ものは、 なんですか。","いつもミミがつけているものは、なんですか。","すず","くび","リボン",[1],"","リボンは、 でて こないよ。"],["who","「こら、 ミミ。」と いったのは、 だれですか。","「こら、ミミ。」と言ったのは、誰ですか。","おじさん","さかな","モモ",[3],"",""]],"o":[["suzu","すずを かりた"],["fish","さかなを くわえた"],["cat","「ちがうよ。」と いった"]],"mv":{"n":2,"bg":"michi","items":["cat","dog"],"ok":["cat",2],"x":["ねこが、 みちに いました。","猫が、道にいました。"]}},
+{"id":"kabutomushi","lv":3,"t":"きの よるの おきゃく","p":"kabuto","b":[["かぶとむしは、 なつの よるに よく うごきます。","甲虫は、夏の夜によく動きます。"],["ひるは、 つちや おちばの なかに かくれて います。","昼は、土や落ち葉の中に隠れています。"],["すきなのは、 きから でる あまい しるです。","好きなのは、木から出る甘い汁です。"],["つのが あるのは おすで、 めすには ありません。","角があるのは雄で、雌にはありません。"],["おすは、 しるの でる ばしょを とりあって たたかいます。","雄は、汁の出る場所を取り合って戦います。"]],"q":[["what","つのが ないのは、 どちらですか。","角がないのは、どちらですか。","めす","きの しる","おす",[3],"","「つのが あるのは おす」だよ。 「ない」と きかれて いるね。"],["where","ひる、 かぶとむしは どこに いますか。","昼、甲虫はどこにいますか。","つちや おちばの なか","なつの よる","きの てっぺん",[1],"","きの てっぺんとは、 かいて いないよ。"],["why","おすは、 どうして たたかうのですか。","雄は、どうして戦うのですか。","しるの ばしょを とりあうから。","おすと めす。","つのを みせたいから。",[4],"","「みせたい」とは、 かいて いないよ。"],["when","かぶとむしが よく うごくのは、 いつですか。","甲虫がよく動くのは、いつですか。","なつの よる","おちばの なか","なつの ひる",[0],"",""]],"o":[["moon","よるに よく うごく"],["tree","きの しるが すき"],["kabuto","ばしょを とりあう"]],"mv":{"n":2,"bg":"ki","items":["kabuto","kai"],"ok":["kabuto",0],"x":["かぶとむしが、 きの したに いました。","甲虫が、木の下にいました。"]}},
+{"id":"takara","lv":2,"t":"たからの ちず","p":"chizu","b":[["ちずには、 「はしを わたり、 きの したを みよ。」と ありました。","地図には、「橋を渡り、木の下を見よ。」とありました。"],["さるは、 はしを わたる まえの きの したを ほりました。","猿は、橋を渡る前の木の下を掘りました。"],["なにも でて きません。","なにも出てきません。"],["「じゅんばんが ちがうよ。」と、 かめが ちずを さしました。","「順番が違うよ。」と、亀が地図を指しました。"],["ふたりは、 はしを わたって、 べつの きの したを ほりました。","二人は、橋を渡って、別の木の下を掘りました。"],["かちん。 ちいさな はこが ありました。","かちん。小さな箱がありました。"]],"q":[["where","はこは、 どこに ありましたか。","箱は、どこにありましたか。","はしの むこうの きの した","ちいさな はこ","はしの まえの きの した",[4,5],"","はしの まえの きの したには、 「なにも でて きません。」と かいて あるよ。"],["why","はじめに ほった とき、 どうして でなかったのでしょう。","初めに掘ったとき、どうして出なかったのでしょう。","はしを わたる まえに ほったから。","きの した。","かめが とったから。",[1,2,3],"","かめが とったとは、 かいて いないよ。"],["who","まちがいに きが ついたのは、 だれですか。","間違いに気がついたのは、誰ですか。","かめ","たからの ちず","さる",[3],"","さるは、 まちがえた ほうだよ。"],["who","ちずを さしたのは、 だれですか。","地図を指したのは、誰ですか。","かめ","ちず","さる",[3],"",""]],"o":[["chizu","ちずを よんだ"],["tree","ちがう きの したを ほった"],["box","はこが みつかった"]],"mv":{"n":0,"bg":"yama","items":["saru","boat"],"ok":["saru",2],"x":["さるは、 はしの うえを わたりました。","猿は、橋の上を渡りました。"]}},
+{"id":"hikkoshi","lv":2,"t":"おとなりさん","p":"house","b":[["たぬきの みぎどなりには、 ひつじが すんで います。","狸の右隣には、羊が住んでいます。"],["ひだりどなりは、 せんげつから あきやです。","左隣は、先月から空き家です。"],["よる、 あきやに あかりが つきました。","夜、空き家に明かりがつきました。"],["「おばけかも。」と、 たぬきは ふるえました。","「お化けかも。」と、狸は震えました。"],["つぎの あさ、 うしが おそばを もって きました。","次の朝、牛がお蕎麦を持ってきました。"],["「きのう、 ひだりどなりに こして きました。」","「昨日、左隣に越してきました。」"]],"q":[["who","あかりを つけたのは、 だれでしょう。","明かりをつけたのは、誰でしょう。","うし","あきやの なか","おばけ",[2,4,5],"きのう こして きた うしが、 つけたんだね。","「おばけかも。」は、 たぬきが おもっただけだよ。"],["where","うしの いえは、 どこですか。","牛の家は、どこですか。","たぬきの ひだりどなり","うしと ひつじ","たぬきの みぎどなり",[5],"","みぎどなりは、 ひつじの いえだよ。"],["feel","あかりを みた たぬきは、 どんな きもちでしょう。","明かりを見た狸は、どんな気持ちでしょう。","こわい きもち","あきやの あかり","うれしい きもち",[3],"「おばけかも。」と ふるえて いるね。","「ふるえました。」は、 どんな ときの ようすかな。"],["who","たぬきの みぎどなりに すんで いるのは、 だれですか。","狸の右隣に住んでいるのは、誰ですか。","ひつじ","あきや","うし",[0],"",""]],"o":[["house","あきやだった"],["moon","あかりが ついた"],["ushi","うしが あいさつに きた"]],"mv":{"n":2,"bg":"yoru","items":["star","fish"],"ok":["star",1],"x":["やねの うえに、 ほしが みえました。","屋根の上に、星が見えました。"]}},
+{"id":"gomi","lv":3,"t":"わけて すてよう","p":"kago","b":[["ある まちでは、 ごみを もえる ごみと しげんごみに わけます。","ある町では、ごみを燃えるごみと資源ごみに分けます。"],["あきかんや びんは、 しげんごみです。","空き缶や瓶は、資源ごみです。"],["あらって だせば、 あたらしい ものに うまれかわります。","洗って出せば、新しい物に生まれ変わります。"],["ただし、 われた びんは、 しげんごみに いれません。","ただし、割れた瓶は、資源ごみに入れません。"],["あぶないので、 かみに つつんで、 べつに だします。","危ないので、紙に包んで、別に出します。"]],"q":[["not","しげんごみに いれない ものは、 どれですか。","資源ごみに入れないものは、どれですか。","われた びん","かみに つつんで","あきかん",[1,3],"「われた びんは、 しげんごみに いれません。」と あるね。","「いれない」と きかれて いるよ。 あきかんは、 いれる ものだね。"],["why","われた びんを かみに つつむのは、 どうしてですか。","割れた瓶を紙に包むのは、どうしてですか。","あぶないから。","われた びん。","きれいに みせたいから。",[4],"","ぶんの なかの 「〜ので」が、 わけを おしえて くれるよ。"],["how","あきかんは、 だす まえに どう しますか。","空き缶は、出す前にどうしますか。","あらいます。","しげんごみ","かみに つつみます。",[2],"","かみに つつむのは、 われた びんだよ。"],["how","しげんごみは、 どう なりますか。","資源ごみは、どうなりますか。","あたらしい ものに なります。","あきかんや びん","もえて なくなります。",[2],"",""]],"o":[["kan","あきかんを あらう"],["kago","しげんごみに だす"],["star","あたらしい ものに なる"]],"mv":{"n":1,"bg":"tana","items":["kan","ball"],"ok":["kan",2],"x":["あきかんは、 したの たなに あります。","空き缶は、下の棚にあります。"]}},
+{"id":"kaeru2","lv":2,"t":"おばあさんの めがね","p":"megane","b":[["「めがねが ないわ。」と、 おばあさんが いいました。","「眼鏡がないわ。」と、おばあさんが言いました。"],["ねずみは たなを、 ねこは いすの したを さがしました。","鼠は棚を、猫は椅子の下を探しました。"],["どちらにも ありません。","どちらにもありません。"],["ねこが かおを あげて、 わらいだしました。","猫が顔をあげて、笑い出しました。"],["「おばあさん、 あたまの うえ！」","「おばあさん、頭の上！」"],["おばあさんは、 あたまに てを やりました。","おばあさんは、頭に手をやりました。"]],"q":[["where","めがねは、 どこに ありましたか。","眼鏡は、どこにありましたか。","おばあさんの あたまの うえ","めがね","いすの した",[4,5],"","いすの したには、 「ありません。」と かいて あるよ。"],["who","たなを さがしたのは、 だれですか。","棚を探したのは、誰ですか。","ねずみ","たなの うえ","ねこ",[1],"","ひとつの ぶんに ふたり いるよ。 「ねずみは たなを」で くぎって よもう。"],["why","ねこは、 どうして わらいだしたのでしょう。","猫は、どうして笑い出したのでしょう。","あたまの うえに あったから。","いすの した。","ねずみが ころんだから。",[3,4],"","ねずみが ころんだとは、 かいて いないよ。"],["who","めがねを みつけたのは、 だれですか。","眼鏡を見つけたのは、誰ですか。","ねこ","あたまの うえ","ねずみ",[3,4],"",""]],"o":[["obaa","めがねが ない"],["cat","ふたりで さがした"],["megane","あたまの うえに あった"]],"mv":{"n":5,"bg":"heya:obaa","items":["megane","ball"],"ok":["megane",2],"x":["めがねは、 あたまの うえに ありました。","眼鏡は、頭の上にありました。"]}},
+{"id":"kisetsu","lv":3,"t":"わたりどりの ひみつ","p":"hakuchou","b":[["はくちょうは、 ふゆに にほんへ くる とりです。","白鳥は、冬に日本へ来る鳥です。"],["つばめは、 その はんたいで、 はるに きて あきに かえります。","燕は、その反対で、春に来て秋に帰ります。"],["はくちょうが くるのは、 きたの くにが こおって しまうからです。","白鳥が来るのは、北の国が凍ってしまうからです。"],["みずが こおると、 えさを とれないのです。","水が凍ると、餌を取れないのです。"],["はるに なると、 はくちょうは きたへ かえります。","春になると、白鳥は北へ帰ります。"],["そこで、 たまごを うんで そだてます。","そこで、卵を産んで育てます。"]],"q":[["when","はくちょうは、 いつ にほんへ きますか。","白鳥は、いつ日本へ来ますか。","ふゆ","きたの くに","はる",[0],"","はるに くるのは、 つばめだよ。 はくちょうの ぶんを よもう。"],["where","はくちょうは、 どこで たまごを うみますか。","白鳥は、どこで卵を産みますか。","きたの くに","たまご","にほん",[4,5],"「そこ」は、 かえった さきの きたの ことだね。","「そこで」の 「そこ」は、 まえの ぶんの どこかな。"],["why","はくちょうは、 どうして にほんへ くるのですか。","白鳥は、どうして日本へ来るのですか。","きたの くにが こおるから。","ふゆの とり。","たまごを うみたいから。",[2,3],"","たまごを うむのは、 きたへ かえってからだよ。"],["when","つばめは、 いつ かえりますか。","燕は、いつ帰りますか。","あき","にほん","はる",[1],"",""]],"o":[["koori","きたの くにが こおる"],["hakuchou","にほんへ くる"],["egg","きたへ かえって たまごを うむ"]],"mv":{"n":0,"bg":"ki","items":["hakuchou","car"],"ok":["hakuchou",2],"x":["はくちょうが、 いけの なかに います。","白鳥が、池の中にいます。"]}},
+{"id":"saigo","lv":2,"t":"そつぎょうの ひ","p":"hon","b":[["「この ほんは、 きょうで おしまいです。」と、 ほんが いいました。","「この本は、今日でおしまいです。」と、本が言いました。"],["りすは、 さびしく なって、 うつむきました。","栗鼠は、寂しくなって、うつむきました。"],["「でも、 おしまいは おわりでは ありません。」","「でも、おしまいは終わりではありません。」"],["ほんは、 ひとつの かぎを くれました。","本は、一つの鍵をくれました。"],["それは、 としょかんの かぎでした。","それは、図書館の鍵でした。"],["とびらを あけると、 ほんが なんぜんさつも ならんで いました。","扉を開けると、本が何千冊も並んでいました。"],["りすの めが、 きらきら ひかりました。","栗鼠の目が、きらきら光りました。"]],"q":[["feel","はじめと おわりで、 りすの きもちは どう かわりましたか。","初めと終わりで、栗鼠の気持ちはどう変わりましたか。","さびしい → うれしい","としょかん → ほん","うれしい → さびしい",[1,6],"","じゅんばんに きを つけよう。 「はじめ」の ぶんは どれかな。"],["sore","「それは、 としょかんの かぎでした。」の 「それ」は、 なんですか。","「それは、図書館の鍵でした。」の「それ」は、なんですか。","ほんが くれた かぎ","きらきら ひかった","としょかんの とびら",[3,4],"","「それ」の すぐ まえの ぶんを よもう。"],["mean","「おわりでは ありません。」とは、 どう いう ことですか。","「終わりではありません。」とは、どういうことですか。","まだ ほんが たくさん ある こと","としょかんの なか","もう ほんを よめない こと",[2,5],"","「では ありません」が ついて いるよ。 おわらない、 と いう ことだね。"],["where","ほんが なんぜんさつも あったのは、 どこですか。","本が何千冊もあったのは、どこですか。","としょかん","とびらの かぎ","りすの いえ",[4,5],"",""]],"o":[["hon","おしまいと いわれた"],["kagi","かぎを もらった"],["heart","めが ひかった"]],"mv":{"n":3,"bg":"tsukue","items":["kagi","ball"],"ok":["kagi",0],"x":["かぎを、 つくえの うえに おきました。","鍵を、机の上に置きました。"]}}
+]);
+</script>
+<script>{
+const $ = id => document.getElementById(id), esc = ONE.esc;
+const COL = ['#ee7a2f', '#d94f78', '#2f72c4', '#3a8a5c', '#0c857b'];
+const SM = Object.fromEntries(STORY.map(s => [s.id, s]));
+const SKILL = {move: 'えを うごかす', type: 'きかれた ことを つかむ', ev: 'しょうこを みつける', ans: 'きかれた かたちで こたえる', ord: 'じゅんばんに ならべる', trick: 'ひっかけを みやぶる'};
+const dayNo = (d = new Date()) => Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
+const ST = ONE.store('ichinen-yomitori', {v: 1, st: {}, sk: {}, kd: {}, er: {f: 0, c: 0, t: 0}, plan: {d: 0, last: 0}, wear: {}, mon: 0, rd: {self: [], with: []}, mis: [], days: {}, best: {}, voice: true, ex: 0, sess: null});
+const st = () => ST.data;
+ONE.setVoice(() => st().voice);
+const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const push = (o, k, v) => { o[k] = [...(o[k] || []), v].slice(-10); };
+const avg = a => a && a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
+const stars = id => { const r = st().st[id]; return !r || !r.n ? 0 : !r.best ? 1 : r.days.length > 1 ? 3 : 2; };
+const starSvg = f => `<svg class="${f ? 'f' : ''}" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6l13 27 30 4-22 21 5 30-26-14-26 14 5-30L7 37l30-4z"/></svg>`;
+const SPK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16.500 8.500a5 5 0 0 1 0 7M19 6a8.500 8.500 0 0 1 0 12"/></svg>';
+// ぶんを ゆっくり よむ（よみあげの せっていに かかわらず、ボタンを おした ときは よむ）
+function read(t) { if (!('speechSynthesis' in window)) return; try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'ja-JP'; u.rate = .82; speechSynthesis.speak(u); } catch (e) {} }
+const hush = () => { try { speechSynthesis.cancel(); } catch (e) {} };
+
+// ================= がめんの きりかえ =================
+const VIEWS = ['home', 'erabu', 'kise', 'seal', 'ouchi'];
+function route() {
+  const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home';
+  VIEWS.forEach(x => $('v-' + x).hidden = x !== v);
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.go === v || (v === 'ouchi' && b.dataset.go === 'seal')));
+  ({home: rHome, erabu: rErabu, kise: rKise, seal: rSeal, ouchi: rOuchi})[v]();
+  scrollTo(0, 0);
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) { if (location.hash === '#' + b.dataset.go) route(); else location.hash = b.dataset.go; } });
+addEventListener('hashchange', route);
+
+// ---- 3かげつの すすみかた：にちようび いがい、1にちに 1ぽ。やすんでも へらない ----
+const DAYS = WEEK.length * 6;
+const ORD = Object.fromEntries(WEEK.flatMap((w, i) => w.map((id, k) => [id, i * 6 + k])));
+const monthOf = id => Math.floor(ORD[id] / 24), isSun = () => new Date().getDay() === 0;
+const plan = () => st().plan, done = () => plan().last === dayNo(), canPlay = () => !isSun() && !done() && plan().d < DAYS, items = () => Math.floor(plan().d / 6);
+function todayTask() { const d = plan().d; if (d >= DAYS) return null; const w = Math.floor(d / 6), k = d % 6; return k < 5 ? {id: WEEK[w][k], w} : {week: true, w}; }
+const open = id => ORD[id] < plan().d || stars(id) > 0 || (canPlay() && ORD[id] === plan().d);
+const dueList = () => st().mis.filter(m => m.d <= dayNo());
+// きせかえた キャラクター
+function mas(pose, wear = st().wear) {
+  let m = ONE.mascot('book', pose); const on = Object.values(wear).map(id => WEAR.find(w => w.id === id)).filter(Boolean), g = l => l.map(w => w.d).join('');
+  return m.replace(/(<ellipse[^>]*opacity="\.15"\/>)/, '$1' + g(on.filter(w => w.s === 'back'))).replace(/<\/svg>$/, ['neck', 'face', 'head', 'hand'].map(k => g(on.filter(w => w.s === k))).join('') + '</svg>');
+}
+const itemPic = w => `<svg class="wpic" viewBox="${{head: '30 -42 114 82', face: '44 50 86 56', neck: '26 94 108 66', hand: '-20 40 74 122', back: '-16 26 194 146'}[w.s]}" aria-hidden="true">${w.d}</svg>`;
+function rHome() {
+  const s = st(), d = plan().d, sun = isSun(), t = todayTask(), due = sun ? 0 : dueList().length, w = Math.min(WEEK.length - 1, Math.floor(d / 6)), k = d >= DAYS ? 6 : d % 6, g = STAGE[Math.floor(w / 4)];
+  const C = sun ? ['にちようびは おやすみ', 'きせかえで あそぼう', 'moon'] : s.sess ? ['つづきから', s.sess.mode === 'week' ? 'たしかめの ひ' : SM[s.sess.id].t, s.sess.mode === 'week' ? 'star' : SM[s.sess.id].p]
+    : !t ? ['そつぎょう おめでとう！', 'すきな ぶんしょうを また よめるよ', 'crown'] : done() ? ['きょうは できたね！', 'よんだ ぶんしょうを もう いちど よめるよ', 'heart'] : t.week ? ['たしかめの ひ', `${t.w + 1}しゅうめの ぶんしょうから 5もん`, 'star'] : ['きょうの ぶんしょう', SM[t.id].t, SM[t.id].p];
+  $('hiMas').innerHTML = mas(done() || !t ? 'yay' : 'hi');
+  $('hiSay').textContent = sun ? 'ゆっくり やすんで、 また あした！' : s.sess ? 'つづきから できるよ！' : done() ? 'きょうも 1ぽ すすんだね！' : t && t.week ? 'おわったら アイテムが もらえるよ！' : 'おはなしを よんで、 あたまに えを うかべよう！';
+  $('ctaT').textContent = C[0]; $('ctaS').textContent = C[1]; $('ctaN').innerHTML = C[2] === 'crown' ? E('star') : E(C[2]);
+  $('misB').hidden = !due; $('misB').textContent = due;
+  $('misT').textContent = sun ? 'きょうは おやすみ' : due ? `${due}もん あるよ` : s.mis.length ? 'つぎの ひに だすね' : 'いまは ないよ';
+  $('roadT').textContent = `${w + 1}しゅうめ（ぜんぶで 12しゅう）`; $('roadN').textContent = `${Math.floor(w / 4) + 1}かげつめ「${g.n}」 ${g.w}`;
+  const it = WEAR[w];
+  $('road').innerHTML = [0, 1, 2, 3, 4, 5].map(i => i < k ? `<i class="on">${ONE.sticker(i, COL[i % 5])}<span>${i + 1}</span></i>` : `<i class="${i === k ? 'now' : ''}">${E(i < 5 ? SM[WEEK[w][i]].p : 'star')}</i>`).join('') + `<i class="gift" title="ごほうび">${k === 6 ? itemPic(it) : '？'}</i>`;
+  $('roadS').textContent = d >= DAYS ? '12しゅう ぜんぶ できたね！' : `あと ${6 - k}にちで、 きせかえアイテムが もらえるよ。`;
+}
+// その つきの れいを まだ みて いなければ、さきに みせる
+const begin = (f, m) => (st().ex || 0) <= m ? example(m, f) : f();
+$('cta').onclick = () => {
+  if (isSun()) { location.hash = 'kise'; return; }
+  if (st().sess) { S = st().sess; return openStep(); }
+  const t = todayTask(); if (!t || done()) { location.hash = 'erabu'; return; }
+  t.week ? startWeek(t.w) : begin(() => startStory(t.id), Math.floor(t.w / 4));
+};
+$('goEx').onclick = () => example(Math.min(2, Math.floor(plan().d / 24)));
+$('goMis').onclick = () => { if (isSun()) return; const l = dueList(); if (l.length) startMis(l); else $('misT').textContent = st().mis.length ? 'つぎの ひに また だすね' : 'まちがいは いま ないよ'; };
+function rErabu() {
+  const mo = st().mon, lock = '<svg class="lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';
+  $('mTabs').innerHTML = STAGE.map((g, i) => `<button class="chip" data-m="${i}" aria-pressed="${i === mo}">${i + 1}かげつめ</button>`).join('');
+  $('ug').innerHTML = (isSun() ? '<div class="box"><p>にちようびは おやすみだよ。 また あした よもうね。</p></div>' : '') + WEEK.map((w, i) => Math.floor(i / 4) !== mo ? '' : `<h3 class="lv">${i + 1}しゅうめ</h3><div class="ugrid">${w.map(id => SM[id]).map(s => open(s.id) ? `<button class="unit" data-s="${s.id}" ${isSun() ? 'disabled' : ''}>${E(s.p)}<b>${s.t}</b><div class="stars" role="img" aria-label="ほし ${stars(s.id)}こ">${[1, 2, 3].map(n => starSvg(stars(s.id) >= n)).join('')}</div></button>` : `<div class="unit off">${lock}<b>まだ ひみつ</b></div>`).join('')}</div>`).join('');
+}
+// ================= きせかえ =================
+function rKise() {
+  const w = st().wear, n = items(), d = plan().d;
+  $('kMas').innerHTML = mas('yay');
+  $('kT').textContent = n >= WEAR.length ? 'アイテムが ぜんぶ そろったよ！' : `つぎの アイテムまで あと ${6 - d % 6}にち`;
+  $('kL').innerHTML = STAGE.map((g, i) => `<h3 class="lv">${g.n}の アイテム</h3><div class="wgrid">${WEAR.slice(i * 4, i * 4 + 4).map((x, k) => i * 4 + k < n ? `<button class="wit" data-w="${x.id}" aria-pressed="${w[x.s] === x.id}">${itemPic(x)}<b>${x.n}</b><small>${w[x.s] === x.id ? 'つけて いるよ' : SLOT[x.s]}</small></button>` : `<div class="wit off"><i>？</i><b>${i * 4 + k + 1}しゅうめ</b></div>`).join('')}</div>`).join('');
+}
+$('kL').onclick = e => { const b = e.target.closest('[data-w]'); if (!b) return; const x = WEAR.find(v => v.id === b.dataset.w), w = st().wear; if (w[x.s] === x.id) delete w[x.s]; else w[x.s] = x.id; ST.save(); rKise(); };
+function gift(x) {
+  $('exM').hidden = false; $('exB').innerHTML = `<h2 style="text-align:center">6にち できたね！ アイテムを てに いれたよ</h2><div class="giftp pop">${itemPic(x)}</div><p class="ask" style="text-align:center">${x.n}</p><div class="chips" style="justify-content:center"><button class="go" id="gY">つけて みる</button><button class="btn" id="gN">あとで</button></div>`;
+  ONE.say(`6にち できたね！ ${x.n}を てに いれたよ`);
+  $('gY').onclick = () => { st().wear[x.s] = x.id; ST.save(); $('exM').hidden = true; location.hash = 'kise'; closeAll(); }; $('gN').onclick = () => $('exM').hidden = true;
+}
+$('ug').onclick = e => { const b = e.target.closest('[data-s]'); if (b && !isSun() && open(b.dataset.s)) begin(() => startStory(b.dataset.s), monthOf(b.dataset.s)); };
+$('mTabs').onclick = e => { const b = e.target.closest('[data-m]'); if (b) { st().mon = +b.dataset.m; ST.save(); rErabu(); } };
+function rSeal() {
+  const days = st().days, now = new Date(), s0 = new Date(now); s0.setDate(now.getDate() - now.getDay() - 21);
+  let h = ['にち', 'げつ', 'か', 'すい', 'もく', 'きん', 'ど'].map(w => `<div class="wd">${w}</div>`).join('');
+  for (let i = 0; i < 28; i++) { const d = new Date(s0); d.setDate(s0.getDate() + i); const k = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`, on = days[k]; h += `<div class="${on ? 'on' : ''} ${k === ONE.today() ? 'td' : ''}">${on ? ONE.sticker(i, COL[i % 5]) : ''}<span>${d.getDate()}</span></div>`; }
+  $('cal').innerHTML = h;
+  const got = Object.keys(SKILL).filter(k => (st().sk[k] || []).filter(x => x).length >= 5);
+  $('stN').textContent = `さくせんが 5かい できると、 シールが もらえるよ。 いま ${got.length}まい。`;
+  $('stk').innerHTML = Object.entries(SKILL).map(([k, n], i) => `<div>${got.includes(k) ? ONE.sticker(i, COL[i % 5]) : '<i></i>'}${n}</div>`).join('');
+}
+
+// ================= よみかたの れい =================
+function example(mo, done) {
+  const T = 'ねこが、 いけの なかに います。';
+  const line = (...a) => `<div class="story kt">${a.map(x => `<p class="${x[0] === '*' ? 'hit' : ''}">${x.replace('*', '')}</p>`).join('')}</div>`, two = (n, y, a = '', b = '') => `<div class="opts c2"><div class="opt no" style="min-height:84px">${n}${a}</div><div class="opt yes" style="min-height:84px">${y}${b}</div></div>`;
+  const P = [[
+    {h: '① あたまに えを うかべよう', b: `<div class="story kt"><p>${T}</p></div><div class="stage fin">${SCENE('ki')}<div class="spot done" style="left:80%;top:80%">${E('cat')}</div></div>`, s: 'ぶんを よんだら、 だれが どこに いるか、 えに して みるよ。'},
+    {h: '② なにを きかれたか みよう', b: `<p class="ask">ねこは、 <em>どこ</em>に いますか。</p><div class="opts c2"><div class="opt" style="border-color:var(--c)">${E('house')}どこ<small>ばしょ</small></div><div class="opt no">${E('rabbit')}だれ<small>ひと・どうぶつ</small></div></div>`, s: '「どこ」と きかれたから、 ばしょを こたえるよ。'},
+    {h: '③ しょうこに せんを ひこう', b: `<p class="ask">ねこは、 どこに いますか。</p><div class="story kt"><p class="hit">${T}</p></div>`, s: 'こたえは、 ぶんの なかに かいて あるよ。'},
+    {h: '④ きかれた かたちで こたえよう', b: `<p class="ask">ねこは、 どこに いますか。</p><div class="opts long"><div class="opt no" style="min-height:64px">ねこ</div><div class="opt yes" style="min-height:64px">いけの なか</div></div>`, s: '「ねこ」は どうぶつ。 「どこ」には 「いけの なか」と ばしょで こたえるよ。'}
+  ], [
+    {h: '① 「それ」は まえの ぶんを みよう', b: line('*ねこは、 かぎを みつけました。', 'ねこは、 それを ひろいました。') + '<p class="ask">「<em>それ</em>」は、 なんですか。</p>' + two('ねこ', 'かぎ'), s: '「それ」は、 まえに でて きた ものを さして いるよ。'},
+    {h: '② 2つの ぶんを つなげよう', b: line('*そらが、 くらく なりました。', '*いぬは、 かさを もちました。') + '<p class="ask"><em>どうして</em> かさを もったのでしょう。</p>' + two('かさを もつ。', 'あめが ふりそうだから。'), s: '2つの ぶんを つなげると、 かいて いない わけも わかるよ。'}
+  ], [
+    {h: '① 「ない」に ちゅうい', b: line('りんごは、 はこには <em>ありません</em>。', '*りんごは、 かごに ありました。') + '<p class="ask">りんごは、 どこに ありましたか。</p>' + two('はこ', 'かご'), s: '「ありません」と かいて あったら、 つぎの ぶんも よもう。'},
+    {h: '② おわりまで よもう', b: line('<em>はじめは</em>、 うさぎが さきでした。', '*<em>でも</em>、 かめが さきに つきました。') + '<p class="ask">さきに ついたのは、 だれですか。</p>' + two('うさぎ', 'かめ'), s: '「はじめは」や 「でも」が あったら、 あとで かわるかも しれないよ。'},
+    {h: '③ かいて ある ことで こたえよう', b: line('*いぬは、 そうじを して、 おくれました。') + '<p class="ask">どうして おくれたのでしょう。</p>' + two('みちに まよったから。', 'そうじを して いたから。'), s: 'ありそうでも、 かいて いない ことは えらばないよ。'}
+  ]][mo];
+  let i = 0; $('exM').hidden = false;
+  const show = () => { const p = P[i]; $('exB').innerHTML = `<h2>${p.h}</h2>${p.b}<div class="buddy"><div class="bub">${p.s}</div><div>${mas('point')}</div></div><button class="go" id="exN">${i < P.length - 1 ? 'つぎへ ▶' : done ? 'やって みよう ▶' : 'わかった'}</button>`; ONE.say(p.s); $('exN').onclick = () => { if (++i < P.length) return show(); hush(); $('exM').hidden = true; st().ex = Math.max(st().ex || 0, mo + 1); ST.save(); done && done(); }; };
+  show();
+}
+
+// ================= すすみかた =================
+let S = null, X = null, err = 0, helped = false, busy = false, opened = 0, pen = null;
+function startStory(id) { const p = todayTask(); S = {mode: 'story', id, pl: canPlay() && !!p && p.id === id, list: [{t: 'read'}, {t: 'move'}, {t: 'q', q: 0}, {t: 'q', q: 1}, {t: 'q', q: 2}, {t: 'ord'}], i: 0, res: [], how: '', taps: 0, day: dayNo()}; st().sess = S; ST.save(); openStep(); }
+function startWeek(w) { S = {mode: 'week', w, pl: true, list: WEEK[w].map(id => ({t: 'q', id, q: 3})), i: 0, res: [], day: dayNo()}; st().sess = S; ST.save(); openStep(); }
+function startMis(l) { S = {mode: 'mis', list: shuf(l).slice(0, 5).map(m => ({t: 'q', id: m.id, q: m.q})), i: 0, res: [], day: dayNo()}; openStep(); }
+$('qR').addEventListener('click', e => { if (performance.now() - opened < 300) { e.stopPropagation(); e.preventDefault(); } }, true);
+function openStep() {
+  const c = S.list[S.i]; X = SM[c.id || S.id]; err = 0; helped = false; busy = false; hush();
+  $('qz').hidden = false; $('fin').hidden = true; document.body.style.overflow = 'hidden'; $('sheet').hidden = true;
+  $('pips').innerHTML = S.list.map((_, i) => `<i class="${i < S.i ? 'g2' : ''} ${i === S.i ? 'cur' : ''}"></i>`).join('');
+  $('pips').setAttribute('aria-label', `${S.i + 1}ばんめ、ぜんぶで ${S.list.length}`);
+  $('qscroll').className = 'qs'; panel();
+  ({read: sRead, move: sMove, q: sQ, ord: sOrd})[c.t](c); $('qscroll').scrollTop = 0;
+}
+const panel = () => { opened = performance.now(); $('hint').hidden = true; $('qR').innerHTML = ''; };
+function bud(pose, t, bad, quiet) { $('budM').innerHTML = mas(pose); const m = $('budM').firstChild; if (pose === 'yay') m.classList.add('jump'); if (pose === 'oops') m.classList.add('shake'); $('budB').textContent = t; $('budB').classList.toggle('bad', !!bad); if (!quiet) ONE.say(t); }
+function hint(t) { $('hint').innerHTML = `<p>${esc(t)}</p>`; $('hint').hidden = false; ONE.say(t); $('hint').scrollIntoView({block: 'nearest', behavior: 'smooth'}); }
+function sheet(g, h, why, go) {
+  busy = true; const sh = $('sheet'); sh.className = 'sheetb';
+  sh.innerHTML = `<div><div class="mark pop">${g === 2 ? ONE.hanamaru() : ONE.sticker(0, '#f5b70a')}</div><div><h3>${h}</h3><div class="why">${why}</div></div><button class="go" id="nx">つぎへ ▶</button></div>`;
+  sh.hidden = false; $('nx').onclick = go || next; $('nx').focus({preventScroll: true}); ONE.say(h);
+}
+function next() { S.i++; if (S.i >= S.list.length) return finish(); if (S.mode !== 'mis') { st().sess = S; ST.save(); } openStep(); }
+const plain = t => t.replace(/\{([^|]+)\|[^}]+\}/g, '$1');
+const words = t => t.replace(/\{([^|]+)\|([^}]+)\}/g, (_, w, m) => `<u role="button" tabindex="0" data-m="${m}">${w}</u>`);
+const story = (cls = () => '') => `<article class="story kt ${X.b.length > 5 ? 'lng' : ''}" id="sto"><h3>${X.t}</h3>${X.b.map((b, i) => `<p data-p="${i}" class="${cls(i)}">${words(b[0])}</p>`).join('')}</article><div class="mean" id="mean" hidden></div>`;
+const P = i => document.querySelector(`#sto [data-p="${i}"]`);
+$('qL').addEventListener('click', e => { const u = e.target.closest('u'); if (!u || pen) return; $('mean').textContent = `「${u.textContent}」… ${u.dataset.m}`; $('mean').hidden = false; read(u.textContent + '。' + u.dataset.m); });
+
+// ----- よむ（1ぶんずつ） -----
+function sRead() {
+  if (!S.how) {
+    $('qL').innerHTML = `<p class="ask">「${X.t}」</p><div class="vis hero">${E(X.p)}</div>`;
+    $('qR').innerHTML = `<div class="opts long"><button class="opt" data-h="self">じぶんで よむ</button><button class="opt" data-h="with">いっしょに よむ<small style="font-size:15px">こえを ききながら よむ</small></button></div>`;
+    bud('hi', 'どんな おはなしかな。 どうやって よむ？');
+    $('qR').onclick = e => { const b = e.target.closest('[data-h]'); if (b) { S.how = b.dataset.h; ST.save(); panel(); sRead(); } }; return;
+  }
+  let i = 0; $('qL').innerHTML = story();
+  $('qR').innerHTML = `<button class="go" id="rn"></button><button class="btn" id="rs1">この ぶんを きく</button>`; $('qR').onclick = null;
+  const show = () => {
+    X.b.forEach((_, k) => P(k).className = k === i ? 'now' : k > i ? 'dim' : ''); P(i).scrollIntoView({block: 'nearest'});
+    $('rn').textContent = i < X.b.length - 1 ? 'つぎの ぶん ▶' : 'よめたよ ▶';
+    if (S.how === 'with') read(X.b[i][1]);
+  };
+  bud('stand', 'いろの ついた ぶんを よもう。 あたまに えを うかべてね', false, true); show();
+  $('rs1').onclick = () => { S.taps++; read(X.b[i][1]); };
+  $('rn').onclick = () => { if (++i < X.b.length) return show(); next(); };
+}
+
+// ----- えを うごかす -----
+function sMove() {
+  const m = X.mv, SP = spotsOf(X), nm = k => (m.names || {})[k] || NAME[k]; let sel = null;
+  $('qL').innerHTML = (m.x ? `<p class="extra kt">${m.x[0]}</p>` : '') + story(i => !m.x && i === m.n ? 'now' : '') + `<button class="btn" id="rs1" style="justify-self:start">いろの ぶんを きく</button>`;
+  $('qR').innerHTML = `<div class="stage" id="stg">${SCENE(m.bg || X.bg)}${SP.map(([n, x, y], i) => `<button class="spot" data-i="${i}" aria-label="${n}" style="left:${x / 6}%;top:${y / 3.4}%"></button>`).join('')}</div><div class="items">${shuf(m.items).map(k => `<button class="item" data-k="${k}" aria-pressed="false">${E(k)}${nm(k)}</button>`).join('')}</div>`;
+  $('rs1').onclick = () => read((m.x || X.b[m.n])[1]);
+  bud('point', 'いろの ついた ぶんの とおりに、 えを うごかそう');
+  const items = [...$('qR').querySelectorAll('.item')], mark = () => items.forEach(b => b.setAttribute('aria-pressed', b.dataset.k === sel));
+  const put = i => {
+    if (busy || !sel) return;
+    if (sel === m.ok[0] && i === m.ok[1]) {
+      const s = $('qR').querySelector(`[data-i="${i}"]`); s.innerHTML = E(sel); s.classList.remove('glow'); s.classList.add('done'); s.firstChild.classList.add('pop'); $('stg').classList.add('fin');
+      push(st().sk, 'move', err ? 0 : 1); ST.save(); bud('yay', 'ぶんの とおりに できたね！', false, true);
+      return sheet(err ? 1 : 2, 'ぶんが えに なったね！', `「${SP[i][0]}」に 「${nm(sel)}」だね。`);
+    }
+    err++; const badItem = sel !== m.ok[0]; sel = null; mark(); bud('oops', 'おしい！ もういちど よんで みよう', false, true);
+    if (badItem) hint('いろの ついた ぶんを よもう。 なにを うごかすのかな。');
+    else { hint(err > 1 ? 'ひかって いる ばしょと、 ぶんを くらべて みよう。' : 'いろの ついた ぶんに、 ばしょの ことばが あるよ。 どこかな。'); if (err > 1) $('qR').querySelector(`[data-i="${m.ok[1]}"]`).classList.add('glow'); }
+  };
+  $('stg').onclick = e => { const b = e.target.closest('.spot'); if (!b) return; if (!sel) return bud('point', 'さきに、 うごかす えを えらんでね'); put(+b.dataset.i); };
+  items.forEach(b => {
+    let g = null, x0, y0, id = null;
+    const end = () => { g && g.remove(); g = null; id = null; };
+    b.onpointerdown = e => { if (busy || id !== null) return; id = e.pointerId; x0 = e.clientX; y0 = e.clientY; sel = b.dataset.k; mark(); try { b.setPointerCapture(id); } catch (_) {} };
+    b.onpointermove = e => { if (e.pointerId !== id) return; if (!g && Math.hypot(e.clientX - x0, e.clientY - y0) > 8) { g = document.createElement('div'); g.className = 'ghost'; g.innerHTML = E(b.dataset.k); document.body.appendChild(g); } if (g) { g.style.left = e.clientX + 'px'; g.style.top = e.clientY + 'px'; } };
+    b.onpointerup = e => { if (e.pointerId !== id) return; const drag = !!g; end(); if (!drag) return; const near = [...$('qR').querySelectorAll('.spot')].map(s => { const r = s.getBoundingClientRect(); return [Math.hypot(e.clientX - r.left - r.width / 2, e.clientY - 12 - r.top - r.height / 2) / r.width, +s.dataset.i]; }).sort((p, q) => p[0] - q[0])[0]; if (near[0] < .85) put(near[1]); };
+    b.onpointercancel = end;
+    b.onclick = () => { if (!busy) { sel = b.dataset.k; mark(); } };
+  });
+}
+
+// ----- もんだい： ①なにを きかれた → ②しょうこ → ③こたえる -----
+function sQ(c) {
+  const [kind, q, qv, right, wf, wc, ev, why0, trap] = X.q[c.q], K = KIND[kind], W = (q.match(K.r) || [K.w])[0].replace(/[「」]/g, ''), log = {type: null, ev: 1, f: 0, c: 0}, mon = monthOf(X.id);
+  const sen = plain(X.b[ev[0]][0]), why = why0 || (/「/.test(sen) ? `${sen} と かいて あるね。` : `「${sen}」と かいて あるね。`);
+  // できるように なったら 足場を へらす。3かげつめと たしかめの ひは、はじめから じぶんで（かたちを まちがえたら また でる）
+  const ty = st().sk.type || [], skip = S.mode !== 'mis' && (ty.slice(-6).filter(x => x).length === 6 || ((mon === 2 || S.mode === 'week') && ty[ty.length - 1] !== 0)), alone = mon === 2 || S.mode === 'week';
+  $('qL').innerHTML = story();
+  const head = n => `<div class="steps">${['きかれた こと', 'しょうこ', 'こたえ'].map((t, i) => skip && !i ? '' : `<span class="${i === n ? 'on' : i < n ? 'ok' : ''}"><b>${i < n ? '○' : i + 1}</b>${t}</span>`).join('')}</div><div class="tagrow"><p class="ask">${n > 0 ? q.replace(K.r, m => `<em style="font-style:normal;color:var(--t);text-decoration:underline;text-underline-offset:6px">${m}</em>`) : q}</p><button class="spk" id="spk" aria-label="といを よみあげる">${SPK}</button></div>`;
+  const wire = () => $('spk').onclick = () => read(qv);
+  const stepK = () => {
+    panel(); const odd = ['sore', 'not', 'mean'], o = Object.keys(KIND).filter(k => k !== kind && !odd.includes(k) && !(odd.includes(kind) && ['what', 'how', 'where'].includes(k))); const opts = shuf([kind, ...shuf(o).slice(0, 2)]);
+    $('qR').innerHTML = head(0) + `<div class="opts c3w kinds">${opts.map(k => `<button class="opt" data-k="${k}" style="white-space:normal">${E(KIND[k].p)}${KIND[k].n}</button>`).join('')}</div>`; wire();
+    bud(c.q ? 'stand' : 'point', 'なにを きかれて いるかな？', false, true); if (st().voice) read(qv + '。何を聞かれているかな。');
+    $('qR').onclick = e => { const b = e.target.closest('[data-k]'); if (!b || busy || b.disabled) return;
+      if (b.dataset.k === kind) { log.type = log.type === null ? 1 : 0; return stepE(); }
+      log.type = 0; err++; b.classList.add('no'); b.disabled = true; bud('oops', 'おしい！ といかけを もういちど よもう', false, true); hint(`といかけの 「${W}」に ちゅうもく！ 「${W}」は なにを きく ことばかな。`); };
+  };
+  const stepE = () => {
+    panel(); let miss = 0; $('mean').hidden = true;
+    $('qR').innerHTML = head(1) + `<button class="btn" id="hb" style="justify-self:start">ヒントを みる</button>`; wire(); $('qR').onclick = null;
+    bud('point', 'こたえが かいて ある ぶんに、 せんを ひこう', false, true); if (alone) { if (!skip) ONE.say('しょうこに せんを ひこう'); } else { if (!skip) ONE.say(`「${W}」だから、 ${K.n}を こたえるよ。 どこに かいて あるかな。 せんを ひこう`); $('hint').innerHTML = `<p>「${W}」 → ${K.n}を さがそう</p>`; $('hint').hidden = false; }
+    const narrow = () => { X.b.forEach((_, i) => P(i).classList.toggle('near', ev.includes(i) || (miss < 2 && i === (ev[0] ? ev[0] - 1 : ev[0] + 1)))); };
+    const help = t => { miss++; log.ev = 0; err++; narrow(); hint(t); };
+    $('hb').onclick = () => { help(miss ? 'きいろの ぶんを、 ゆっくり よんで みよう。' : 'きいろの ぶんの どれかに かいて あるよ。'); if (miss > 1) $('hb').hidden = true; };
+    pen = penOn($('sto'), i => {
+      if (ev.includes(i)) { pen(); pen = null; X.b.forEach((_, k) => P(k).classList.remove('near')); P(i).classList.add('hit'); return stepA(); }
+      bud('oops', 'その ぶんも だいじだね。 でも べつの ぶんだよ', false, true); help(miss ? 'きいろの ぶんを、 ゆっくり よんで みよう。' : `「${W}」の こたえは、 きいろの ぶんの どれかに あるよ。`);
+    });
+  };
+  const stepA = () => {
+    panel(); const o = shuf([[right, 'r'], [wf, 'f'], [wc, 'c']]);
+    $('qR').innerHTML = head(2) + `<div class="opts long kt">${o.map(([t, k]) => `<button class="opt" data-a="${k}">${t}</button>`).join('')}</div>`; wire();
+    bud('stand', alone ? 'きかれた ことに ぴったりの こたえは どれかな' : K.f + 'よ', false, true); ONE.say('しょうこを みつけたね！ ' + (alone ? '' : K.f + 'よ'));
+    $('qR').onclick = e => { const b = e.target.closest('[data-a]'); if (!b || busy || b.disabled) return; const a = b.dataset.a;
+      if (a === 'r') { b.classList.add('yes'); return done(); }
+      log[a]++; err++; b.classList.add('no'); b.disabled = true; bud('oops', 'おしい！ もういちど かんがえよう', false, true);
+      hint(a === 'f' ? `きかれて いるのは 「${W}」だよ。 ${K.x}` : trap ? 'ひっかけに ちゅうい！ ' + trap : 'せんを ひいた ぶんを、 もういちど よんで みよう。'); };
+  };
+  const done = () => {
+    const s = st(), g = err === 0 ? 2 : 1, id = X.id;
+    if (log.type !== null) push(s.sk, 'type', log.type); else if (log.f) push(s.sk, 'type', 0); push(s.sk, 'ev', log.ev); push(s.sk, 'ans', log.f || log.c ? 0 : 1); push(s.kd, kind, g === 2 ? 1 : 0); s.er.f += log.f; if (trap) { s.er.t += log.c; push(s.sk, 'trick', log.c ? 0 : 1); } else s.er.c += log.c;
+    ev.forEach(i => P(i).classList.add('hit'));
+    if (S.mode === 'story') push(s.rd, S.how === 'with' || S.taps > 1 ? 'with' : 'self', g === 2 ? 1 : 0);
+    const k = s.mis.findIndex(m => m.id === id && m.q === c.q);
+    if (g === 2) { if (k >= 0 && S.mode === 'mis') s.mis.splice(k, 1); } else if (k >= 0) s.mis[k].d = dayNo() + 1; else s.mis.push({id, q: c.q, d: dayNo() + 1});
+    S.res.push({id, q: c.q, g}); ST.save(); bud('yay', 'できたね！', false, true);
+    sheet(g, g === 2 ? pick(['しょうこを みつけて こたえたね！', 'きかれた ことに ぴったり こたえたね！', 'よく よんで かんがえたね！']) : pick(['ヒントを つかって できたね！', 'もういちど よんで わかったね！']), `「${W}」 → <b>${right}</b><br>${why}`);
+  };
+  skip ? (read(qv), stepE()) : stepK();
+}
+// ペンや ゆびで せんを ひく。いちばん ながく とおった ぶんを えらんだ ことに する（タップでも よい）
+let penAt = -1e9;
+function penOn(el, cb) {
+  el.classList.add('pen'); const ns = 'http://www.w3.org/2000/svg', v = document.createElementNS(ns, 'svg'), l = document.createElementNS(ns, 'polyline'); v.setAttribute('class', 'ink');
+  for (const [k, x] of [['fill', 'none'], ['stroke', '#e0412f'], ['stroke-width', 5], ['stroke-linecap', 'round'], ['stroke-linejoin', 'round']]) l.setAttribute(k, x); v.appendChild(l); el.appendChild(v);
+  let id = null, pts = [];
+  const add = e => { const r = el.getBoundingClientRect(); pts.push([e.clientX, e.clientY]); l.setAttribute('points', pts.map(([x, y]) => `${(x - r.left - el.clientLeft).toFixed(1)},${(y - r.top - el.clientTop).toFixed(1)}`).join(' ')); };
+  const dn = e => { if (e.pointerType === 'pen') penAt = performance.now(); else if (e.pointerType === 'touch' && performance.now() - penAt < 2500) return; if (id !== null) return; e.preventDefault(); id = e.pointerId; pts = []; try { el.setPointerCapture(id); } catch (_) {} add(e); };
+  const mv = e => { if (e.pointerId === id) add(e); };
+  const up = e => {
+    if (e.pointerId !== id) return; id = null; if (e.pointerType === 'pen') penAt = performance.now();
+    const ps = [...el.querySelectorAll('p')], n = ps.map(() => 0), rs = ps.map(p => p.getBoundingClientRect()), low = pts.length > 4 ? 8 : 0; // せんは もじの したに ひくので、すこし うえを みる
+    pts.forEach(([, y]) => rs.forEach((r, i) => { if (y - low >= r.top - 3 && y - low < r.bottom + 3) n[i]++; }));
+    const m = Math.max(...n); pts = []; if (e.type === 'pointercancel' || !m) return l.setAttribute('points', ''); setTimeout(() => l.setAttribute('points', ''), 250); cb(n.indexOf(m));
+  };
+  el.addEventListener('pointerdown', dn); el.addEventListener('pointermove', mv); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+  return () => { el.classList.remove('pen'); v.remove(); el.removeEventListener('pointerdown', dn); el.removeEventListener('pointermove', mv); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up); };
+}
+
+// ----- ならべて、はなす -----
+const TURN = ['はじめに', 'つぎに', 'さいごに'];
+function sOrd() {
+  let put = [], mix; do mix = shuf([0, 1, 2]); while (mix.join('') === '012');
+  const card = i => `<button class="cardp" data-i="${i}">${E(X.o[i][0])}${X.o[i][1]}</button>`;
+  const show = () => {
+    $('qL').innerHTML = `<p class="ask">おはなしの じゅんに ならべよう</p><div class="ord">${TURN.map((t, k) => `<div>${t}${put[k] === undefined ? '<div class="cardp nil"></div>' : card(put[k])}</div>`).join('')}</div>`;
+    $('qR').innerHTML = `<div class="three">${mix.filter(i => !put.includes(i)).map(card).join('')}</div><div class="two"><button class="btn" id="pk">おはなしを みる</button><button class="go" id="ok" ${put.length < 3 ? 'disabled' : ''}>これで こたえる</button></div>`;
+    $('pk').onclick = peek; $('ok').onclick = check;
+  };
+  const peek = () => { $('exM').hidden = false; $('exB').innerHTML = `<article class="story kt"><h3>${X.t}</h3>${X.b.map(b => `<p>${b[0].replace(/\{([^|]+)\|[^}]+\}/g, '$1')}</p>`).join('')}</article><button class="go" id="exN">とじる</button>`; $('exN').onclick = () => $('exM').hidden = true; };
+  const check = () => {
+    if (busy) return;
+    if (put.join('') === '012') { push(st().sk, 'ord', err ? 0 : 1); ST.save(); bud('yay', 'じゅんばんに ならんだね！'); return tell(); }
+    err++; put = put[0] === 0 ? [0] : []; show(); bud('oops', 'おしい！ もういちど かんがえよう', false, true);
+    hint(err > 1 ? '「おはなしを みる」で、 うえから じゅんに たしかめよう。' : put.length ? 'はじめは あって いるよ。 つぎは どうなったかな。' : 'おはなしの いちばん はじめは、 どれだったかな。');
+  };
+  $('qL').onclick = e => { const b = e.target.closest('.cardp[data-i]'); if (b && !busy) { put = put.filter(i => i !== +b.dataset.i); show(); } };
+  $('qR').onclick = e => { const b = e.target.closest('.cardp[data-i]'); if (b && !busy) { put.push(+b.dataset.i); show(); } };
+  const tell = () => {
+    $('qL').onclick = null; $('hint').hidden = true; $('qR').onclick = null; opened = performance.now();
+    $('qL').innerHTML = `<p class="ask">えを みながら、 おはなしして みよう</p><div class="ord">${TURN.map((t, k) => `<div>${t}<div class="cardp">${E(X.o[k][0])}${X.o[k][1]}</div></div>`).join('')}</div>`;
+    $('qR').innerHTML = `<button class="btn" id="pk">おはなしを みる</button><button class="go" id="ok">はなせたよ ▶</button>`;
+    bud('hi', 'おうちの ひとか、 わたしに おはなしして！'); $('pk').onclick = peek; $('ok').onclick = next;
+  };
+  show(); bud('think', 'はじめは どれだったかな？');
+}
+$('quit').onclick = () => { if (pen) { pen(); pen = null; } if (S && S.mode !== 'mis') { st().sess = S; ST.save(); } closeAll(); };
+function closeAll() { hush(); $('qL').onclick = null; $('qz').hidden = true; $('fin').hidden = true; document.body.style.overflow = ''; route(); }
+
+// ================= おわり =================
+const TAC = [['move', 'えを うごかす', 'ball'], ['type', 'きかれた ことを みる', 'hate'], ['ev', 'しょうこに せん', 'pencil']];
+function finish() {
+  hush(); $('qL').onclick = null; const s = st(), t = ONE.today(), al = S.res.filter(r => r.g === 2).length, n = S.res.length, isS = S.mode === 'story', p = s.plan;
+  let step = false, item = null;
+  if (S.pl && canPlay()) { p.d++; p.last = dayNo(); step = true; if (p.d % 6 === 0) item = WEAR[p.d / 6 - 1]; s.mon = Math.min(2, Math.floor(p.d / 24)); }
+  s.days[t] = {n: ((s.days[t] || {}).n || 0) + 1};
+  if (isS) { const r = s.st[S.id] || (s.st[S.id] = {n: 0, best: 0, days: []}); r.n++; if (al === n) r.best = 1; if (!r.days.includes(dayNo())) r.days = [...r.days, dayNo()].slice(-5); }
+  if (S.mode !== 'mis') s.sess = null;
+  ST.save(); $('qz').hidden = true; $('fin').hidden = false; $('fin').scrollTop = 0;
+  $('fMas').innerHTML = mas('yay');
+  $('fHead').innerHTML = `<span class="grade">${isS ? SM[S.id].t : S.mode === 'week' ? `${S.w + 1}しゅうめの たしかめ` : 'なおし'}</span><h1 style="font-size:clamp(28px,5vw,44px)">${isS ? 'さいごまで よめたね！' : S.mode === 'week' ? 'たしかめが できたね！' : 'なおしが できたね！'}</h1><p style="font-weight:800;margin-top:6px">じぶんの ちからで <span class="num" style="font-size:30px;color:var(--ct)">${al}</span>もん${n > al ? `、 ヒントで <span class="num" style="font-size:30px;color:var(--ct)">${n - al}</span>もん` : ''}</p>`;
+  const left = 6 - p.d % 6, say = step && !item ? `きょうの 1ぽ、 すすんだね！ アイテムまで あと ${left}にち` : al === n ? 'しょうこを みつけて こたえられたね！' : 'ヒントの もんだいは、 つぎの ひに 「なおし」で だすね'; $('fSay').textContent = say; ONE.say('さいごまで できたね！ ' + say);
+  $('faces').innerHTML = TAC.map(([k, l, p]) => `<button data-v="${k}" aria-pressed="false">${E(p)}${l}</button>`).join(''); $('fFaceT').textContent = '';
+  $('fList').innerHTML = S.res.map(r => { const q = SM[r.id].q[r.q]; return `<li><div class="m">${r.g === 2 ? ONE.hanamaru() : ONE.sticker(3, '#f5b70a')}</div><div>${q[1]}<small>${q[3]}</small></div></li>`; }).join('');
+  $('fAgain').textContent = 'ほかの ぶんしょうを えらぶ'; $('fAgain').onclick = () => { location.hash = 'erabu'; closeAll(); };
+  if (item) gift(item);
+}
+$('fHome').onclick = () => { location.hash = 'home'; closeAll(); };
+$('faces').onclick = e => { const b = e.target.closest('button'); if (!b) return; document.querySelectorAll('#faces button').forEach(x => x.setAttribute('aria-pressed', x === b)); const k = b.dataset.v; st().best[k] = (st().best[k] || 0) + 1; ST.save(); $('fFaceT').textContent = 'いい さくせんだね。 つぎに よむ ときも つかって みよう'; };
+
+// ================= おうちの かたへ =================
+const TIP = {
+  move: ['内容をつかむ', '1文読んだら「誰が、どこにいる？」と聞き、消しゴムや人形を文のとおりに動かしてみてください。'],
+  ord: ['順序をつかむ', '寝る前に、今日のことを「はじめに、つぎに、さいごに」で1つずつ話してもらってください。'],
+  type: ['問いをつかむ', '答える前に「今の問題は、誰？ どこ？ どうして？」と、問いの言葉だけを聞き返してください。'],
+  ev: ['証拠を見つける', '答えが合っていても「どこに書いてあった？」と聞き、文を指でささせてください。'],
+  trick: ['引っかけに気づく', '「〜ではない」「はじめは〜、でも〜」のある文を見つけたら、「結局どうなった？」と聞いてみてください。'],
+  ans: ['答え方', '「どうして？」には「〜から。」で答える遊びを、会話の中で交代しながらしてみてください。']
+};
+function rOuchi() {
+  const s = st(), sk = s.sk, pc = a => a && a.length ? Math.round(avg(a) * 100) + '%' : '―', any = Object.values(sk).some(a => a.length);
+  $('oPlan').innerHTML = STAGE.map((g, i) => { const n = Math.max(0, Math.min(24, s.plan.d - i * 24)); return `<div><b>${i + 1}か月目 ${g.n}</b><strong class="num">${n}<small style="font-size:.55em"> / 24日</small></strong>${['1つの文から答えを見つける', '「それ」や2つの文をつなげて考える', '「〜ない」や途中の変化に気をつける'][i]}</div>`; }).join('');
+  $('oSum').textContent = any ? 'つかむ → 問いを見る → 答える、の順に見ます。左から見て、最初に低くなるところが練習の入口です。' : 'まだ記録がありません。文章を1つ読み終えると、ここに様子が出ます。';
+  $('oFlow').innerHTML = [['内容をつかむ', [...(sk.move || []), ...(sk.ord || [])], '絵を動かす・順番に並べる'], ['問いと証拠', [...(sk.type || []), ...(sk.ev || [])], '何を聞かれたか・どこに書いてあるか'], ['答え方', sk.ans, `形の間違い ${s.er.f}回・中身の間違い ${s.er.c}回・引っかけ ${s.er.t}回（累計）`]].map(([t, a, d]) => `<div><b>${t}</b><strong class="num">${pc(a)}</strong>${d}</div>`).join('');
+  const weak = Object.keys(TIP).filter(k => sk[k] && sk[k].length >= 2 && avg(sk[k]) < .8).sort((a, b) => avg(sk[a]) - avg(sk[b])).slice(0, 3);
+  $('oTips').innerHTML = (weak.length ? weak : ['move', 'type', 'ans']).map(k => `<div><b>${TIP[k][0]}</b><p>${TIP[k][1]}</p></div>`).join('') + (s.rd.self.length > 2 && s.rd.with.length > 2 ? `<div><b>自分で読む・聞きながら読む</b><p>できた割合は、自分で読むと${pc(s.rd.self)}、聞きながら読むと${pc(s.rd.with)}です。聞くほうがずっと高いときは、文字を読むこと自体に力を使っている可能性があります。</p></div>` : '');
+  const k = Object.keys(KIND).filter(k => s.kd[k] && s.kd[k].length);
+  $('oBars').innerHTML = k.length ? `<div class="bars">${k.map(x => { const p = Math.round(avg(s.kd[x]) * 100); return `<div><span>${KIND[x].w}</span><i><b style="width:${p}%"></b></i><span>${p}%（${s.kd[x].length}問）</span></div>`; }).join('')}</div>` : '<p>まだ記録がありません。</p>';
+  $('swVoice').setAttribute('aria-checked', s.voice);
+}
+$('swVoice').onclick = () => { st().voice = !st().voice; ST.save(); rOuchi(); if (st().voice) ONE.say('こえで よみあげるよ'); };
+const msg = t => $('bkMsg').textContent = t;
+if (window.claude || location.protocol === 'file:' || /claude/.test(location.hostname)) $('bkFile').hidden = true;
+$('bkCopy').onclick = async () => msg(await ONE.copyText(ST.backup()) ? 'コピーしました。メモなどに貼って残してください。' : 'コピーできませんでした。');
+$('bkFile').onclick = () => { ONE.saveFile(`yomitori-hikae-${ONE.today()}.json`, ST.backup()); msg('「ファイル」に保存する画面を開きました。'); };
+function clean() { // きろくが こわれて いても、ひらける ように する
+  const s = st(), O = x => x && typeof x === 'object' && !Array.isArray(x) ? x : {}, A = a => Array.isArray(a) ? a.map(x => x ? 1 : 0).slice(-10) : [], N = x => Number.isFinite(x) ? x : 0;
+  s.st = Object.fromEntries(Object.entries(O(s.st)).filter(([k, r]) => SM[k] && r && Array.isArray(r.days)).map(([k, r]) => [k, {n: N(r.n), best: r.best ? 1 : 0, days: r.days.filter(Number.isFinite)}]));
+  s.sk = Object.fromEntries(Object.keys(SKILL).map(k => [k, A(O(s.sk)[k])])); s.kd = Object.fromEntries(Object.keys(KIND).map(k => [k, A(O(s.kd)[k])]));
+  s.er = {f: N(O(s.er).f), c: N(O(s.er).c), t: N(O(s.er).t)}; s.plan = {d: Math.max(0, Math.min(DAYS, N(O(s.plan).d) | 0)), last: N(O(s.plan).last)}; s.mon = [0, 1, 2].includes(s.mon) ? s.mon : 0; s.ex = N(s.ex);
+  s.wear = Object.fromEntries(Object.entries(O(s.wear)).filter(([k, v]) => WEAR.some((w, i) => w.id === v && w.s === k && i < items()))); s.rd = {self: A(O(s.rd).self), with: A(O(s.rd).with)}; s.days = O(s.days); s.best = Object.fromEntries(TAC.map(([k]) => [k, N(O(s.best)[k])]));
+  s.mis = (Array.isArray(s.mis) ? s.mis : []).filter(m => m && SM[m.id] && SM[m.id].q[m.q] && Number.isFinite(m.d));
+  const e = s.sess; if (e && !(e.mode === 'week' ? WEEK[e.w] && Array.isArray(e.list) && e.list.length === 5 && e.list.every((x, i) => x && x.t === 'q' && x.q === 3 && x.id === WEEK[e.w][i]) && e.i >= 0 && e.i < 5 && Array.isArray(e.res) && e.res.every(r => r && SM[r.id] && SM[r.id].q[r.q]) : e.mode === 'story' && SM[e.id] && Array.isArray(e.list) && e.list.length === 6 && e.list.every((x, i) => x && x.t === ['read', 'move', 'q', 'q', 'q', 'ord'][i] && (x.t !== 'q' || x.q === i - 2)) && e.i >= 0 && e.i < 6 && Array.isArray(e.res) && e.res.every(r => r && SM[r.id] && SM[r.id].q[r.q]))) s.sess = null;
+}
+$('bkLoad').onclick = () => { try { ST.restore($('bkText').value.trim()); clean(); ST.save(); rOuchi(); msg('元に戻しました。'); } catch (e) { msg('戻せませんでした：ひかえの形が正しくありません'); } };
+$('rs').onclick = () => { $('rs2').hidden = false; };
+$('rs2').onclick = () => { ST.reset(); $('rs2').hidden = true; rOuchi(); msg('記録を消しました。'); };
+clean(); route();
+}
+</script>
+</body>
+</html>

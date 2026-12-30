@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>1ねんせいの よみとり</title>
+<meta name="claude:search" content="A Japanese first-grade (小学1年生) reading comprehension app as a 12-week plan with sixty short original stories and explanations, one step a day except Sundays. Children read sentence by sentence, drag pictures to match what the text says, then answer questions in three moves: what is being asked, where it is written (underline with a finger or pencil), and an answer in the matching form. They put picture cards in order and retell the story. Every six days they earn an item to dress up the book character. Looks like a pink notebook with a smiling green book character.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="よみとり">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#c43f69">
+<style>:root{--c:#c43f69;--cd:#962a4d;--ct:#a83058;--cs:#fdeff3;--cl:#ff9dbb;--on:#ffffff}
+%%CORE_CSS%%
+%%BASE%%
+%%STYLE%%
+</style>
+</head>
+<body class="tabbed">
+
+<section id="v-home">
+  <header class="cover"><div class="wrap">
+    <div><div class="label"><span class="grade">1ねんせい</span><h1>よみとり</h1></div><p class="say" id="hiSay"></p></div>
+    <div id="hiMas"></div>
+  </div></header>
+  <div class="wrap">
+    <button class="cta" id="cta"><span class="play"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></span><span><b id="ctaT"></b><span id="ctaS"></span></span><span id="ctaN"></span></button>
+    <div class="menu sub3">
+      <button class="tile" data-go="erabu"><svg viewBox="0 0 86 86"><path d="M43 20Q26 8 8 14v54q18-6 35 6 17-12 35-6V14Q60 8 43 20z" fill="#fff" stroke="#c43f69" stroke-width="5" stroke-linejoin="round"/><path d="M43 20v54M17 30q9-2 17 2M17 42q9-2 17 2M52 32q8-4 17-2M52 44q8-4 17-2" stroke="#c43f69" stroke-width="4" stroke-linecap="round" fill="none"/></svg><div><b>えらぶ</b><span>よんだ ぶんしょう</span></div></button>
+      <button class="tile" id="goEx"><svg viewBox="0 0 86 86"><rect x="8" y="14" width="70" height="52" rx="12" fill="#fff6d6" stroke="#f5b70a" stroke-width="5"/><path d="M20 32h36M20 46h20" stroke="#2c2734" stroke-width="5" stroke-linecap="round"/><path d="M20 53h22" stroke="#e0412f" stroke-width="4" stroke-linecap="round"/><path d="M48 60l22-24 9 8-22 24-12 3z" fill="#ffc83d" stroke="#2c2734" stroke-width="3" stroke-linejoin="round"/></svg><div><b>れい</b><span>よみかたの コツ</span></div></button>
+      <button class="tile" id="goMis"><i class="bdg num" id="misB" hidden style="font-style:normal"></i><svg viewBox="0 0 86 86"><path d="M18 44a26 26 0 1 1 8 18" fill="none" stroke="#ee7a2f" stroke-width="9" stroke-linecap="round"/><path d="M6 36l12 14 13-13z" fill="#ee7a2f"/><path d="M38 44l6 7 12-15" stroke="#c43f69" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>なおし</b><span id="misT"></span></div></button>
+    </div>
+    <div class="box"><div class="boxh"><h2 id="roadT"></h2><b id="roadN" class="sub"></b></div><div class="road" id="road"></div><p class="sub" id="roadS" style="margin-top:12px"></p></div>
+    <button class="btn" data-go="ouchi" style="margin:0 0 20px">おうちの かたへ（様子・設定）</button>
+  </div>
+</section>
+
+<section id="v-erabu" hidden>
+  <div class="topb"><div class="wrap"><button class="back" data-go="home" aria-label="ホームへ"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2>ぶんしょうを えらぼう</h2></div></div>
+  <div class="wrap"><div class="chips" id="mTabs" style="margin-top:16px"></div><div id="ug"></div><p class="note" style="margin-bottom:16px">ほし 1こ：さいごまで よんだ　2こ：もんだいが ぜんぶ じぶんで できた　3こ：べつの ひにも よんだ</p></div>
+</section>
+
+<section id="v-kise" hidden>
+  <div class="topb"><div class="wrap"><button class="back" data-go="home" aria-label="ホームへ"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2>きせかえ</h2></div></div>
+  <div class="wrap kise"><div class="box kbox"><div id="kMas"></div><p class="ask" id="kT"></p></div><div id="kL"></div></div>
+</section>
+
+<section id="v-seal" hidden>
+  <div class="topb"><div class="wrap"><button class="back" data-go="home" aria-label="ホームへ"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2>シールちょう</h2></div></div>
+  <div class="wrap">
+    <div class="box"><h2>がんばった ひ</h2><div class="cal" id="cal"></div></div>
+    <div class="box"><h2>さくせん シール</h2><p class="sub" id="stN" style="margin-bottom:12px"></p><div class="stkb" id="stk"></div></div>
+    <button class="btn" data-go="ouchi" style="margin:0 0 20px">おうちの かたへ（様子・設定）</button>
+  </div>
+</section>
+
+<section id="v-ouchi" class="pt" hidden>
+  <div class="topb"><div class="wrap"><button class="back" data-go="home" aria-label="ホームへ"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2>おうちの かたへ</h2></div></div>
+  <div class="wrap">
+    <div class="box"><h2>3か月の予定</h2><div class="flow" id="oPlan"></div><p class="sub">日曜日は休みで、1日に1歩だけ進みます。1週間は、新しい文章5本と「たしかめの ひ」です。休んだ日があっても、進んだ分は減りません。毎週6日取り組むと12週間、間があけばその分だけ延びます。</p></div>
+    <div class="box"><h2>どこで止まりやすいか</h2><p id="oSum"></p><div class="flow" id="oFlow"></div><p class="sub">数字は、最近10回のうち、ヒントや間違いなしでできた割合です。問題数が少ないので、目安として見てください。</p></div>
+    <div class="box"><h2>今、家でできること</h2><div class="tips" id="oTips"></div></div>
+    <div class="box"><h2>問いの種類ごとの様子</h2><div id="oBars"></div></div>
+    <div class="box"><h2>設定</h2>
+      <button class="sw" id="swVoice" role="switch"><i></i>問いと声かけを声で読み上げる</button>
+      <h3>記録のひかえ</h3>
+      <p>記録は、この端末の中だけに保存します。外部には送りません。履歴の消去や端末の故障で消えることがあるので、ときどきひかえを取ってください。</p>
+      <div class="chips" style="margin:10px 0"><button class="btn" id="bkCopy">ひかえをコピー</button><button class="btn" id="bkFile">ファイルに保存</button></div>
+      <textarea id="bkText" aria-label="ひかえ" placeholder="コピーしたひかえをここに貼る"></textarea>
+      <div class="chips" style="margin-top:8px"><button class="btn" id="bkLoad">貼ったひかえで元に戻す</button><button class="btn" id="rs">記録をすべて消す</button><button class="btn" id="rs2" hidden style="color:var(--red)">本当に消す（元に戻せません）</button></div>
+      <p class="sub" id="bkMsg" aria-live="polite"></p>
+    </div>
+    <div class="box"><h2>このアプリの考え方</h2>
+      <h3>1回の流れ</h3>
+      <div class="flow"><div><b>1. つかむ</b>1文ずつ読み、文のとおりに絵を動かします。</div><div><b>2. こたえる</b>何を聞かれたかを選び、証拠の文に線を引き、聞かれた形で答えます。</div><div><b>3. たしかめる</b>絵カードを順番に並べ、自分の言葉で話します。</div></div>
+      <h3>絵を動かすのは、文と場面を結びつけるため</h3>
+      <p>文に合わせて人形などを動かす、または動かす様子を想像すると、読み返すだけの場合より、記憶と理解がよくなったという実験があります［1］。英語での研究なので、日本語でも同じ大きさの効果があるとは言い切れません。</p>
+      <h3>答える前に「何を聞かれたか」を選ぶ</h3>
+      <p>「どこ」と聞かれて人の名前を答えるような間違いは、文章が分かっていても起こります。そこで、答えの選択肢には「中身の間違い」と「形の間違い」を1つずつ入れ、分けて記録します。米国教育省の手引きは、低学年に読み方の作戦を教えることを、最も強い根拠の段階ですすめています［2］。ただし、この3手順そのものの効果を確かめた研究ではありません。</p>
+      <h3>証拠の文に線を引く</h3>
+      <p>学習指導要領では、1・2年生の「読むこと」に「文章の中の重要な語や文を考えて選び出すこと」があります［3］。勘で当てるのではなく、本文に戻る習慣をつけます。</p>
+      <h3>順番に並べて話す</h3>
+      <p>同じく「時間的な順序や事柄の順序などを考えながら、内容の大体を捉えること」に当たります［3］。話の組み立てを使って内容をつかむことは、手引きでもすすめられています［2］。</p>
+      <h3>3か月で、少しずつ自分の力へ</h3>
+      <p>1か月目は1つの文から答えを見つけ、2か月目は「それ」や2つの文をつなげて考えます。3か月目は「〜ではありません」「はじめは〜、でも〜」のような引っかけに気づく練習です。間違えたときは、どこに気をつけるかをその場で伝えます。1日1歩にしたのは、小学1・2年生の理科の授業で、まとめて学ぶより日を分けたほうが、学びを別の場面に使いやすかったという実験があるためです［5］。1グループ12人の小さな研究で、読解を調べたものではありません。</p>
+      <h3>ごほうびは、点数ではなく取り組みに</h3>
+      <p>あらかじめ約束した物のごほうびは、取り組みに対して渡しても、自分からやりたい気持ちを弱めることがあり、その傾向は子どもで強いと報告されています［6］。そこで、着せ替えは飾りだけにし、間違えても必ず進み、休んでも失わず、何を着せるかは自分で選べるようにしました。「どう読んだか」をほめる言葉を主役にしてください。</p>
+      <h3>できたら足場をはずす</h3>
+      <p>「何を聞かれたか」を続けて6回選べたら、その手順は自動で省きます。3か月目と「たしかめの ひ」は、初めから省きます。聞かれたことと形の違う答えを選んだら、また出ます。</p>
+      <h3>見た目の理由</h3>
+      <p>赤みの色は「そうふくしゅう」の「こくご」と同じにし、教科を色で思い出せるようにしました。本文は教科書に近い書体と広い行間にし、色をつけるのは今読む文だけにして、目を向ける場所を1つに絞っています。幼い子どもには2cm四方以上のボタンがすすめられているため［4］、押す場所は大きくしています。時間制限と順位はありません。</p>
+      <h3>出典</h3>
+      <ol class="src">
+        <li>Glenberg ほか（2004）文に合わせた操作と読解（Journal of Educational Psychology） <a href="https://asu.elsevierpure.com/en/publications/activity-and-imagined-activity-can-enhance-young-childrens-readin">asu.elsevierpure.com</a></li>
+        <li>米国教育省 WWC　幼稚園から3年生の読解指導の手引き <a href="https://ies.ed.gov/ncee/wwc/PracticeGuide/14">ies.ed.gov</a></li>
+        <li>文部科学省　小学校学習指導要領（平成29年告示）解説 国語編 <a href="https://www.mext.go.jp/content/20220606-mxt_kyoiku02-100002607_002.pdf">mext.go.jp</a></li>
+        <li>Nielsen Norman Group　子どもの身体発達と画面設計 <a href="https://www.nngroup.com/articles/children-ux-physical-development/">nngroup.com</a></li>
+        <li>Vlach・Sandhofer（2012）小学1・2年生の間隔をあけた学習 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3399982">pmc.ncbi.nlm.nih.gov</a></li>
+        <li>Deci・Koestner・Ryan（1999）ごほうびと意欲の128研究のまとめ <a href="https://pure.ewha.ac.kr/en/publications/a-meta-analytic-review-of-experiments-examining-the-effects-of-ex/">pure.ewha.ac.kr</a></li>
+      </ol>
+      <p class="note">文章と絵は、すべてこのアプリのために作りました。／ 書体：M PLUS Rounded 1c・Klee One（SIL Open Font License 1.1）</p>
+    </div>
+  </div>
+</section>
+
+<nav class="tabs" id="tabs">
+  <button data-go="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>ホーム</button>
+  <button data-go="erabu"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.500"/><rect x="13" y="4" width="7" height="7" rx="1.500"/><rect x="4" y="13" width="7" height="7" rx="1.500"/><rect x="13" y="13" width="7" height="7" rx="1.500"/></svg>えらぶ</button>
+  <button data-go="kise"><svg viewBox="0 0 24 24"><path d="M9 3l-6 4 2 5 3-1v10h8V11l3 1 2-5-6-4q-3 4-6 0z"/></svg>きせかえ</button>
+  <button data-go="seal"><svg viewBox="0 0 24 24"><path d="M12 3l2.600 5.400 5.900.8-4.300 4.100 1 5.900L12 16.400 6.800 19.200l1-5.900L3.500 9.200l5.900-.8z"/></svg>シール</button>
+</nav>
+
+<section class="full" id="qz" hidden>
+  <div class="topb"><div class="wrap"><button class="back" id="quit" aria-label="やめる"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="pips" id="pips" role="img"></div></div></div>
+  <div class="qs" id="qscroll">
+    <div class="qcard" id="qL"></div>
+    <div class="ans-col" style="display:grid;gap:14px">
+      <div class="ans" id="qR" style="touch-action:manipulation"></div>
+      <div class="hintbox" id="hint" aria-live="polite" hidden></div>
+      <div class="buddy"><div class="bub" id="budB"></div><div id="budM"></div></div>
+    </div>
+  </div>
+  <div class="sheetb" id="sheet" hidden></div>
+</section>
+<div class="modal" id="exM" hidden><div class="ex" id="exB"></div></div>
+
+<section class="fin" id="fin" hidden>
+  <header class="cover"><div class="wrap"><div><div class="label" id="fHead"></div><p class="say" id="fSay"></p></div><div id="fMas"></div></div></header>
+  <div class="wrap">
+    <div class="box" id="fFace"><h2>どの さくせんが やくに たった？</h2><div class="faces" id="faces"></div><p class="sub" id="fFaceT" aria-live="polite" style="margin-top:8px"></p></div>
+    <div class="box"><h2>とりくんだ もんだい</h2><ul class="rlist" id="fList"></ul></div>
+    <div class="acts"><button class="go" id="fHome">ホームへ</button><button class="btn" id="fAgain"></button></div>
+  </div>
+</section>
+
+<script>%%CORE_JS%%</script>
+<script>%%PICS%%
+%%SCENES%%
+%%STORIES%%</script>
+<script>%%MAIN%%</script>
+</body>
+</html>

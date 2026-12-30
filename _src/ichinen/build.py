@@ -13,6 +13,8 @@ APPS = {
   "keisan":  dict(name="けいさん 40もん チャレンジ", short="けいさん", color="#2f6fdf", dark="#1d4fb0", kind="block", klee="0123456789"),
   "fukushu": dict(name="1ねんせいの そうふくしゅう", short="そうふくしゅう", color="#0c857b", dark="#07625a", kind="bag", model="keisan",
                   parts={"STYLE": "style.css", "RECO": "reco.js", "PICS": "pics.js", "BANK": "bank.js", "UNITS": "units.js", "MAIN": "main.js"}),
+  "yomitori": dict(klee_num=True, name="1ねんせいの よみとり", short="よみとり", color="#c43f69", dark="#962a4d", kind="book",
+                  parts={"BASE": "../fukushu/style.css", "STYLE": "style.css", "PICS": "../fukushu/pics.js", "SCENES": "scenes.js", "STORIES": "stories.js", "MAIN": "main.js"}),
 }
 def sub(src, dst, text, keep_latin=False):
     opt = subset.Options(); opt.flavor = "woff2"; opt.layout_features = ["*"]; opt.name_IDs = ["*"]; opt.notdef_outline = True
@@ -46,6 +48,7 @@ def build(app):
     sizes["round-latin-800"] = sub(f"{SRC_ROUND}/latin-800.woff2", f"{out}/fonts/round-latin-800.woff2", lat)
     klee_text = cfg.get("klee") or jp
     sizes["klee-600"] = sub(SRC_KLEE, f"{out}/fonts/klee-600.woff2", klee_text + "0123456789")
+    if cfg.get("klee_num"): sizes["klee-num"] = sub(SRC_KLEE_L, f"{out}/fonts/klee-num.woff2", "0123456789")
     shutil.copy(f"{ROOT}/core/FONTS-LICENSE.txt", f"{out}/fonts/LICENSE.txt")
     # icons
     shutil.copy(f"{ROOT}/icons/{app}-180.png", f"{out}/icon-180.png"); shutil.copy(f"{ROOT}/icons/{app}-512.png", f"{out}/icon-512.png")
