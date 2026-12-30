@@ -210,7 +210,8 @@ $('card').addEventListener('click',e=>{if(e.target.closest('.x'))select(null);co
 /* ---------- 指・ペン・マウス ---------- */
 const pts=new Map();let moved=0,down=null,multi=false,vel=null;
 const loc=e=>({x:e.clientX,y:e.clientY});
-cv.addEventListener('pointerdown',e=>{try{cv.setPointerCapture(e.pointerId)}catch(_){}anim=null;pts.set(e.pointerId,loc(e));if(pts.size===1){down=loc(e);moved=0;multi=false;vel={x:0,y:0,t:e.timeStamp}}else multi=true});
+cv.addEventListener('pointerdown',e=>{if(PENCIL.palm(e))return;if(e.pointerType==='pen')pts.clear();   // Pencil を使っている間の手のひらでは動かさない
+  try{cv.setPointerCapture(e.pointerId)}catch(_){}anim=null;pts.set(e.pointerId,loc(e));if(pts.size===1){down=loc(e);moved=0;multi=false;vel={x:0,y:0,t:e.timeStamp}}else multi=true});
 cv.addEventListener('pointermove',e=>{const a=pts.get(e.pointerId);if(!a)return;const b=loc(e);
   if(pts.size===1){moved=Math.max(moved,Math.hypot(b.x-down.x,b.y-down.y));if(moved<8&&!multi)return;const dt=Math.max(1,e.timeStamp-vel.t);vel={x:(b.x-a.x)/dt,y:(b.y-a.y)/dt,t:e.timeStamp};v.x-=(b.x-a.x)/v.k;v.y-=(b.y-a.y)/v.k}
   else if(pts.size===2){const o=[...pts.entries()].find(([i])=>i!==e.pointerId)[1],d0=Math.hypot(a.x-o.x,a.y-o.y),d1=Math.hypot(b.x-o.x,b.y-o.y),m0={x:(a.x+o.x)/2,y:(a.y+o.y)/2},m1={x:(b.x+o.x)/2,y:(b.y+o.y)/2};

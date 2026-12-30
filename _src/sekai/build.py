@@ -15,6 +15,7 @@ def r(a,b):
     global s
     assert s.count(a)==1,(s.count(a),a);s=s.replace(a,b)
 r('/*MAP*/0',js(M));r('/*CT*/0',js(ct));r('/*AR*/0',js(ar))
+j=s.index('<script>');s=s[:j]+'<script id="pencil">\n'+(S.parent/'pencil/pencil.js').read_text()+'</script>\n'+s[j:]  # Pencil と手のひら（全アプリ共通）
 chars=set(s)|{chr(c) for a,b in((0x20,0x7f),(0x3000,0x3100)) for c in range(a,b)}
 W=((500,'500Medium/MPLUSRounded1c_500Medium.ttf'),(800,'800ExtraBold/MPLUSRounded1c_800ExtraBold.ttf'))
 for w,p in W:
