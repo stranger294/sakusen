@@ -125,13 +125,13 @@ textarea{width:100%;min-height:90px;border:2px solid var(--line);border-radius:1
 .full{position:fixed;inset:0;z-index:7;background:var(--bg);display:grid;grid-template-rows:auto minmax(0,1fr)}
 .stage{display:grid;grid-template-columns:auto minmax(260px,1fr);gap:16px;min-height:0;padding:12px max(14px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
 .board{position:relative;height:min(100%,62vw);aspect-ratio:1;align-self:start;background:var(--paper);border:5px solid var(--k);border-radius:10px;touch-action:none;overflow:hidden;box-shadow:0 6px 0 rgba(0,0,0,.08)}
-.board svg,.board canvas{position:absolute;inset:0;width:100%;height:100%}
+.board>svg,.board>canvas{position:absolute;inset:0;width:100%;height:100%}
 .fx{pointer-events:none}
 .toast{position:absolute;left:4%;right:4%;top:3%;padding:12px 16px;border-radius:18px;color:#fff;font-weight:800;font-size:clamp(18px,2.6vw,27px);text-align:center;line-height:1.35;pointer-events:none;opacity:0;transform:translateY(-12px);transition:opacity .2s,transform .2s;background:var(--red)}
 .toast.on{opacity:1;transform:none}.toast.gray{background:#6b6475}
 .done{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:10px;background:rgba(255,253,246,.93);text-align:center;color:#2c2734;padding:16px}
 .done .big{font-size:clamp(28px,4.6vw,50px);font-weight:800;color:var(--ct);line-height:1.15}
-.done .hw{width:min(44%,220px)}
+.done .hw{width:clamp(110px,34%,220px)}.done .hw svg{display:block;width:100%;height:auto}
 .panel{display:flex;flex-direction:column;gap:12px;overflow:auto;min-height:0;padding-bottom:6px}
 .panel .box{margin:0;padding:14px 16px}
 .head{display:flex;gap:14px;align-items:center}
@@ -174,6 +174,37 @@ textarea{width:100%;min-height:90px;border:2px solid var(--line);border-radius:1
 .cal div.on{border:0;color:#fff}.cal div.on svg{position:absolute;inset:0;width:100%;height:100%}.cal div span{position:relative}
 .cal div.td{outline:3px solid var(--t);outline-offset:2px}
 .cal .wd{border:0;aspect-ratio:auto;font-size:13px}
+/* きょうの もじ・みちのり・きせかえ（よみとりと おなじ かたち） */
+.cta{position:relative;z-index:1;margin-top:-34px;width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;text-align:left;background:#ffd54a;color:#2c2734;border-bottom:9px solid #d9a50f;border-radius:28px;padding:16px 22px;min-height:112px}
+.cta:active{transform:translateY(5px);border-bottom-width:3px;margin-bottom:6px}
+.cta b.h{display:block;font-size:clamp(24px,4.4vw,36px);line-height:1.2}.cta .s{font-size:16px;line-height:1.5}
+.cta .play{width:64px;height:64px;border-radius:50%;background:#2c2734;display:grid;place-items:center}.cta .play svg{width:30px;fill:#ffd54a}
+.slots{display:flex;gap:8px}.slots i{position:relative;font-style:normal;width:66px;height:66px;border-radius:16px;background:#fffdf6;display:grid;place-items:center;font-size:40px;line-height:1}
+.slots i u{position:absolute;left:7px;right:7px;bottom:5px;height:6px;border-radius:3px;background:#0002;overflow:hidden}.slots i u::after{content:"";position:absolute;inset:0;width:calc(var(--p)*100%);background:#2e9e5b}
+.slots i.ok{box-shadow:inset 0 0 0 3px #2e9e5b}.slots i svg{position:absolute;top:-11px;right:-9px;width:32px;height:32px}
+.road i.on span,.stk>div.on span,.cal div.on span{text-shadow:0 0 2px #2a2333,0 0 2px #2a2333,0 0 3px #2a2333,0 0 4px #2a2333}
+.menu.sub3{margin-top:16px}
+.boxh{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;align-items:baseline}
+.road{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px 6px;margin-top:6px}
+.road i{position:relative;font-style:normal;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:var(--soft);color:var(--sub);font-weight:800;font-size:clamp(17px,3vw,26px)}
+.road i:not(:nth-child(n+6))::before{content:"";position:absolute;left:98%;width:16%;height:6px;background:var(--line)}
+.road i.on{background:none;color:#fff}.road i>svg{position:absolute;inset:-6%;width:112%;height:112%}.road i span{position:relative}
+.road i.now{background:var(--paper);color:#2c2734;outline:4px solid var(--t);outline-offset:2px}
+.road .gift{background:#ffd54a;color:#2c2734;border-radius:24%;font-size:clamp(22px,4vw,34px)}.road .gift .wpic{position:static;width:82%;height:82%}
+.kbox{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:24px;align-items:center}.kbox .mas{display:block;width:min(100%,220px);margin:0 auto}
+#kMas{background:light-dark(#ffefc2,#3a3426);border-radius:24px;padding:40px 10px 14px}.ask{font-size:clamp(20px,3vw,27px);font-weight:800;line-height:1.5}
+.lv{font-size:20px;color:var(--t);margin:22px 0 0}
+.wgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0}
+.wit{display:grid;justify-items:center;align-content:space-between;gap:4px;min-height:172px;background:var(--card);border:3px solid var(--line);border-bottom:8px solid var(--ed);border-radius:24px;padding:14px 8px;font-size:17px;line-height:1.35;text-align:center}.wit .wpic{height:80px;width:100%}.wit small{font-size:14px;color:var(--sub)}
+.wit:active{transform:translateY(5px);border-bottom-width:3px;margin-bottom:5px}.wit[aria-pressed=true]{border-color:var(--c);background:light-dark(#fff0c2,#4a4020)}
+.wit.off{border:3px dashed var(--line);background:none;color:var(--sub);align-content:center;transform:none;margin:0}.wit.off i{font-style:normal;font-size:44px;font-weight:800;line-height:1.2}
+.giftp{width:min(260px,70%);margin:18px auto 8px}.giftp .wpic{width:100%;height:170px}.giftp .mas{width:150px;margin:0 auto;padding-top:20px}
+#gM>div{width:min(560px,100%);text-align:center}
+.ch.tdy{outline:4px solid #ffd54a;outline-offset:1px}
+.ch.lk{background:none;border:2.5px dashed var(--line);color:var(--sub);opacity:.6}
+.ch.lk .lock{position:absolute;right:4px;top:4px;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+.tip{background:var(--card);border:2px solid var(--line);color:var(--t);border-radius:18px;padding:10px 16px;font-weight:800;margin:14px 0 0}
+@media (max-width:600px){.cta{padding:14px 16px;gap:10px;min-height:96px}.cta .play{width:52px;height:52px}.cta .slots{grid-column:1/-1;justify-content:center}.slots i{width:54px;height:54px;font-size:32px}.menu.sub3{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.sub3 .tile{padding:12px 4px}.sub3 .tile b{font-size:15px}.sub3 .tile span{font-size:13px}.sub3 .tile svg{width:54px}.road{gap:5px}.wgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.kbox{grid-template-columns:minmax(0,1fr)}.tabs{gap:2px;padding-left:4px;padding-right:4px}.tabs button{font-size:12px;padding:4px 0}}
 @media (orientation:portrait),(max-width:760px){
  .stage{display:flex;flex-direction:column;overflow:auto}
  .board{flex:none;height:auto;width:min(100%,58dvh);align-self:center}
@@ -193,11 +224,13 @@ textarea{width:100%;min-height:90px;border:2px solid var(--line);border-radius:1
     <div id="hiMas"></div>
   </div></header>
   <div class="wrap">
-    <div class="menu">
-      <button class="tile" data-go="renshu"><svg viewBox="0 0 86 86"><rect x="6" y="6" width="74" height="74" rx="14" fill="#fff8ee" stroke="#ee7a2f" stroke-width="4"/><path d="M43 10v66M10 43h66" stroke="#f3c79f" stroke-width="2" stroke-dasharray="4 4"/><path d="M24 30h38M43 18v52M30 58c6-6 10-10 13-18M56 58c-6-6-10-10-13-18" stroke="#2c2734" stroke-width="6" stroke-linecap="round" fill="none" opacity=".25"/><circle cx="24" cy="30" r="7" fill="#e0412f"/><text x="24" y="34" font-size="10" text-anchor="middle" fill="#fff" font-weight="800">1</text></svg><div><b>れんしゅう</b><span>ばんごうを みながら なぞろう</span></div></button>
-      <button class="tile" data-go="test"><svg viewBox="0 0 86 86"><rect x="10" y="6" width="66" height="74" rx="12" fill="#fff" stroke="#2f72c4" stroke-width="4"/><path d="M22 24h42M22 38h42M22 52h26" stroke="#c9d8ef" stroke-width="5" stroke-linecap="round"/><g transform="translate(46 44) scale(.32)"><svg class="hana" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="#e2483d" stroke-width="5" stroke-linecap="round"><path d="M60.0 24.0A12 12 0 1 1 83.1 32.4A12 12 0 1 1 95.5 53.7A12 12 0 1 1 91.2 78.0A12 12 0 1 1 72.3 93.8A12 12 0 1 1 47.7 93.8A12 12 0 1 1 28.8 78.0A12 12 0 1 1 24.5 53.7A12 12 0 1 1 36.9 32.4A12 12 0 1 1 60.0 24.0"/><path d="M60 34a26 26 0 1 1-26 26 18 18 0 0 1 18-18 12 12 0 0 1 12 12"/></g></svg></g></svg><div><b>テスト</b><span>ばんごうなしで かけるかな</span></div></button>
+    <button class="cta" id="cta"><span class="play"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></span><span><b class="h" id="ctaT"></b><span class="s" id="ctaS"></span></span><span class="slots kt" id="ctaN"></span></button>
+    <div class="menu sub3">
+      <button class="tile" data-go="renshu"><svg viewBox="0 0 86 86"><rect x="6" y="6" width="74" height="74" rx="14" fill="#fff8ee" stroke="#ee7a2f" stroke-width="4"/><path d="M43 10v66M10 43h66" stroke="#f3c79f" stroke-width="2" stroke-dasharray="4 4"/><path d="M24 30h38M43 18v52M30 58c6-6 10-10 13-18M56 58c-6-6-10-10-13-18" stroke="#2c2734" stroke-width="6" stroke-linecap="round" fill="none" opacity=".25"/><circle cx="24" cy="30" r="7" fill="#e0412f"/><text x="24" y="34" font-size="10" text-anchor="middle" fill="#fff" font-weight="800">1</text></svg><div><b>もじを えらぶ</b><span>かいた もじは なんどでも</span></div></button>
+      <button class="tile" data-go="test"><svg viewBox="0 0 86 86"><rect x="10" y="6" width="66" height="74" rx="12" fill="#fff" stroke="#2f72c4" stroke-width="4"/><path d="M22 24h42M22 38h42M22 52h26" stroke="#c9d8ef" stroke-width="5" stroke-linecap="round"/><g transform="translate(46 44) scale(.32)"><svg class="hana" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="#e2483d" stroke-width="5" stroke-linecap="round"><path d="M60.0 24.0A12 12 0 1 1 83.1 32.4A12 12 0 1 1 95.5 53.7A12 12 0 1 1 91.2 78.0A12 12 0 1 1 72.3 93.8A12 12 0 1 1 47.7 93.8A12 12 0 1 1 28.8 78.0A12 12 0 1 1 24.5 53.7A12 12 0 1 1 36.9 32.4A12 12 0 1 1 60.0 24.0"/><path d="M60 34a26 26 0 1 1-26 26 18 18 0 0 1 18-18 12 12 0 0 1 12 12"/></g></svg></g></svg><div><b>テスト</b><span>かいた もじで ちょうせん</span></div></button>
       <button class="tile" data-go="kiroku"><svg viewBox="0 0 86 86"><rect x="8" y="10" width="70" height="66" rx="14" fill="#fff" stroke="#3a8a5c" stroke-width="4"/><g transform="translate(14 18) scale(.26)"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6l13 27 30 4-22 21 5 30-26-14-26 14 5-30L7 37l30-4z" fill="#ee7a2f" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg></g><g transform="translate(44 18) scale(.26)"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="#d94f78" stroke="#fff" stroke-width="4"><circle cx="50" cy="26" r="20"/><circle cx="72.82535639108369" cy="42.58359213500126" r="20"/><circle cx="64.10684605501936" cy="69.41640786499873" r="20"/><circle cx="35.89315394498065" cy="69.41640786499875" r="20"/><circle cx="27.174643608916313" cy="42.58359213500127" r="20"/></g><circle cx="50" cy="50" r="15" fill="#ffd54a" stroke="#fff" stroke-width="4"/></svg></g><g transform="translate(14 46) scale(.26)"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 88C18 64 8 46 14 30c6-16 28-18 36 0 8-18 30-16 36 0 6 16-4 34-36 58z" fill="#2f72c4" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg></g><circle cx="57" cy="59" r="11" fill="none" stroke="#d6cfc3" stroke-width="3" stroke-dasharray="4 3"/></svg><div><b>シールちょう</b><span>あつめた シールを みよう</span></div></button>
     </div>
+    <div class="box"><div class="boxh"><h2 id="roadT"></h2><b id="roadN" class="sub"></b></div><div class="road" id="road"></div><p class="sub" id="roadS" style="margin-top:12px"></p></div>
     <div class="box"><h2>きょうの がんばり</h2><div class="today" id="todayBox"></div></div>
   </div>
 </section>
@@ -206,9 +239,10 @@ textarea{width:100%;min-height:90px;border:2px solid var(--line);border-radius:1
 <section id="vRenshu" hidden>
   <div class="topb"><div class="wrap"><button class="back" data-go="home" aria-label="ホームへ"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2>れんしゅう：もじを えらぼう</h2></div></div>
   <div class="wrap">
+    <p class="tip" id="rTip"></p>
     <div class="secs" id="rSecs"></div>
     <div class="sheet" id="sheet"></div>
-    <p class="note" style="margin-top:12px">7かい かけたら シールが もらえるよ。</p>
+    <p class="note" style="margin-top:12px">7かい かけたら シールが もらえるよ。 シールの もじは、 なんどでも れんしゅう できるよ。</p>
   </div>
 </section>
 
@@ -216,12 +250,19 @@ textarea{width:100%;min-height:90px;border:2px solid var(--line);border-radius:1
 <section id="vTest" hidden>
   <div class="topb"><div class="wrap"><button class="back" data-go="home" aria-label="ホームへ"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2>テスト：ばんごうなしで かこう</h2></div></div>
   <div class="wrap">
+    <p class="tip">7かい かけた もじから だすよ。 テストは なんどでも できるよ。</p>
     <div class="box"><h2>どの もじ？</h2><div class="chips" id="tSec"></div></div>
     <div class="box" id="tRangeBox"><h2>はんい</h2><div class="chips" id="tRange"></div></div>
     <div class="box"><h2>もんだいの かず</h2><div class="chips" id="tNum"></div></div>
     <div class="box"><h2>かきかた</h2><div class="chips" id="tMode"></div></div>
     <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:8px 0 20px"><button class="go" id="tStart">はじめる ▶</button><span class="sub" id="tSum"></span></div>
   </div>
+</section>
+
+<!-- きせかえ -->
+<section id="vKise" hidden>
+  <div class="topb"><div class="wrap"><button class="back" data-go="home" aria-label="ホームへ"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2>きせかえ</h2></div></div>
+  <div class="wrap"><div class="box kbox"><div id="kMas"></div><p class="ask" id="kT"></p></div><div id="kL"></div></div>
 </section>
 
 <!-- シールちょう・おうちの かたへ -->
@@ -231,6 +272,9 @@ textarea{width:100%;min-height:90px;border:2px solid var(--line);border-radius:1
     <div class="box"><h2>がんばった ひ</h2><p class="sub" style="margin-bottom:10px">れんしゅうか テストを した ひに シールが はられるよ（4しゅうかん）。</p><div class="cal" id="cal"></div></div>
     <div class="box"><h2>もじの シール</h2><p class="sub" id="stkSum" style="margin-bottom:10px"></p><div id="stkAll"></div></div>
     <div class="box"><h2>おうちの かたへ</h2>
+      <h3 style="font-size:17px;margin:0 0 6px">1日に書く、新しい文字の数</h3>
+      <div class="chips" id="limC"></div>
+      <p class="note" id="limS" style="margin:8px 0 14px"></p>
       <button class="sw" id="swVoice" role="switch"><i></i>声で 書き順の まちがいを 知らせる</button>
       <button class="sw" id="swPen" role="switch"><i></i>Apple Pencil を使ったら 指で書けないようにする（手をついて書ける）</button>
       <h3 style="font-size:17px;margin:14px 0 6px">記録のひかえ</h3>
@@ -247,6 +291,7 @@ textarea{width:100%;min-height:90px;border:2px solid var(--line);border-radius:1
   <button data-go="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>ホーム</button>
   <button data-go="renshu"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16zM14 7l3 3"/></svg>れんしゅう</button>
   <button data-go="test"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 12l2 2 4-4"/></svg>テスト</button>
+  <button data-go="kise"><svg viewBox="0 0 24 24"><path d="M8 4l4 3 4-3 5 4-3 4-2-1v9H8v-9l-2 1-3-4z"/></svg>きせかえ</button>
   <button data-go="kiroku"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.4 6.8 19.2l1-5.9L3.5 9.2l5.9-.8z"/></svg>シール</button>
 </nav>
 
@@ -293,6 +338,7 @@ textarea{width:100%;min-height:90px;border:2px solid var(--line);border-radius:1
     </div>
   </div>
 </section>
+<div class="modal" id="gM" hidden style="z-index:9"><div id="gB"></div></div>
 <div class="modal" id="res" hidden><div id="resCard"></div></div>
 <section class="full" id="fin" hidden style="overflow:auto;display:block"><div class="wrap" id="finBody" style="padding-top:calc(env(safe-area-inset-top) + 24px);padding-bottom:40px;text-align:center"></div></section>
 
@@ -343,10 +389,24 @@ const ONE = (() => {
     // かずブロック（けいさん）
     block: () => `<path d="M36 50l20-20h88l-20 20z" fill="#9cc2ff"/><path d="M124 50l20-20v88l-20 20z" fill="#2c64c4"/>
       <rect x="34" y="48" width="92" height="92" rx="14" fill="#4d8bf0"/>
-      <g fill="#fff" opacity=".9"><circle cx="70" cy="40" r="4.5"/><circle cx="90" cy="40" r="4.5"/><circle cx="110" cy="40" r="4.5"/></g>`
+      <g fill="#fff" opacity=".9"><circle cx="70" cy="40" r="4.5"/><circle cx="90" cy="40" r="4.5"/><circle cx="110" cy="40" r="4.5"/></g>`,
+    // ランドセル（そうふくしゅう）
+    bag: () => `<path d="M62 38q0-16 18-16t18 16" fill="none" stroke="#8f3a28" stroke-width="7" stroke-linecap="round"/>
+      <rect x="28" y="84" width="16" height="44" rx="8" fill="#a8452f"/><rect x="116" y="84" width="16" height="44" rx="8" fill="#a8452f"/>
+      <rect x="36" y="36" width="88" height="108" rx="18" fill="#c9583d"/><rect x="42" y="118" width="76" height="26" rx="10" fill="#a8452f"/>
+      <path d="M36 54a18 18 0 0 1 18-18h52a18 18 0 0 1 18 18v56a16 16 0 0 1-16 16H52a16 16 0 0 1-16-16z" fill="#e2755a"/>
+      <path d="M44 56a12 12 0 0 1 12-12h48a12 12 0 0 1 12 12v50a12 12 0 0 1-12 12H56a12 12 0 0 1-12-12z" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="5 4" opacity=".6"/>
+      <rect x="71" y="119" width="18" height="15" rx="4" fill="#ffd54a" stroke="#c99a1c" stroke-width="2"/>
+      <path d="M46 34q4-26 34-26t34 26z" fill="#ffd21f"/><path d="M38 34h84q8 0 8 5t-8 5H38q-8 0-8-5t8-5z" fill="#f5b70a"/><circle cx="80" cy="8" r="4.500" fill="#f5b70a"/>`,
+    // ほん（よみとり）
+    book: () => `<path d="M42 24h80a8 8 0 0 1 8 8v104H42z" fill="#2f8a57"/><path d="M40 122h84v16H40z" fill="#fff8e6"/><path d="M44 127h80M44 133h80" stroke="#d9cba8" stroke-width="2"/>
+      <path d="M32 34a14 14 0 0 1 14-14h70a8 8 0 0 1 8 8v94H46a10 10 0 0 0 0 20h78v4H46a14 14 0 0 1-14-14z" fill="#4db378"/><path d="M32 34a14 14 0 0 1 14-14h4v102h-4a14 14 0 0 0-14 8z" fill="#2f8a57"/>
+      <rect x="58" y="29" width="58" height="19" rx="7" fill="#fff8e6"/><path d="M66 38.500h42" stroke="#4db378" stroke-width="4" stroke-linecap="round"/><path d="M100 122h14v34l-7-7-7 7z" fill="#ffd21f"/>`
   };
   const GEO = { pencil: {cx: 80, cy: 86, lx: 50, rx: 110, ay: 104, ly: 160, lx2: 68, rx2: 92, vh: 184},
-                block:  {cx: 80, cy: 92, lx: 36, rx: 145, ay: 100, ly: 138, lx2: 64, rx2: 98, vh: 166} };
+                block:  {cx: 80, cy: 92, lx: 36, rx: 145, ay: 100, ly: 138, lx2: 64, rx2: 98, vh: 166},
+                bag:    {cx: 80, cy: 80, lx: 34, rx: 126, ay: 92, ly: 142, lx2: 66, rx2: 94, vh: 168},
+                book:   {cx: 87, cy: 82, lx: 32, rx: 128, ay: 94, ly: 146, lx2: 62, rx2: 92, vh: 172} };
   function mascot(kind, pose = 'stand', cls = 'mas') {
     const g = GEO[kind];
     return `<svg class="${cls}" viewBox="-20 -10 200 ${g.vh + 12}" aria-hidden="true"><ellipse cx="80" cy="${g.vh}" rx="46" ry="7" fill="#000" opacity=".15"/>${limbs(pose, g.lx, g.rx, g.ay, g.ly, g.lx2, g.rx2)}${BODY[kind]()}${face(pose, g.cx, g.cy)}</svg>`;
@@ -424,7 +484,7 @@ const $ = id => document.getElementById(id), esc = ONE.esc;
 const SEC = { hira: {name:'ひらがな', c:'#d94f78'}, kata: {name:'カタカナ', c:'#2f72c4'}, kanji: {name:'かんじ', c:'#3a8a5c'} };
 const GOJ = ['あいうえお','かきくけこ','さしすせそ','たちつてと','なにぬねの','はひふへほ','まみむめも','や ゆ よ','らりるれろ','わ   を','ん    '];
 const OPAC = [.32,.27,.22,.18,.14,.1,.07];
-const ST = ONE.store('ichinen-kakijun', {v: 1, p: {}, r: {}, days: {}, voice: true, pen: true, sec: 'hira', t: {sec: 'hira', num: 10, mode: 'trace', pick: {}}});
+const ST = ONE.store('ichinen-kakijun', {v: 1, p: {}, r: {}, days: {}, lim: 3, today: {d: 0, ids: [], ok: [], g: false}, plan: {d: 0, last: 0}, wear: {}, voice: true, pen: true, sec: 'hira', t: {sec: 'hira', num: 10, mode: 'trace', pick: {}}});
 const st = () => ST.data;
 ONE.setVoice(() => st().voice);
 const say = ONE.say;
@@ -434,43 +494,136 @@ const logDay = k => { const d = st().days[ONE.today()] || (st().days[ONE.today()
 const kColor = s => document.documentElement.style.setProperty('--k', SEC[s].c);
 const pos = {}; D.hira.forEach((e, i) => pos[e.c] = i);
 
+// ================= 1にちの もじ・6にちごとの アイテム =================
+// ・あたらしく かける もじは 1にち lim もじまで。7かい かけた もじ（シールの もじ）は せいげんなし
+// ・きょうの もじを ぜんぶ 7かい かくと 1ぽ すすむ。6ぽごとに アイテム。やすんでも へらない（よみとりと おなじ）
+const LIMS = [1, 2, 3, 4, 5];
+const dayNo = (d = new Date()) => Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
+const ALL = Object.keys(SEC).flatMap(s => D[s].map((e, i) => ({s, i, c: e.c, id: idOf(s, i)})));
+const byId = Object.fromEntries(ALL.map(x => [x.id, x]));
+const fin = x => cnt(x.c) >= ROUNDS;
+const left = () => ALL.filter(x => !fin(x)).length;
+function T() { // きょうの きろく（ひが かわったら あたらしく する）
+  if (st().today.d !== dayNo()) st().today = {d: dayNo(), ids: [], ok: [], g: left() === 0};
+  return st().today;
+}
+const dayDone = () => st().plan.last === dayNo();
+const room = () => Math.max(0, st().lim - T().ids.length);
+const canOpen = x => fin(x) || T().ids.includes(x.id) || room() > 0;
+const items = () => Math.min(WEAR.length, Math.floor(st().plan.d / 6));
+const need = () => T().g ? st().lim : Math.min(st().lim, T().ok.length + left());
+function todayList() { // きょう はじめた もじ ＋ つぎの おすすめ
+  const t = T(), l = t.ids.map(id => byId[id]), add = a => a.forEach(x => { if (l.length < need() && !l.includes(x)) l.push(x); });
+  if (t.g) { add(weak().map(w => byId[idOf(w.s, w.i)])); add(ALL.slice().sort((a, b) => cnt(a.c) - cnt(b.c))); }
+  else {
+    const rest = ALL.filter(x => !fin(x)), inSec = x => x.s === st().sec ? 0 : 1;
+    add(rest.filter(x => cnt(x.c) > 0)); add(rest.sort((a, b) => inSec(a) - inSec(b)));
+  }
+  return l;
+}
+const nextToday = () => todayList().find(x => !T().ok.includes(x.id));
+function checkDay() {
+  if (dayDone() || !T().ok.length || T().ok.length < need()) return null;
+  const pl = st().plan; pl.d++; pl.last = dayNo();
+  return {item: pl.d % 6 === 0 && pl.d / 6 <= WEAR.length ? WEAR[pl.d / 6 - 1] : null};
+}
+function countRound(x, before) { // 1かい かきおわる たびに よぶ
+  const t = T(), now = cnt(x.c);
+  if ((before < ROUNDS || (t.g && t.ids.length < st().lim)) && !t.ids.includes(x.id)) t.ids.push(x.id);
+  if ((now === ROUNDS || (t.g && t.ids.includes(x.id))) && !t.ok.includes(x.id)) t.ok.push(x.id);
+  return checkDay();
+}
+// ---- きせかえ ----
+const SLOT = {head: 'あたま', face: 'めがね', neck: 'くび', hand: 'てに もつ', back: 'せなか'};
+const STAGE = ['みならい', 'じょうず', 'めいじん'];
+const WING = '<path d="M58 100Q18 34-6 54q-12 12 0 24-12 6-4 19 8 9 19 5-2 13 12 13 22 0 37-15z" fill="#fff" stroke="#a9c8ea" stroke-width="4" stroke-linejoin="round"/><path d="M2 78q16-2 28 8M11 101q12-4 24-1" fill="none" stroke="#a9c8ea" stroke-width="4" stroke-linecap="round"/>';
+const JET = '<path d="M20 92q0-22 14-28 14 6 14 28z" fill="#e0412f"/><path d="M20 92h28v44H20z" fill="#d7dce8"/><path d="M20 104h28v9H20z" fill="#2f72c4"/><path d="M24 136h20l3 9H21z" fill="#6b6475"/><path d="M24 145h20q0 14-10 26-10-12-10-26z" fill="#ff9a2e"/><path d="M29 145h10q0 8-5 15-5-7-5-15z" fill="#ffe27a"/>';
+const WEAR = [
+  {id: 'beret', n: 'えかきの ベレーぼう', s: 'head', b: '34 -20 96 64', d: '<path d="M80 0q1-8 6-11" fill="none" stroke="#2b6b47" stroke-width="6" stroke-linecap="round"/><path d="M52 34Q30 24 46 8q14-13 38-11 34 2 36 20 0 12-14 17-26 8-54 0z" fill="#3f9d69"/><path d="M57 30q23 7 46 0v8q-23 7-46 0z" fill="#2b6b47"/><path d="M50 16q8-9 22-10" fill="none" stroke="#8fd3ac" stroke-width="5" stroke-linecap="round"/>'},
+  {id: 'bow', n: 'あかい リボン', s: 'neck', b: '42 96 76 52', d: '<path d="M76 119l-14 24 9-2 5 7 8-26zM84 119l14 24-9-2-5 7-8-26z" fill="#b9302a"/><path d="M80 117Q62 98 50 105q-6 12 0 24 12 6 30-12zM80 117q18-19 30-12 6 12 0 24-12 6-30-12z" fill="#e5483d"/><circle cx="80" cy="117" r="7" fill="#ff8a7a"/>'},
+  {id: 'kaku', n: 'しかくい めがね', s: 'face', b: '44 58 72 48', d: '<g fill="#fff" fill-opacity=".25" stroke="#2f72c4" stroke-width="4.500"><rect x="51" y="69" width="26" height="25" rx="5"/><rect x="83" y="69" width="26" height="25" rx="5"/></g><path d="M77 79h6" stroke="#2f72c4" stroke-width="4.500"/>'},
+  {id: 'keshi', n: 'おおきな けしゴム', s: 'hand', b: '-42 -32 60 56', d: '<g transform="rotate(-16)"><rect x="-34" y="-17" width="44" height="29" rx="6" fill="#fff" stroke="#c9c4d2" stroke-width="2.500"/><path d="M-20-17H4a6 6 0 0 1 6 6V6a6 6 0 0 1-6 6h-24z" fill="#2f72c4"/><path d="M-12-17h7v29h-7z" fill="#fff"/><path d="M-1-17h5v29h-5z" fill="#e0412f"/></g>'},
+  {id: 'mugi', n: 'むぎわら ぼうし', s: 'head', b: '26 -16 108 64', d: '<ellipse cx="80" cy="34" rx="50" ry="10" fill="#dfb24c"/><path d="M54 33q-1-36 26-36t26 36q-26 8-52 0z" fill="#f3d584"/><path d="M62 10q18 5 36 0M66 3q14 4 28 0" fill="none" stroke="#dfb24c" stroke-width="3"/><path d="M54 22q26 8 52 0v11q-26 8-52 0z" fill="#e0412f"/>'},
+  {id: 'medal', n: 'はなまる メダル', s: 'neck', b: '42 92 76 64', d: '<path d="M53 100l22 26h10l22-26-9-3-18 21-18-21z" fill="#2f72c4"/><circle cx="80" cy="132" r="17" fill="#ffd23c" stroke="#d99a10" stroke-width="3.500"/><path d="M80 124a8 8 0 1 1-8 8 5 5 0 0 1 5-5 4 4 0 0 1 4 4" fill="none" stroke="#e0412f" stroke-width="3" stroke-linecap="round"/>'},
+  {id: 'fusen', n: 'そらいろ ふうせん', s: 'hand', b: '-46 -114 60 122', d: '<path d="M0 4Q-20-24-14-60" fill="none" stroke="#6b6475" stroke-width="2.500"/><path d="M-20-60h12l-6-8z" fill="#3f8fd0"/><ellipse cx="-14" cy="-88" rx="20" ry="24" fill="#6fc0f0"/><path d="M-26-94q2-10 10-12" fill="none" stroke="#fff" stroke-width="4.500" stroke-linecap="round"/>'},
+  {id: 'hane', n: 'てんしの はね', s: 'back', b: '-18 40 196 84', d: WING + `<g transform="translate(160) scale(-1 1)">${WING}</g>`},
+  {id: 'sun', n: 'ぴかぴか サングラス', s: 'face', b: '44 58 72 48', d: '<path d="M48 72h64" stroke="#2a2333" stroke-width="6" stroke-linecap="round"/><path d="M50 72h28v8q0 15-14 15T50 80zM82 72h28v8q0 15-14 15T82 80z" fill="#2a2333"/><path d="M56 78l7-3M56 85l15-7M88 78l7-3M88 85l15-7" stroke="#8fd0ff" stroke-width="3" stroke-linecap="round"/>'},
+  {id: 'fude', n: 'めいじんの ふで', s: 'hand', b: '-34 -84 60 134', d: '<g transform="rotate(-10)"><path d="M-5-74H5V8H-5z" fill="#c98b4a"/><path d="M-5-52H5M-5-26H5" stroke="#8a5a2b" stroke-width="3"/><path d="M-8 6H8v8H-8z" fill="#e0412f"/><path d="M-8 14H8q4 13-8 30-12-17-8-30z" fill="#fff" stroke="#c9c4d2" stroke-width="2"/><path d="M-7 29H7q-2 7-7 15-5-8-7-15z" fill="#2a2333"/></g>'},
+  {id: 'jet', n: 'ロケット エンジン', s: 'back', b: '-10 56 180 122', d: JET + `<g transform="translate(160) scale(-1 1)">${JET}</g>`},
+  {id: 'kabuto', n: 'さむらいの かぶと', s: 'head', b: '30 -34 100 104', d: '<path d="M50 40 36 62l15 3 7-22zM110 40l14 22-15 3-7-22z" fill="#c23b30"/><path d="M40 57l14 3M120 57l-14 3" stroke="#ffd23c" stroke-width="3"/><path d="M48 44Q44 0 80 0t32 44q-32-10-64 0z" fill="#34467c"/><path d="M80 1v35M64 5q-5 14-4 33M96 5q5 14 4 33" fill="none" stroke="#5f76b8" stroke-width="3"/><path d="M46 42q34-14 68 0l-3 9q-31-12-62 0z" fill="#e0a520"/><path d="M80 32Q52 20 46-26 58 6 80 14 102 6 114-26 108 20 80 32z" fill="#ffd23c" stroke="#d99a10" stroke-width="2.500" stroke-linejoin="round"/><circle cx="80" cy="23" r="7" fill="#e0412f"/>'}
+];
+const GRIP = {yay: [34, 66], oops: [42, 86], point: [16, 94]};
+function mas(pose, wear = st().wear) { // きせかえた えんぴつ
+  const on = Object.values(wear).map(id => WEAR.find(w => w.id === id)).filter(Boolean), g = k => on.filter(w => w.s === k).map(w => k === 'hand' ? `<g transform="translate(${GRIP[pose] || [40, 130]})">${w.d}</g>` : w.d).join('');
+  return ONE.mascot('pencil', pose).replace(/(<ellipse[^>]*opacity="\.15"\/>)/, '$1' + g('back')).replace(/<\/svg>$/, ['neck', 'face', 'head', 'hand'].map(g).join('') + '</svg>');
+}
+const itemPic = w => `<svg class="wpic" viewBox="${w.b}" aria-hidden="true">${w.d}</svg>`;
+function renderKise() {
+  const w = st().wear, n = items(), d = st().plan.d;
+  $('kMas').innerHTML = mas('yay');
+  $('kT').textContent = n >= WEAR.length ? 'アイテムが ぜんぶ そろったよ！' : `つぎの アイテムまで あと ${6 - d % 6}にち`;
+  $('kL').innerHTML = STAGE.map((g, i) => `<h3 class="lv">${g}の アイテム</h3><div class="wgrid">${WEAR.slice(i * 4, i * 4 + 4).map((x, k) => i * 4 + k < n ? `<button class="wit" data-w="${x.id}" aria-pressed="${w[x.s] === x.id}">${itemPic(x)}<b>${x.n}</b><small>${w[x.s] === x.id ? 'つけて いるよ' : SLOT[x.s]}</small></button>` : `<div class="wit off"><i>？</i><b>${(i * 4 + k + 1) * 6}にちめ</b></div>`).join('')}</div>`).join('');
+}
+$('kL').onclick = e => { const b = e.target.closest('[data-w]'); if (!b) return; const x = WEAR.find(v => v.id === b.dataset.w), w = st().wear; if (w[x.s] === x.id) delete w[x.s]; else w[x.s] = x.id; ST.save(); renderKise(); };
+function pop(html) { $('gB').innerHTML = html; $('gM').hidden = false; $('gN').onclick = () => { $('gM').hidden = true; }; }
+function gift(x) {
+  pop(`<h2 style="font-size:26px">6にち できたね！<br>アイテムを てに いれたよ</h2><div class="giftp pop">${itemPic(x)}</div><p class="ask">${x.n}</p><div class="acts" style="margin-top:14px"><button class="go" id="gY">つけて みる</button><button class="btn" id="gN">あとで</button></div>`);
+  say(`6にち できたね！ ${x.n}を てに いれたよ`);
+  $('gY').onclick = () => { st().wear[x.s] = x.id; ST.save(); $('gM').hidden = true; animTok++; $('pr').hidden = true; document.body.style.overflow = ''; if (location.hash === '#kise') route(); else location.hash = 'kise'; };
+}
+function locked() {
+  const t = nextToday();
+  pop(`<div class="giftp">${mas('stand')}</div><p class="ask">あたらしい もじは 1にち ${st().lim}もじ まで</p><p style="margin:6px 0 16px">${dayDone() || !t ? 'つづきは また あした！' : `きょうの 「${esc(t.c)}」を さきに かこう。`}<br>シールの もじは、 なんどでも かけるよ。</p><div class="acts"><button class="go" id="gN">わかった</button></div>`);
+}
+
 // ---------- がめんの きりかえ ----------
-const VIEWS = ['home', 'renshu', 'test', 'kiroku'];
+const VIEWS = ['home', 'renshu', 'test', 'kise', 'kiroku'];
 function route() {
   const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home';
   VIEWS.forEach(x => $('v' + x[0].toUpperCase() + x.slice(1)).hidden = x !== v);
   document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.go === v));
-  ({home: renderHome, renshu: renderRenshu, test: renderTest, kiroku: renderKiroku})[v]();
+  ({home: renderHome, renshu: renderRenshu, test: renderTest, kise: renderKise, kiroku: renderKiroku})[v]();
   window.scrollTo(0, 0);
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) location.hash = b.dataset.go; });
 addEventListener('hashchange', route);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && $('pr').hidden && $('qz').hidden && $('fin').hidden) route(); }); // ひが かわって ひらいた ときの ため
 
 // ---------- ホーム ----------
 function renderHome() {
   const d = st().days[ONE.today()] || {r: 0, t: 0, ok: 0};
   const total = Object.values(st().p).filter(n => n >= ROUNDS).length;
-  $('hiMas').innerHTML = ONE.mascot('pencil', d.r + d.t ? 'yay' : 'hi');
-  $('hiSay').textContent = d.r + d.t ? 'きょうも がんばってるね！' : 'いっしょに かこう！';
+  const pl = st().plan, dn = dayDone(), l = todayList(), t = T(), rest = l.filter(x => !t.ok.includes(x.id)), nx = rest[0], k = dn && pl.d % 6 === 0 ? 6 : pl.d % 6, w = Math.max(0, Math.floor((pl.d - (k === 6 ? 1 : 0)) / 6)), it = WEAR[w];
+  $('hiMas').innerHTML = mas(dn ? 'yay' : 'hi');
+  $('hiSay').textContent = dn ? 'きょうも 1ぽ すすんだね！' : k === 5 ? 'きょう できたら アイテムが もらえるよ！' : t.ids.length ? 'つづきから かこう！' : 'いっしょに かこう！';
+  $('ctaT').textContent = dn && !nx ? 'きょうは できたね！' : t.g ? 'きょうの ふくしゅう' : 'きょうの もじ';
+  $('ctaS').textContent = dn && !nx ? 'シールの もじは なんどでも かけるよ' : t.g ? `すきな もじを あと ${rest.length}もじ` : `あと ${rest.length}もじ。 7かいずつ かこう`;
+  $('ctaN').innerHTML = l.map(x => t.ok.includes(x.id) ? `<i class="ok">${esc(x.c)}${ONE.sticker(x.i, SEC[x.s].c)}</i>` : `<i>${esc(x.c)}<u style="--p:${t.g ? 0 : cnt(x.c) / ROUNDS}"></u></i>`).join('');
+  $('roadT').textContent = it ? `${w + 1}つめの アイテムまで` : 'アイテム ぜんぶ ゲット！'; $('roadN').textContent = `ぜんぶで ${pl.d}にち できたよ`;
+  $('road').innerHTML = [0, 1, 2, 3, 4, 5].map(i => i < k ? `<i class="on">${ONE.sticker(i, ['#ee7a2f', '#d94f78', '#2f72c4', '#3a8a5c', '#0c857b'][i % 5])}<span>${i + 1}</span></i>` : `<i class="${i === k ? 'now' : ''}">${i + 1}</i>`).join('') + `<i class="gift">${k === 6 && it ? itemPic(it) : '？'}</i>`;
+  $('roadS').textContent = !it ? 'これからも すきな もじを かこうね。' : k === 6 ? 'アイテムを もらったよ。 「きせかえ」で つけてね。' : `あと ${6 - k}にちで もらえるよ。 おやすみしても へらないよ。`;
   $('todayBox').innerHTML = `<div><span class="sub">れんしゅう</span><b>${d.r}<small style="font-size:16px"> かい</small></b></div><div><span class="sub">テスト せいかい</span><b>${d.ok}<small style="font-size:16px"> / ${d.t}</small></b></div><div><span class="sub">もじの シール</span><b>${total}<small style="font-size:16px"> まい</small></b></div>`;
 }
+
+$('cta').onclick = () => { const x = nextToday(); if (x && !(dayDone() && !room() && T().ok.length >= T().ids.length)) openPr(x.s, x.i); else location.hash = 'renshu'; };
 
 // ---------- れんしゅう：もじを えらぶ ----------
 function secChips(el, cur, extra) {
   el.innerHTML = Object.keys(SEC).map(s => `<button class="chip" data-s="${s}" style="--k:${SEC[s].c}" aria-pressed="${s === cur}">${SEC[s].name}</button>`).join('') + (extra || '');
 }
 function cellBtn(s, i) {
-  const ch = D[s][i].c, n = cnt(ch);
-  return `<button class="ch kt" data-i="${i}" aria-label="${esc(ch)}">${esc(ch)}<b style="--p:${Math.min(n, ROUNDS) / ROUNDS}"></b>${n >= ROUNDS ? `<span class="st">${ONE.sticker(i, SEC[s].c)}</span>` : ''}</button>`;
+  const ch = D[s][i].c, n = cnt(ch), x = byId[idOf(s, i)], ok = canOpen(x);
+  return `<button class="ch kt ${ok ? '' : 'lk'} ${n < ROUNDS && T().ids.includes(x.id) ? 'tdy' : ''}" data-i="${i}" aria-label="${esc(ch)}">${esc(ch)}<b style="--p:${Math.min(n, ROUNDS) / ROUNDS}"></b>${ok ? '' : '<svg class="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>'}${n >= ROUNDS ? `<span class="st">${ONE.sticker(i, SEC[s].c)}</span>` : ''}</button>`;
 }
 function renderRenshu() {
-  const s = st().sec; kColor(s);
+  const s = st().sec, n = Math.min(room(), left()), t = nextToday(); kColor(s);
+  $('rTip').textContent = T().g ? 'ぜんぶの もじが かけたね！ すきな もじを なんどでも かこう。' : n ? `あたらしい もじを、 きょうは あと ${n}もじ えらべるよ。` : dayDone() ? 'きょうの もじは できたね！ シールの もじは なんどでも かけるよ。' : `きょうの もじは きまったよ。 「${t ? t.c : ''}」の つづきを かこう。`;
   secChips($('rSecs'), s);
   $('sheet').innerHTML = s === 'kanji' ? `<div class="kgrid">${D.kanji.map((_, i) => cellBtn('kanji', i)).join('')}</div>`
     : `<div class="goj">${GOJ.map(col => [...col].map(h => h === ' ' ? '<span class="blank"></span>' : cellBtn(s, pos[h])).join('')).join('')}</div>`;
 }
 $('rSecs').onclick = e => { const b = e.target.closest('.chip'); if (b) { st().sec = b.dataset.s; ST.save(); renderRenshu(); } };
-$('sheet').onclick = e => { const b = e.target.closest('.ch'); if (b) openPr(st().sec, +b.dataset.i); };
+$('sheet').onclick = e => { const b = e.target.closest('.ch'); if (!b) return; const x = byId[idOf(st().sec, +b.dataset.i)]; canOpen(x) ? openPr(x.s, x.i) : locked(); };
 
 // ---------- かたちの けいさん ----------
 const meas = $('meas'), cache = {};
@@ -534,7 +687,7 @@ function makeBoard(cv, onEnd) {
 }
 function toast(el, t, ms) { el.textContent = t; el.classList.add('on'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), ms || 2200); }
 function buddy(id, pose, text, bad) {
-  const m = $(id + 'Mas'); m.innerHTML = ONE.mascot('pencil', pose);
+  const m = $(id + 'Mas'); m.innerHTML = mas(pose);
   const svg = m.firstChild; if (pose === 'yay') svg.classList.add('jump'); if (pose === 'oops') svg.classList.add('shake');
   const b = $(id + 'Bub'); b.textContent = text; b.classList.toggle('bad', !!bad);
 }
@@ -571,12 +724,13 @@ function openPr(s, i) {
   $('prCnt').innerHTML = `${P.C.d.length}<small>かく</small>`;
   $('prRead').innerHTML = s === 'kanji' ? (P.C.r[0] ? `<div><em>おん</em>${esc(P.C.r[0])}</div>` : '') + (P.C.r[1] ? `<div><em>くん</em>${esc(P.C.r[1])}</div>` : '')
     : `<div>${s === 'hira' ? 'カタカナでは' : 'ひらがなでは'} <b class="kt" style="font-size:28px">${esc(P.C.p)}</b></div>`;
-  $('prPrev').disabled = i === 0;
-  $('prNext').textContent = i === D[s].length - 1 ? 'おわり' : 'つぎ ▶';
+  $('prPrev').disabled = near(-1) < 0; $('prNext').disabled = near(1) < 0;
   prRound(); requestAnimationFrame(prB.size);
 }
 function prTools() { $('prTModel').setAttribute('aria-pressed', showModel); $('prTNum').setAttribute('aria-pressed', showNum); }
+let prSeq = 0; // まえの かいの じかんまちが、つぎの かいを けさない ように
 function prRound() {
+  prSeq++;
   prDone = []; prK = 0; prErr = 0; prBad = null; shift = [0, 0]; animTok++;
   $('prFx').innerHTML = ''; $('prDone').hidden = true;
   prModel(); prSteps(); prRounds(); prTools(); prB.redraw();
@@ -648,19 +802,22 @@ function prCheck(a) {
   if (r === 'order' || r === 'dir' || prErr >= 2) setTimeout(() => animate($('prFx'), P.C, [prK], 700), 450);
 }
 function prFinish() {
-  const s = st(), ch = P.C.c; s.p[ch] = cnt(ch) + 1; logDay('r'); ST.save();
+  const s = st(), ch = P.C.c, was = cnt(ch); s.p[ch] = was + 1; logDay('r'); const day = countRound(byId[idOf(P.s, P.i)], was); ST.save();
   const n = cnt(ch), full = n >= ROUNDS, got = n === ROUNDS;
   prRounds();
-  const msg = got ? 'シール ゲット！ 7かい できたね' : full ? 'はなまる！ よく できました' : 'よく できました！';
+  const nx = nextToday(), more = nx && !(dayDone() && !room()) && nx.id !== idOf(P.s, P.i), rev = was >= ROUNDS && !T().g;
+  const msg = day ? 'きょうの もじ ぜんぶ できたね！' : got ? 'シール ゲット！ 7かい できたね' : full ? 'はなまる！ よく できました' : 'よく できました！';
   say(msg); buddy('pr', 'yay', msg);
   const dn = $('prDone');
   dn.innerHTML = `<div class="hw pop">${got ? ONE.sticker(P.i, SEC[P.s].c) : ONE.hanamaru()}</div><div class="big">${msg}</div>` +
-    (full ? `<div class="acts"><button class="btn" id="prAgain">もういちど</button><button class="go" id="prGo">つぎの もじ ▶</button></div>` : `<div class="sub" style="font-size:18px">あと ${ROUNDS - n}かい</div>`);
+    (full ? `<div class="acts"><button class="btn" id="prAgain">もういちど</button><button class="go" id="prGo">${(rev ? near(1) >= 0 : more) ? 'つぎの もじ ▶' : 'おわる'}</button></div>` : `<div class="sub" style="font-size:18px">あと ${ROUNDS - n}かい</div>`);
   dn.hidden = false;
-  if (full) { $('prAgain').onclick = prRound; $('prGo').onclick = () => prGo(1); }
-  else setTimeout(() => { if (!dn.hidden) prRound(); }, 1500);
+  if (full) { $('prAgain').onclick = prRound; $('prGo').onclick = () => rev ? (near(1) >= 0 ? prGo(1) : prClose()) : more ? openPr(nx.s, nx.i) : prClose(); if (day && day.item) setTimeout(() => gift(day.item), 1200); }
+  else { const k = prSeq; setTimeout(() => { if (k === prSeq && !dn.hidden) prRound(); }, 1500); }
 }
-function prGo(d) { const i = P.i + d; if (i < 0) return; if (i >= D[P.s].length) return prClose(); openPr(P.s, i); }
+// まえ・つぎ：いま ひらける もじだけを たどる
+function near(d) { for (let i = P.i + d; i >= 0 && i < D[P.s].length; i += d) if (canOpen(byId[idOf(P.s, i)])) return i; return -1; }
+function prGo(d) { const i = near(d); if (i >= 0) openPr(P.s, i); }
 function prClose() { animTok++; $('pr').hidden = true; document.body.style.overflow = ''; route(); }
 $('prBack').onclick = prClose;
 $('prPrev').onclick = () => prGo(-1); $('prNext').onclick = () => prGo(1);
@@ -677,12 +834,12 @@ function ranges(s) {
   if (s === 'kanji') return Array.from({length: 8}, (_, i) => ({label: D.kanji.slice(i*10, i*10+3).map(e => e.c).join('') + '…', from: i*10, to: i*10+10}));
   return GYO_IDX.map(([a, b]) => ({label: D[s][a].c + 'ぎょう', from: a, to: b}));
 }
-const weak = () => Object.keys(st().r).filter(id => st().r[id].last === false).map(id => { const [s, i] = id.split(':'); return {s, i: +i}; });
+const weak = () => Object.keys(st().r).filter(id => st().r[id].last === false).map(id => { const [s, i] = id.split(':'); return {s, i: +i}; }).filter(w => D[w.s] && D[w.s][w.i] && cnt(D[w.s][w.i].c) >= ROUNDS);
 function pool() {
   const T = st().t;
   if (T.sec === 'weak') return weak();
   const rs = ranges(T.sec), pk = T.pick[T.sec] || rs.map((_, i) => i), out = [];
-  pk.slice().sort((a, b) => a - b).forEach(ri => { for (let i = rs[ri].from; i < rs[ri].to; i++) out.push({s: T.sec, i}); });
+  pk.slice().sort((a, b) => a - b).forEach(ri => { for (let i = rs[ri].from; i < rs[ri].to; i++) if (cnt(D[T.sec][i].c) >= ROUNDS) out.push({s: T.sec, i}); });
   return out;
 }
 function renderTest() {
@@ -693,13 +850,14 @@ function renderTest() {
   if (T.sec !== 'weak') {
     kColor(T.sec);
     const rs = ranges(T.sec), pk = T.pick[T.sec] || (T.pick[T.sec] = rs.map((_, i) => i));
+    const has = r => D[T.sec].slice(r.from, r.to).some(e => cnt(e.c) >= ROUNDS);
     $('tRange').innerHTML = `<button class="chip" data-v="all" style="--k:${SEC[T.sec].c}" aria-pressed="${pk.length === rs.length}">ぜんぶ</button>` +
-      rs.map((r, i) => `<button class="chip" data-v="${i}" style="--k:${SEC[T.sec].c}" aria-pressed="${pk.includes(i)}">${esc(r.label)}</button>`).join('');
+      rs.map((r, i) => `<button class="chip" data-v="${i}" style="--k:${SEC[T.sec].c}" aria-pressed="${pk.includes(i) && has(r)}" ${has(r) ? '' : 'disabled'}>${esc(r.label)}</button>`).join('');
   }
   $('tNum').innerHTML = [[5,'5もん'],[10,'10もん'],[20,'20もん'],[0,'ぜんぶ']].map(([v, l]) => `<button class="chip" data-v="${v}" aria-pressed="${T.num === v}">${l}</button>`).join('');
   $('tMode').innerHTML = [['trace','うすい じを なぞる'],['free','みて かく（なぞらない）']].map(([v, l]) => `<button class="chip" data-v="${v}" aria-pressed="${T.mode === v}">${l}</button>`).join('');
   const n = pool().length;
-  $('tSum').textContent = n ? `${Math.min(n, T.num || n)}もん（${n}もじ から）` : 'はんいを えらんでね';
+  $('tSum').textContent = n ? `${Math.min(n, T.num || n)}もん（${n}もじ から）` : T.sec !== 'weak' && !D[T.sec].some(e => cnt(e.c) >= ROUNDS) ? `${SEC[T.sec].name}は まだ シールの もじが ないよ。 さきに れんしゅう しよう` : 'はんいを えらんでね';
   $('tStart').disabled = !n;
 }
 $('tSec').onclick = e => { const b = e.target.closest('.chip'); if (b) { st().t.sec = b.dataset.s; ST.save(); renderTest(); } };
@@ -797,7 +955,7 @@ function qFinish(giveup) {
 function qFinal() {
   $('qz').hidden = true;
   const ok = qlog.filter(x => x.ok).length, ng = qlog.filter(x => !x.ok), all = ok === qlog.length;
-  $('finBody').innerHTML = `<div style="width:min(190px,40vw);margin:0 auto">${ONE.mascot('pencil', all ? 'yay' : ok >= qlog.length / 2 ? 'hi' : 'think')}</div>
+  $('finBody').innerHTML = `<div style="width:min(190px,40vw);margin:0 auto">${mas(all ? 'yay' : ok >= qlog.length / 2 ? 'hi' : 'think')}</div>
     <div class="score">${ok}<small> / ${qlog.length} もん せいかい</small></div>
     <div class="why">${all ? 'ぜんもん せいかい！ すごいね' : 'まちがえた もじは もういちど れんしゅう しよう'}</div>
     <div class="ox">${qlog.map(x => `<div class="kt ${x.ok ? 'ok' : 'ng'}">${esc(D[x.s][x.i].c)}</div>`).join('')}</div>
@@ -831,19 +989,29 @@ function renderKiroku() {
   }
   $('stkSum').textContent = `7かい かけた もじに シールが はられるよ。いま ${total}まい。`;
   $('stkAll').innerHTML = all;
+  $('limC').innerHTML = LIMS.map(n => `<button class="chip" data-n="${n}" aria-pressed="${st().lim === n}">${n}文字</button>`).join('');
+  const lf = left(); $('limS').textContent = `1文字につき7回書くので、${st().lim}文字なら1日${st().lim * 7}回です。` + (lf ? `残り${lf}文字は、あと約${Math.ceil(lf / st().lim)}日分です。` : '172文字ぜんぶ書き終えました。これからは、復習を1日' + st().lim + '文字すると1日分になります。') + '書き終えた文字の復習とテストに制限はありません。きょうの文字が終わった日を1日と数え、6日ごとに着せ替えアイテムがもらえます。休んだ日があっても、数は減りません。';
   $('swVoice').setAttribute('aria-checked', st().voice); $('swPen').setAttribute('aria-checked', st().pen);
 }
+$('limC').onclick = e => { const b = e.target.closest('[data-n]'); if (!b) return; st().lim = +b.dataset.n; const r = checkDay(); ST.save(); renderKiroku(); if (r && r.item) gift(r.item); };
 $('swVoice').onclick = () => { st().voice = !st().voice; ST.save(); renderKiroku(); if (st().voice) say('こえで おしえるよ'); };
 $('swPen').onclick = () => { st().pen = !st().pen; ST.save(); renderKiroku(); };
 const bkMsg = t => { $('bkMsg').textContent = t; };
 $('bkCopy').onclick = async () => bkMsg(await ONE.copyText(ST.backup()) ? 'コピーしました。メモなどに貼って残してください。' : 'コピーできませんでした。');
 $('bkFile').onclick = () => { ONE.saveFile(`kakijun-hikae-${ONE.today()}.json`, ST.backup()); bkMsg('「ファイル」に保存する画面を開きました。'); };
 $('bkLoad').onclick = () => {
-  try { ST.restore($('bkText').value.trim()); bkMsg('元に戻しました。'); $('bkText').value = ''; renderKiroku(); }
+  try { ST.restore($('bkText').value.trim()); clean(); ST.save(); bkMsg('元に戻しました。'); $('bkText').value = ''; renderKiroku(); }
   catch (e) { bkMsg('戻せませんでした：' + (e.message.includes('ちがう') ? e.message : 'ひかえの形が正しくありません')); }
 };
 
-route();
+function clean() { // きろくが こわれて いても ひらける ように する
+  const s = st(), O = x => x && typeof x === 'object' && !Array.isArray(x) ? x : {}, N = x => Number.isFinite(x) ? Math.max(0, Math.floor(x)) : 0;
+  s.p = Object.fromEntries(Object.entries(O(s.p)).filter(([, n]) => Number.isFinite(n))); s.r = O(s.r); s.days = O(s.days);
+  s.lim = LIMS.includes(s.lim) ? s.lim : 3; s.plan = {d: N(O(s.plan).d), last: N(O(s.plan).last)};
+  const t = O(s.today), I = a => Array.isArray(a) ? [...new Set(a)].filter(id => byId[id]) : []; s.today = {d: N(t.d), ids: I(t.ids), ok: I(t.ok), g: !!t.g};
+  s.wear = Object.fromEntries(Object.entries(O(s.wear)).filter(([k, v]) => WEAR.some((w, i) => w.id === v && w.s === k && i < items())));
+}
+clean(); route();
 }
 </script>
 </body>
