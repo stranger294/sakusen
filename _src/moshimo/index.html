@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>もしもロボ</title>
+<meta name="claude:search" content="プログラミングが初めての中学生向けの考えるゲーム。箱型ロボットが、ゼリー工場、おばけホテル、宇宙ラーメン屋など12の世界で起きる失敗をくらべ、「もし〜なら」のルールを自分で作って直す。全96ステージ。ノーミスでスタンプ、5個でロボの着せ替えアイテム。リズムに乗った動きと音つき。IF文、条件分岐、AND、OR、デバッグ、思考力ゲーム。">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="cover" id="cover"><span class="deco" aria-hidden="true">IF</span><div class="wrap"><div><div class="label"><p>中学1年　考える力</p><h1>もしもロボ</h1><p>「もし〜なら」作戦ゲーム</p></div><div class="say1" id="say1">失敗は、作戦のヒントになる。</div></div><div id="cmas"></div></div></header>
+<div class="topb" id="topb" hidden><div class="wrap w"><button id="back" aria-label="ホームへ戻る"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><ol class="steps" id="steps" aria-label="考える5つの型"></ol></div></div>
+<main><div class="wrap" id="view"></div></main>
+<nav class="tabs" id="tabs" aria-label="画面の切りかえ">
+<button data-v="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>ホーム</button>
+<button data-v="items"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16v10H4zM3 6h18v4H3zM12 6v14M12 6c-6 0-5-5-2-4 2 1 2 4 2 4s0-3 2-4c3-1 4 4-2 4"/></svg>アイテム</button>
+<button data-v="zukan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-2-5-2-8-2v14c3 0 6 0 8 2 2-2 5-2 8-2V4c-3 0-6 0-8 2zv14"/></svg>作戦図鑑</button>
+<button data-v="kiroku"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6M3 20h18"/></svg>記録</button>
+</nav>
+<script src="engine.js"></script>
+<script src="stages.js"></script>
+<script src="cases.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
