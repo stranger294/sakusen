@@ -5,6 +5,7 @@ from fontTools.ttLib import TTFont
 ROOT = os.path.dirname(os.path.abspath(__file__))
 CORE_CSS = open(f"{ROOT}/core/core.css", encoding="utf-8").read()
 CORE_JS = open(f"{ROOT}/core/core.js", encoding="utf-8").read()
+PENCIL_JS = open(f"{ROOT}/../pencil/pencil.js", encoding="utf-8").read()  # Pencil と手のひら（全アプリ共通）
 SRC_ROUND = f"{ROOT}/../../fonts"
 SRC_KLEE = f"{ROOT}/npm/package/files/klee-one-japanese-600-normal.woff2"
 SRC_KLEE_L = f"{ROOT}/npm/package/files/klee-one-latin-600-normal.woff2"
@@ -24,7 +25,7 @@ def build(app):
     cfg = APPS[app]; src = f"{ROOT}/apps/{app}"; out = f"{ROOT}/out/{app}"
     shutil.rmtree(out, ignore_errors=True); os.makedirs(f"{out}/fonts")
     html = open(f"{src}/app.html", encoding="utf-8").read()
-    rep = {"%%CORE_CSS%%": CORE_CSS, "%%CORE_JS%%": CORE_JS}
+    rep = {"%%CORE_CSS%%": CORE_CSS, "%%CORE_JS%%": PENCIL_JS + CORE_JS}
     if os.path.exists(f"{src}/data.json"): rep["%%DATA%%"] = open(f"{src}/data.json", encoding="utf-8").read()
     for extra in ("model.json",):
         if os.path.exists(f"{src}/{extra}"): rep["%%MODEL%%"] = open(f"{src}/{extra}", encoding="utf-8").read()

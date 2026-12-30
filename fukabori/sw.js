@@ -1,5 +1,5 @@
 // 通信がなくても開けるように、画面の部品だけを端末に置く（学習の記録には触らない）
-const C='fukabori-app-c0740823',F=["./", "manifest.webmanifest", "icon-180.png", "icon-512.png", "fonts/zen-500.woff2", "fonts/zen-700.woff2", "fonts/zen-900.woff2"];
+const C='fukabori-app-619e554a',F=["./", "manifest.webmanifest", "icon-180.png", "icon-512.png", "fonts/zen-500.woff2", "fonts/zen-700.woff2", "fonts/zen-900.woff2"];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('fukabori-app-')&&n!==C).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 const cached=(r,o)=>caches.open(C).then(c=>c.match(r,o));

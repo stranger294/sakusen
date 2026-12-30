@@ -317,10 +317,6 @@ const N=40,KEY='keisan40.v1';
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});
 
-/* ---------- Apple Pencil と 手のひら ---------- */
-// いちど Pencil を使ったら（この iPad に おぼえておく）、指・手のひらでは 書けない。設定で 切れる
-const PEN={seen:!!store.get(KEY+'.penseen',false),down:false,at:-1e9};
-const penOnly=()=>store.get(KEY+'.pen',true)!==false;
 /* ---------- handwriting pad ---------- */
 function makePad(cv,onStroke){
   const ctx=cv.getContext('2d');let strokes=[],cur=null,active=null,type='',W=0,H=0;
@@ -336,23 +332,21 @@ function makePad(cv,onStroke){
     for(const s of strokes){ctx.beginPath();ctx.moveTo(s[0][0],s[0][1]);for(const p of s)ctx.lineTo(p[0],p[1]);if(s.length===1)ctx.lineTo(s[0][0]+.1,s[0][1]);ctx.stroke()}}
   const pt=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
   cv.addEventListener('pointerdown',e=>{
-    const now=performance.now();
-    if(e.pointerType==='pen'){PEN.at=now;PEN.down=true;if(!PEN.seen){PEN.seen=true;store.set(KEY+'.penseen',true)}
+    if(e.pointerType==='pen'){
       // 手のひらが 先に ついて 線が できていたら、それを 消して Pencil に ゆずる
       if(active!==null&&type!=='pen'){try{cv.releasePointerCapture(active)}catch(_){}strokes.pop();active=null;cur=null;redraw()}}
-    else if(e.pointerType==='touch'&&((penOnly()&&PEN.seen)||PEN.down||now-PEN.at<2500)){e.preventDefault();return}
+    else if(PENCIL.reject(e)){e.preventDefault();return}
     if(active!==null)return;
     e.preventDefault();active=e.pointerId;type=e.pointerType;try{cv.setPointerCapture(active)}catch(_){}
     cur=[pt(e)];strokes.push(cur);pen();ctx.beginPath();ctx.moveTo(cur[0][0],cur[0][1]);ctx.lineTo(cur[0][0]+.1,cur[0][1]);ctx.stroke();
     onStroke&&onStroke('down')});
   cv.addEventListener('pointermove',e=>{
     if(e.pointerId!==active)return;e.preventDefault();
-    if(e.pointerType==='pen')PEN.at=performance.now();
     const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];
     pen();ctx.beginPath();let l=cur[cur.length-1];ctx.moveTo(l[0],l[1]);
     for(const ev of evs.length?evs:[e]){const p=pt(ev);cur.push(p);ctx.lineTo(p[0],p[1])}
     ctx.stroke()});
-  const up=e=>{if(e.pointerId!==active)return;active=null;cur=null;if(e.pointerType==='pen'){PEN.at=performance.now();PEN.down=false}onStroke&&onStroke('up')};
+  const up=e=>{if(e.pointerId!==active)return;active=null;cur=null;onStroke&&onStroke('up')};
   cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
   cv.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});
   cv.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
@@ -362,17 +356,7 @@ function makePad(cv,onStroke){
   return{get strokes(){return strokes},get busy(){return active!==null},clear(){strokes=[];cur=null;active=null;redraw()},size}
 }
 
-// Pencil で 書いている あいだに ふれていた 手は 手のひらと みなし、はなしても ボタンを 押さない
-const touches=new Set(),palms=new Set();let palmUp=false;
-document.addEventListener('pointerdown',e=>{
-  if(e.pointerType==='pen'){PEN.down=true;touches.forEach(i=>palms.add(i))}
-  else if(e.pointerType==='touch'){touches.add(e.pointerId);if(PEN.down)palms.add(e.pointerId)}},true);
-for(const t of['pointerup','pointercancel'])document.addEventListener(t,e=>{
-  if(e.pointerType==='pen')PEN.down=false;
-  palmUp=palms.delete(e.pointerId);touches.delete(e.pointerId)},true);
-document.addEventListener('click',e=>{if(palmUp&&e.target.closest('#quiz')){palmUp=false;e.preventDefault();e.stopPropagation()}},true);
-const penSw=()=>$('swPen').setAttribute('aria-checked',penOnly());
-$('swPen').onclick=()=>{store.set(KEY+'.pen',!penOnly());penSw()};penSw();
+PENCIL.bind($('swPen'));
 
 /* ---------- settings ---------- */
 const FIELDS=['op','carry','adv'];

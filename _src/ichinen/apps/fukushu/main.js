@@ -204,16 +204,15 @@ function aNum(A) {
   $('nk').onclick = () => { if (!val || busy) return; const v = val, ok = +v === Q.ans; if (!ok && !isTest()) { val = ''; if (pen) pad.clear(); show(); } answer(ok, v); };
   $('sw').onclick = () => { if (busy) return; st().inp = pen ? 'keys' : 'pen'; ST.save(); A.innerHTML = ''; aNum(A); };
 }
-let penAt = -1e9;
 function makePad(cv, onUp) {
-  const ctx = cv.getContext('2d'); let strokes = [], cur = null, id = null, W = 0, H = 0;
+  const ctx = cv.getContext('2d'); let strokes = [], cur = null, id = null, type = '', W = 0, H = 0;
   const line = s => { ctx.beginPath(); ctx.moveTo(s[0][0], s[0][1]); s.forEach(p => ctx.lineTo(p[0], p[1])); if (s.length === 1) ctx.lineTo(s[0][0] + .1, s[0][1]); ctx.stroke(); };
   function draw() { ctx.clearRect(0, 0, W, H); ctx.strokeStyle = '#d9cfbf'; ctx.lineWidth = 2; ctx.setLineDash([8, 8]); ctx.beginPath(); ctx.moveTo(W / 2, 12); ctx.lineTo(W / 2, H - 12); ctx.stroke(); ctx.setLineDash([]); ctx.strokeStyle = '#2c2734'; ctx.lineWidth = Math.max(6, H * .045); ctx.lineCap = ctx.lineJoin = 'round'; strokes.forEach(line); }
   function size() { const r = cv.getBoundingClientRect(), d = devicePixelRatio || 1; if (!r.width) return; W = r.width; H = r.height; cv.width = Math.round(W * d); cv.height = Math.round(H * d); ctx.setTransform(d, 0, 0, d, 0, 0); draw(); }
   const pt = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-  cv.addEventListener('pointerdown', e => { if (e.pointerType === 'pen') penAt = performance.now(); else if (e.pointerType === 'touch' && performance.now() - penAt < 2500) return; if (id !== null || busy) return; e.preventDefault(); id = e.pointerId; try { cv.setPointerCapture(id); } catch (_) {} cur = [pt(e)]; strokes.push(cur); draw(); });
+  cv.addEventListener('pointerdown', e => { if (PENCIL.reject(e)) return; if (e.pointerType === 'pen' && id !== null && type !== 'pen') { strokes.pop(); id = null; } if (id !== null || busy) return; e.preventDefault(); id = e.pointerId; type = e.pointerType; try { cv.setPointerCapture(id); } catch (_) {} cur = [pt(e)]; strokes.push(cur); draw(); });
   cv.addEventListener('pointermove', e => { if (e.pointerId !== id) return; e.preventDefault(); const ev = e.getCoalescedEvents ? e.getCoalescedEvents() : []; (ev.length ? ev : [e]).forEach(x => cur.push(pt(x))); draw(); });
-  const up = e => { if (e.pointerId !== id) return; id = null; cur = null; if (e.pointerType === 'pen') penAt = performance.now(); onUp(); };
+  const up = e => { if (e.pointerId !== id) return; id = null; cur = null; onUp(); };
   cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
   cv.addEventListener('touchmove', e => e.preventDefault(), {passive: false}); cv.addEventListener('touchstart', e => e.preventDefault(), {passive: false});
   const ro = new ResizeObserver(size); ro.observe(cv);
@@ -246,10 +245,10 @@ function aClock(A) {
   A.innerHTML = `<div style="display:grid;justify-items:center;gap:10px">${clock(h, m, 'ck')}<p class="sub">はりを ゆびで まわそう</p></div><div class="two" style="grid-template-columns:1fr 1fr"><button class="btn" id="ch">みじかい はりを すすめる</button><button class="btn" id="cm">ながい はりを すすめる</button></div><button class="go k" id="ck2">これで こたえる</button>`;
   const c = $('ck'), show = () => { c.querySelector('.hh').setAttribute('transform', `rotate(${(h % 12) * 30 + m / 2} 100 100)`); c.querySelector('.mh').setAttribute('transform', `rotate(${m * 6} 100 100)`); };
   const pol = e => { const r = c.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2; return [(Math.atan2(x, -y) * 180 / Math.PI + 360) % 360, Math.hypot(x, y) / r.width * 200]; };
-  const gap = (a, b) => Math.abs((a - b + 540) % 360 - 180); let drag = null;
-  c.addEventListener('pointerdown', e => { if (busy) return; const [a, r] = pol(e), dh = gap(a, (h % 12) * 30 + m / 2), dm = gap(a, m * 6); drag = r > 56 ? 'm' : Math.abs(dh - dm) < 14 ? (r > 44 ? 'm' : 'h') : dh < dm ? 'h' : 'm'; try { c.setPointerCapture(e.pointerId); } catch (_) {} e.preventDefault(); });
-  c.addEventListener('pointermove', e => { if (!drag || busy) return; const [a] = pol(e); if (drag === 'm') { const n = Math.round(a / 30) % 12 * 5; if (n !== m) { if (m >= 45 && n <= 10) h = h % 12 + 1; if (m <= 10 && n >= 45) h = (h + 10) % 12 + 1; m = n; } } else h = (Math.round((a - m / 2) / 30) + 24) % 12 || 12; show(); });
-  c.addEventListener('pointerup', () => drag = null); c.addEventListener('pointercancel', () => drag = null); c.addEventListener('touchmove', e => e.preventDefault(), {passive: false});
+  const gap = (a, b) => Math.abs((a - b + 540) % 360 - 180); let drag = null, pid = null, type = '';
+  c.addEventListener('pointerdown', e => { if (busy || PENCIL.palm(e) || (drag && !(e.pointerType === 'pen' && type !== 'pen'))) return; pid = e.pointerId; type = e.pointerType; const [a, r] = pol(e), dh = gap(a, (h % 12) * 30 + m / 2), dm = gap(a, m * 6); drag = r > 56 ? 'm' : Math.abs(dh - dm) < 14 ? (r > 44 ? 'm' : 'h') : dh < dm ? 'h' : 'm'; try { c.setPointerCapture(e.pointerId); } catch (_) {} e.preventDefault(); });
+  c.addEventListener('pointermove', e => { if (!drag || busy || e.pointerId !== pid) return; const [a] = pol(e); if (drag === 'm') { const n = Math.round(a / 30) % 12 * 5; if (n !== m) { if (m >= 45 && n <= 10) h = h % 12 + 1; if (m <= 10 && n >= 45) h = (h + 10) % 12 + 1; m = n; } } else h = (Math.round((a - m / 2) / 30) + 24) % 12 || 12; show(); });
+  const off = e => { if (e.pointerId === pid) drag = null; }; c.addEventListener('pointerup', off); c.addEventListener('pointercancel', off); c.addEventListener('touchmove', e => e.preventDefault(), {passive: false});
   $('ch').onclick = () => { if (!busy) { h = h % 12 + 1; show(); } }; $('cm').onclick = () => { if (!busy) { m = (m + 5) % 60; if (!m) h = h % 12 + 1; show(); } };
   $('ck2').onclick = () => { const ok = h % 12 === Q.ans[0] % 12 && m === Q.ans[1], t = timeT(h, m); answer(ok, t); };
 }
@@ -278,14 +277,14 @@ function grade(E, user) {
 function aWrite(A) {
   const E = DATA[Q.g[0]][Q.g[1]]; let ss = [];
   A.innerHTML = `<div class="board"><svg viewBox="0 0 109 109"><path d="M54.500 3V106M3 54.500H106" stroke="#dccfb8" stroke-width=".7" stroke-dasharray="2.500 2.500"/><g id="tr" fill="none" stroke="#2c2734" stroke-opacity=".17" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></g></svg><canvas id="ink"></canvas><svg class="fx" id="fx" viewBox="0 0 109 109"></svg></div><div class="two" style="grid-template-columns:auto auto minmax(0,1fr)"><button class="btn" id="wc">けす</button><button class="btn" id="wu">ひとつ もどす</button><button class="go k" id="wk" disabled>できた</button></div>`;
-  const cv = $('ink'), ctx = cv.getContext('2d'); let live = null, id = null;
+  const cv = $('ink'), ctx = cv.getContext('2d'); let live = null, id = null, type = '';
   const line = a => { ctx.beginPath(); ctx.moveTo(a[0][0], a[0][1]); a.forEach(p => ctx.lineTo(p[0], p[1])); ctx.stroke(); };
   const draw = () => { const s = cv.width / 109; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); ctx.setTransform(s, 0, 0, s, 0, 0); ctx.strokeStyle = '#2b2b2b'; ctx.lineWidth = 5.4; ctx.lineCap = ctx.lineJoin = 'round'; ss.forEach(line); if (live) line(live); $('wk') && ($('wk').disabled = !ss.length || busy); };
   const size = () => { const r = cv.getBoundingClientRect(), d = devicePixelRatio || 1; if (!r.width) return; cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); draw(); };
   const pt = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 109, (e.clientY - r.top) / r.height * 109]; };
-  cv.addEventListener('pointerdown', e => { if (e.pointerType === 'pen') penAt = performance.now(); else if (e.pointerType === 'touch' && performance.now() - penAt < 2500) return; if (id !== null || busy) return; e.preventDefault(); id = e.pointerId; try { cv.setPointerCapture(id); } catch (_) {} live = [pt(e)]; draw(); });
+  cv.addEventListener('pointerdown', e => { if (PENCIL.reject(e)) return; if (e.pointerType === 'pen' && id !== null && type !== 'pen') { live = null; id = null; } if (id !== null || busy) return; e.preventDefault(); id = e.pointerId; type = e.pointerType; try { cv.setPointerCapture(id); } catch (_) {} live = [pt(e)]; draw(); });
   cv.addEventListener('pointermove', e => { if (e.pointerId !== id) return; const ev = e.getCoalescedEvents ? e.getCoalescedEvents() : []; (ev.length ? ev : [e]).forEach(x => live.push(pt(x))); draw(); });
-  const up = e => { if (e.pointerId !== id) return; id = null; if (e.pointerType === 'pen') penAt = performance.now(); if (plen(live) > 1.5) ss.push(live); live = null; draw(); };
+  const up = e => { if (e.pointerId !== id) return; id = null; if (plen(live) > 1.5) ss.push(live); live = null; draw(); };
   cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up); cv.addEventListener('touchmove', e => e.preventDefault(), {passive: false}); cv.addEventListener('touchstart', e => e.preventDefault(), {passive: false});
   const ro = new ResizeObserver(size); ro.observe(cv);
   W = {E, clear() { ss = []; draw(); }};
@@ -341,6 +340,7 @@ function rOuchi() {
 }
 $('oNum').onclick = e => { const b = e.target.closest('[data-v]'); if (b) { st().num = +b.dataset.v; ST.save(); rOuchi(); } };
 $('oInp').onclick = e => { const b = e.target.closest('[data-v]'); if (b) { st().inp = b.dataset.v; ST.save(); rOuchi(); } };
+PENCIL.bind($('swPen'));
 $('swVoice').onclick = () => { st().voice = !st().voice; ST.save(); rOuchi(); if (st().voice) ONE.say('こえで よみあげるよ'); };
 const msg = t => $('bkMsg').textContent = t;
 if (window.claude || location.protocol === 'file:' || /claude/.test(location.hostname)) $('bkFile').hidden = true;

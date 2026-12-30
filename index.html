@@ -89,6 +89,40 @@ textarea{width:100%;font:inherit;letter-spacing:inherit;color:inherit;background
 @media(max-width:480px){.tiles,.tiles.f4{grid-template-columns:repeat(2,minmax(0,1fr))}.plan{grid-template-columns:1fr}.plan>.ic{transform:rotate(90deg);justify-self:center}.plan>div{min-height:0}.stop .me{width:84px}.ask .me{width:88px}.say{padding:14px 16px}}
 </style>
 <div id="toast" role="status" hidden></div>
+<script id="pencil">
+/* Apple Pencil と 手のひら（全アプリ共通。元ファイル：_src/pencil/pencil.js）
+   ・Pencil を一度使ったら、書く欄では 指・手のひらを受けつけない（設定で切れる。端末に覚えておく）
+   ・Pencil で書いている間に触れていた手は、離しても ボタンを押さず、画面も動かさない */
+const PENCIL=(()=>{
+  const K='pencil.'+(location.pathname.split('/').slice(-2,-1)[0]||'root');
+  const s={on:true,seen:false};try{const o=JSON.parse(localStorage.getItem(K));if(o){s.on=o.on!==false;s.seen=!!o.seen}}catch(e){}
+  const save=()=>{try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}};
+  let down=false,at=-1e9,palmUp=false,upId=-1;const touches=new Set(),palms=new Set(),now=()=>performance.now();
+  // 離した合図が届かなくても、5秒動きがなければ 離れたとみなす
+  const writing=()=>down&&now()-at<5000,on=(t,f,o)=>document.addEventListener(t,f,o||true);
+  on('pointerdown',e=>{
+    if(e.pointerType==='pen'){down=true;at=now();touches.forEach(i=>palms.add(i));if(!s.seen){s.seen=true;save()}}
+    else if(e.pointerType==='touch'){touches.add(e.pointerId);if(writing())palms.add(e.pointerId)}});
+  on('pointermove',e=>{if(e.pointerType==='pen'){at=now();if(!e.buttons)down=false}});
+  for(const t of['pointerup','pointercancel'])on(t,e=>{
+    if(e.pointerType==='pen'){down=false;at=now()}
+    palmUp=palms.delete(e.pointerId);upId=e.pointerId;touches.delete(e.pointerId)});
+  on('click',e=>{if(!palmUp)return;palmUp=false;if(e.pointerType!=='pen'&&e.isTrusted){e.preventDefault();e.stopImmediatePropagation()}});
+  on('visibilitychange',()=>{down=false;touches.clear();palms.clear()});
+  for(const t of['touchstart','touchmove'])on(t,e=>{
+    const c=[...e.changedTouches];if(writing()&&e.cancelable&&c.length&&c.every(x=>x.touchType==='direct'))e.preventDefault()},{capture:true,passive:false});
+  return{
+    get on(){return s.on},set on(v){s.on=!!v;save()},
+    forget(){s.seen=false;save()},
+    writing,recent:()=>down||now()-at<2500,
+    // 書く欄の pointerdown で使う：true なら 手なので 無視する
+    reject:e=>e.pointerType==='touch'&&((s.on&&s.seen)||writing()||now()-at<2500),
+    // 選ぶ・動かす操作で使う：Pencil で書いている最中の手だけ 無視する
+    palm:e=>e.pointerType==='touch'&&writing(),
+    isPalm:i=>palms.has(i)||(palmUp&&upId===i),
+    bind(b){if(!b)return;const f=()=>b.setAttribute('aria-checked',s.on);b.onclick=()=>{s.on=!s.on;save();f()};f()}
+  }})();
+</script>
 <script>
 {
 const KEY='sangyo-v1', GAP=3, $=s=>document.querySelector(s), app=$('#app');
@@ -99,7 +133,7 @@ const ALONE=navigator.standalone===true||matchMedia('(display-mode: standalone)'
 // この開き方で、記録が勝手に消えるおそれがあるか（Safariは枠の中のページの保存を、終了時に捨てる）
 const RISK=APPLE&&(FRAMED||!ALONE);
 let KEPT=null;
-let S={items:[],draft:null,mode:null,rest:0,rev:0,bin:[],chg:0,bk:0}, V={n:'home'}, broken=false, penSeen=false, undo=null;
+let S={items:[],draft:null,mode:null,rest:0,rev:0,bin:[],chg:0,bk:0}, V={n:'home'}, broken=false, undo=null;
 
 const I={bag:'M6 8h12l1 12H5zM9 8V6a3 3 0 0 1 6 0v2',clock:'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16M12 8v4l3 2',box:'M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8',talk:'M4 5h16v11h-9l-4 4v-4H4zM8 9h8M8 12h5',game:'M7 8h10a4 4 0 0 1 4 4.500c0 3-1 5-2.600 5-1.700 0-2.400-2.500-4-2.500H9.600c-1.600 0-2.300 2.500-4 2.500C4 17.500 3 15.500 3 12.500A4 4 0 0 1 7 8M8 10v3M6.500 11.500h3M16 11.500h.01',dots:'M5.500 12h.01M12 12h.01M18.500 12h.01',cloud:'M7 18a4 4 0 0 1-.500-8A5.500 5.500 0 0 1 17 9.500 4.200 4.200 0 0 1 17 18z',hour:'M7 4h10M7 20h10M8 4v3l8 10v3M16 4v3L8 17v3',quest:'M8.500 9a3.500 3.500 0 1 1 5.300 3c-1.200.800-1.800 1.400-1.800 2.700M12 18.500h.01',batt:'M3 8h15v8H3zM21 11v2M6 11v2',phone:'M8 3h8v18H8zM11 18h2',mag:'M11 5a6 6 0 1 0 0 12 6 6 0 0 0 0-12M15.500 15.500L20 20',bell:'M6 16v-5a6 6 0 0 1 12 0v5l1.500 2h-15zM10.500 21h3',weight:'M8 9h8l3 11H5zM9.500 9a2.500 2.500 0 1 1 5 0',cal:'M5 6h14v14H5zM5 10h14M9 4v4M15 4v4',loop:'M19 12a7 7 0 1 1-2-5M19 4v4h-4',check:'M5 12.500l5 5L19 7',half:'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16M12 4v16M9 6v12M6.500 8v8',minus:'M6 12h12',star:'M12 3.500l2.600 5.400 5.900.800-4.300 4.100 1 5.900-5.200-2.800-5.200 2.800 1-5.900L3.500 9.700l5.900-.800z',set:'M4 8h8M20 8h-2M4 16h2M20 16h-8M15 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4M9 14a2 2 0 1 0 0 4 2 2 0 0 0 0-4',pen:'M5 19l1-4L16 5l3 3L9 18z',key:'M3 7h18v10H3zM7 11h.01M11 11h.01M15 11h.01M8 14h8',undo:'M8 5L4 9l4 4M4 9h10a5 5 0 0 1 0 10h-3',trash:'M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13',next:'M5 12h14M13 6l6 6-6 6',back:'M19 12H5M11 6l-6 6 6 6',moon:'M19 14.500A8 8 0 0 1 9.500 5a7.500 7.500 0 1 0 9.500 9.500z',bulb:'M9 17a6 6 0 1 1 6 0v1H9zM10 21h4',copy:'M9 9h10v11H9zM15 9V4H5v11h4',x:'M6 6l12 12M18 6L6 18'};
 const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"${n==='dots'?' style="stroke-width:4"':''}><path d="${I[n]}"/></svg>`;
@@ -200,6 +234,7 @@ const install=()=>HOST&&APPLE&&!ALONE?`<section><div class="card due"><div class
 const state=()=>HOST&&(ALONE||!APPLE)?(KEPT?'記録は、この端末の中だけに保存されています。自動で消されないように保護されています。':'記録は、この端末の中だけに保存されています。'):RISK?(FRAMED?'記録は、このiPadの中だけに保存されます。ただし、この開き方では、Safariを閉じたりiPadを再起動したりすると消えることがあります。書いたら「ひかえをコピー」して、メモアプリに貼ってください。':'記録は、このiPadの中だけに保存されます。Safariのまま使うと、7日開かないだけで消えることがあります。ホーム画面に追加して使ってください。'):'記録は、この端末のこのブラウザだけに保存されています。履歴を消すと記録も消えるので、ときどきひかえを取ってください。';
 function set(){
  return hero('hi','設定','')+`<div class="in"><div class="nav">${btn('home',ic('back')+'もどる')}</div><section><h2>確かめる日を忘れないために</h2><p>ここからは通知を出せません。iPadの「リマインダー」に、毎日同じ時刻で入れておくと気づけます。</p><div class="rem">${cir('bell',4)}<div><b>3行シートを開く</b><span>毎日 夜7時</span></div></div></section>
+ <section><h2>手書き</h2><p>Apple Pencilを使ったら、指では書けないようにする（手をついて書ける）：<b>${PENCIL.on?'オン':'オフ'}</b></p><div class="row">${btn('pen',PENCIL.on?'オフにする':'オンにする')}</div></section>
  <section><h2>記録の保存</h2><p>${state()}</p>${saveBtns('')}<p class="note" style="margin-top:12px">記録をインターネットに送ることはありません。${HOST?'アイコンを消すと記録も消えるので、ひかえも取っておくと安心です。':''}</p></section>
  <section><h2>ひかえから戻す</h2>${HOST?'<div class="fld" style="margin-top:0"><label for="refile" style="font-weight:700">ファイルを選ぶ</label><br><input type="file" id="refile" accept=".json,application/json" style="font:inherit;max-width:100%;min-height:44px"></div>':''}<div class="fld" ${HOST?'':'style="margin-top:0"'}><h3 id="l-re">コピーしたひかえを貼る</h3><textarea id="re" aria-labelledby="l-re" placeholder="ここに貼ると、すぐに戻ります"></textarea></div></section>
  ${S.bin.length?`<section><h2>消した作戦</h2>${S.bin.map(x=>`<div class="card">${plan(last(x.item))}<div class="row">${btn('unbin',ic('undo')+'戻す','',`data-id="${esc(x.item.id)}"`)}</div></div>`).join('')}</section>`:''}</div>`;
@@ -281,6 +316,7 @@ const A={
  async backup(){const t=JSON.stringify({sangyo:1,items:S.items});try{await navigator.clipboard.writeText(t);S.bk=S.chg;save();draw(true);toast('コピーしたよ。メモアプリを開いて貼ってね')}catch(e){go('set');const r=$('#re');r.value=t;r.select();toast('下の欄に出しました。全部選んでコピーしてください')}},
  async file(){const f=new File([JSON.stringify({sangyo:1,items:S.items})],`3行作戦シート-${after(0)}.json`,{type:'application/json'});
   try{if(APPLE&&navigator.canShare?.({files:[f]}))await navigator.share({files:[f]});else{const u=URL.createObjectURL(f),l=document.createElement('a');l.href=u;l.download=f.name;l.click();setTimeout(()=>URL.revokeObjectURL(u),6e4)}S.bk=S.chg;save();draw(true);toast('ひかえを保存しました')}catch(e){if(e.name!=='AbortError')toast('保存できませんでした。コピーを使ってください')}},
+ pen(){PENCIL.on=!PENCIL.on;draw(true)},
  goset(){go('set');$('#re').focus()},
  unbin(b){const x=S.bin.find(x=>x.item.id===b.dataset.id);if(!x)return;S.bin=S.bin.filter(y=>y!==x);x.item.m=Date.now()+1;if(!find(x.item.id))S.items.unshift(x.item);touch();draw(true);toast('戻しました')},
  restore(){if(!load($('#re').value))toast('読み取れませんでした。ひかえを全部貼ってください')}
@@ -296,9 +332,9 @@ app.addEventListener('input',e=>{const k=e.target.dataset.k;if(k&&S.draft){S.dra
 // 手書き（ペンを使い始めたら、手のひらや指の線は無視する）
 let cur=null;
 const at=(e,r)=>[Math.round((e.clientX-r.left)/r.width*1000),Math.round((e.clientY-r.top)/r.width*1000)];
-app.addEventListener('pointerdown',e=>{const p=e.target.closest('.pad');if(!p||cur||e.button>0)return;if(e.pointerType==='pen')penSeen=true;else if(e.pointerType==='touch'&&penSeen)return;
+app.addEventListener('pointerdown',e=>{const p=e.target.closest('.pad');if(!p||e.button>0||PENCIL.reject(e))return;if(cur){if(e.pointerType!=='pen'||cur.t==='pen')return;cur.el.remove();cur=null}
  e.preventDefault();const r=p.getBoundingClientRect(),a=at(e,r),el=document.createElementNS('http://www.w3.org/2000/svg','polyline');el.setAttribute('class','p');
- cur={id:e.pointerId,r,el,k:p.dataset.k,a:[...a,...a]};el.setAttribute('points',pts(cur.a));p.append(el);try{p.setPointerCapture(e.pointerId)}catch(x){}});
+ cur={id:e.pointerId,t:e.pointerType,r,el,k:p.dataset.k,a:[...a,...a]};el.setAttribute('points',pts(cur.a));p.append(el);try{p.setPointerCapture(e.pointerId)}catch(x){}});
 app.addEventListener('pointermove',e=>{if(!cur||e.pointerId!==cur.id)return;const l=e.getCoalescedEvents?.()||[];for(const q of l.length?l:[e]){const [x,y]=at(q,cur.r),n=cur.a.length;if(Math.hypot(x-cur.a[n-2],y-cur.a[n-1])>=3)cur.a.push(x,y)}cur.el.setAttribute('points',pts(cur.a))});
 const end=e=>{if(!cur||e.pointerId!==cur.id)return;if(S.draft)S.draft[cur.k].s.push(cur.a);cur=null;save()};
 app.addEventListener('pointerup',end);app.addEventListener('pointercancel',end);

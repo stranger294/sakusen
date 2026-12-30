@@ -42,6 +42,7 @@ s=s[:i]+f'''<meta charset="utf-8">
 r('<div class="foot"><button id="bAdult">おとなの方へ</button></div>','<div class="foot"><button id="bAdult">おとなの方へ</button><p id="a2h" hidden>おとなの方へ：Safariの共有ボタンから「ホーム画面に追加」を選ぶと、アプリとして開けます。記録は、アイコンから開いたほうに別にのこります。</p></div>')
 r('記録はこの端末のブラウザの中だけに保存され、閲覧データを消すとなくなります。','記録はこの端末の中だけに保存され、外には送りません。ホーム画面のアイコンを消したり、閲覧データを消したりすると、なくなります。')
 r('非公式の試作品です。','非公式のアプリです。')
+j=s.index('<script>');s=s[:j]+'<script id="pencil">\n'+(S.parent/'pencil/pencil.js').read_text()+'</script>\n'+s[j:]  # Pencil と手のひら（全アプリ共通）
 i=s.rindex('</script>')
 s=s[:i]+"""if(!navigator.standalone&&!matchMedia('(display-mode:standalone)').matches)document.getElementById('a2h').hidden=false;
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});

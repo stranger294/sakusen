@@ -425,9 +425,9 @@ const guide = '<path d="M54.5 2V107M2 54.5H107" stroke="#9cc3a8" stroke-width=".
 const glyphSVG = (e, color, op, w) => guide + `<g fill="none" stroke="${color}" stroke-opacity="${op}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${e.d.map(d => `<path d="${d}"/>`).join('')}</g>`;
 
 // ---------- かく ばしょ（れんしゅう・テスト きょうつう） ----------
-let penSeen = false;
+PENCIL.on = st().pen;
 function makeBoard(cv, onEnd) {
-  const ctx = cv.getContext('2d'); let live = null, active = null, layers = () => [];
+  const ctx = cv.getContext('2d'); let live = null, active = null, type = '', layers = () => [];
   function size() { const r = cv.getBoundingClientRect(); if (!r.width) return; const d = devicePixelRatio || 1; cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); redraw(); }
   function line(a, color) {
     if (!a || !a.length) return;
@@ -446,10 +446,10 @@ function makeBoard(cv, onEnd) {
   const pt = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 109, (e.clientY - r.top) / r.height * 109]; };
   const B = {can: () => true};
   cv.addEventListener('pointerdown', e => {
-    if (e.pointerType === 'pen') penSeen = true;
-    if (st().pen && penSeen && e.pointerType === 'touch') return;
+    if (PENCIL.reject(e)) return;
+    if (e.pointerType === 'pen' && active !== null && type !== 'pen') { active = null; live = null; } // 手のひらの せんを けして Pencil に ゆずる
     if (active !== null || !B.can()) return;
-    e.preventDefault(); active = e.pointerId; try { cv.setPointerCapture(e.pointerId); } catch (_) {}
+    e.preventDefault(); active = e.pointerId; type = e.pointerType; try { cv.setPointerCapture(e.pointerId); } catch (_) {}
     live = [pt(e)]; B.down && B.down(); schedule();
   });
   cv.addEventListener('pointermove', e => { if (e.pointerId !== active) return; const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e]; (evs.length ? evs : [e]).forEach(ev => live.push(pt(ev))); schedule(); });
@@ -769,7 +769,7 @@ function renderKiroku() {
 }
 $('limC').onclick = e => { const b = e.target.closest('[data-n]'); if (!b) return; st().lim = +b.dataset.n; const r = checkDay(); ST.save(); renderKiroku(); if (r && r.item) gift(r.item); };
 $('swVoice').onclick = () => { st().voice = !st().voice; ST.save(); renderKiroku(); if (st().voice) say('こえで おしえるよ'); };
-$('swPen').onclick = () => { st().pen = !st().pen; ST.save(); renderKiroku(); };
+$('swPen').onclick = () => { st().pen = !st().pen; PENCIL.on = st().pen; ST.save(); renderKiroku(); };
 const bkMsg = t => { $('bkMsg').textContent = t; };
 $('bkCopy').onclick = async () => bkMsg(await ONE.copyText(ST.backup()) ? 'コピーしました。メモなどに貼って残してください。' : 'コピーできませんでした。');
 $('bkFile').onclick = () => { ONE.saveFile(`kakijun-hikae-${ONE.today()}.json`, ST.backup()); bkMsg('「ファイル」に保存する画面を開きました。'); };

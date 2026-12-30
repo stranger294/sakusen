@@ -190,11 +190,11 @@ function sMove() {
   };
   $('stg').onclick = e => { const b = e.target.closest('.spot'); if (!b) return; if (!sel) return bud('point', 'さきに、 うごかす えを えらんでね'); put(+b.dataset.i); };
   items.forEach(b => {
-    let g = null, x0, y0, id = null;
+    let g = null, x0, y0, id = null, type = '';
     const end = () => { g && g.remove(); g = null; id = null; };
-    b.onpointerdown = e => { if (busy || id !== null) return; id = e.pointerId; x0 = e.clientX; y0 = e.clientY; sel = b.dataset.k; mark(); try { b.setPointerCapture(id); } catch (_) {} };
-    b.onpointermove = e => { if (e.pointerId !== id) return; if (!g && Math.hypot(e.clientX - x0, e.clientY - y0) > 8) { g = document.createElement('div'); g.className = 'ghost'; g.innerHTML = E(b.dataset.k); document.body.appendChild(g); } if (g) { g.style.left = e.clientX + 'px'; g.style.top = e.clientY + 'px'; } };
-    b.onpointerup = e => { if (e.pointerId !== id) return; const drag = !!g; end(); if (!drag) return; const near = [...$('qR').querySelectorAll('.spot')].map(s => { const r = s.getBoundingClientRect(); return [Math.hypot(e.clientX - r.left - r.width / 2, e.clientY - 12 - r.top - r.height / 2) / r.width, +s.dataset.i]; }).sort((p, q) => p[0] - q[0])[0]; if (near[0] < .85) put(near[1]); };
+    b.onpointerdown = e => { if (busy || PENCIL.palm(e)) return; if (id !== null) { if (e.pointerType !== 'pen' || type === 'pen') return; end(); } id = e.pointerId; type = e.pointerType; x0 = e.clientX; y0 = e.clientY; sel = b.dataset.k; mark(); try { b.setPointerCapture(id); } catch (_) {} };
+    b.onpointermove = e => { if (e.pointerId !== id) return; if (PENCIL.isPalm(id)) return end(); if (!g && Math.hypot(e.clientX - x0, e.clientY - y0) > 8) { g = document.createElement('div'); g.className = 'ghost'; g.innerHTML = E(b.dataset.k); document.body.appendChild(g); } if (g) { g.style.left = e.clientX + 'px'; g.style.top = e.clientY + 'px'; } };
+    b.onpointerup = e => { if (e.pointerId !== id) return; const drag = !!g && !PENCIL.isPalm(id); end(); if (!drag) return; const near = [...$('qR').querySelectorAll('.spot')].map(s => { const r = s.getBoundingClientRect(); return [Math.hypot(e.clientX - r.left - r.width / 2, e.clientY - 12 - r.top - r.height / 2) / r.width, +s.dataset.i]; }).sort((p, q) => p[0] - q[0])[0]; if (near[0] < .85) put(near[1]); };
     b.onpointercancel = end;
     b.onclick = () => { if (!busy) { sel = b.dataset.k; mark(); } };
   });
@@ -251,16 +251,15 @@ function sQ(c) {
   skip ? (read(qv), stepE()) : stepK();
 }
 // ペンや ゆびで せんを ひく。いちばん ながく とおった ぶんを えらんだ ことに する（タップでも よい）
-let penAt = -1e9;
 function penOn(el, cb) {
   el.classList.add('pen'); const ns = 'http://www.w3.org/2000/svg', v = document.createElementNS(ns, 'svg'), l = document.createElementNS(ns, 'polyline'); v.setAttribute('class', 'ink');
   for (const [k, x] of [['fill', 'none'], ['stroke', '#e0412f'], ['stroke-width', 5], ['stroke-linecap', 'round'], ['stroke-linejoin', 'round']]) l.setAttribute(k, x); v.appendChild(l); el.appendChild(v);
-  let id = null, pts = [];
+  let id = null, pts = [], type = '';
   const add = e => { const r = el.getBoundingClientRect(); pts.push([e.clientX, e.clientY]); l.setAttribute('points', pts.map(([x, y]) => `${(x - r.left - el.clientLeft).toFixed(1)},${(y - r.top - el.clientTop).toFixed(1)}`).join(' ')); };
-  const dn = e => { if (e.pointerType === 'pen') penAt = performance.now(); else if (e.pointerType === 'touch' && performance.now() - penAt < 2500) return; if (id !== null) return; e.preventDefault(); id = e.pointerId; pts = []; try { el.setPointerCapture(id); } catch (_) {} add(e); };
+  const dn = e => { if (PENCIL.reject(e)) return; if (e.pointerType === 'pen' && id !== null && type !== 'pen') id = null; if (id !== null) return; e.preventDefault(); id = e.pointerId; type = e.pointerType; pts = []; try { el.setPointerCapture(id); } catch (_) {} add(e); };
   const mv = e => { if (e.pointerId === id) add(e); };
   const up = e => {
-    if (e.pointerId !== id) return; id = null; if (e.pointerType === 'pen') penAt = performance.now();
+    if (e.pointerId !== id) return; id = null;
     const ps = [...el.querySelectorAll('p')], n = ps.map(() => 0), rs = ps.map(p => p.getBoundingClientRect()), low = pts.length > 4 ? 8 : 0; // せんは もじの したに ひくので、すこし うえを みる
     pts.forEach(([, y]) => rs.forEach((r, i) => { if (y - low >= r.top - 3 && y - low < r.bottom + 3) n[i]++; }));
     const m = Math.max(...n); pts = []; if (e.type === 'pointercancel' || !m) return l.setAttribute('points', ''); setTimeout(() => l.setAttribute('points', ''), 250); cb(n.indexOf(m));
@@ -340,6 +339,7 @@ function rOuchi() {
   $('oBars').innerHTML = k.length ? `<div class="bars">${k.map(x => { const p = Math.round(avg(s.kd[x]) * 100); return `<div><span>${KIND[x].w}</span><i><b style="width:${p}%"></b></i><span>${p}%（${s.kd[x].length}問）</span></div>`; }).join('')}</div>` : '<p>まだ記録がありません。</p>';
   $('swVoice').setAttribute('aria-checked', s.voice);
 }
+PENCIL.bind($('swPen'));
 $('swVoice').onclick = () => { st().voice = !st().voice; ST.save(); rOuchi(); if (st().voice) ONE.say('こえで よみあげるよ'); };
 const msg = t => $('bkMsg').textContent = t;
 if (window.claude || location.protocol === 'file:' || /claude/.test(location.hostname)) $('bkFile').hidden = true;

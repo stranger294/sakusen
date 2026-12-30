@@ -7,7 +7,7 @@ from fontTools import subset
 from fontTools.ttLib import TTFont
 S=Path(__file__).parent;O=S.parent.parent/'moshimo';F=Path(sys.argv[1]);(O/'fonts').mkdir(parents=True,exist_ok=True)
 rd=lambda n:(S/n).read_text()
-css,js=rd('app.css'),[rd(n) for n in('engine.js','stages.js','cases.js','art.js','game.js')]
+css,js=rd('app.css'),[rd(n) for n in('../pencil/pencil.js','engine.js','stages.js','cases.js','art.js','game.js')]
 body=re.search(r'<body>(.*?)<script src',rd('index.html'),re.S).group(1)
 # 使う文字だけの書体。自分で書く欄のために、かな・英数字・記号も入れる
 chars=set(css+''.join(js)+body)|{chr(c) for a,b in((0x20,0x7f),(0x3040,0x3100),(0xff01,0xff5f)) for c in range(a,b)}|set('、。「」・ー〜…○×▲→')
