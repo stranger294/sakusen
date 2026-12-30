@@ -30,31 +30,51 @@ textarea{font:inherit;font-size:17px;width:100%;border:0;border-radius:4px;backg
 <style>
 #home{background:linear-gradient(#fcdcc2,#ef9482 720px);min-height:100vh}
 .hero{position:relative}
-.hero svg{display:block;width:100%;max-width:560px;margin:4px auto 0}
+.hero svg{display:block;width:100%;max-width:min(400px,72vw,46vh);margin:4px auto 0}
 .blocks{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;padding:4px 8px 0}
 .blocks span{display:grid;place-items:center;width:clamp(33px,8.6vw,64px);aspect-ratio:1;background:var(--wood);font-size:clamp(20px,5.6vw,42px);font-weight:900;line-height:1;border-radius:4px;box-shadow:inset 0 -5px 0 var(--dark),0 3px 0 #2a272422}
 .blocks i{width:100%;height:2px}
-.lead{text-align:center;padding:14px 16px 18px;font-weight:700}
-.corner{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center;width:100%;text-align:left;border-radius:0;box-shadow:none;padding:20px max(16px,calc((100vw - 1000px)/2));line-height:1.6}
-.corner:active{transform:none;filter:brightness(.96)}
-.corner b{display:block;font-size:clamp(22px,5.6vw,32px);line-height:1.5}.corner span{font-weight:500}
-.corner svg{width:100%;display:block}
-#c1{background:var(--red);color:#fff}#c4{background:#2f6f78;color:#fff}#c2{background:var(--sky)}#c3{background:var(--pap)}#c5{background:#ffd166}#c6{background:#f4ab98}
+.lead{text-align:center;padding:10px 16px 56px;font-weight:700}
+/* えらぶ場所は机の上。題名の場所と色で分け、押せる物だけを、ふちと厚みと赤い矢印のあるカードにする */
+.sel{background:#f7e3bd;border-top:12px solid var(--wood);box-shadow:inset 0 5px 0 var(--dark);padding:0 0 34px}
+.sel .wrap{max-width:920px}
+.sign{width:fit-content;margin:-36px auto 0;position:relative;background:var(--ink);color:#fff;border-radius:10px;padding:8px 26px 10px;font-size:clamp(23px,6vw,32px);line-height:1.6;box-shadow:0 5px 0 #2a272440}
+.sign::before,.sign::after{content:"";position:absolute;top:50%;width:9px;height:9px;margin-top:-4px;border-radius:50%;background:var(--yel)}.sign::before{left:9px}.sign::after{right:9px}
+.how{text-align:center;font-weight:700;margin:12px 0 14px}
+.selh{font-size:21px;margin:30px 0 14px;border-bottom:4px solid #b57f4359;padding-bottom:4px}
+.cg{display:grid;gap:16px;margin-top:16px}
+.corner{display:grid;grid-template-columns:104px 1fr 40px;gap:12px;align-items:center;width:100%;min-height:118px;text-align:left;background:var(--pap);border-radius:16px;padding:0 12px 0 0;overflow:hidden;box-shadow:0 7px 0 var(--dark);line-height:1.6}
+.corner:active{transform:translateY(5px);box-shadow:0 2px 0 var(--dark)}
+.corner .pc{align-self:stretch;display:grid;place-items:center;padding:8px;background:var(--k)}.corner svg{width:100%;display:block}
+.corner>span{display:block;padding:10px 0;font-weight:500;font-size:15px}.corner b{display:block;font-size:20px;line-height:1.6}
+.corner .ar{width:40px;height:40px;border-radius:50%;background:var(--red);display:grid;place-items:center}.corner .ar::after,#cont::after{content:"";border:solid transparent;border-width:9px 0 9px 14px;border-left-color:#fff;margin-left:4px}
+.corner.main{border:5px solid var(--red);background:linear-gradient(90deg,var(--red) 40px,var(--pap) 0);min-height:150px;grid-template-columns:116px 1fr 44px}.main b{font-size:clamp(24px,6.4vw,34px)}.main .ar{width:44px;height:44px}
+.corner .tag{display:inline-block;background:var(--yel);font-weight:900;font-size:14px;border-radius:5px;padding:1px 10px}
+#c1{--k:var(--red)}#c4{--k:#2f6f78}#c2{--k:var(--sky)}#c3{--k:#ead9b8}#c5{--k:#ffd166}#c6{--k:#f4ab98}
 .foot{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding:26px 16px 40px;background:var(--wood)}
-#cont{display:block;margin:0 auto 18px;background:var(--pap)}
-@media(min-width:760px){.corner{grid-template-columns:190px 1fr;gap:36px}}
+#cont{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;margin:0 0 16px;min-height:60px;text-align:left;background:var(--yel);border-radius:14px;box-shadow:0 6px 0 var(--dark)}#cont::after{border-left-color:var(--ink);flex:none}
+@media(min-width:760px){.cg{grid-template-columns:1fr 1fr;gap:18px}.corner.main{grid-template-columns:230px 1fr 60px;gap:24px;padding-right:20px}.main .pc{padding:12px 24px}.main>span{font-size:17px}.main .ar{width:60px;height:60px}.main .ar::after{border-width:13px 0 13px 20px}#c4{grid-template-columns:170px 1fr 40px;gap:20px;padding-right:20px}#c4 .pc{padding:8px 24px}}
+@media(max-width:359px){.corner{grid-template-columns:78px 1fr 34px;gap:10px;padding-right:9px}.corner b{font-size:18px}.corner .ar{width:34px;height:34px}.corner.main{grid-template-columns:78px 1fr 34px}.main b{font-size:21px}.main .ar{width:34px;height:34px}.corner .tag{padding:1px 6px;font-size:13px}}
+@media(orientation:landscape) and (min-width:760px){.cov{display:grid;grid-template:auto auto/1.15fr 1fr;align-items:center;max-width:1000px;margin:-34px auto 0;padding:0 16px 40px;gap:0 24px}.cov .hero{grid-area:1/2/3/3}.cov .blocks{align-self:end}.cov .lead{align-self:start;padding:14px 0}.hero svg{max-width:min(380px,58vh)}}
 </style>
 <div class="top"><button id="bRuby"></button><button id="bSnd"></button></div>
-<h1 class="blocks" aria-label="ころころ ふかぼり装置" id="ttl"></h1>
+<div class="cov"><h1 class="blocks" aria-label="ころころ ふかぼり装置" id="ttl"></h1>
 <div class="hero"><svg viewBox="0 0 360 232" id="hero" aria-hidden="true"></svg></div>
-<p class="lead r">答えのない問いを、1つだけ。どこまで深くころがせるかな。</p>
+<p class="lead r">答えのない問いを、1つだけ。どこまで深くころがせるかな。</p></div>
+<div class="sel"><div class="wrap">
+<h2 class="sign r">遊びをえらぼう</h2>
+<p class="how r">カードをさわると、はじまるよ。</p>
 <button id="cont"></button>
-<button class="corner" id="c1"><svg viewBox="0 0 120 100" id="i1"></svg><span><b class="r">ふかぼり装置</b><span class="r">8つの章、64の節。きょうは、どの問いを深くほる？</span></span></button>
-<button class="corner" id="c4"><svg viewBox="0 0 120 100" id="i4"></svg><span><b>ギャラリー</b><span class="r" id="gn0">完成した装置を、通してころがす</span></span></button>
-<button class="corner" id="c5"><svg viewBox="0 0 120 100" id="i5"></svg><span><b class="r">YES・NOゲーム</b><span class="r">3回の質問で、かくれた答えを当てよう</span></span></button>
-<button class="corner" id="c2"><svg viewBox="0 0 120 100" id="i2"></svg><span><b class="r">あいだの歯車</b><span class="r">考えをうごかしたのは、どの問いことば？</span></span></button>
-<button class="corner" id="c3"><svg viewBox="0 0 120 100" id="i3"></svg><span><b class="r">どこまでコップ</b><span class="r">だんだん平たくなるコップ。さかいめは、どこ？</span></span></button>
-<button class="corner" id="c6"><svg viewBox="0 0 120 100" id="i6"></svg><span><b class="r">もしもの分かれ道</b><span class="r">「もし」が変わると、答えも変わる？ 2人でも遊べる</span></span></button>
+<button class="corner main" id="c1"><span class="pc"><svg viewBox="0 0 120 100" id="i1"></svg></span><span><small class="tag">まずは、ここから</small><b class="r">ふかぼり装置</b><span class="r">8つの章、64の節。きょうは、どの問いを深くほる？</span></span><i class="ar"></i></button>
+<div class="cg">
+<button class="corner" id="c5"><span class="pc"><svg viewBox="0 0 120 100" id="i5"></svg></span><span><b class="r">YES・NOゲーム</b><span class="r">3回の質問で、かくれた答えを当てよう</span></span><i class="ar"></i></button>
+<button class="corner" id="c6"><span class="pc"><svg viewBox="0 0 120 100" id="i6"></svg></span><span><b class="r">もしもの分かれ道</b><span class="r">「もし」で、答えは変わる？ 2人でも遊べる</span></span><i class="ar"></i></button>
+<button class="corner" id="c2"><span class="pc"><svg viewBox="0 0 120 100" id="i2"></svg></span><span><b class="r">あいだの歯車</b><span class="r">考えをうごかしたのは、どの問いことば？</span></span><i class="ar"></i></button>
+<button class="corner" id="c3"><span class="pc"><svg viewBox="0 0 120 100" id="i3"></svg></span><span><b class="r">どこまでコップ</b><span class="r">だんだん平たくなるコップ。さかいめは、どこ？</span></span><i class="ar"></i></button>
+</div>
+<h2 class="selh r">作った装置を見る</h2>
+<button class="corner" id="c4"><span class="pc"><svg viewBox="0 0 120 100" id="i4"></svg></span><span><b class="r">ギャラリー</b><span class="r" id="gn0">完成した装置を、通してころがす</span></span><i class="ar"></i></button>
+</div></div>
 <div class="foot"><button id="bAdult">おとなの方へ</button></div>
 </section>
 
