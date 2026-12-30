@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!--HEAD-->
+<style>
+/* 中1の共通デザイン（eitan ほか）と同じ部品。変えるのは色とキャラクターだけ。社会：オリーブ色（仮） */
+:root{--c:#7d9a2c;--cd:#4f661a;--ct:#4a6015;--cl:#bfd96f;--cs:#f1f5df;--on:#fff}
+:root{color-scheme:light dark;--bg:light-dark(var(--cs),#15171d);--card:light-dark(#fff,#20232c);--ink:light-dark(#2b2540,#eef0f6);--sub:light-dark(#5f5873,#a9adbd);--line:light-dark(#e4e1ec,#353a48);--ed:light-dark(#d3cfde,#12141a);--t:light-dark(var(--ct),var(--cl));--soft:light-dark(var(--cs),#2a2f3b);--sea:light-dark(#d3e9f5,#16283a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{background:var(--c);-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:500 17px/1.7 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN",system-ui,sans-serif}
+h1,h2,h3,b{font-weight:800}h1,h2,h3{line-height:1.3;margin:0}p{margin:0}a{color:var(--t)}
+button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--t);outline-offset:3px}
+.wrap{max-width:900px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.btn{border:2px solid var(--line);border-bottom:5px solid var(--ed);background:var(--card);border-radius:16px;min-height:52px;padding:6px 18px;font-weight:800;font-size:16px;line-height:1.4}
+.btn:active{transform:translateY(3px);border-bottom-width:2px;margin-bottom:3px}
+.go{background:var(--cd);color:#fff;border:0;border-bottom:6px solid #2f3f0c;border-radius:18px;min-height:64px;padding:8px 32px;font-weight:800;font-size:21px;line-height:1.3}
+.go:active{transform:translateY(4px);border-bottom-width:2px;margin-bottom:4px}
+/* 表紙 */
+.cover{position:relative;background:var(--c);padding:calc(env(safe-area-inset-top) + 26px) 0 58px;overflow:hidden}
+.cover::before{content:"";position:absolute;inset:0 auto 0 0;width:clamp(18px,4vw,34px);background:var(--cd)}
+.cover .deco{position:absolute;right:-4%;top:50%;width:clamp(260px,52vw,480px);transform:translateY(-50%) rotate(-8deg);opacity:.28;pointer-events:none}
+.cover .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) clamp(120px,25vw,210px);gap:16px;align-items:end;padding-left:max(clamp(34px,7vw,56px),env(safe-area-inset-left))}
+.label{background:#fff;color:#2b2540;border-radius:14px;padding:14px 20px 12px;border:3px solid var(--cd);justify-self:start}
+.label p{font-size:15px;color:#5f5873}.label h1{font-size:clamp(27px,6.2vw,48px);line-height:1.2;padding:6px 0 4px;margin:2px 0 4px;border:solid #e4e1ec;border-width:2px 0;white-space:nowrap}
+.say1{position:relative;margin-top:16px;display:inline-block;background:var(--cd);color:#fff;border-radius:18px;padding:10px 18px;font-weight:800;font-size:16px;line-height:1.5}
+.say1::after{content:"";position:absolute;right:-13px;bottom:14px;border:8px solid transparent;border-left-color:var(--cd)}
+.mas{display:block;width:100%;height:auto;overflow:visible;animation:bob 3.2s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-6px)}}
+.next{position:relative;margin-top:-34px;background:var(--card);border-radius:24px;padding:20px 22px;display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;justify-content:space-between;border:2px solid var(--line);border-bottom-width:6px}
+.next h2{font-size:clamp(20px,3.8vw,26px)}.next p{font-size:16px;color:var(--sub)}
+details{background:var(--card);border:2px solid var(--line);border-radius:24px;margin:16px 0}
+summary{padding:14px 22px;min-height:52px;font-weight:800;cursor:pointer}details>div{padding:0 22px 18px;font-size:16px}details ol,details ul{margin:0;padding-left:1.4em}details p+p,details ul+p{margin-top:.7em}
+/* 地図 */
+#map{position:fixed;inset:0;background:var(--sea);overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+.bar{position:absolute;top:calc(env(safe-area-inset-top) + 12px);left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));display:flex;gap:10px;pointer-events:none}.bar>*{pointer-events:auto}.bar .sp{flex:1;pointer-events:none}
+.btn.ic{display:inline-flex;align-items:center;gap:8px}.btn.sq{width:56px;height:56px;padding:0;justify-content:center}
+.btn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.zoom{position:absolute;right:max(12px,env(safe-area-inset-right));bottom:calc(env(safe-area-inset-bottom) + 16px);display:grid;gap:8px}
+#card{position:absolute;left:max(12px,env(safe-area-inset-left));bottom:calc(env(safe-area-inset-bottom) + 16px);width:min(390px,calc(100vw - 100px));background:var(--card);border:2px solid var(--line);border-bottom-width:6px;border-radius:24px;padding:16px 20px 18px;max-height:62vh;overflow:auto}
+#card .x{position:absolute;top:8px;right:8px;width:48px;height:48px;border:0;background:none;color:var(--sub);display:grid;place-items:center;border-radius:14px}#card .x svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}
+.chip{display:inline-block;font-size:14px;font-weight:800;color:var(--t);background:var(--soft);border-radius:8px;padding:1px 10px}
+#card h2{font-size:clamp(25px,4vw,32px);margin:6px 30px 0 0;text-wrap:balance;overflow-wrap:anywhere}#card .fm{font-size:15px;color:var(--sub);line-height:1.5}
+.cap{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;margin-top:12px;padding-top:12px;border-top:2px solid var(--line)}
+.cap .st{width:44px;height:44px}.cap small{display:block;font-size:15px;color:var(--sub);line-height:1.4}.cap b{display:block;font-size:24px;line-height:1.35;overflow-wrap:anywhere}
+.nt{margin-top:12px;font-size:15px;line-height:1.65;background:light-dark(#fff3c4,#3a3320);border-radius:14px;padding:8px 14px}
+#card .btn{margin-top:12px}
+.tipm{text-align:left}.tipm .r{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:center}
+/* さがす */
+#find{position:fixed;inset:0;z-index:5;background:var(--bg);overflow:auto;-webkit-overflow-scrolling:touch}
+.fh{position:sticky;top:0;background:var(--c);padding:calc(env(safe-area-inset-top) + 10px) 0 12px;z-index:1}.fh .wrap{display:flex;gap:12px}
+.fh input{flex:1;min-height:54px;border:3px solid var(--cd);border-radius:16px;background:#fff;color:#2b2540;padding:4px 16px;font-size:18px}
+#fl h3{font-size:20px;color:var(--t);margin:22px 0 10px}#fl .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:10px}
+#fl .btn{text-align:left;min-height:62px;font-size:17px;line-height:1.35}#fl .btn small{display:block;font-size:14px;font-weight:500;color:var(--sub)}
+#fl{padding-bottom:calc(env(safe-area-inset-bottom) + 40px)}
+</style>
+</head>
+<body>
+<div id="home">
+<header class="cover"><svg class="deco" viewBox="0 0 200 200" fill="none" stroke="var(--cd)" stroke-width="7" aria-hidden="true"><circle cx="100" cy="100" r="92"/><ellipse cx="100" cy="100" rx="42" ry="92"/><path d="M8 100h184M20 54h160M20 146h160M100 8v184"/></svg>
+<div class="wrap"><div><div class="label"><p>中学1年　社会（地理）</p><h1>世界の国と首都</h1><p>タップで調べる地図</p></div><div class="say1">気になる国を<br>タップしてみよう！</div></div><div id="cmas"></div></div></header>
+<main class="wrap">
+<section class="next"><div><h2>世界地図をひらく</h2><p>196か国の国名と、首都の場所がわかります。</p></div><button class="go" id="open">地図をひらく</button></section>
+<details id="a2h" hidden><summary>ホーム画面に追加する</summary><div><ol><li>Safariの共有ボタン（□に↑）をタップする</li><li>「ホーム画面に追加」をタップする</li><li>「追加」をタップする</li></ol><p>一度ひらけば、次からは通信がなくても使えます。</p></div></details>
+<details><summary>使い方</summary><div><ol><li>国をタップすると、国名と首都が出ます。地図の★が首都の場所です。</li><li>2本の指を広げると、地図が大きくなります。1本の指かApple Pencilで動かせます。</li><li>小さな国には○がついています。○をタップしてください。</li><li>見つからない国は「国名でさがす」から選べます。</li></ol></div></details>
+<details><summary>おとなの方へ（データの出典と、国境の表し方）</summary><div><ul>
+<li><b>国の数</b>：日本政府が承認している195か国に日本を加えた196か国です（<a href="https://www.mofa.go.jp/mofaj/area/world.html">外務省</a>）。</li>
+<li><b>国名・首都</b>：<a href="https://www.mofa.go.jp/mofaj/kids/ichiran/basic.html">外務省の国名一覧</a>と各国の基礎データに合わせました（2026年12月30日確認）。教科書とちがうときは、教科書を優先してください。</li>
+<li><b>国境と首都の位置</b>：<a href="https://www.naturalearthdata.com/">Natural Earth</a>（パブリックドメイン）の、日本の立場に合わせた版を使っています。細かな島や海岸線は、省略したり形を簡単にしたりしています。</li>
+<li><b>領土の表し方</b>：北方領土・竹島・尖閣諸島は日本の領土としています。南樺太、ウルップ島から北の千島列島、西サハラなど、領有が決まっていない所は白（暗い画面では灰色）で表しています。</li>
+<li><b>州の分け方</b>：国際連合統計部の<a href="https://unstats.un.org/unsd/methodology/m49/">地理区分</a>によります。</li>
+<li><b>地図の形</b>：ミラー図法です。北極や南極に近いほど、実際の面積より大きく見えます。</li>
+<li><b>学習のねらい</b>：<a href="https://www.mext.go.jp/a_menu/shotou/new-cs/youryou/chu/sya.htm">中学校学習指導要領 社会（地理的分野）</a>の「緯度と経度、大陸と海洋の分布、主な国々の名称と位置」に対応します。</li></ul>
+<p>国名と首都名を地図の上の、その場所に出すのは、説明と図を近くに置くほうが学びやすいという研究にもとづきます（Ginns, 2006 のメタ分析 d=0.85。<a href="https://doi.org/10.3389/feduc.2019.00086">Beege ほか, 2019</a> の紹介による）。</p>
+<p>このアプリは記録を取りません。外部にも何も送りません。</p></div></details>
+</main></div>
+
+<div id="map" hidden><canvas id="cv" role="img" aria-label="世界地図。国をタップすると国名と首都が出ます。「国名でさがす」からも選べます"></canvas>
+<div class="bar"><button class="btn ic sq" id="bk" aria-label="表紙へ戻る"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="btn ic" id="bf"><svg viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg>国名でさがす</button><span class="sp"></span><button class="btn ic" id="bw"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3q-7 9 0 18M12 3q7 9 0 18"/></svg>世界全体</button></div>
+<div class="zoom"><button class="btn ic sq" id="zi" aria-label="大きくする"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button class="btn ic sq" id="zo" aria-label="小さくする"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button></div>
+<section id="card" aria-live="polite"></section></div>
+
+<div id="find" role="dialog" aria-modal="true" aria-label="国名でさがす" hidden><div class="fh"><div class="wrap"><input id="fq" type="search" placeholder="国名か首都を入れる（ひらがなでもOK）" autocomplete="off" aria-label="国名か首都"><button class="btn" id="fx">とじる</button></div></div><div class="wrap" id="fl"></div></div>
+
+<script>
+const MAP=/*MAP*/0,CT=/*CT*/0,AR=/*AR*/0;
+const $=i=>document.getElementById(i),RM=matchMedia('(prefers-reduced-motion:reduce)'),DK=matchMedia('(prefers-color-scheme:dark)');
+const REG={as:'アジア州',eu:'ヨーロッパ州',af:'アフリカ州',na:'北アメリカ州',sa:'南アメリカ州',oc:'オセアニア州'};
+const C={};CT.forEach(([id,n,f,cap,r,note,yo])=>C[id]={id,n,f,cap,r,note,yo,at:MAP.cap[id]});AR.forEach(([id,n,p,note])=>C[id]={id,n,p,note,area:1});
+/* キャラクター：方位磁針 */
+const INK='#2b2540',mascot=()=>`<svg class="mas" viewBox="0 0 160 176" aria-hidden="true"><ellipse cx="80" cy="169" rx="46" ry="6" opacity=".16"/><g fill="none" stroke="${INK}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M62 140v24h-10M98 140v24h10M20 100q-13 3-13 18M140 94q14-8 12-30"/></g><circle cx="80" cy="16" r="9" fill="none" stroke="#c98a2b" stroke-width="6"/><circle cx="80" cy="86" r="63" fill="#c98a2b"/><circle cx="80" cy="83" r="62" fill="#f2bd55"/><circle cx="80" cy="83" r="50" fill="#fff"/><path d="M80 38v7M80 121v7M35 83h7M118 83h7" stroke="#8d87a0" stroke-width="4" stroke-linecap="round"/><g transform="rotate(24 80 83)"><path d="M80 42l8 24H72z" fill="#e5533d"/><path d="M80 124l8-24H72z" fill="#7b8494"/></g><g fill="#ff9f96"><ellipse cx="49" cy="93" rx="7" ry="4.500"/><ellipse cx="111" cy="93" rx="7" ry="4.500"/></g><g fill="${INK}"><ellipse cx="63" cy="82" rx="5.500" ry="7"/><ellipse cx="97" cy="82" rx="5.500" ry="7"/></g><g fill="#fff"><circle cx="65" cy="79" r="2"/><circle cx="99" cy="79" r="2"/></g><path d="M71 93q9 9 18 0" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/></svg>`;
+$('cmas').innerHTML=mascot();
+const STAR='M0-10L2.900-3.600 9.800-3 4.600 1.600 6.200 8.400 0 4.800-6.200 8.400-4.600 1.600-9.800-3-2.900-3.600z';
+
+/* ---------- 地図の形を読み込む ----------
+   座標は「度」。x=経度、y=ミラー図法で伸ばした緯度（上がマイナス） */
+const D=Math.PI/180,my=l=>-1.25*Math.log(Math.tan(Math.PI/4+.4*l*D))/D,iy=y=>(Math.atan(Math.exp(-.8*y*D))-Math.PI/4)*2.5/D;
+const lon180=x=>((x+180)%360+360)%360-180;
+function decode(T){
+  const arcs=T.a.map(a=>{let x=0,y=0;const o=new Float64Array(a.length);for(let i=0;i<a.length;i+=2){x+=a[i];y+=a[i+1];o[i]=x*T.s[0]+T.t[0];o[i+1]=my(Math.max(-86,y*T.s[1]+T.t[1]))}return o});
+  const bb=a=>{let b=[1e9,1e9,-1e9,-1e9];for(let i=0;i<a.length;i+=2){const x=a[i],y=a[i+1];if(x<b[0])b[0]=x;if(x>b[2])b[2]=x;if(y<b[1])b[1]=y;if(y>b[3])b[3]=y}return b};
+  const g={};
+  for(const id in T.g){g[id]=T.g[id].map(poly=>{
+    const rings=poly.map(r=>{const o=[];r.forEach(n=>{const a=arcs[n<0?~n:n],m=a.length/2;for(let i=0;i<m;i++){if(i===0&&o.length)continue;const j=(n<0?m-1-i:i)*2;o.push(a[j],a[j+1])}});return o});
+    const p=new Path2D();rings.forEach(r=>{p.moveTo(r[0],r[1]);for(let i=2;i<r.length;i+=2)p.lineTo(r[i],r[i+1]);p.closePath()});
+    return{rings,p,b:bb(rings[0])}})}
+  const A=arcs.map(a=>{const p=new Path2D();let on=false;   // 経度180度の切れ目は線を引かない
+    for(let i=2;i<a.length;i+=2){const cut=Math.abs(a[i])>179.98&&Math.abs(a[i-2])>179.98;if(cut){on=false;continue}if(!on){p.moveTo(a[i-2],a[i-1]);on=true}p.lineTo(a[i],a[i+1])}
+    return{p,b:bb(a)}});
+  return{g,A}}
+let HI,LO;
+const lakes=new Path2D();
+const MICRO=new Set(['VAT','SMR','MCO','AND','LIE','GIB','MAC']),INNER=new Set('MNE KOS LUX LBN KWT QAT DJI SWZ RWA BDI BRN HKG PSX SLV BLZ ALB MKD SVN GMB GNB LSO'.split(' ')),NONE=new Set(['KRF','KRL','SAH','NON','ATA']),SKIP=new Set(['NON','ATA','KRF','KRL','ATF','UMI']);
+function init(){
+  if(HI)return;HI=decode(MAP.hi);LO=decode(MAP.lo);
+  MAP.lakes.forEach(r=>{for(let i=0;i<r.length;i+=2)lakes[i?'lineTo':'moveTo'](r[i],my(r[i+1]));lakes.closePath()});
+  for(const id in C){const c=C[id],ps=HI.g[id];let big=ps[0],s=-1;ps.forEach(p=>{const b=p.b,a=(b[2]-b[0])*(b[3]-b[1]);if(a>s){s=a;big=p}});
+    let b=big.b.slice();c.size=Math.max(b[2]-b[0],b[3]-b[1]);
+    if(c.at){c.x=c.at[0];c.y=my(c.at[1]);const k=Math.round((c.x-(b[0]+b[2])/2)/360)*360;b[0]+=k;b[2]+=k;b=[Math.min(b[0],c.x),Math.min(b[1],c.y),Math.max(b[2],c.x),Math.max(b[3],c.y)]}
+    c.b=b;c.mx=c.at?c.x:(b[0]+b[2])/2;c.my=c.at?c.y:(b[1]+b[3])/2;
+    c.dot=c.size<2.2&&!SKIP.has(id)?(MICRO.has(id)?16:INNER.has(id)?9:0):-1;
+    const l=MAP.lab[id];c.lx=l?l[0]:c.mx;c.ly=l?my(l[1]):c.my}
+}
+
+/* ---------- 描く ---------- */
+const cv=$('cv'),g=cv.getContext('2d');let W=0,H=0,R=1,v={x:150,y:-12,k:3},sel=null,raf=0,anim=null;
+const TOP=my(84),BOT=my(-86),MAXK=400;
+const minK=()=>Math.min(W/360*1,8);
+const pal=()=>(document.documentElement.dataset.theme||(DK.matches?'dark':'light'))==='dark'
+  ?{sea:'#16283a',f:['#4a5a3c','#5c5538','#3f5a55','#5a4a4d','#4c4f68'],non:'#767b88',line:'#9aa3b5',coast:'#6f8096',grid:'#2a4258',eq:'#5d7d99',sel:'#ff8a3d',ink:'#fff',halo:'#10131a',star:'#ffe14d'}
+  :{sea:'#d3e9f5',f:['#dfe8bd','#f7ebc0','#cfe6d3','#f3dccb','#e3dcee'],non:'#ffffff',line:'#9a93a8',coast:'#7da0b4',grid:'#bcd9e8',eq:'#6f9db6',sel:'#f26b21',ink:'#2b2540',halo:'#fff',star:'#c8102e'};
+const px=(x)=>(x-v.x)*v.k+W/2,py=y=>(y-v.y)*v.k+H/2;
+const near=x=>x+Math.round((v.x-x)/360)*360;   // 見えている側の世界に合わせる
+function clampV(){v.k=Math.min(MAXK,Math.max(minK(),v.k));v.x=lon180(v.x);const h=H/2/v.k;if((BOT-TOP)<=2*h){const m=(TOP+BOT)/2,s=h-(BOT-TOP)/2;v.y=Math.min(m+s,Math.max(m-s,v.y))}else v.y=Math.min(BOT-h,Math.max(TOP-h*.3,v.y))}
+function draw(){raf=0;
+  if(anim){const t=Math.min(1,(performance.now()-anim.t)/anim.d),e=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,a=anim.a,b=anim.b;
+    v.k=a.k*Math.pow(b.k/a.k,e);const f=Math.abs(b.k/a.k-1)<.02?e:(1/a.k-1/v.k)/(1/a.k-1/b.k);v.x=a.x+(b.x-a.x)*f;v.y=a.y+(b.y-a.y)*f;if(t<1)req();else{anim=null;clampV()}}
+  const P=pal(),L=v.k<8?LO:HI,hw=W/2/v.k,hh=H/2/v.k,y0=v.y-hh,y1=v.y+hh,see=(b,o)=>b[2]+o>v.x-hw&&b[0]+o<v.x+hw&&b[3]>y0&&b[1]<y1;
+  g.setTransform(R,0,0,R,0,0);g.fillStyle=P.sea;g.fillRect(0,0,W,H);
+  g.lineWidth=1;g.strokeStyle=P.grid;g.beginPath();
+  const st=v.k>25?10:30;for(let a=Math.ceil((v.x-hw)/st)*st;a<v.x+hw;a+=st){g.moveTo(px(a),py(TOP));g.lineTo(px(a),py(BOT))}
+  for(let l=-60;l<90;l+=st){if(l===0)continue;const y=py(my(l));g.moveTo(0,y);g.lineTo(W,y)}g.stroke();
+  const ks=[];for(let o=Math.floor((v.x-hw+180)/360)*360;o<=v.x+hw+180;o+=360)ks.push(o);
+  for(const o of ks){
+    g.setTransform(R*v.k,0,0,R*v.k,R*(W/2+(o-v.x)*v.k),R*(H/2-v.y*v.k));g.lineJoin='round';
+    for(const id in L.g){const on=id===sel,c=C[id];g.fillStyle=on?P.sel:NONE.has(id)?P.non:P.f[MAP.col[c.p||id]];let s=false;
+      for(const q of L.g[id])if(see(q.b,o)){g.fill(q.p,'evenodd');if(Math.abs(q.b[0])>179.9||Math.abs(q.b[2])>179.9){g.lineWidth=1/v.k;g.strokeStyle=g.fillStyle;g.stroke(q.p)}}}
+    g.fillStyle=P.sea;g.fill(lakes);
+    g.lineWidth=(v.k<8?.8:1.2)/v.k;g.strokeStyle=P.line;for(const a of L.A)if(see(a.b,o))g.stroke(a.p);
+  }
+  g.setTransform(R,0,0,R,0,0);
+  // 赤道と本初子午線は、場所の目印として少し目立たせる
+  g.strokeStyle=P.eq;g.lineWidth=1.5;g.setLineDash([7,6]);g.beginPath();g.moveTo(0,py(0));g.lineTo(W,py(0));for(const o of ks){g.moveTo(px(o),py(TOP));g.lineTo(px(o),py(BOT))}g.stroke();g.setLineDash([]);
+  // 小さな国の目印
+  g.lineWidth=2;for(const id in C){const c=C[id];if(!dotOn(c))continue;const x=px(near(c.mx)),y=py(c.my);if(x<-9||x>W+9||y<-9||y>H+9)continue;const r=v.k<6?3.500:5.500;
+    g.beginPath();g.arc(x,y,r,0,7);g.fillStyle=id===sel?P.sel:P.halo;g.globalAlpha=.85;g.fill();g.globalAlpha=1;g.strokeStyle=id===sel?P.sel:P.ink;g.lineWidth=v.k<6?1.300:2;g.stroke()}
+  if(sel)labels(P)}
+const req=()=>{if(!raf)raf=requestAnimationFrame(draw)};
+const dotOn=c=>c.dot>=0&&v.k>=c.dot&&c.size*v.k<16;
+function text(s,x,y,z,P,al){g.font=`800 ${z}px "M PLUS Rounded 1c",system-ui,sans-serif`;g.textAlign=al;g.textBaseline='middle';g.lineJoin='round';g.lineWidth=6;g.strokeStyle=P.halo;g.strokeText(s,x,y);g.fillStyle=P.ink;g.fillText(s,x,y);}
+function labels(P){const c=C[sel],m=8;let box=null;
+  const fr=free();
+  if(c.at){const x=px(near(c.x)),y=py(c.y);
+    g.beginPath();g.arc(x,y,15,0,7);g.fillStyle=P.halo;g.fill();g.save();g.translate(x,y);g.scale(1.25,1.25);g.fillStyle=P.star;g.fill(new Path2D(STAR));g.restore();
+    const z=19;g.font=`800 ${z}px "M PLUS Rounded 1c",system-ui,sans-serif`;const w=g.measureText(c.cap).width,L=x+20+w>fr.r-4&&x-20-w>fr.l;
+    text(c.cap,L?x-20:x+20,y,z,P,L?'right':'left');box=[L?x-24-w:x-16,y-16,L?x+16:x+24+w,y+16]}
+  const z=24;g.font=`800 ${z}px "M PLUS Rounded 1c",system-ui,sans-serif`;const w=g.measureText(c.n).width;
+  let x=px(near(c.at?c.x+lon180(c.lx-c.x):c.lx)),y=py(c.ly);if(c.size*v.k<60||!isFinite(x)){x=px(near(c.mx));y=py(c.my)-(c.at?34:26)}
+  x=Math.min(Math.max(x,fr.l+w/2+m),Math.max(fr.l+w/2+m,fr.r-w/2-m));
+  if(box&&x-w/2<box[2]&&x+w/2>box[0]&&y+16>box[1]&&y-16<box[3])y=y<=(box[1]+box[3])/2?box[1]-17:box[3]+17;
+  text(c.n,x,y,z,P,'center')}
+
+/* ---------- 選ぶ ---------- */
+const inR=(x,y,r)=>{let c=false;for(let i=0,j=r.length-2;i<r.length;j=i,i+=2)if((r[i+1]>y)!==(r[j+1]>y)&&x<(r[j]-r[i])*(y-r[i+1])/(r[j+1]-r[i+1])+r[i])c=!c;return c};
+function hit(sx,sy){
+  const x=(sx-W/2)/v.k+v.x,y=(sy-H/2)/v.k+v.y,wx=lon180(x);let in1=null,best=null,bd=22;
+  for(const id in HI.g)for(const p of HI.g[id])if(wx>=p.b[0]&&wx<=p.b[2]&&y>=p.b[1]&&y<=p.b[3]&&p.rings.reduce((a,r)=>a!==inR(wx,y,r),false))in1=id;
+  for(const id in C){const c=C[id];if(!dotOn(c))continue;const d=Math.hypot(px(near(c.mx))-sx,py(c.my)-sy);if(d<bd){bd=d;best=id}}
+  if(best&&(!in1||bd<(v.k<9?4:9)||in1===best))return best;   // ○の近くは、小さな国を優先
+  if(in1)return in1;
+  // 海をタップしたときは、すぐ近くの島や海岸をさがす
+  bd=20;const m=bd/v.k;for(const id in HI.g)for(const p of HI.g[id])for(const o of[-360,0,360]){const X=wx+o;if(X<p.b[0]-m||X>p.b[2]+m||y<p.b[1]-m||y>p.b[3]+m)continue;const r=p.rings[0];for(let i=0;i<r.length;i+=2){const d=Math.hypot(r[i]-X,r[i+1]-y)*v.k;if(d<bd){bd=d;best=id}}}
+  return best}
+/* カードやボタンにかくれない範囲 */
+function free(){const c=$('card').getBoundingClientRect(),land=W>H&&W>760;return land?{l:c.right+14,r:W-84,t:84,b:H-24}:{l:12,r:W-12,t:84,b:Math.max(c.top-14,200)}}
+function go(b,ms=650){b.x=v.x+lon180(b.x-v.x);if(RM.matches||!ms){v=b;anim=null;clampV()}else anim={a:{...v},b,t:performance.now(),d:ms};req()}
+function select(id,fly=true){sel=id;showCard();if(id&&fly)focus(C[id]);req()}
+function focus(c){
+  const f=free(),fw=f.r-f.l,fh=f.b-f.t,b=c.b,w=Math.max(.01,b[2]-b[0]),h=Math.max(.01,b[3]-b[1]);
+  const s=Math.max(w,h)*v.k;let k=v.k;
+  // 国が十分見えていれば拡大しない（世界の中の場所を見失わないため）。小さいときは、まわりの国も入る大きさまで
+  if(s<110)k=Math.max(v.k,Math.min(40,Math.min(fw/w,fh/h)*.42));
+  if(w*k>fw*.92||h*k>fh*.92)k=Math.min(fw*.92/w,fh*.92/h);
+  k=Math.max(minK(),k);
+  const cx=(b[0]+b[2])/2,cy=(b[1]+b[3])/2,X=(near(cx)-v.x)*k+W/2,Y=(cy-v.y)*k+H/2,hw=w*k/2,hh=h*k/2;
+  if(Math.abs(k/v.k-1)<.01&&X-hw>f.l&&X+hw<f.r&&Y-hh>f.t&&Y+hh<f.b)return;
+  go({k,x:near(cx)-((f.l+f.r)/2-W/2)/k,y:cy-((f.t+f.b)/2-H/2)/k})}
+const star=()=>`<svg class="st" viewBox="-14 -14 28 28" aria-hidden="true"><circle r="13" fill="var(--soft)"/><path d="${STAR}" fill="light-dark(#c8102e,#ffe14d)"/></svg>`;
+const ll=([x,y])=>{const a=Math.round(Math.abs(y)),o=Math.round(Math.abs(x));return`${a?(y>0?'北緯':'南緯')+a+'度':'ほぼ赤道上（0度）'}・${o?(x>0?'東経':'西経')+o+'度':'ほぼ本初子午線上（0度）'}`};
+function showCard(){const c=C[sel],k=$('card');
+  if(!c){k.innerHTML=`<div class="tipm"><div class="r">${mascot()}<p><b>国をタップしてみよう</b><br>国名と首都が出るよ。</p></div></div>`;return}
+  const x='<button class="x" aria-label="とじる"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>',nt=c.note?`<p class="nt">${c.note}</p>`:'';
+  k.innerHTML=x+(c.area?`<span class="chip">国ではない地域</span><h2>${c.n}</h2>${nt}${c.p?`<button class="btn" data-id="${c.p}">${C[c.p].n}を見る</button>`:''}`
+   :`<span class="chip">${REG[c.r]}</span><h2>${c.n}</h2>${c.f!==c.n?`<p class="fm">正式な国名：${c.f}</p>`:''}<div class="cap">${star()}<div><small>首都</small><b>${c.cap}</b><small>${ll(c.at)}</small></div></div>${nt}`);k.scrollTop=0}
+$('card').addEventListener('click',e=>{if(e.target.closest('.x'))select(null);const b=e.target.closest('[data-id]');if(b)select(b.dataset.id)});
+
+/* ---------- 指・ペン・マウス ---------- */
+const pts=new Map();let moved=0,down=null,multi=false,vel=null;
+const loc=e=>({x:e.clientX,y:e.clientY});
+cv.addEventListener('pointerdown',e=>{try{cv.setPointerCapture(e.pointerId)}catch(_){}anim=null;pts.set(e.pointerId,loc(e));if(pts.size===1){down=loc(e);moved=0;multi=false;vel={x:0,y:0,t:e.timeStamp}}else multi=true});
+cv.addEventListener('pointermove',e=>{const a=pts.get(e.pointerId);if(!a)return;const b=loc(e);
+  if(pts.size===1){moved=Math.max(moved,Math.hypot(b.x-down.x,b.y-down.y));if(moved<8&&!multi)return;const dt=Math.max(1,e.timeStamp-vel.t);vel={x:(b.x-a.x)/dt,y:(b.y-a.y)/dt,t:e.timeStamp};v.x-=(b.x-a.x)/v.k;v.y-=(b.y-a.y)/v.k}
+  else if(pts.size===2){const o=[...pts.entries()].find(([i])=>i!==e.pointerId)[1],d0=Math.hypot(a.x-o.x,a.y-o.y),d1=Math.hypot(b.x-o.x,b.y-o.y),m0={x:(a.x+o.x)/2,y:(a.y+o.y)/2},m1={x:(b.x+o.x)/2,y:(b.y+o.y)/2};
+    v.x-=(m1.x-m0.x)/v.k;v.y-=(m1.y-m0.y)/v.k;zoomAt(m1.x,m1.y,d1/Math.max(1,d0))}
+  pts.set(e.pointerId,b);clampV();req()});
+const up=e=>{if(!pts.delete(e.pointerId)||pts.size)return;
+  if(e.type==='pointerup'&&!multi&&moved<8){const id=hit(e.clientX,e.clientY);if(id)select(id);return}
+  // はらうと少しすべる
+  if(!multi&&vel&&e.timeStamp-vel.t<60&&Math.hypot(vel.x,vel.y)>.3&&!RM.matches){let a=vel.x,b=vel.y,t=performance.now();const f=()=>{if(pts.size||anim)return;const n=performance.now(),d=Math.min(32,n-t);t=n;v.x-=a*d/v.k;v.y-=b*d/v.k;const q=Math.pow(.994,d);a*=q;b*=q;clampV();req();if(Math.hypot(a,b)>.03)requestAnimationFrame(f)};requestAnimationFrame(f)}};
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+function zoomAt(x,y,q){const k=Math.min(MAXK,Math.max(minK(),v.k*q)),a=(x-W/2)*(1/v.k-1/k),b=(y-H/2)*(1/v.k-1/k);v.k=k;v.x+=a;v.y+=b}
+cv.addEventListener('wheel',e=>{e.preventDefault();anim=null;zoomAt(e.clientX,e.clientY,Math.exp(-e.deltaY*(e.ctrlKey?.01:.0015)));clampV();req()},{passive:false});
+for(const t of['gesturestart','gesturechange'])document.addEventListener(t,e=>{if(!$('map').hidden)e.preventDefault()},{passive:false});
+const step=q=>{const s={...v};zoomAt(W/2,H/2,q);clampV();const b={...v};v=s;go(b,260)};
+$('zi').onclick=()=>step(1.8);$('zo').onclick=()=>step(1/1.8);
+const world=ms=>go({x:150,y:my(18),k:minK()},ms);
+$('bw').onclick=()=>{select(null);world(650)};
+function size(){const r=$('map').getBoundingClientRect();if(!r.width)return;const f=!W;W=r.width;H=r.height;R=Math.min(3,devicePixelRatio||1);cv.width=Math.round(W*R);cv.height=Math.round(H*R);if(f)world(0);clampV();if(sel)focus(C[sel]);req()}
+addEventListener('resize',()=>{if(!$('map').hidden)size()});DK.addEventListener('change',()=>HI&&req());
+$('open').onclick=()=>{$('home').hidden=true;$('map').hidden=false;init();showCard();size();if(document.fonts)document.fonts.load('800 20px "M PLUS Rounded 1c"','国').then(req,()=>{})};
+$('bk').onclick=()=>{$('map').hidden=true;$('home').hidden=false;scrollTo(0,0)};
+
+/* ---------- 国名でさがす ---------- */
+const kana=s=>s.normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).replace(/[・\s.=ー－-]/g,'');
+function list(){const q=kana($('fq').value);let h='';for(const r in REG){const a=CT.map(x=>C[x[0]]).filter(c=>c.r===r&&(!q||kana([c.n,c.f,c.cap,c.yo||''].join('|')).includes(q))).sort((a,b)=>kana(a.yo||a.n)<kana(b.yo||b.n)?-1:1);
+  if(a.length)h+=`<h3>${REG[r]}</h3><div class="g">${a.map(c=>`<button class="btn" data-id="${c.id}">${c.n}<small>首都：${c.cap}</small></button>`).join('')}</div>`}
+  $('fl').innerHTML=h||'<h3>見つかりませんでした</h3><p>はじめの2〜3文字だけで、さがしてみてください。</p>'}
+const shut=()=>{$('find').hidden=true;$('fq').blur();$('bf').focus({preventScroll:true})};
+$('bf').onclick=()=>{$('fq').value='';list();$('find').hidden=false;$('find').scrollTop=0;$('fx').focus({preventScroll:true})};
+$('fq').oninput=list;$('fx').onclick=shut;addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('find').hidden)shut();else if(sel)select(null)}});
+$('fl').onclick=e=>{const b=e.target.closest('[data-id]');if(b){shut();select(b.dataset.id)}};
+/*BOOT*/
+</script>
+</body>
+</html>
