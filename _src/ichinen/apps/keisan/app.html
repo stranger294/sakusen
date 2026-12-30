@@ -56,7 +56,8 @@
 #read{font-size:20px;font-weight:800;color:var(--sub);min-width:9ch}
 #read b{font-size:36px;color:var(--t);font-variant-numeric:tabular-nums;margin-left:4px}
 #read.low b{color:var(--hot)}
-#next{min-width:150px}
+#next{min-height:56px;padding:0 20px;font-size:20px}
+@media (max-width:600px){#quiz .topb .wrap{gap:8px}#next{padding:0 12px;font-size:17px}#clock{font-size:24px}.prog b{font-size:16px}}
 .shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 #cd{position:fixed;inset:0;display:grid;place-items:center;background:var(--c);color:#fff;font:800 min(40vw,40vh)/1 "M PLUS Rounded 1c",sans-serif;z-index:9}
 #cd.go{font-size:min(16vw,20vh)}
@@ -157,6 +158,7 @@
           </select>
         </div>
         <button class="sw" id="swVoice" role="switch" style="margin-top:8px"><i></i>合格したら声で知らせる</button>
+        <button class="sw" id="swPen" role="switch"><i></i>Apple Pencil を使ったら 指で書けないようにする（手をついて書ける）</button>
         <h3 style="margin:14px 0 6px">記録のひかえ</h3>
         <p class="note">読み取りと採点はこのページの中だけで行い、記録もこのiPadの中だけに保存します。ホーム画面のアイコンを消すと記録も消えるので、ときどきひかえを取ってください。</p>
         <div class="chips" style="margin:10px 0"><button class="btn" id="bkCopy">ひかえをコピー</button><button class="btn" id="bkFile">ファイルに保存</button></div>
@@ -173,6 +175,7 @@
     <button class="back" id="quit" aria-label="やめる"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <div class="prog"><b id="pos">1 / 40</b><div class="dots" id="dots"></div></div>
     <div id="clock">0:00.0</div>
+    <button class="btn" id="next">つぎへ ▶</button>
   </div></div>
   <div class="tbar"><i id="tfill"></i></div>
   <div class="stage">
@@ -182,7 +185,6 @@
       <div class="row">
         <button class="btn" id="clear">けす</button>
         <span id="read">よみとり<b>―</b></span>
-        <button class="go" id="next">つぎへ</button>
       </div>
     </div>
   </div>
@@ -317,7 +319,7 @@ document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});
 
 /* ---------- handwriting pad ---------- */
 function makePad(cv,onStroke){
-  const ctx=cv.getContext('2d');let strokes=[],cur=null,active=null,penAt=-1e9,W=0,H=0;
+  const ctx=cv.getContext('2d');let strokes=[],cur=null,active=null,type='',W=0,H=0;
   const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
   function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;if(!r.width)return;
     W=r.width;H=r.height;cv.width=Math.round(W*d);cv.height=Math.round(H*d);ctx.setTransform(d,0,0,d,0,0);redraw()}
@@ -330,21 +332,21 @@ function makePad(cv,onStroke){
     for(const s of strokes){ctx.beginPath();ctx.moveTo(s[0][0],s[0][1]);for(const p of s)ctx.lineTo(p[0],p[1]);if(s.length===1)ctx.lineTo(s[0][0]+.1,s[0][1]);ctx.stroke()}}
   const pt=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
   cv.addEventListener('pointerdown',e=>{
-    const now=performance.now();
-    if(e.pointerType==='pen')penAt=now;
-    else if(e.pointerType==='touch'&&now-penAt<2500)return; // palm rest while using Pencil
+    if(e.pointerType==='pen'){
+      // 手のひらが 先に ついて 線が できていたら、それを 消して Pencil に ゆずる
+      if(active!==null&&type!=='pen'){try{cv.releasePointerCapture(active)}catch(_){}strokes.pop();active=null;cur=null;redraw()}}
+    else if(PENCIL.reject(e)){e.preventDefault();return}
     if(active!==null)return;
-    e.preventDefault();active=e.pointerId;try{cv.setPointerCapture(active)}catch(_){}
+    e.preventDefault();active=e.pointerId;type=e.pointerType;try{cv.setPointerCapture(active)}catch(_){}
     cur=[pt(e)];strokes.push(cur);pen();ctx.beginPath();ctx.moveTo(cur[0][0],cur[0][1]);ctx.lineTo(cur[0][0]+.1,cur[0][1]);ctx.stroke();
     onStroke&&onStroke('down')});
   cv.addEventListener('pointermove',e=>{
     if(e.pointerId!==active)return;e.preventDefault();
-    if(e.pointerType==='pen')penAt=performance.now();
     const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];
     pen();ctx.beginPath();let l=cur[cur.length-1];ctx.moveTo(l[0],l[1]);
     for(const ev of evs.length?evs:[e]){const p=pt(ev);cur.push(p);ctx.lineTo(p[0],p[1])}
     ctx.stroke()});
-  const up=e=>{if(e.pointerId!==active)return;active=null;cur=null;if(e.pointerType==='pen')penAt=performance.now();onStroke&&onStroke('up')};
+  const up=e=>{if(e.pointerId!==active)return;active=null;cur=null;onStroke&&onStroke('up')};
   cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
   cv.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});
   cv.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
@@ -353,6 +355,8 @@ function makePad(cv,onStroke){
   new MutationObserver(redraw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
   return{get strokes(){return strokes},get busy(){return active!==null},clear(){strokes=[];cur=null;active=null;redraw()},size}
 }
+
+PENCIL.bind($('swPen'));
 
 /* ---------- settings ---------- */
 const FIELDS=['op','carry','adv'];

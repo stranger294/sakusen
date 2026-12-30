@@ -209,13 +209,47 @@ body.plain main{padding-top:env(safe-area-inset-top)}
 <details class="how"><summary>使い方</summary><div><ol><li>「ポイント」と「例題」を読み、例題の解き方をノートに書き写します。</li><li>問題の下の方眼の欄に、Apple Pencil で途中式から書きます。「クリア」で、書いたものと答えを消せます。</li><li>最後に「答え」の欄へ答えを書くと、iPad のスクリブル機能で文字に変わります。分数は 2/3 のように書きます。</li><li>「判定」を押すと、○か、直すところが出ます。わからないときは「ヒント」を押します。1回押すごとに、くわしいヒントが増えます。</li>
 <li>「答えを見る」は、何か答えたあとか、ヒントを最後まで見たあとに出ます。</li>
 <li>終わったら「この日を完了にする」を押すと、スタンプがつきます。</li>
-<li>四角いマスはテストの日です。最後に「採点する」を押すと、100点満点の点数が出ます。</li></ol><label class="fg"><input type="checkbox" id="fingerT"> 手書きの欄に、指でも書けるようにする</label><p>記録は自動で保存され、このiPadの中だけに残ります。外には送られません。答え欄にペンで書けないときは、iPad の「設定」→「Apple Pencil」→「スクリブル」がオンか確認してください。</p></div></details>
+<li>四角いマスはテストの日です。最後に「採点する」を押すと、100点満点の点数が出ます。</li></ol><label class="fg"><input type="checkbox" id="fingerT"> 手書きの欄に、指でも書けるようにする（Apple Pencilを使ったら、指では書けない）</label><p>記録は自動で保存され、このiPadの中だけに残ります。外には送られません。答え欄にペンで書けないときは、iPad の「設定」→「Apple Pencil」→「スクリブル」がオンか確認してください。</p></div></details>
 <footer><p>内容は、文部科学省「中学校学習指導要領（平成29年告示）」数学 第1学年「A 数と式」(3) 一元一次方程式（方程式の意味、等式の性質、一次方程式の解き方と活用）と、教科書の一般的な単元構成（比例式・解の吟味をふくむ）に沿って作成しています。学校の教科書と言い回しが違う場合は、教科書を優先してください。</p>
 <p>すべての問題は、方程式・途中式・答えをプログラムで計算し、一致することを確認しています。○×の判定は、このページの中だけで行います（AIは使いません）。</p>
 <p>参考：<a href="https://www.mext.go.jp/a_menu/shotou/new-cs/1387016.htm">文部科学省「中学校学習指導要領（平成29年告示）解説」（数学編ほか）</a></p></footer></div></main>
 <nav class="tabs" id="tabs" aria-label="画面の切りかえ" hidden></nav>
 <div class="fin" id="fin" hidden></div>
 <script src="katex/katex.min.js"></script>
+<script id="pencil">
+/* Apple Pencil と 手のひら（全アプリ共通。元ファイル：_src/pencil/pencil.js）
+   ・Pencil を一度使ったら、書く欄では 指・手のひらを受けつけない（設定で切れる。端末に覚えておく）
+   ・Pencil で書いている間に触れていた手は、離しても ボタンを押さず、画面も動かさない */
+const PENCIL=(()=>{
+  const K='pencil.'+(location.pathname.split('/').slice(-2,-1)[0]||'root');
+  const s={on:true,seen:false};try{const o=JSON.parse(localStorage.getItem(K));if(o){s.on=o.on!==false;s.seen=!!o.seen}}catch(e){}
+  const save=()=>{try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}};
+  let down=false,at=-1e9,palmUp=false,upId=-1;const touches=new Set(),palms=new Set(),now=()=>performance.now();
+  // 離した合図が届かなくても、5秒動きがなければ 離れたとみなす
+  const writing=()=>down&&now()-at<5000,on=(t,f,o)=>document.addEventListener(t,f,o||true);
+  on('pointerdown',e=>{
+    if(e.pointerType==='pen'){down=true;at=now();touches.forEach(i=>palms.add(i));if(!s.seen){s.seen=true;save()}}
+    else if(e.pointerType==='touch'){touches.add(e.pointerId);if(writing())palms.add(e.pointerId)}});
+  on('pointermove',e=>{if(e.pointerType==='pen'){at=now();if(!e.buttons)down=false}});
+  for(const t of['pointerup','pointercancel'])on(t,e=>{
+    if(e.pointerType==='pen'){down=false;at=now()}
+    palmUp=palms.delete(e.pointerId);upId=e.pointerId;touches.delete(e.pointerId)});
+  on('click',e=>{if(!palmUp)return;palmUp=false;if(e.pointerType!=='pen'&&e.isTrusted){e.preventDefault();e.stopImmediatePropagation()}});
+  on('visibilitychange',()=>{down=false;touches.clear();palms.clear()});
+  for(const t of['touchstart','touchmove'])on(t,e=>{
+    const c=[...e.changedTouches];if(writing()&&e.cancelable&&c.length&&c.every(x=>x.touchType==='direct'))e.preventDefault()},{capture:true,passive:false});
+  return{
+    get on(){return s.on},set on(v){s.on=!!v;save()},
+    forget(){s.seen=false;save()},
+    writing,recent:()=>down||now()-at<2500,
+    // 書く欄の pointerdown で使う：true なら 手なので 無視する
+    reject:e=>e.pointerType==='touch'&&((s.on&&s.seen)||writing()||now()-at<2500),
+    // 選ぶ・動かす操作で使う：Pencil で書いている最中の手だけ 無視する
+    palm:e=>e.pointerType==='touch'&&writing(),
+    isPalm:i=>palms.has(i)||(palmUp&&upId===i),
+    bind(b){if(!b)return;const f=()=>b.setAttribute('aria-checked',s.on);b.onclick=()=>{s.on=!s.on;save();f()};f()}
+  }})();
+</script>
 <script>
 {
 const D=[
@@ -557,22 +591,25 @@ const saveT={};
 function persist(P){clearTimeout(saveT[P.id]);saveT[P.id]=setTimeout(()=>flushPad(P),120)}
 const flushPad=P=>{clearTimeout(saveT[P.id]);saveT[P.id]=0;return inkPut(P.id,{s:P.S,t:Date.now()})};
 function eraseAt(P,p){const R=14/P.W;const keep=P.S.filter(s=>!s.some(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<R));if(keep.length!==P.S.length){P.S=keep;redraw(P);P.dirty=true}}
-const canDraw=e=>e.pointerType==='pen'||e.pointerType==='mouse'||(e.pointerType==='touch'&&st.finger);
+const canDraw=e=>e.pointerType==='pen'||e.pointerType==='mouse'||(e.pointerType==='touch'&&st.finger&&!PENCIL.reject(e));
 function bindPad(P){
   const cv=P.cv;
-  const stopStylus=e=>{for(const t of e.touches||[])if(t.touchType==='stylus'||st.finger){e.preventDefault();return}};
+  const stopStylus=e=>{for(const t of e.touches||[])if(t.touchType==='stylus'||st.finger||PENCIL.recent()){e.preventDefault();return}};
   cv.addEventListener('touchstart',stopStylus,{passive:false});cv.addEventListener('touchmove',stopStylus,{passive:false});
-  cv.addEventListener('pointerdown',e=>{if(!canDraw(e))return;e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}
+  cv.addEventListener('pointerdown',e=>{if(!canDraw(e))return;
+    // 手のひらの線が先にできていたら、消して Pencil にゆずる
+    if(P.cur){if(e.pointerType!=='pen'||P.type==='pen')return;P.S=P.U.pop();P.cur=null;redraw(P)}
+    P.pid=e.pointerId;P.type=e.pointerType;e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}
     snap(P);P.dirty=false;const p=pt(P,e);
     if(P.tool==='eraser'){P.cur='erase';eraseAt(P,p);return}
     P.cur=[p];P.S.push(P.cur);drawStroke(P.ctx,P.cur,P.W);P.w.querySelector('.hint').style.display='none'});
-  cv.addEventListener('pointermove',e=>{if(!P.cur)return;e.preventDefault();
+  cv.addEventListener('pointermove',e=>{if(!P.cur||e.pointerId!==P.pid)return;e.preventDefault();
     const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];
     for(const ev of(evs.length?evs:[e])){const p=pt(P,ev);
       if(P.cur==='erase'){eraseAt(P,p);continue}
       const l=P.cur[P.cur.length-1];if(Math.hypot(p[0]-l[0],p[1]-l[1])*P.W<.8)continue;
       P.cur.push(p);P.ctx.strokeStyle='#1b2333';P.ctx.lineCap='round';seg(P.ctx,l,p,P.W)}});
-  const end=()=>{if(!P.cur)return;if(P.cur==='erase'&&!P.dirty)P.U.pop();P.cur=null;persist(P)};
+  const end=e=>{if(!P.cur||e.pointerId!==P.pid)return;if(P.cur==='erase'&&!P.dirty)P.U.pop();P.cur=null;persist(P)};
   cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
 }
 
@@ -754,7 +791,7 @@ Object.assign(APP,{
       if(PROB[id]&&filled(id)){setIn(id,'');$(id).querySelectorAll('[data-in]').forEach(i=>i.value='');$('r-'+id).hidden=true;paint(id)}return}
     if(b=on('big')){const k=b.dataset.big,w=PADS[k].w;st.big[k]=!st.big[k];if(!st.big[k])delete st.big[k];save();w.style.height=w.dataset.h*(st.big[k]?2:1)+'px';b.textContent=st.big[k]?'欄をせまく':'欄を広げる';return}
     const t=e.target;
-    if(t.id==='fingerT'){st.finger=t.checked;save();APP.onState()}
+    if(t.id==='fingerT'){st.finger=t.checked;if(t.checked)PENCIL.forget();save();APP.onState()}
     if(t.id==='doneBtn'){const n=+t.dataset.n;st.d[n]=st.d[n]?false:Date.now();save();t.classList.toggle('is',!!st.d[n]);t.textContent=st.d[n]?'完了を取り消す':'この日を完了にする';if(st.d[n])finish(n)}
     if(t.id==='dayReset')twoStep(t,'もう一度押すとリセット',()=>{IDS.forEach(resetProb);drawScore()});
     if(t.id==='gradeBtn'){const n=IDS.filter(i=>!filled(i)).length;if(n)twoStep(t,`空らんが${n}問。もう一度押すと採点`,grade);else grade()}

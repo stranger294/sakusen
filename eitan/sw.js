@@ -1,5 +1,5 @@
 // 通信がなくても開けるように、画面の部品だけを端末に置く（学習の記録には触らない）
-const C='eitan-app-ec0b2ce6',F=["./", "manifest.webmanifest", "icon-180.png", "icon-512.png", "fonts/round-500.woff2", "fonts/round-800.woff2", "fonts/latin-400.woff2", "fonts/latin-700.woff2"];
+const C='eitan-app-6de4846c',F=["./", "manifest.webmanifest", "icon-180.png", "icon-512.png", "fonts/round-500.woff2", "fonts/round-800.woff2", "fonts/latin-400.woff2", "fonts/latin-700.woff2"];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('eitan-app-')&&n!==C).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 const cached=(r,o)=>caches.open(C).then(c=>c.match(r,o));
