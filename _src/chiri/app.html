@@ -36,8 +36,11 @@ button:focus-visible,summary:focus-visible,label:focus-within{outline:3px solid 
 .cover::before{content:"";position:absolute;inset:0 auto 0 0;width:clamp(18px,4vw,34px);background:var(--cd)}
 .deco{position:absolute;right:-.06em;top:50%;transform:translateY(-54%) rotate(-8deg);font:800 clamp(210px,46vw,430px)/1 "M PLUS Rounded 1c",sans-serif;color:var(--cd);opacity:.28;pointer-events:none}
 .cover .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) clamp(110px,23vw,190px);gap:16px;align-items:end;padding-left:max(clamp(34px,7vw,56px),env(safe-area-inset-left))}
-.label{background:#fff;color:#2b2540;border-radius:14px;padding:14px 20px 12px;border:3px solid var(--cd);justify-self:start}
-.label p{font-size:15px;color:#665f7a}.label h1{font-size:clamp(27px,6vw,46px);line-height:1.2;padding:6px 0 4px;border-block:2px solid #e4e1ec;margin:2px 0}
+/* Safariは大きさの指定がないSVGを広げてしまうので、幅と縦横比をかならず書く */
+.cover .wrap>svg{display:block;width:100%;height:auto;aspect-ratio:212/210}
+.cover .wrap>div{container-type:inline-size}
+.label{background:#fff;color:#2b2540;border-radius:14px;padding:14px 20px 12px;border:3px solid var(--cd);width:fit-content;max-width:100%}
+.label p{font-size:15px;color:#665f7a}.label h1{font-size:clamp(20px,4.8vw,44px);font-size:min(44px,calc((100cqw - 50px)/9.8));white-space:nowrap;line-height:1.2;padding:6px 0 4px;border-block:2px solid #e4e1ec;margin:2px 0}
 .say{margin-top:14px;justify-self:start;display:inline-block;background:var(--cd);color:#fff;border-radius:18px;padding:9px 18px;font-weight:800;font-size:16px;line-height:1.5}
 .next{position:relative;margin-top:-34px;background:var(--card);border-radius:24px;padding:18px 22px;display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;justify-content:space-between;border:2px solid var(--line);border-bottom-width:6px}
 .next h2{font-size:clamp(20px,3.8vw,26px)}.next small,.sub{font-size:15px;color:var(--sub)}
@@ -51,12 +54,13 @@ button:focus-visible,summary:focus-visible,label:focus-within{outline:3px solid 
 .pg .barr{height:7px;border-radius:9px;background:var(--line);margin-top:6px;overflow:hidden}.barr i{display:block;height:100%;background:var(--c)}
 .flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 .flow li{background:var(--soft);border-radius:16px;padding:12px 14px;font-size:15px;line-height:1.5}.flow b{display:block;color:var(--t);font-size:16px}
+@media(max-width:600px){.label{padding:10px 14px}.label h1{font-size:min(38px,calc((100cqw - 38px)/7.2))}.label h1 span{display:block}}
 details{background:var(--card);border:2px solid var(--line);border-radius:24px;margin:16px 0}summary{padding:13px 22px;min-height:52px;font-weight:800;cursor:pointer}
 details>div{padding:0 22px 18px;font-size:16px}.row{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
 textarea{width:100%;min-height:72px;border:2px solid var(--line);border-radius:12px;background:var(--bg);padding:8px;font-size:16px}
 .sw{display:flex;gap:12px;align-items:center;justify-content:space-between;width:100%;text-align:left}.sw::after{content:"オフ";flex:none;background:var(--line);border-radius:99px;padding:3px 14px}.sw[aria-checked=true]::after{content:"オン";background:var(--c);color:#fff}
 </style>
-<header class="cover"><div class="deco" aria-hidden="true">地</div><div class="wrap"><div><div class="label"><p>中1 社会</p><h1>地理 くり返しワーク</h1><p id="cnt">花丸 0 ／ 32ページ</p></div><p class="say" id="say">教科書を見て書くところから始めよう</p></div>
+<header class="cover"><div class="deco" aria-hidden="true">地</div><div class="wrap"><div><div class="label"><p>中1 社会</p><h1><span>地理</span> <span>くり返しワーク</span></h1><p id="cnt">花丸 0 ／ 32ページ</p></div><p class="say" id="say">教科書を見て書くところから始めよう</p></div>
 <svg viewBox="0 0 212 210" aria-hidden="true"><ellipse cx="100" cy="200" rx="56" ry="7" fill="#523485"/><path d="M72 172v22M128 172v22" stroke="#2b2540" stroke-width="8" stroke-linecap="round"/><circle cx="100" cy="100" r="80" fill="#8fd0f0" stroke="#2b2540" stroke-width="5"/><path d="M42 62c18-26 44-32 62-26 4 14-14 16-12 30 2 12-18 10-20 24-2 12-24 2-30-28zM116 92c20-14 44-6 56 8 2 22-10 44-26 56-14-6-8-22-18-30-10-8-20-22-12-34zM58 134c12-4 26 4 24 16-2 8-8 14-14 14-8-6-14-18-10-30z" fill="#8ccf6b" stroke="#2b2540" stroke-width="3.5" stroke-linejoin="round"/><circle cx="78" cy="104" r="7" fill="#2b2540"/><circle cx="122" cy="104" r="7" fill="#2b2540"/><path d="M88 120q12 13 24 0" fill="none" stroke="#2b2540" stroke-width="5" stroke-linecap="round"/><g transform="rotate(28 176 120)"><path d="M168 66h18v74l-9 18-9-18z" fill="#ffd64a" stroke="#2b2540" stroke-width="4" stroke-linejoin="round"/><path d="M168 66h18v12h-18z" fill="#f08ab0" stroke="#2b2540" stroke-width="4"/></g></svg>
 </div></header>
 <main class="wrap">
@@ -86,7 +90,7 @@ textarea{width:100%;min-height:72px;border:2px solid var(--line);border-radius:1
 #sheet{position:relative;margin:0 auto;background:#fff;box-shadow:0 2px 12px #0003;touch-action:pan-x pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #sheet img,#sheet canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #hana{position:absolute;right:3%;top:1%;width:34%;pointer-events:none}
-#hana path{stroke-dasharray:1;stroke-dashoffset:0}#hana.play path{animation:dr 2s ease-out both}@keyframes dr{from{stroke-dashoffset:1}}
+#hana svg{display:block;width:100%;height:auto;aspect-ratio:1}#hana path{stroke-dasharray:1;stroke-dashoffset:0}#hana.play path{animation:dr 2s ease-out both}@keyframes dr{from{stroke-dashoffset:1}}
 .tool{background:var(--card);border-top:2px solid var(--line);padding:8px max(10px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
 .tool .btn{padding:4px 13px}.tool .btn[aria-pressed=true]{background:var(--soft);border-color:var(--c);color:var(--t)}
 .tool .go{margin-left:auto}.ink{width:44px;height:44px;border-radius:50%;border:4px solid var(--card);outline:2px solid var(--line);padding:0}.ink[aria-pressed=true]{outline:4px solid var(--t)}
@@ -101,7 +105,7 @@ textarea{width:100%;min-height:72px;border:2px solid var(--line);border-radius:1
 .mk .bt{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr 1fr;gap:12px}.mk .bt .go{font-size:21px}.go.ng{background:light-dark(#5b6b8c,#7d8db0);border-color:light-dark(#3d4a66,#4d5a78)}.go.ok{background:#d8382c;border-color:#96211a}
 #dlg{position:absolute;inset:0;background:#1a1330b3;display:grid;place-items:center;padding:20px}
 #dlg>div{background:var(--card);border-radius:26px;padding:26px;max-width:470px;width:100%;text-align:center;border-bottom:7px solid var(--ed);max-height:100%;overflow:auto}
-#dlg h2{font-size:27px}#dlg .sc{font-size:46px;font-weight:800;color:var(--t);line-height:1.2}#dlg p{margin:8px 0 16px}#dlg .go,#dlg .btn{width:100%;margin-top:10px}#dlg svg{width:190px}#dlg textarea{margin-top:8px}
+#dlg h2{font-size:27px}#dlg .sc{font-size:46px;font-weight:800;color:var(--t);line-height:1.2}#dlg p{margin:8px 0 16px}#dlg .go,#dlg .btn{width:100%;margin-top:10px}#dlg svg{width:190px;height:190px}#dlg textarea{margin-top:8px}
 @media(max-width:560px){.top{flex-wrap:wrap}.top p{order:9;flex:1 0 100%}.lap{margin-left:auto}.top h2{font-size:15px}.top p{font-size:13px}.mk{grid-template-columns:1fr}.mk figure{min-height:64px}.mk figure canvas{max-height:84px}.tool .go{margin:0;width:100%}}
 </style>
 <div class="top"><button class="ib" id="back" aria-label="ページ一覧へ"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button><h2 id="ttl"></h2><p id="guide" role="status"></p><span class="lap" id="lap"></span><button class="ib" id="zo" aria-label="小さく">−</button><button class="ib" id="zi" aria-label="大きく">＋</button></div>
