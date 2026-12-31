@@ -119,6 +119,7 @@ textarea{width:100%;min-height:90px;border:2px solid var(--line);border-radius:1
 .seg input:focus-visible+span{outline:3px solid var(--t);outline-offset:2px}
 .box h2+.seg{margin-top:2px}.box .q+.q{margin-top:16px}.box h3{font-size:17px;color:var(--sub);margin-bottom:6px}
 .parent{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;font-size:15px;color:var(--sub)}
+.parent span{flex-basis:100%;margin-bottom:-6px}
 .parent select{min-height:48px;font-size:16px;border-radius:14px;border:2px solid var(--line);background:var(--card);padding:0 10px}
 #start{width:100%;min-height:84px;font-size:32px;margin:6px 0 4px}
 .best{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;color:var(--sub)}
@@ -128,17 +129,19 @@ textarea{width:100%;min-height:90px;border:2px solid var(--line);border-radius:1
 .tryread{font-size:20px;font-weight:800}.tryread b{font-size:40px;color:var(--t);font-variant-numeric:tabular-nums;margin-left:6px}
 .hist ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .hist li{display:grid;grid-template-columns:auto 1fr auto auto;gap:12px;align-items:center;padding:8px 14px;border-radius:14px;background:var(--soft);font-variant-numeric:tabular-nums;font-size:16px}
+.hist .bars li{grid-template-columns:auto 3.2em minmax(0,1fr) auto auto}.hist .bars i{display:block;height:14px;border-radius:7px;background:var(--cl)}.hist .bars li:last-child i{background:var(--hot)}
+.hist b{font-size:20px}.hist ol+h2{margin-top:18px}
+.testday{background:#fff0c2;color:#2c2734;border-color:#ffd54a}.testday h2{color:#2c2734;font-size:26px}.testday p{font-weight:800;margin-top:6px}
+.road i svg.sw6{position:static;width:66%;height:66%}
 .hist .m{font-weight:800;font-size:22px}.hist .pass{color:var(--red)}.hist .d{color:var(--sub);font-size:14px}
 .hist h2{font-size:19px;color:var(--t);margin:6px 0 8px}
 /* もんだいの がめん */
-#quiz{position:fixed;inset:0;z-index:7;display:grid;grid-template-rows:auto auto minmax(0,1fr);background:var(--bg)}
+#quiz{position:fixed;inset:0;z-index:7;display:grid;grid-template-rows:auto minmax(0,1fr);background:var(--bg)}
 #quiz .topb .wrap{gap:14px}
 .prog{flex:1;display:grid;gap:4px}.prog b{font-size:20px;font-variant-numeric:tabular-nums}
 .dots{display:grid;grid-template-columns:repeat(40,1fr);gap:2px}
 .dots i{height:9px;border-radius:4px;background:rgba(255,255,255,.3)}.dots i.on{background:#ffd54a}
-#clock{font:800 clamp(28px,5vw,40px)/1 "M PLUS Rounded 1c",sans-serif;font-variant-numeric:tabular-nums;min-width:5ch;text-align:right}
-#clock.over{color:#ffd54a}
-.tbar{height:12px;background:var(--soft)}.tbar i{display:block;height:100%;width:0;background:var(--hot)}
+#qkind{flex:none;background:#fff;color:var(--ct);border-radius:999px;padding:6px 16px;font-weight:800;font-size:16px;white-space:nowrap}
 .stage{display:grid;place-content:center;justify-items:center;gap:14px 30px;padding:12px max(12px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
 @media (orientation:landscape) and (min-width:700px){.stage{grid-template-columns:auto auto;align-items:center}}
 .probwrap{display:grid;justify-items:center;gap:8px}
@@ -152,7 +155,7 @@ textarea{width:100%;min-height:90px;border:2px solid var(--line);border-radius:1
 #read b{font-size:36px;color:var(--t);font-variant-numeric:tabular-nums;margin-left:4px}
 #read.low b{color:var(--hot)}
 #next{min-height:56px;padding:0 20px;font-size:20px}
-@media (max-width:600px){#quiz .topb .wrap{gap:8px}#next{padding:0 12px;font-size:17px}#clock{font-size:24px}.prog b{font-size:16px}}
+@media (max-width:600px){#quiz .topb .wrap{gap:8px}#next{padding:0 12px;font-size:17px}#qkind{padding:4px 10px;font-size:14px}.prog b{font-size:16px}}
 .shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 #cd{position:fixed;inset:0;display:grid;place-items:center;background:var(--c);color:#fff;font:800 min(40vw,40vh)/1 "M PLUS Rounded 1c",sans-serif;z-index:9}
 #cd.go{font-size:min(16vw,20vh)}
@@ -203,13 +206,14 @@ textarea{width:100%;min-height:90px;border:2px solid var(--line);border-radius:1
   <header class="cover"><div class="wrap">
     <div>
       <div class="label"><span class="grade">1ねんせい</span><h1>けいさん 40もん チャレンジ</h1></div>
-      <p class="say"><b>2ふん</b> いないに ぜんぶ せいかいで ごうかく！</p>
+      <p class="say" id="hiSay"></p>
     </div>
     <div id="hiMas"></div>
   </div></header>
   <div class="wrap grid2">
     <div>
-      <div class="box">
+      <div class="box testday" id="testBox" hidden><h2>きょうは じつりょくテスト！</h2><p>たしざんと ひきざん 40もん。 じかんは、 さいごの もんだいが おわったら わかるよ。</p></div>
+      <div class="box" id="setBox">
         <div class="q"><h3>もんだい</h3>
           <div class="seg">
             <label><input type="radio" name="op" id="op-add" value="add"><span>たしざん</span></label>
@@ -222,17 +226,10 @@ textarea{width:100%;min-height:90px;border:2px solid var(--line);border-radius:1
             <label><input type="radio" name="carry" id="carry-only" value="only"><span>あり</span></label>
             <label><input type="radio" name="carry" id="carry-mix" value="mix" checked><span>まぜる</span></label>
           </div></div>
-        <div class="q"><h3>かいたら つぎへ すすむ</h3>
-          <div class="seg">
-            <label><input type="radio" name="adv" id="adv-f" value="600"><span>はやく</span></label>
-            <label><input type="radio" name="adv" id="adv-n" value="900" checked><span>ふつう</span></label>
-            <label><input type="radio" name="adv" id="adv-s" value="1400"><span>ゆっくり</span></label>
-            <label><input type="radio" name="adv" id="adv-b" value="0"><span>ボタンで</span></label>
-          </div></div>
       </div>
       <button id="start" class="go">スタート ▶</button>
-      <div class="box"><div class="kiseh"><h2>きせかえ</h2><button class="btn" id="goKise">きせかえ ルーム ▶</button></div><p class="sub" style="margin:4px 0 10px">40もんを さいごまで やった ひは、 シールが 1まい。 6まいで アイテムが もらえるよ。</p><div class="road" id="road"></div><p id="roadS"></p></div>
-      <div class="box"><div class="best"><span>じこベスト（ごうかく）</span><strong id="best">まだ なし</strong></div><div class="hist" id="hist1"></div></div>
+      <div class="box"><div class="kiseh"><h2>きせかえ</h2><button class="btn" id="goKise">きせかえ ルーム ▶</button></div><p class="sub" style="margin:4px 0 10px">40もんを さいごまで やった ひは、 シールが 1まい。 6にちめは じつりょくテスト。 おわると アイテムが もらえるよ。</p><div class="road" id="road"></div><p id="roadS"></p></div>
+      <div class="box"><div class="best"><span>じつりょくテストの じこベスト</span><strong id="best">まだ なし</strong></div><p class="sub" id="best0" hidden></p><div class="hist" id="hist1"></div></div>
     </div>
     <div>
       <div class="box">
@@ -244,15 +241,20 @@ textarea{width:100%;min-height:90px;border:2px solid var(--line);border-radius:1
       <div class="box">
         <h2>おうちの かたへ</h2>
         <div class="parent">
-          <span>合格ライン</span>
-          <select id="limit" aria-label="制限時間">
+          <span>実力テストの合格ライン</span>
+          <select id="limit" aria-label="合格の時間">
             <option value="90">1分30秒</option><option value="120" selected>2分</option><option value="150">2分30秒</option><option value="180">3分</option>
           </select>
           <select id="need" aria-label="必要な正解数">
             <option value="40" selected>40問正解</option><option value="39">39問以上</option><option value="38">38問以上</option><option value="36">36問以上</option>
           </select>
+          <span>実力テストの問題</span>
+          <select id="tq" aria-label="実力テストの問題">
+            <option value="mix" selected>たし算・ひき算を混ぜる</option><option value="same">練習で選んだ問題と同じ</option>
+          </select>
         </div>
-        <button class="sw" id="swVoice" role="switch" style="margin-top:8px"><i></i>合格したら声で知らせる</button>
+        <p class="note" style="margin-top:8px">5日練習すると、6日目が実力テストになります。日曜日などに休んでも、続きから進みます。練習では時間を計りません。テストでは時間を計りますが、解いている間は画面に出しません。</p>
+        <button class="sw" id="swVoice" role="switch" style="margin-top:8px"><i></i>全問正解や合格のときに声で知らせる</button>
         <button class="sw" id="swPen" role="switch"><i></i>Apple Pencil を使ったら 指で書けないようにする（手をついて書ける）</button>
         <h3 style="margin:14px 0 6px">記録のひかえ</h3>
         <p class="note">読み取りと採点はこのページの中だけで行い、記録もこのiPadの中だけに保存します。ホーム画面のアイコンを消すと記録も消えるので、ときどきひかえを取ってください。</p>
@@ -269,10 +271,9 @@ textarea{width:100%;min-height:90px;border:2px solid var(--line);border-radius:1
   <div class="topb"><div class="wrap">
     <button class="back" id="quit" aria-label="やめる"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <div class="prog"><b id="pos">1 / 40</b><div class="dots" id="dots"></div></div>
-    <div id="clock">0:00.0</div>
+    <span id="qkind"></span>
     <button class="btn" id="next">つぎへ ▶</button>
   </div></div>
-  <div class="tbar"><i id="tfill"></i></div>
   <div class="stage">
     <div class="probwrap"><div id="prob"></div></div>
     <div class="ans">
@@ -295,7 +296,7 @@ textarea{width:100%;min-height:90px;border:2px solid var(--line);border-radius:1
   <header class="cover" id="rhead"><div class="wrap">
     <div>
       <div class="label"><h1 id="verdict"></h1>
-        <div class="stats"><div><span>タイム</span><strong id="rtime"></strong></div><div><span>せいかい</span><strong id="rscore"></strong></div></div>
+        <div class="stats"><div id="rtimeB"><span>かかった じかん</span><strong id="rtime"></strong></div><div><span>せいかい</span><strong id="rscore"></strong></div></div>
         <p id="why"></p></div>
     </div>
     <div id="rMas"></div>
@@ -617,10 +618,10 @@ function makePad(cv,onStroke){
 PENCIL.bind($('swPen'));
 
 /* ---------- settings ---------- */
-const FIELDS=['op','carry','adv'];
-function readSettings(){const s={};for(const f of FIELDS)s[f]=document.querySelector(`input[name=${f}]:checked`).value;s.limit=+$('limit').value;s.need=+$('need').value;return s}
+const FIELDS=['op','carry'];
+function readSettings(){const s={};for(const f of FIELDS)s[f]=document.querySelector(`input[name=${f}]:checked`).value;s.limit=+$('limit').value;s.need=+$('need').value;s.tq=$('tq').value;return s}
 function applySettings(s){if(!s)return;for(const f of FIELDS){const el=s[f]!=null&&document.querySelector(`input[name=${f}][value="${s[f]}"]`);if(el)el.checked=true}
-  if(s.limit)$('limit').value=s.limit;if(s.need)$('need').value=s.need}
+  if(s.limit)$('limit').value=s.limit;if(s.need)$('need').value=s.need;if(s.tq==='mix'||s.tq==='same')$('tq').value=s.tq}
 document.querySelectorAll('#home input,#home select').forEach(el=>el.addEventListener('change',()=>{store.set(KEY+'.set',readSettings());renderBest()}));
 
 /* ---------- problems ---------- */
@@ -635,7 +636,7 @@ function makeSet(s){
   const bags={};const take=k=>{if(!bags[k]||!bags[k].length)bags[k]=shuffle(POOLS[k]);return bags[k].pop()};
   const ops=s.op==='mix'?['add','sub']:[s.op];const out=[];
   while(out.length<N){
-    const op=ops[out.length%ops.length];const hard=s.carry==='only'||(s.carry==='mix'&&Math.random()<0.6);
+    const op=ops[out.length%ops.length];const hard=s.carry==='only'||(s.carry==='mix'&&out.length%10<6);
     const p=take((op==='add'?'add':'sub')+(hard?'C':'P'));
     const last=out[out.length-1];if(last&&last[0]===p[0]&&last[2]===p[2]&&out.length<N)continue;
     out.push(p)}
@@ -643,15 +644,25 @@ function makeSet(s){
 
 /* ---------- time + history ---------- */
 const fmt=ms=>{const t=Math.max(0,ms)/1000,m=Math.floor(t/60),s=t-m*60;return m+':'+(s<10?'0':'')+s.toFixed(1)};
+// きろく：m 't'＝じつりょくテスト、'p'＝れんしゅう（じかんなし）、m なし＝まえの やりかた（まいかい じかんを はかって いた）
+const hist=()=>{const H=store.get(KEY+'.hist',[]);return Array.isArray(H)?H.filter(h=>h&&typeof h==='object'):[]};
+const tests=()=>hist().filter(h=>h.m==='t');
 const passOf=h=>h.ms<=h.limit*1000&&h.score>=h.need;
+const best=l=>fmt(Math.min(...l.map(h=>h.ms)));
+const day=h=>{const d=new Date(h.at);return `${d.getMonth()+1}/${d.getDate()}`};
 function renderHist(el){
-  const H=store.get(KEY+'.hist',[]).slice(-8).reverse();
-  if(!H.length){el.innerHTML='';return}
-  el.innerHTML='<h2>さいきんの きろく</h2><ol>'+H.map(h=>{const d=new Date(h.at);
-    return `<li><span class="m ${passOf(h)?'pass':''}">${passOf(h)?'○':'△'}</span><span class="d">${d.getMonth()+1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}</span><span>${fmt(h.ms)}</span><span>${h.score}/${N}</span></li>`}).join('')+'</ol>'}
-function renderBest(){$('hiMas').innerHTML=mas(store.get(KEY+'.hist',[]).some(passOf)?'yay':'hi');rRoad($('road'),$('roadS'));
-  const H=store.get(KEY+'.hist',[]).filter(passOf);
-  $('best').textContent=H.length?fmt(Math.min(...H.map(h=>h.ms))):'まだ なし';
+  const T=tests().slice(-6),P=hist().filter(h=>h.m==='p').slice(-6).reverse(),mx=Math.max(...T.map(h=>h.ms),1);
+  el.innerHTML=(T.length?'<h2>じつりょくテストの きろく</h2><ol class="bars">'+T.map(h=>`<li><span class="m ${passOf(h)?'pass':''}">${passOf(h)?'○':'△'}</span><span class="d">${day(h)}</span><i style="width:${Math.max(6,h.ms/mx*100)}%"></i><b>${fmt(h.ms)}</b><span>${h.score}/${N}</span></li>`).join('')+'</ol>':'')
+    +(P.length?'<h2>れんしゅうの きろく</h2><ol>'+P.map(h=>`<li><span class="m ${h.score===N?'pass':''}">${h.score===N?'○':'△'}</span><span class="d">${day(h)}</span><span></span><span>${h.score}/${N}</span></li>`).join('')+'</ol>':'')}
+// きょうの やくわり：5にち れんしゅうしたら、つぎの ひは じつりょくテスト
+const isDone=(k=KS())=>k.last===ONE.today(),isTest=(k=KS())=>!isDone(k)&&k.d%6===5;
+function renderBest(){const k=KS(),t=isTest(k),d=isDone(k);
+  $('hiMas').innerHTML=mas(d?'yay':'hi',k);rRoad($('road'),$('roadS'),k);
+  $('hiSay').textContent=d?'きょうは できたね！ もっと れんしゅうしても いいよ':t?'きょうは じつりょくテスト！ ちからを ためそう':'じかんは きにせず、 ていねいに とこう！';
+  $('testBox').hidden=!t;$('setBox').hidden=t;$('start').textContent=t?'テスト スタート ▶':'れんしゅう スタート ▶';
+  const T=tests().filter(passOf),O=hist().filter(h=>!h.m&&passOf(h));
+  $('best').textContent=T.length?best(T):'まだ なし';
+  $('best0').hidden=!O.length;$('best0').textContent=O.length?`まえの やりかたの じこベスト ${best(O)}`:'';
   renderHist($('hist1'))}
 
 /* ---------- try pad ---------- */
@@ -660,60 +671,61 @@ const tryPad=makePad($('trypad'),ev=>{clearTimeout(tryT);if(ev==='up')tryT=setTi
 $('tryclear').onclick=()=>{tryPad.clear();$('tryval').textContent='―'};
 
 /* ---------- quiz ---------- */
-let Q=null,raf=0,advT=0,readT=0;
-const quizPad=makePad($('pad'),ev=>{
-  clearTimeout(advT);clearTimeout(readT);
-  if(ev!=='up'||!Q)return;
-  readT=setTimeout(showRead,80);
-  if(Q.set.adv>0)advT=setTimeout(()=>{if(quizPad.busy)return;const r=R.read(quizPad.strokes);if(r&&r.conf>=0.55)submit(r)},Q.set.adv)});
+let Q=null,readT=0;
+const quizPad=makePad($('pad'),ev=>{clearTimeout(readT);if(ev==='up'&&Q)readT=setTimeout(showRead,80)});
 function showRead(){const r=R.read(quizPad.strokes),el=$('read');
   el.querySelector('b').textContent=r?r.text:'―';el.classList.toggle('low',!!r&&r.conf<0.55)}
 function show(id){for(const s of['home','quiz','result','kise'])$(s).hidden=s!==id;window.scrollTo(0,0)}
 function start(){
-  const set=readSettings();store.set(KEY+'.set',set);
-  Q={set,list:makeSet(set),i:0,t0:0,res:[]};
-  $('dots').innerHTML='<i></i>'.repeat(N);
+  const set=readSettings(),test=isTest();store.set(KEY+'.set',set);
+  Q={test,set,list:makeSet(test&&set.tq==='mix'?{op:'mix',carry:'mix'}:set),i:0,on:false,t0:0,res:[]};
+  $('dots').innerHTML='<i></i>'.repeat(N);$('qkind').textContent=test?'テスト':'れんしゅう';
   show('quiz');quizPad.size();quizPad.clear();render();
-  const cd=$('cd');cd.hidden=false;let n=3;cd.className='';cd.textContent=n;
-  const tick=()=>{if(!Q)return;n--;if(n>0){cd.textContent=n;setTimeout(tick,700)}
+  if(!test){Q.on=true;return} // れんしゅうは じかんを はからない
+  const cd=$('cd'),me=Q;cd.hidden=false;let n=3;cd.className='';cd.textContent=n;
+  const tick=()=>{if(Q!==me)return;n--;if(n>0){cd.textContent=n;setTimeout(tick,700)}
     else if(n===0){cd.className='go';cd.textContent='スタート！';setTimeout(tick,500)}
-    else{cd.hidden=true;quizPad.clear();Q.t0=performance.now();loop()}};
+    else{cd.hidden=true;quizPad.clear();Q.on=true;Q.t0=performance.now()}};
   setTimeout(tick,700)}
 function render(){const p=Q.list[Q.i];
-  $('prob').textContent=`${p.a} ${p.o} ${p.b} =`;$('pos').textContent=`${Q.i+1} / ${N}`;
+  $('prob').textContent=`${p.a} ${p.o} ${p.b} =`;$('pos').textContent=`${Q.i+1} / ${N}`;$('next').textContent=Q.i===N-1?'おわり ▶':'つぎへ ▶';
   $('dots').querySelectorAll('i').forEach((d,k)=>d.classList.toggle('on',k<Q.i));
   $('read').querySelector('b').textContent='―';$('read').classList.remove('low')}
-function loop(){if(!Q||!Q.t0)return;const ms=performance.now()-Q.t0,lim=Q.set.limit*1000;
-  $('clock').textContent=fmt(ms);$('clock').classList.toggle('over',ms>lim);$('tfill').style.width=Math.min(100,ms/lim*100)+'%';
-  raf=requestAnimationFrame(loop)}
 function submit(r){
-  if(!Q||!Q.t0)return;clearTimeout(advT);clearTimeout(readT);
+  if(!Q||!Q.on)return;clearTimeout(readT);
   const p=Q.list[Q.i];Q.res.push({...p,got:r.value,txt:r.text,fix:false});
   quizPad.clear();Q.i++;
   if(Q.i>=N)finish();else render()}
-$('next').onclick=()=>{if(!Q||!Q.t0)return;const r=R.read(quizPad.strokes);
+$('next').onclick=()=>{if(!Q||!Q.on)return;const r=R.read(quizPad.strokes);
   if(!r){const b=$('pad');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');return}submit(r)};
-$('clear').onclick=()=>{clearTimeout(advT);quizPad.clear();$('read').querySelector('b').textContent='―';$('read').classList.remove('low')};
-$('quit').onclick=()=>{cancelAnimationFrame(raf);clearTimeout(advT);Q=null;$('cd').hidden=true;show('home');renderBest()};
+$('clear').onclick=()=>{clearTimeout(readT);quizPad.clear();$('read').querySelector('b').textContent='―';$('read').classList.remove('low')};
+$('quit').onclick=()=>{clearTimeout(readT);Q=null;$('cd').hidden=true;show('home');renderBest()};
 
 /* ---------- result ---------- */
 let last=null;
 function finish(){
-  const ms=performance.now()-Q.t0;cancelAnimationFrame(raf);
-  const h={at:Date.now(),ms:Math.round(ms),limit:Q.set.limit,need:Q.set.need,score:0,op:Q.set.op};
-  last={h,res:Q.res};Q=null;
-  const H=store.get(KEY+'.hist',[]);H.push(h);store.set(KEY+'.hist',H.slice(-100));
-  const c=countDay();renderResult();rDay(c);show('result');
-  if(c.gift)setTimeout(()=>gift(c.gift),1100)}
-function renderResult(){
-  const {h,res}=last;h.score=res.filter(r=>r.got===r.ans||r.fix).length;
-  const H=store.get(KEY+'.hist',[]);const k=H.findIndex(x=>x.at===h.at);if(k>=0){H[k]=h;store.set(KEY+'.hist',H)}
-  const ok=passOf(h),over=h.ms-h.limit*1000,miss=N-h.score;
-  $('rhead').className='cover'+(ok?' pass':'');$('verdict').textContent=ok?'ごうかく！':'あと すこし！';$('rMas').innerHTML=ok?'<div class="hw pop">'+ONE.hanamaru('#fff')+'</div>'+mas('yay'):mas('think');if(ok)ONE.say('ごうかく！ よく がんばったね');
-  $('rtime').textContent=fmt(h.ms);$('rscore').textContent=`${h.score} / ${N}`;
-  const why=[];if(over>0)why.push(`じかんが あと ${(over/1000).toFixed(1)}びょう はやければ ごうかく`);
-  if(h.score<h.need)why.push(`まちがいを あと ${h.need-h.score}もん へらそう`);
-  $('why').textContent=ok?`${fmt(h.limit*1000)} いないで ${h.need===N?'ぜんもん':h.need+'もん いじょう'} せいかい。よく がんばったね！`:why.join('、')+'。';
+  const t=Q.test,h={at:Date.now(),m:t?'t':'p',score:0,op:Q.set.op};
+  if(t)Object.assign(h,{ms:Math.round(performance.now()-Q.t0),limit:Q.set.limit,need:Q.set.need,op:Q.set.tq==='mix'?'mix':Q.set.op});
+  const prev=tests().pop()||null;last={h,res:Q.res,prev};Q=null;
+  const H=hist();H.push(h);store.set(KEY+'.hist',H.slice(-600));
+  const c=countDay(t);renderResult(true);rDay(c);show('result');
+  if(c.gift)setTimeout(()=>gift(c.gift),t?4000:1100)}
+function renderResult(first){
+  const {h,res,prev}=last,t=h.m==='t';h.score=res.filter(r=>r.got===r.ans||r.fix).length;
+  const H=hist();const k=H.findIndex(x=>x.at===h.at);if(k>=0){H[k]=h;store.set(KEY+'.hist',H)}
+  const miss=N-h.score,ok=t?passOf(h):!miss;
+  $('rhead').className='cover'+(ok?' pass':'');$('verdict').textContent=t?(ok?'ごうかく！':'テスト おわり！'):ok?'ぜんもん せいかい！':'さいごまで できた！';
+  $('rMas').innerHTML=ok?'<div class="hw pop">'+ONE.hanamaru('#fff')+'</div>'+mas('yay'):mas('stand');
+  if(ok&&first)ONE.say(t?'ごうかく！ よく がんばったね':'ぜんもん せいかい！ よく がんばったね');
+  $('rtimeB').hidden=!t;$('again').textContent=t?'れんしゅうを する':'もういちど';$('rtime').textContent=t?fmt(h.ms):'';$('rscore').textContent=`${h.score} / ${N}`;
+  const why=[];
+  if(t){const over=h.ms-h.limit*1000,df=prev?prev.ms-h.ms:0;
+    if(df>=100)why.push(`まえの テストより ${(df/1000).toFixed(1)}びょう はやく なったよ！`);
+    if(ok)why.push('よく がんばったね！');
+    else{if(over>0)why.push(`あと ${(Math.ceil(over/100)/10).toFixed(1)}びょう はやければ ごうかく。`);
+      if(h.score<h.need)why.push(`あと ${h.need-h.score}もん あって いれば ごうかく。`)}}
+  else why.push(ok?'よく がんばったね！':`${miss}もん、 したで たしかめて みよう。`);
+  $('why').textContent=why.join(' ');
   $('fixnote').hidden=!miss&&!res.some(r=>r.fix);
   const order=res.map((r,i)=>[r,i]).sort((a,b)=>((a[0].got===a[0].ans)-(b[0].got===b[0].ans))||a[1]-b[1]);
   $('cards').innerHTML=order.map(([r,i])=>{const good=r.got===r.ans,cls=good?'ok':r.fix?'ok fix':'ng';
@@ -721,7 +733,8 @@ function renderResult(){
     return `<li class="${cls}">${good?inner:`<button data-i="${i}" aria-label="${r.a}${r.o}${r.b} の まるつけを かえる">${inner}</button>`}</li>`}).join('');
   renderHist($('hist2'))}
 $('cards').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const r=last.res[+b.dataset.i];r.fix=!r.fix;renderResult()});
-$('again').onclick=start;$('start').onclick=start;
+$('again').onclick=start; // きょうの ぶんが おわった あとは れんしゅうに なる
+$('start').onclick=start;
 $('home-btn').onclick=()=>{show('home');renderBest()};
 
 /* ---------- きせかえ（40もんを さいごまで やった ひを かぞえ、6にちごとに アイテム） ---------- */
@@ -750,14 +763,16 @@ function mas(pose,k=KS()){
   const g=sl=>on.filter(w=>w.s===sl).map(w=>w.d).join(''),[hx,hy]=HAND[pose]||HAND.hi,h=g('hand');
   return ONE.mascot('block',pose).replace(/(<ellipse[^>]*opacity="\.15"\/>)/,'$1'+g('back')).replace(/<\/svg>$/,g('neck')+g('face')+g('head')+(h?`<g transform="translate(${hx} ${hy})">${h}</g>`:'')+'</svg>')}
 const itemPic=w=>`<svg class="wpic" viewBox="${w.vb}" aria-hidden="true">${w.d}</svg>`;
+const SW6='<svg class="sw6" viewBox="0 0 48 48" role="img" aria-label="じつりょくテスト"><path d="M19 3h10v6H19z" fill="#ee7a2f"/><circle cx="24" cy="28" r="16" fill="#fff" stroke="#ee7a2f" stroke-width="5"/><path d="M24 28V18M24 28l7 4" stroke="#2a2333" stroke-width="3.500" stroke-linecap="round"/></svg>';
 // きょう はじめて 40もんを おえたら 1にち ふやす（やすんでも へらない）
-function countDay(){const k=KS(),t=ONE.today();if(k.last===t)return{k,add:false};
+function countDay(test){const k=KS(),t=ONE.today();if(k.last===t||(k.d%6===5&&!test))return{k,add:false}; // 6にちめは テストで すすむ
   k.d++;k.last=t;store.set(KEY+'.kise',k);const n=k.d/6;return{k,add:true,gift:Number.isInteger(n)&&n<=WEAR.length?WEAR[n-1]:null}}
 function rRoad(el,txt,k=KS()){
   const today=k.last===ONE.today(),pos=k.d>0&&k.d%6===0&&today?6:k.d%6,all=items(k)>=WEAR.length;
   const got=pos===6?WEAR[k.d/6-1]:null,next=WEAR[Math.min(items(k),WEAR.length-1)];
-  el.innerHTML=[0,1,2,3,4,5].map(i=>i<pos?`<i class="on">${ONE.sticker(i,COL[i%5])}<span>${i+1}</span></i>`:`<i class="${i===pos&&!today?'now':''}"><span>${i+1}</span></i>`).join('')+`<i class="gift" title="ごほうび">${got?itemPic(got):all?'★':'？'}</i>`;
-  txt.textContent=all&&pos!==6?'アイテムが ぜんぶ そろったよ！':got?`「${got.n}」を てに いれたよ！`:(today?'きょうの シールは もらったよ。 ':'')+`あと ${6-pos}にちで、 きせかえアイテムが もらえるよ。`}
+  el.innerHTML=[0,1,2,3,4,5].map(i=>i<pos?`<i class="on">${ONE.sticker(i,COL[i%5])}<span>${i+1}</span></i>`:`<i class="${i===pos&&!today?'now':''}">${i===5?SW6:`<span>${i+1}</span>`}</i>`).join('')+`<i class="gift" title="ごほうび">${got?itemPic(got):all?'★':'？'}</i>`;
+  const tst=pos===5?(today?'つぎは じつりょくテスト！':'きょうは じつりょくテスト！'):`あと ${5-pos}にち れんしゅうしたら、 じつりょくテスト。`;
+  txt.textContent=got?`「${got.n}」を てに いれたよ！`:pos===6?'じつりょくテストが おわったよ！':(today?'きょうの シールは もらったよ。 ':'')+tst+(all?'':' おわると アイテムが もらえるよ。')}
 function rDay(c){const k=c.k;$('dayT').textContent=c.add?'きょうの シール ゲット！':'きょうの シールは もう もらったよ';
   rRoad($('road2'),$('dayS'),k);if(!c.add)$('dayS').textContent='シールは 1にち 1まい。 また あした やろうね。'}
 function rKise(){const k=KS(),n=items(k);
