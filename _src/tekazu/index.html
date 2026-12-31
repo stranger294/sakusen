@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>へらせ！テカズくん</title>
+<meta name="claude:search" content="中学生向けの段取りゲーム。むだな手かずをふやしてしまうタコのテカズくんに、同じことをもっと短い手順でやる方法を教える。シミュレーション、分解、一般化、抽象化、組み合わせの5つの考え方を、11種類88問と毎回変わるミックス問題で練習する。クリアすると手順がプログラム風に表示される。自分の予定を入れて順番を考える道具つき。青緑のノート風。効率、手順、最短、プログラミング的思考、パズル。">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="テカズくん">
+<meta name="theme-color" content="#0b7a8a">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="cover" id="cover"><span class="deco" aria-hidden="true">手</span><div class="wrap"><div><div class="label"><p>中学1年　段取りとプログラムの考え方</p><h1>へらせ！テカズくん</h1><p>同じことを、もっと短い手順で</p></div><div class="say1" id="say1">いつも手かずがふえちゃうんだ。</div></div><div id="cmas"></div></div></header>
+<div class="topb" id="topb" hidden><div class="wrap w"><button id="back" aria-label="もどる"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><ol class="steps" id="steps" aria-label="考える順番"></ol></div></div>
+<main><div class="wrap" id="view"></div></main>
+<nav class="tabs" id="tabs" aria-label="画面の切りかえ">
+<button data-v="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>ホーム</button>
+<button data-v="own"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h9M4 12h14M4 18h6M17 4v4M21 10v4M14 16v4"/></svg>自分の段取り</button>
+<button data-v="waza"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.700 5.800 6.300.7-4.700 4.300 1.300 6.200L12 16.900 6.400 20l1.300-6.200L3 9.500l6.300-.7z"/></svg>技とアイテム</button>
+<button data-v="kiroku"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6M3 20h18"/></svg>記録</button>
+</nav>
+<script src="engine.js"></script>
+<script src="stages.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
