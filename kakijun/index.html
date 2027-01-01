@@ -140,7 +140,7 @@ textarea{width:100%;min-height:90px;border:2px solid var(--line);border-radius:1
 .read{font-size:16px;line-height:1.6;margin-top:4px}
 .read em{font-style:normal;font-size:13px;color:#fff;background:var(--k);border-radius:8px;padding:0 7px;margin-right:6px}
 .rounds{display:flex;gap:5px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--sub);margin-top:8px}
-.rounds i{width:30px;height:30px;border-radius:50%;border:2.5px dashed var(--line);display:block}
+.rounds i{flex:0 1 30px;aspect-ratio:1;border-radius:50%;border:2.5px dashed var(--line);display:block}
 .rounds i svg{width:100%;height:100%;display:block}.rounds i.f{border:0}
 .steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:6px;margin-top:6px}
 .steps div{position:relative;aspect-ratio:1;background:#fff;border:2.5px solid #e9e3d9;border-radius:10px}
@@ -201,8 +201,12 @@ textarea{width:100%;min-height:90px;border:2px solid var(--line);border-radius:1
 .giftp{width:min(260px,70%);margin:18px auto 8px}.giftp .wpic{width:100%;height:170px}.giftp .mas{width:150px;margin:0 auto;padding-top:20px}
 #gM>div{width:min(560px,100%);text-align:center}
 .ch.tdy{outline:4px solid #ffd54a;outline-offset:1px}
-.ch.lk{background:none;border:2.5px dashed var(--line);color:var(--sub);opacity:.6}
-.ch.lk .lock{position:absolute;right:4px;top:4px;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+.ch.dim{opacity:.38;border-style:dashed}
+.ch.sel{background:#ffd54a;outline:4px solid #2c2734;outline-offset:1px}
+.slots i.no{background:none;border:3px dashed #b98a12;color:#8a6508;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;font-size:30px}.slots i.cur{outline:4px solid #2c2734;outline-offset:1px}
+.pickb{position:sticky;top:calc(env(safe-area-inset-top) + 78px);z-index:4;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between;background:#ffd54a;color:#2c2734;border-bottom:7px solid #d9a50f;border-radius:24px;padding:14px 18px;margin-top:14px}
+.pickb b{font-size:20px;flex:1 1 200px;line-height:1.4}.pickb .go{min-height:58px;font-size:20px;padding:6px 24px}
+.topb .back+h2{min-width:0}
 .tip{background:var(--card);border:2px solid var(--line);color:var(--t);border-radius:18px;padding:10px 16px;font-weight:800;margin:14px 0 0}
 @media (max-width:600px){.cta{padding:14px 16px;gap:10px;min-height:96px}.cta .play{width:52px;height:52px}.cta .slots{grid-column:1/-1;justify-content:center}.slots i{width:54px;height:54px;font-size:32px}.menu.sub3{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.sub3 .tile{padding:12px 4px}.sub3 .tile b{font-size:15px}.sub3 .tile span{font-size:13px}.sub3 .tile svg{width:54px}.road{gap:5px}.wgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.kbox{grid-template-columns:minmax(0,1fr)}.tabs{gap:2px;padding-left:4px;padding-right:4px}.tabs button{font-size:12px;padding:4px 0}}
 @media (orientation:portrait),(max-width:760px){
@@ -226,8 +230,8 @@ textarea{width:100%;min-height:90px;border:2px solid var(--line);border-radius:1
   <div class="wrap">
     <button class="cta" id="cta"><span class="play"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></span><span><b class="h" id="ctaT"></b><span class="s" id="ctaS"></span></span><span class="slots kt" id="ctaN"></span></button>
     <div class="menu sub3">
-      <button class="tile" data-go="renshu"><svg viewBox="0 0 86 86"><rect x="6" y="6" width="74" height="74" rx="14" fill="#fff8ee" stroke="#ee7a2f" stroke-width="4"/><path d="M43 10v66M10 43h66" stroke="#f3c79f" stroke-width="2" stroke-dasharray="4 4"/><path d="M24 30h38M43 18v52M30 58c6-6 10-10 13-18M56 58c-6-6-10-10-13-18" stroke="#2c2734" stroke-width="6" stroke-linecap="round" fill="none" opacity=".25"/><circle cx="24" cy="30" r="7" fill="#e0412f"/><text x="24" y="34" font-size="10" text-anchor="middle" fill="#fff" font-weight="800">1</text></svg><div><b>もじを えらぶ</b><span>かいた もじは なんどでも</span></div></button>
-      <button class="tile" data-go="test"><svg viewBox="0 0 86 86"><rect x="10" y="6" width="66" height="74" rx="12" fill="#fff" stroke="#2f72c4" stroke-width="4"/><path d="M22 24h42M22 38h42M22 52h26" stroke="#c9d8ef" stroke-width="5" stroke-linecap="round"/><g transform="translate(46 44) scale(.32)"><svg class="hana" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="#e2483d" stroke-width="5" stroke-linecap="round"><path d="M60.0 24.0A12 12 0 1 1 83.1 32.4A12 12 0 1 1 95.5 53.7A12 12 0 1 1 91.2 78.0A12 12 0 1 1 72.3 93.8A12 12 0 1 1 47.7 93.8A12 12 0 1 1 28.8 78.0A12 12 0 1 1 24.5 53.7A12 12 0 1 1 36.9 32.4A12 12 0 1 1 60.0 24.0"/><path d="M60 34a26 26 0 1 1-26 26 18 18 0 0 1 18-18 12 12 0 0 1 12 12"/></g></svg></g></svg><div><b>テスト</b><span>かいた もじで ちょうせん</span></div></button>
+      <button class="tile" data-go="renshu"><svg viewBox="0 0 86 86"><rect x="6" y="6" width="74" height="74" rx="14" fill="#fff8ee" stroke="#ee7a2f" stroke-width="4"/><path d="M43 10v66M10 43h66" stroke="#f3c79f" stroke-width="2" stroke-dasharray="4 4"/><path d="M24 30h38M43 18v52M30 58c6-6 10-10 13-18M56 58c-6-6-10-10-13-18" stroke="#2c2734" stroke-width="6" stroke-linecap="round" fill="none" opacity=".25"/><circle cx="24" cy="30" r="7" fill="#e0412f"/><text x="24" y="34" font-size="10" text-anchor="middle" fill="#fff" font-weight="800">1</text></svg><div><b>じゆう れんしゅう</b><span>すきな もじを なんどでも</span></div></button>
+      <button class="tile" data-go="test"><svg viewBox="0 0 86 86"><rect x="10" y="6" width="66" height="74" rx="12" fill="#fff" stroke="#2f72c4" stroke-width="4"/><path d="M22 24h42M22 38h42M22 52h26" stroke="#c9d8ef" stroke-width="5" stroke-linecap="round"/><g transform="translate(46 44) scale(.32)"><svg class="hana" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="#e2483d" stroke-width="5" stroke-linecap="round"><path d="M60.0 24.0A12 12 0 1 1 83.1 32.4A12 12 0 1 1 95.5 53.7A12 12 0 1 1 91.2 78.0A12 12 0 1 1 72.3 93.8A12 12 0 1 1 47.7 93.8A12 12 0 1 1 28.8 78.0A12 12 0 1 1 24.5 53.7A12 12 0 1 1 36.9 32.4A12 12 0 1 1 60.0 24.0"/><path d="M60 34a26 26 0 1 1-26 26 18 18 0 0 1 18-18 12 12 0 0 1 12 12"/></g></svg></g></svg><div><b>テスト</b><span>シールの もじで ちょうせん</span></div></button>
       <button class="tile" data-go="kiroku"><svg viewBox="0 0 86 86"><rect x="8" y="10" width="70" height="66" rx="14" fill="#fff" stroke="#3a8a5c" stroke-width="4"/><g transform="translate(14 18) scale(.26)"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6l13 27 30 4-22 21 5 30-26-14-26 14 5-30L7 37l30-4z" fill="#ee7a2f" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg></g><g transform="translate(44 18) scale(.26)"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="#d94f78" stroke="#fff" stroke-width="4"><circle cx="50" cy="26" r="20"/><circle cx="72.82535639108369" cy="42.58359213500126" r="20"/><circle cx="64.10684605501936" cy="69.41640786499873" r="20"/><circle cx="35.89315394498065" cy="69.41640786499875" r="20"/><circle cx="27.174643608916313" cy="42.58359213500127" r="20"/></g><circle cx="50" cy="50" r="15" fill="#ffd54a" stroke="#fff" stroke-width="4"/></svg></g><g transform="translate(14 46) scale(.26)"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 88C18 64 8 46 14 30c6-16 28-18 36 0 8-18 30-16 36 0 6 16-4 34-36 58z" fill="#2f72c4" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg></g><circle cx="57" cy="59" r="11" fill="none" stroke="#d6cfc3" stroke-width="3" stroke-dasharray="4 3"/></svg><div><b>シールちょう</b><span>あつめた シールを みよう</span></div></button>
     </div>
     <div class="box"><div class="boxh"><h2 id="roadT"></h2><b id="roadN" class="sub"></b></div><div class="road" id="road"></div><p class="sub" id="roadS" style="margin-top:12px"></p></div>
@@ -237,12 +241,21 @@ textarea{width:100%;min-height:90px;border:2px solid var(--line);border-radius:1
 
 <!-- れんしゅう：もじを えらぶ -->
 <section id="vRenshu" hidden>
-  <div class="topb"><div class="wrap"><button class="back" data-go="home" aria-label="ホームへ"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2>れんしゅう：もじを えらぼう</h2></div></div>
+  <div class="topb"><div class="wrap"><button class="back" data-go="home" aria-label="ホームへ"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2>じゆう れんしゅう</h2></div></div>
   <div class="wrap">
     <p class="tip" id="rTip"></p>
     <div class="secs" id="rSecs"></div>
     <div class="sheet" id="sheet"></div>
-    <p class="note" style="margin-top:12px">7かい かけたら シールが もらえるよ。 シールの もじは、 なんどでも れんしゅう できるよ。</p>
+  </div>
+</section>
+
+<!-- きょうの もじを えらぶ -->
+<section id="vErabu" hidden>
+  <div class="topb"><div class="wrap"><button class="back" data-go="home" aria-label="ホームへ"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2>きょうの もじを えらぼう</h2></div></div>
+  <div class="wrap">
+    <div class="pickb"><b id="eT"></b><span class="slots kt" id="eN"></span><span class="chips"><button class="btn" id="eAuto">おまかせ</button><button class="go" id="eGo">はじめる ▶</button></span></div>
+    <div class="secs" id="eSecs"></div>
+    <div class="sheet" id="eSheet"></div>
   </div>
 </section>
 
@@ -250,7 +263,7 @@ textarea{width:100%;min-height:90px;border:2px solid var(--line);border-radius:1
 <section id="vTest" hidden>
   <div class="topb"><div class="wrap"><button class="back" data-go="home" aria-label="ホームへ"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2>テスト：ばんごうなしで かこう</h2></div></div>
   <div class="wrap">
-    <p class="tip">7かい かけた もじから だすよ。 テストは なんどでも できるよ。</p>
+    <p class="tip">シールの もじから だすよ。 なんどでも できるよ。</p>
     <div class="box"><h2>どの もじ？</h2><div class="chips" id="tSec"></div></div>
     <div class="box" id="tRangeBox"><h2>はんい</h2><div class="chips" id="tRange"></div></div>
     <div class="box"><h2>もんだいの かず</h2><div class="chips" id="tNum"></div></div>
@@ -272,9 +285,10 @@ textarea{width:100%;min-height:90px;border:2px solid var(--line);border-radius:1
     <div class="box"><h2>がんばった ひ</h2><p class="sub" style="margin-bottom:10px">れんしゅうか テストを した ひに シールが はられるよ（4しゅうかん）。</p><div class="cal" id="cal"></div></div>
     <div class="box"><h2>もじの シール</h2><p class="sub" id="stkSum" style="margin-bottom:10px"></p><div id="stkAll"></div></div>
     <div class="box"><h2>おうちの かたへ</h2>
-      <h3 style="font-size:17px;margin:0 0 6px">1日に書く、新しい文字の数</h3>
+      <h3 style="font-size:17px;margin:0 0 6px">1日にテストする文字の数</h3>
       <div class="chips" id="limC"></div>
       <p class="note" id="limS" style="margin:8px 0 14px"></p>
+      <button class="sw" id="swTr" role="switch"><i></i>テストで うすい字を出す（切ると、見本を見て何もないマスに書く）</button>
       <button class="sw" id="swVoice" role="switch"><i></i>声で 書き順の まちがいを 知らせる</button>
       <button class="sw" id="swPen" role="switch"><i></i>Apple Pencil を使ったら 指で書けないようにする（手をついて書ける）</button>
       <h3 style="font-size:17px;margin:14px 0 6px">記録のひかえ</h3>
@@ -511,12 +525,12 @@ const ONE = (() => {
 <script>
 {
 const D = JSON.parse(document.getElementById('data').textContent);
-const NS = 'http://www.w3.org/2000/svg', N = 32, ROUNDS = 7;
+const NS = 'http://www.w3.org/2000/svg', N = 32, DRILL = 8;
 const $ = id => document.getElementById(id), esc = ONE.esc;
 const SEC = { hira: {name:'ひらがな', c:'#d94f78'}, kata: {name:'カタカナ', c:'#2f72c4'}, kanji: {name:'かんじ', c:'#3a8a5c'} };
 const GOJ = ['あいうえお','かきくけこ','さしすせそ','たちつてと','なにぬねの','はひふへほ','まみむめも','や ゆ よ','らりるれろ','わ   を','ん    '];
-const OPAC = [.32,.27,.22,.18,.14,.1,.07];
-const ST = ONE.store('ichinen-kakijun', {v: 1, p: {}, r: {}, days: {}, lim: 3, today: {d: 0, ids: [], ok: [], g: false}, plan: {d: 0, last: 0}, wear: {}, voice: true, pen: true, sec: 'hira', t: {sec: 'hira', num: 10, mode: 'trace', pick: {}}});
+const OPAC = [.34,.31,.28,.25,.22,.19,.16,.13];
+const ST = ONE.store('ichinen-kakijun', {v: 1, p: {}, r: {}, days: {}, stk: {}, lim: 3, today: {d: 0, ids: [], ok: [], cur: {}, g: false}, plan: {d: 0, last: 0}, wear: {}, voice: true, pen: true, sec: 'hira', t: {sec: 'hira', num: 10, mode: 'trace', pick: {}}});
 const st = () => ST.data;
 ONE.setVoice(() => st().voice);
 const say = ONE.say;
@@ -527,43 +541,45 @@ const kColor = s => document.documentElement.style.setProperty('--k', SEC[s].c);
 const pos = {}; D.hira.forEach((e, i) => pos[e.c] = i);
 
 // ================= 1にちの もじ・6にちごとの アイテム =================
-// ・あたらしく かける もじは 1にち lim もじまで。7かい かけた もじ（シールの もじ）は せいげんなし
-// ・きょうの もじを ぜんぶ 7かい かくと 1ぽ すすむ。6ぽごとに アイテム。やすんでも へらない（よみとりと おなじ）
+// 1. すきな もじを lim もじ えらぶ（シールの ない もじから）
+// 2. 1もじずつ、ばんごうなしで テスト。 あっていれば シール
+// 3. まちがえたら、かきじゅんを みながら DRILL かい かいて、もういちど テスト（あうまで くりかえす）
+// 4. ぜんぶに シールが ついたら 1ぽ すすむ。6ぽごとに アイテム。やすんでも へらない（よみとりと おなじ）
+// じゆう れんしゅうは いつでも なんどでも。テストなし・シールなし
+// きろく：stk = シールの もじ、p = かいた かいすう、today.cur = {m: 't'テスト・'d'れんしゅう, n: かいた かい, f: まちがえた かい}
 const LIMS = [1, 2, 3, 4, 5];
 const dayNo = (d = new Date()) => Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
 const ALL = Object.keys(SEC).flatMap(s => D[s].map((e, i) => ({s, i, c: e.c, id: idOf(s, i)})));
 const byId = Object.fromEntries(ALL.map(x => [x.id, x]));
-const fin = x => cnt(x.c) >= ROUNDS;
+const fin = x => !!st().stk[x.c];
 const left = () => ALL.filter(x => !fin(x)).length;
-function T() { // きょうの きろく（ひが かわったら あたらしく する）
-  if (st().today.d !== dayNo()) st().today = {d: dayNo(), ids: [], ok: [], g: left() === 0};
+function T() { // きょうの きろく。ひが かわったら あたらしくし、れんしゅうの とちゅうの もじだけ ひきつぐ
+  const o = st().today;
+  if (o.d !== dayNo()) {
+    const keep = o.ids.filter(id => !o.ok.includes(id) && o.cur[id] && o.cur[id].f && !fin(byId[id])).slice(0, st().lim);
+    st().today = {d: dayNo(), ids: keep, ok: [], cur: Object.fromEntries(keep.map(id => [id, o.cur[id]])), g: left() === 0};
+  }
   return st().today;
 }
 const dayDone = () => st().plan.last === dayNo();
-const room = () => Math.max(0, st().lim - T().ids.length);
-const canOpen = x => fin(x) || T().ids.includes(x.id) || room() > 0;
 const items = () => Math.min(WEAR.length, Math.floor(st().plan.d / 6));
 const need = () => T().g ? st().lim : Math.min(st().lim, T().ok.length + left());
-function todayList() { // きょう はじめた もじ ＋ つぎの おすすめ
-  const t = T(), l = t.ids.map(id => byId[id]), add = a => a.forEach(x => { if (l.length < need() && !l.includes(x)) l.push(x); });
-  if (t.g) { add(weak().map(w => byId[idOf(w.s, w.i)])); add(ALL.slice().sort((a, b) => cnt(a.c) - cnt(b.c))); }
-  else {
-    const rest = ALL.filter(x => !fin(x)), inSec = x => x.s === st().sec ? 0 : 1;
-    add(rest.filter(x => cnt(x.c) > 0)); add(rest.sort((a, b) => inSec(a) - inSec(b)));
-  }
-  return l;
+const chosen = () => T().ids.length >= need();
+const nextToday = () => { const id = T().ids.find(id => !T().ok.includes(id)); return id ? byId[id] : null; };
+const curOf = x => T().cur[x.id] || (T().cur[x.id] = {m: 't', n: 0, f: 0});
+function adopt(x, c) { // よなかを またいでも とちゅうの もじを なくさない
+  const t = T(); if (!t.ids.includes(x.id) && t.ids.length < need()) t.ids.push(x.id); t.cur[x.id] = c;
 }
-const nextToday = () => todayList().find(x => !T().ok.includes(x.id));
 function checkDay() {
   if (dayDone() || !T().ok.length || T().ok.length < need()) return null;
   const pl = st().plan; pl.d++; pl.last = dayNo();
   return {item: pl.d % 6 === 0 && pl.d / 6 <= WEAR.length ? WEAR[pl.d / 6 - 1] : null};
 }
-function countRound(x, before) { // 1かい かきおわる たびに よぶ
-  const t = T(), now = cnt(x.c);
-  if ((before < ROUNDS || (t.g && t.ids.length < st().lim)) && !t.ids.includes(x.id)) t.ids.push(x.id);
-  if ((now === ROUNDS || (t.g && t.ids.includes(x.id))) && !t.ok.includes(x.id)) t.ok.push(x.id);
-  return checkDay();
+function closeAll() { animTok++; prSeq++; QD = null; ['pr', 'qz', 'res', 'fin'].forEach(id => $(id).hidden = true); document.body.style.overflow = ''; }
+function dayGo() { // きょうの つづきへ
+  const x = nextToday(); closeAll();
+  if (!x) return location.hash === '#home' || !location.hash ? route() : void (location.hash = 'home');
+  curOf(x).m === 'd' ? openPr(x.s, x.i, 'drill') : openDay(x);
 }
 // ---- きせかえ ----
 const SLOT = {head: 'あたま', face: 'めがね', neck: 'くび', hand: 'てに もつ', back: 'せなか'};
@@ -601,20 +617,15 @@ function pop(html) { $('gB').innerHTML = html; $('gM').hidden = false; $('gN').o
 function gift(x) {
   pop(`<h2 style="font-size:26px">6にち できたね！<br>アイテムを てに いれたよ</h2><div class="giftp pop">${itemPic(x)}</div><p class="ask">${x.n}</p><div class="acts" style="margin-top:14px"><button class="go" id="gY">つけて みる</button><button class="btn" id="gN">あとで</button></div>`);
   say(`6にち できたね！ ${x.n}を てに いれたよ`);
-  $('gY').onclick = () => { st().wear[x.s] = x.id; ST.save(); $('gM').hidden = true; animTok++; $('pr').hidden = true; document.body.style.overflow = ''; if (location.hash === '#kise') route(); else location.hash = 'kise'; };
+  $('gY').onclick = () => { st().wear[x.s] = x.id; ST.save(); $('gM').hidden = true; closeAll(); if (location.hash === '#kise') route(); else location.hash = 'kise'; };
 }
-function locked() {
-  const t = nextToday();
-  pop(`<div class="giftp">${mas('stand')}</div><p class="ask">あたらしい もじは 1にち ${st().lim}もじ まで</p><p style="margin:6px 0 16px">${dayDone() || !t ? 'つづきは また あした！' : `きょうの 「${esc(t.c)}」を さきに かこう。`}<br>シールの もじは、 なんどでも かけるよ。</p><div class="acts"><button class="go" id="gN">わかった</button></div>`);
-}
-
 // ---------- がめんの きりかえ ----------
-const VIEWS = ['home', 'renshu', 'test', 'kise', 'kiroku'];
+const VIEWS = ['home', 'erabu', 'renshu', 'test', 'kise', 'kiroku'];
 function route() {
   const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home';
   VIEWS.forEach(x => $('v' + x[0].toUpperCase() + x.slice(1)).hidden = x !== v);
-  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.go === v));
-  ({home: renderHome, renshu: renderRenshu, test: renderTest, kise: renderKise, kiroku: renderKiroku})[v]();
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.go === (v === 'erabu' ? 'home' : v)));
+  ({home: renderHome, erabu: renderErabu, renshu: renderRenshu, test: renderTest, kise: renderKise, kiroku: renderKiroku})[v]();
   window.scrollTo(0, 0);
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) location.hash = b.dataset.go; });
@@ -624,38 +635,78 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && $(
 // ---------- ホーム ----------
 function renderHome() {
   const d = st().days[ONE.today()] || {r: 0, t: 0, ok: 0};
-  const total = Object.values(st().p).filter(n => n >= ROUNDS).length;
-  const pl = st().plan, dn = dayDone(), l = todayList(), t = T(), rest = l.filter(x => !t.ok.includes(x.id)), nx = rest[0], k = dn && pl.d % 6 === 0 ? 6 : pl.d % 6, w = Math.max(0, Math.floor((pl.d - (k === 6 ? 1 : 0)) / 6)), it = WEAR[w];
+  const total = ALL.length - left();
+  const pl = st().plan, dn = dayDone(), t = T(), nx = nextToday(), all = chosen() && !nx, c = nx && t.cur[nx.id], k = dn && pl.d % 6 === 0 ? 6 : pl.d % 6, w = Math.max(0, Math.floor((pl.d - (k === 6 ? 1 : 0)) / 6)), it = WEAR[w];
   $('hiMas').innerHTML = mas(dn ? 'yay' : 'hi');
-  $('hiSay').textContent = dn ? 'きょうも 1ぽ すすんだね！' : k === 5 ? 'きょう できたら アイテムが もらえるよ！' : t.ids.length ? 'つづきから かこう！' : 'いっしょに かこう！';
-  $('ctaT').textContent = dn && !nx ? 'きょうは できたね！' : t.g ? 'きょうの ふくしゅう' : 'きょうの もじ';
-  $('ctaS').textContent = dn && !nx ? 'シールの もじは なんどでも かけるよ' : t.g ? `すきな もじを あと ${rest.length}もじ` : `あと ${rest.length}もじ。 7かいずつ かこう`;
-  $('ctaN').innerHTML = l.map(x => t.ok.includes(x.id) ? `<i class="ok">${esc(x.c)}${ONE.sticker(x.i, SEC[x.s].c)}</i>` : `<i>${esc(x.c)}<u style="--p:${t.g ? 0 : cnt(x.c) / ROUNDS}"></u></i>`).join('');
+  $('hiSay').textContent = dn ? 'きょうも 1ぽ すすんだね！' : k === 5 ? 'きょう できたら アイテムが もらえるよ！' : t.ok.length || c ? 'つづきから かこう！' : 'いっしょに かこう！';
+  const more = need() - t.ids.length;
+  $('ctaT').textContent = all ? 'きょうは できたね！' : more > 0 ? (t.ids.length ? `あと ${more}もじ えらぼう` : `${more}もじ えらぼう`) : 'きょうの テスト';
+  $('ctaS').textContent = all ? 'ほかの もじも じゆうに れんしゅう できるよ' : more > 0 ? 'すきな もじで テストに ちょうせん' : c && c.m === 'd' ? `「${nx.c}」を あと ${DRILL - c.n}かい れんしゅう` : c && c.f ? `「${nx.c}」を もういちど テスト` : `「${nx.c}」を ばんごうなしで かこう`;
+  $('ctaN').innerHTML = slotHTML(t.ids.map(id => byId[id]));
   $('roadT').textContent = it ? `${w + 1}つめの アイテムまで` : 'アイテム ぜんぶ ゲット！'; $('roadN').textContent = `ぜんぶで ${pl.d}にち できたよ`;
   $('road').innerHTML = [0, 1, 2, 3, 4, 5].map(i => i < k ? `<i class="on">${ONE.sticker(i, ['#ee7a2f', '#d94f78', '#2f72c4', '#3a8a5c', '#0c857b'][i % 5])}<span>${i + 1}</span></i>` : `<i class="${i === k ? 'now' : ''}">${i + 1}</i>`).join('') + `<i class="gift">${k === 6 && it ? itemPic(it) : '？'}</i>`;
   $('roadS').textContent = !it ? 'これからも すきな もじを かこうね。' : k === 6 ? 'アイテムを もらったよ。 「きせかえ」で つけてね。' : `あと ${6 - k}にちで もらえるよ。 おやすみしても へらないよ。`;
   $('todayBox').innerHTML = `<div><span class="sub">れんしゅう</span><b>${d.r}<small style="font-size:16px"> かい</small></b></div><div><span class="sub">テスト せいかい</span><b>${d.ok}<small style="font-size:16px"> / ${d.t}</small></b></div><div><span class="sub">もじの シール</span><b>${total}<small style="font-size:16px"> まい</small></b></div>`;
 }
 
-$('cta').onclick = () => { const x = nextToday(); if (x && !(dayDone() && !room() && T().ok.length >= T().ids.length)) openPr(x.s, x.i); else location.hash = 'renshu'; };
+$('cta').onclick = () => { if (!chosen()) location.hash = 'erabu'; else if (nextToday()) dayGo(); else location.hash = 'renshu'; };
+function slotHTML(l) {
+  const t = T(), nx = nextToday();
+  return l.map(x => t.ok.includes(x.id) ? `<i class="ok">${esc(x.c)}${ONE.sticker(x.i, SEC[x.s].c)}</i>` : `<i class="${nx === x && chosen() ? 'cur' : ''}">${esc(x.c)}${t.cur[x.id] && t.cur[x.id].m === 'd' ? `<u style="--p:${t.cur[x.id].n / DRILL}"></u>` : ''}</i>`).join('') + '<i class="no">？</i>'.repeat(Math.max(0, need() - l.length));
+}
+
+// ---------- きょうの もじを えらぶ ----------
+let pick = [];
+const canPick = x => T().g || !fin(x);
+function gridHTML(s, cell) {
+  return s === 'kanji' ? `<div class="kgrid">${D.kanji.map((_, i) => cell('kanji', i)).join('')}</div>`
+    : `<div class="goj">${GOJ.map(col => [...col].map(h => h === ' ' ? '<span class="blank"></span>' : cell(s, pos[h])).join('')).join('')}</div>`;
+}
+function renderErabu() {
+  if (chosen()) { pick = []; return void (location.hash = 'home'); }
+  const t = T(), s = st().sec, n = need(); kColor(s);
+  pick = pick.filter(x => canPick(x) && !t.ids.includes(x.id)).slice(0, n - t.ids.length);
+  const r = n - t.ids.length - pick.length;
+  $('eT').textContent = r ? `すきな もじを あと ${r}もじ えらんでね` : 'この もじで テストするよ。 いいかな？';
+  $('eN').innerHTML = slotHTML([...t.ids.map(id => byId[id]), ...pick]);
+  $('eGo').disabled = r > 0; $('eAuto').disabled = r === 0;
+  secChips($('eSecs'), s);
+  $('eSheet').innerHTML = gridHTML(s, (s, i) => {
+    const x = byId[idOf(s, i)], on = pick.includes(x), off = !canPick(x) || t.ids.includes(x.id);
+    return `<button class="ch kt ${on ? 'sel' : ''} ${off ? 'dim' : ''}" data-i="${i}" ${off ? 'disabled' : ''} aria-pressed="${on}" aria-label="${esc(x.c)}">${esc(x.c)}${fin(x) ? `<span class="st">${ONE.sticker(i, SEC[s].c)}</span>` : ''}</button>`;
+  });
+}
+$('eSecs').onclick = e => { const b = e.target.closest('.chip'); if (b) { st().sec = b.dataset.s; ST.save(); renderErabu(); } };
+$('eSheet').onclick = e => {
+  const b = e.target.closest('.ch'); if (!b) return; const x = byId[idOf(st().sec, +b.dataset.i)];
+  if (pick.includes(x)) pick = pick.filter(y => y !== x);
+  else if (pick.length < need() - T().ids.length) pick.push(x);
+  else { $('eT').textContent = 'かえる ときは、 えらんだ もじを もういちど おしてね'; return; }
+  const k = $('eSheet').scrollLeft; renderErabu(); $('eSheet').scrollLeft = k;
+};
+$('eAuto').onclick = () => {
+  const inSec = x => x.s === st().sec ? 0 : 1, l = ALL.filter(x => canPick(x) && !T().ids.includes(x.id) && !pick.includes(x)).sort((a, b) => inSec(a) - inSec(b));
+  while (pick.length < need() - T().ids.length && l.length) pick.push(l.shift());
+  renderErabu();
+};
+$('eGo').onclick = () => { T().ids.push(...pick.map(x => x.id)); pick = []; ST.save(); dayGo(); };
 
 // ---------- れんしゅう：もじを えらぶ ----------
 function secChips(el, cur, extra) {
   el.innerHTML = Object.keys(SEC).map(s => `<button class="chip" data-s="${s}" style="--k:${SEC[s].c}" aria-pressed="${s === cur}">${SEC[s].name}</button>`).join('') + (extra || '');
 }
 function cellBtn(s, i) {
-  const ch = D[s][i].c, n = cnt(ch), x = byId[idOf(s, i)], ok = canOpen(x);
-  return `<button class="ch kt ${ok ? '' : 'lk'} ${n < ROUNDS && T().ids.includes(x.id) ? 'tdy' : ''}" data-i="${i}" aria-label="${esc(ch)}">${esc(ch)}<b style="--p:${Math.min(n, ROUNDS) / ROUNDS}"></b>${ok ? '' : '<svg class="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>'}${n >= ROUNDS ? `<span class="st">${ONE.sticker(i, SEC[s].c)}</span>` : ''}</button>`;
+  const x = byId[idOf(s, i)];
+  return `<button class="ch kt" data-i="${i}" aria-label="${esc(x.c)}">${esc(x.c)}${fin(x) ? `<span class="st">${ONE.sticker(i, SEC[s].c)}</span>` : ''}</button>`;
 }
 function renderRenshu() {
-  const s = st().sec, n = Math.min(room(), left()), t = nextToday(); kColor(s);
-  $('rTip').textContent = T().g ? 'ぜんぶの もじが かけたね！ すきな もじを なんどでも かこう。' : n ? `あたらしい もじを、 きょうは あと ${n}もじ えらべるよ。` : dayDone() ? 'きょうの もじは できたね！ シールの もじは なんどでも かけるよ。' : `きょうの もじは きまったよ。 「${t ? t.c : ''}」の つづきを かこう。`;
+  const s = st().sec; kColor(s);
+  $('rTip').textContent = 'すきな もじを なんどでも かけるよ。 テストは なし。 シールは つかないよ。';
   secChips($('rSecs'), s);
-  $('sheet').innerHTML = s === 'kanji' ? `<div class="kgrid">${D.kanji.map((_, i) => cellBtn('kanji', i)).join('')}</div>`
-    : `<div class="goj">${GOJ.map(col => [...col].map(h => h === ' ' ? '<span class="blank"></span>' : cellBtn(s, pos[h])).join('')).join('')}</div>`;
+  $('sheet').innerHTML = gridHTML(s, cellBtn);
 }
 $('rSecs').onclick = e => { const b = e.target.closest('.chip'); if (b) { st().sec = b.dataset.s; ST.save(); renderRenshu(); } };
-$('sheet').onclick = e => { const b = e.target.closest('.ch'); if (!b) return; const x = byId[idOf(st().sec, +b.dataset.i)]; canOpen(x) ? openPr(x.s, x.i) : locked(); };
+$('sheet').onclick = e => { const b = e.target.closest('.ch'); if (!b) return; const x = byId[idOf(st().sec, +b.dataset.i)]; openPr(x.s, x.i, 'free'); };
 
 // ---------- かたちの けいさん ----------
 const meas = $('meas'), cache = {};
@@ -747,11 +798,14 @@ const prB = makeBoard($('prInk'), prCheck);
 prB.setLayers(() => [...prDone.map(a => [a, '#2b2b2b']), ...(prBad ? [[prBad, 'rgba(224,65,47,.85)']] : [])]);
 prB.can = () => P.S && prK < P.S.length && $('prDone').hidden;
 prB.down = () => { prBad = null; };
-function openPr(s, i) {
-  P = {s, i, C: D[s][i]}; P.S = strokesOf(P.C);
+// mode：'drill' = テストの あとの 8かい、'free' = じゆう れんしゅう。 k = いま なんかい かいたか
+function openPr(s, i, mode) {
+  const x = byId[idOf(s, i)], drill = mode === 'drill', c = drill ? curOf(x) : null;
+  P = {s, i, x, mode, c, k: drill ? c.n : 0, over: false, C: D[s][i]}; P.S = strokesOf(P.C);
   kColor(s); $('pr').hidden = false; document.body.style.overflow = 'hidden';
-  showNum = cnt(P.C.c) === 0 || showNum;
-  $('prTtl').textContent = `${SEC[s].name}「${P.C.c}」`;
+  if (drill) showNum = showModel = true;
+  $('prPrev').hidden = $('prNext').hidden = drill;
+  $('prTtl').textContent = drill ? `「${P.C.c}」を ${DRILL}かい れんしゅう` : `じゆう れんしゅう「${P.C.c}」`;
   $('prGlyph').textContent = P.C.c;
   $('prCnt').innerHTML = `${P.C.d.length}<small>かく</small>`;
   $('prRead').innerHTML = s === 'kanji' ? (P.C.r[0] ? `<div><em>おん</em>${esc(P.C.r[0])}</div>` : '') + (P.C.r[1] ? `<div><em>くん</em>${esc(P.C.r[1])}</div>` : '')
@@ -769,8 +823,7 @@ function prRound() {
   buddy('pr', 'hi', '1ばんめの せんから かこう');
 }
 function prRounds() {
-  const n = cnt(P.C.c);
-  $('prRounds').innerHTML = `<span>7かい れんしゅう</span>` + Array.from({length: ROUNDS}, (_, i) => i < n ? `<i class="f">${ONE.sticker(i, SEC[P.s].c)}</i>` : '<i></i>').join('') + (n > ROUNDS ? `<span>+${n - ROUNDS}</span>` : '');
+  $('prRounds').innerHTML = P.mode === 'drill' ? `<span style="flex:1 0 100%">${DRILL}かい れんしゅう（${P.k} / ${DRILL}）</span>` + Array.from({length: DRILL}, (_, i) => i < P.k ? `<i class="f">${ONE.sticker(3, SEC[P.s].c)}</i>` : '<i></i>').join('') : `<span>${P.k ? `いま ${P.k}かい かいたよ` : 'なんかい かいても いいよ'}</span>`;
 }
 function prSteps() {
   $('prSteps').innerHTML = P.C.d.map((_, i) => `<div class="${i < prK ? 'ok' : i === prK ? 'now' : ''}"><span>${i + 1}</span><svg viewBox="0 0 109 109" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">${P.C.d.map((d, j) => `<path d="${d}" stroke="${j < i ? '#5a5a5a' : j === i ? '#e0412f' : '#ebe7e0'}"/>`).join('')}</svg></div>`).join('');
@@ -791,7 +844,7 @@ function numBadges(list, dim, wrongSet) {
   }).join('');
 }
 function prModel() {
-  const op = showModel ? OPAC[Math.min(cnt(P.C.c), ROUNDS - 1)] : 0;
+  const op = showModel ? OPAC[P.mode === 'drill' ? Math.min(P.k, DRILL - 1) : 0] : 0;
   $('prModel').innerHTML = glyphSVG(P.C, '#000', op, 6) + (showNum ? numBadges(P.C.n.map(([x, y]) => [x + 2.5, y - 3]), i => i < prK) : '');
 }
 function updShift() {
@@ -834,29 +887,28 @@ function prCheck(a) {
   if (r === 'order' || r === 'dir' || prErr >= 2) setTimeout(() => animate($('prFx'), P.C, [prK], 700), 450);
 }
 function prFinish() {
-  const s = st(), ch = P.C.c, was = cnt(ch); s.p[ch] = was + 1; logDay('r'); const day = countRound(byId[idOf(P.s, P.i)], was); ST.save();
-  const n = cnt(ch), full = n >= ROUNDS, got = n === ROUNDS;
-  prRounds();
-  const nx = nextToday(), more = nx && !(dayDone() && !room()) && nx.id !== idOf(P.s, P.i), rev = was >= ROUNDS && !T().g;
-  const msg = day ? 'きょうの もじ ぜんぶ できたね！' : got ? 'シール ゲット！ 7かい できたね' : full ? 'はなまる！ よく できました' : 'よく できました！';
-  say(msg); buddy('pr', 'yay', msg);
-  const dn = $('prDone');
-  dn.innerHTML = `<div class="hw pop">${got ? ONE.sticker(P.i, SEC[P.s].c) : ONE.hanamaru()}</div><div class="big">${msg}</div>` +
-    (full ? `<div class="acts"><button class="btn" id="prAgain">もういちど</button><button class="go" id="prGo">${(rev ? near(1) >= 0 : more) ? 'つぎの もじ ▶' : 'おわる'}</button></div>` : `<div class="sub" style="font-size:18px">あと ${ROUNDS - n}かい</div>`);
+  const s = st(), ch = P.C.c, drill = P.mode === 'drill'; s.p[ch] = cnt(ch) + 1; logDay('r'); P.k++;
+  if (drill) { const c = P.c; adopt(P.x, c); c.n = P.k; if (c.n >= DRILL) { c.m = 't'; c.n = 0; P.over = true; } }
+  ST.save(); prRounds();
+  const msg = P.over ? `${DRILL}かい かけたね！` : 'よく できました！', dn = $('prDone');
+  say(P.over ? msg + ' こんどは ばんごうなしで かいてみよう' : msg); buddy('pr', 'yay', msg);
+  dn.innerHTML = `<div class="hw pop">${ONE.hanamaru()}</div><div class="big">${msg}</div>` + (P.over ? `<div style="font-size:18px">こんどは ばんごうなしで かいてみよう</div><div class="acts"><button class="go" id="prGo">もういちど テスト ▶</button></div>`
+    : drill ? `<div class="sub" style="font-size:18px">あと ${DRILL - P.k}かい</div>` : `<div class="acts"><button class="btn" id="prEnd">べつの もじ</button><button class="go" id="prAgain">もういちど</button></div>`);
   dn.hidden = false;
-  if (full) { $('prAgain').onclick = prRound; $('prGo').onclick = () => rev ? (near(1) >= 0 ? prGo(1) : prClose()) : more ? openPr(nx.s, nx.i) : prClose(); if (day && day.item) setTimeout(() => gift(day.item), 1200); }
-  else { const k = prSeq; setTimeout(() => { if (k === prSeq && !dn.hidden) prRound(); }, 1500); }
+  if (P.over) $('prGo').onclick = dayGo;
+  else if (drill) { const k = prSeq; setTimeout(() => { if (k === prSeq && !dn.hidden) prRound(); }, 1500); }
+  else { $('prAgain').onclick = prRound; $('prEnd').onclick = prClose; }
 }
-// まえ・つぎ：いま ひらける もじだけを たどる
-function near(d) { for (let i = P.i + d; i >= 0 && i < D[P.s].length; i += d) if (canOpen(byId[idOf(P.s, i)])) return i; return -1; }
-function prGo(d) { const i = near(d); if (i >= 0) openPr(P.s, i); }
-function prClose() { animTok++; $('pr').hidden = true; document.body.style.overflow = ''; route(); }
+// まえ・つぎ（じゆう れんしゅう だけ）
+const near = d => D[P.s][P.i + d] ? P.i + d : -1;
+function prGo(d) { const i = near(d); if (i >= 0) openPr(P.s, i, 'free'); }
+function prClose() { closeAll(); route(); }
 $('prBack').onclick = prClose;
 $('prPrev').onclick = () => prGo(-1); $('prNext').onclick = () => prGo(1);
 $('prDemo').onclick = () => animate($('prFx'), P.C, P.C.d.map((_, i) => i), 650);
 $('prHint').onclick = () => { if (prK < P.S.length) { animate($('prFx'), P.C, [prK], 750); say(`${prK + 1}ばんめは ここだよ`); buddy('pr', 'point', `${prK + 1}ばんめは ここだよ`); } };
 $('prUndo').onclick = () => { if (prK > 0 && $('prDone').hidden) { prDone.pop(); prK--; updShift(); prB.redraw(); prSteps(); prModel(); buddy('pr', 'stand', `${prK + 1}ばんめの せんを かこう`); } };
-$('prClear').onclick = prRound;
+$('prClear').onclick = () => { if (!P.over) prRound(); };
 $('prTModel').onclick = () => { showModel = !showModel; prTools(); prModel(); };
 $('prTNum').onclick = () => { showNum = !showNum; prTools(); prModel(); };
 
@@ -866,12 +918,12 @@ function ranges(s) {
   if (s === 'kanji') return Array.from({length: 8}, (_, i) => ({label: D.kanji.slice(i*10, i*10+3).map(e => e.c).join('') + '…', from: i*10, to: i*10+10}));
   return GYO_IDX.map(([a, b]) => ({label: D[s][a].c + 'ぎょう', from: a, to: b}));
 }
-const weak = () => Object.keys(st().r).filter(id => st().r[id].last === false).map(id => { const [s, i] = id.split(':'); return {s, i: +i}; }).filter(w => D[w.s] && D[w.s][w.i] && cnt(D[w.s][w.i].c) >= ROUNDS);
+const weak = () => Object.keys(st().r).filter(id => st().r[id].last === false).map(id => { const [s, i] = id.split(':'); return {s, i: +i}; }).filter(w => D[w.s] && D[w.s][w.i] && fin(byId[idOf(w.s, w.i)]));
 function pool() {
   const T = st().t;
   if (T.sec === 'weak') return weak();
   const rs = ranges(T.sec), pk = T.pick[T.sec] || rs.map((_, i) => i), out = [];
-  pk.slice().sort((a, b) => a - b).forEach(ri => { for (let i = rs[ri].from; i < rs[ri].to; i++) if (cnt(D[T.sec][i].c) >= ROUNDS) out.push({s: T.sec, i}); });
+  pk.slice().sort((a, b) => a - b).forEach(ri => { for (let i = rs[ri].from; i < rs[ri].to; i++) if (st().stk[D[T.sec][i].c]) out.push({s: T.sec, i}); });
   return out;
 }
 function renderTest() {
@@ -882,14 +934,14 @@ function renderTest() {
   if (T.sec !== 'weak') {
     kColor(T.sec);
     const rs = ranges(T.sec), pk = T.pick[T.sec] || (T.pick[T.sec] = rs.map((_, i) => i));
-    const has = r => D[T.sec].slice(r.from, r.to).some(e => cnt(e.c) >= ROUNDS);
+    const has = r => D[T.sec].slice(r.from, r.to).some(e => st().stk[e.c]);
     $('tRange').innerHTML = `<button class="chip" data-v="all" style="--k:${SEC[T.sec].c}" aria-pressed="${pk.length === rs.length}">ぜんぶ</button>` +
       rs.map((r, i) => `<button class="chip" data-v="${i}" style="--k:${SEC[T.sec].c}" aria-pressed="${pk.includes(i) && has(r)}" ${has(r) ? '' : 'disabled'}>${esc(r.label)}</button>`).join('');
   }
   $('tNum').innerHTML = [[5,'5もん'],[10,'10もん'],[20,'20もん'],[0,'ぜんぶ']].map(([v, l]) => `<button class="chip" data-v="${v}" aria-pressed="${T.num === v}">${l}</button>`).join('');
   $('tMode').innerHTML = [['trace','うすい じを なぞる'],['free','みて かく（なぞらない）']].map(([v, l]) => `<button class="chip" data-v="${v}" aria-pressed="${T.mode === v}">${l}</button>`).join('');
   const n = pool().length;
-  $('tSum').textContent = n ? `${Math.min(n, T.num || n)}もん（${n}もじ から）` : T.sec !== 'weak' && !D[T.sec].some(e => cnt(e.c) >= ROUNDS) ? `${SEC[T.sec].name}は まだ シールの もじが ないよ。 さきに れんしゅう しよう` : 'はんいを えらんでね';
+  $('tSum').textContent = n ? `${Math.min(n, T.num || n)}もん（${n}もじ から）` : T.sec !== 'weak' && !D[T.sec].some(e => st().stk[e.c]) ? `${SEC[T.sec].name}は まだ シールの もじが ないよ。 ホームの きいろい ボタンから はじめよう` : 'はんいを えらんでね';
   $('tStart').disabled = !n;
 }
 $('tSec').onclick = e => { const b = e.target.closest('.chip'); if (b) { st().t.sec = b.dataset.s; ST.save(); renderTest(); } };
@@ -934,16 +986,18 @@ function verdict(g) {
   return {ok: true, why: 'ただしい かきじゅんで かけたね！'};
 }
 let Q = [], qi = 0, QC = null, qStrokes = [], qlog = [];
-const qB = makeBoard($('qzInk'), a => { qStrokes.push(a); qB.redraw(); qUpd(); if (qStrokes.length >= QC.d.length) setTimeout(qFinish, 250); });
+const qB = makeBoard($('qzInk'), a => { qStrokes.push(a); qB.redraw(); qUpd(); if (qStrokes.length >= QC.d.length) setTimeout(() => QD ? dFinish() : qFinish(), 250); });
 qB.setLayers(() => qStrokes.map(a => [a, '#2b2b2b']));
-qB.can = () => QC && $('res').hidden;
+qB.can = () => QC && $('res').hidden && qStrokes.length < QC.d.length;
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 function qStart(list) { Q = list; qi = 0; qlog = []; $('fin').hidden = true; $('qz').hidden = false; document.body.style.overflow = 'hidden'; qOpen(); }
 $('tStart').onclick = () => { const p = shuffle(pool()), T = st().t; qStart(T.num ? p.slice(0, T.num) : p); };
 function qOpen() {
-  const q = Q[qi]; QC = D[q.s][q.i]; QC.s = q.s; QC.i = q.i; kColor(q.s);
-  $('qzNo').textContent = `${qi + 1} / ${Q.length} もんめ`;
-  $('qzBar').style.width = `${qi / Q.length * 100}%`;
+  QD = null; qShow(Q[qi]);
+  $('qzNo').textContent = `${qi + 1} / ${Q.length} もんめ`; $('qzBar').style.width = `${qi / Q.length * 100}%`;
+}
+function qShow(q) {
+  $('qzGive').textContent = QD ? 'わからない' : 'こたえを みる'; QC = D[q.s][q.i]; QC.s = q.s; QC.i = q.i; kColor(q.s);
   $('qzGlyph').textContent = QC.c;
   $('qzCnt').innerHTML = `${QC.d.length}<small>かく</small>`;
   $('qzRead').innerHTML = q.s === 'kanji' ? [QC.r[0] && `おん：${esc(QC.r[0])}`, QC.r[1] && `くん：${esc(QC.r[1])}`].filter(Boolean).join('<br>') : esc(SEC[q.s].name);
@@ -955,7 +1009,7 @@ function qReset() {
   qB.redraw(); qUpd();
 }
 function qUpd() {
-  buddy('qz', qStrokes.length ? 'stand' : 'think', qStrokes.length ? 'その ちょうし！' : 'かきじゅんを おもいだして かいてみよう');
+  buddy('qz', qStrokes.length ? 'stand' : 'think', qStrokes.length ? 'その ちょうし！' : QD && QD.c.f ? 'ばんごうなしで もういちど！ れんしゅうを おもいだそう' : 'かきじゅんを おもいだして かいてみよう');
   $('qzWritten').textContent = `かいた せん：${qStrokes.length} / ${QC.d.length}`;
 }
 function figMine(g) {
@@ -963,23 +1017,58 @@ function figMine(g) {
   const lines = qStrokes.map((a, i) => `<path d="M${a.map(p => p.map(n => n.toFixed(1)).join(' ')).join('L')}" stroke="${wrong.has(i) ? '#e0412f' : '#2c2734'}"/>`).join('');
   return `<figure><figcaption>あなたの かきじゅん</figcaption><svg viewBox="0 0 109 109">${guide}<g fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">${lines}</g>${numBadges(qStrokes.map(a => a[0]), null, wrong)}</svg></figure>`;
 }
+function unread(why) { toast($('qzToast'), why); buddy('qz', 'oops', why, true); qStrokes = []; qB.redraw(); $('qzWritten').textContent = `かいた せん：0 / ${QC.d.length}`; }
+function record(ok) { const s = st(), id = idOf(QC.s, QC.i), r = s.r[id] || {ok: 0, ng: 0}; ok ? r.ok++ : r.ng++; r.last = ok; s.r[id] = r; logDay('t'); if (ok) logDay('ok'); }
+const figRight = () => `<figure><figcaption>ただしい かきじゅん</figcaption><svg viewBox="0 0 109 109" id="ans">${glyphSVG(QC, '#2c2734', 1, 5)}${numBadges(strokesOf(QC).map(x => x.pts[0]))}</svg></figure>`;
+const playAns = () => { const svg = $('ans'), gg = document.createElementNS(NS, 'g'); svg.appendChild(gg); animate(gg, QC, QC.d.map((_, i) => i), 650); };
+
+// ---- きょうの もじの テスト（1もじずつ） ----
+let QD = null; // {x, c: きろく, miss: よみとれなかった かいすう}
+function openDay(x) {
+  const t = T(); QD = {x, c: curOf(x), miss: 0};
+  $('qz').hidden = false; document.body.style.overflow = 'hidden'; qShow({s: x.s, i: x.i});
+  $('qzNo').textContent = `きょうの もじ ${t.ok.length + 1} / ${need()}`; $('qzBar').style.width = `${t.ok.length / need() * 100}%`;
+}
+function dFinish(giveup) {
+  if (!QD || !$('res').hidden) return;
+  const {x, c} = QD; let v, g = null;
+  if (giveup) v = {ok: false, why: 'だいじょうぶ。 いっしょに おぼえよう'};
+  else {
+    g = grade(QC, qStrokes); v = verdict(g);
+    if (v.ok === null) { if (++QD.miss < 3) return unread(v.why); v = {ok: false, why: 'うまく よみとれなかったよ。 いっしょに れんしゅう しよう'}; g = null; }
+  }
+  record(v.ok); adopt(x, c);
+  if (!v.ok) {
+    c.m = 'd'; c.n = 0; c.f++; ST.save(); say('おしい！ ' + v.why);
+    $('resCard').innerHTML = `<div class="verdict"><div class="pop">${mas('think')}</div><div><b style="color:#3b6fd4">おしい！</b><div class="why">${esc(v.why)}</div></div></div>
+      <div class="cmp">${(g ? figMine(g) : '') + figRight()}</div><p style="text-align:center;margin-bottom:12px">かきじゅんを みながら ${DRILL}かい かいて、 もういちど テストしよう。</p>
+      <div class="acts"><button class="btn" id="rAnim">うごきで みる</button><button class="go" id="rNext">${DRILL}かい れんしゅう ▶</button></div>`;
+    $('res').hidden = false; $('rAnim').onclick = playAns; $('rNext').onclick = dayGo; return;
+  }
+  const t = T(), got = !fin(x); if (!t.ok.includes(x.id)) t.ok.push(x.id); delete t.cur[x.id]; st().stk[x.c] = 1;
+  const day = checkDay(), nx = nextToday(); ST.save();
+  const why = got ? `「${x.c}」の シール ゲット！` : v.why; say('せいかい！ ' + (day ? 'きょうの もじ ぜんぶ できたね！' : why));
+  $('resCard').innerHTML = `<div class="verdict"><div class="pop">${got ? ONE.sticker(x.i, SEC[x.s].c) : ONE.hanamaru()}</div><div><b style="color:#e2483d">せいかい！</b><div class="why">${esc(why)}${day ? '<br>きょうの もじ ぜんぶ できたね！' : ''}</div></div></div>
+    <div class="cmp">${figRight()}</div><div class="acts"><button class="go" id="rNext">${nx ? `つぎの もじ「${esc(nx.c)}」 ▶` : 'おわる'}</button></div>`;
+  $('res').hidden = false; $('rNext').onclick = dayGo;
+  if (day && day.item) setTimeout(() => gift(day.item), 1200);
+}
+
 function qFinish(giveup) {
   let v, g = null;
   if (giveup) v = {ok: false, why: 'こたえを みたよ。つぎは かけるように おぼえよう'};
   else { g = grade(QC, qStrokes); v = verdict(g); }
-  if (v.ok === null) { toast($('qzToast'), v.why); buddy('qz', 'oops', v.why, true); qStrokes = []; qB.redraw(); $('qzWritten').textContent = `かいた せん：0 / ${QC.d.length}`; return; }
-  const s = st(), id = idOf(QC.s, QC.i), r = s.r[id] || {ok: 0, ng: 0};
-  v.ok ? r.ok++ : r.ng++; r.last = v.ok; s.r[id] = r; logDay('t'); if (v.ok) logDay('ok'); ST.save();
+  if (v.ok === null) return unread(v.why);
+  record(v.ok); ST.save();
   qlog.push({s: QC.s, i: QC.i, ok: v.ok});
   say(v.ok ? 'せいかい！' : v.why);
-  const S = strokesOf(QC), last = qi === Q.length - 1;
-  const right = `<figure><figcaption>ただしい かきじゅん</figcaption><svg viewBox="0 0 109 109" id="ans">${glyphSVG(QC, '#2c2734', 1, 5)}${numBadges(S.map(x => x.pts[0]))}</svg></figure>`;
+  const last = qi === Q.length - 1, right = figRight();
   $('resCard').innerHTML = `<div class="verdict"><div class="pop">${v.ok ? ONE.hanamaru() : ONE.batsu()}</div><div><b style="color:${v.ok ? '#e2483d' : '#3b6fd4'}">${v.ok ? 'せいかい！' : 'おしい！'}</b><div class="why">${esc(v.why)}</div></div></div>
     <div class="cmp">${v.ok ? right : (g ? figMine(g) : '') + right}</div>
     <div class="acts">${v.ok ? '' : '<button class="btn" id="rAnim">うごきで みる</button><button class="btn" id="rRetry">もういちど かく</button>'}<button class="go" id="rNext">${last ? 'けっかを みる' : 'つぎの もんだい ▶'}</button></div>`;
   $('res').hidden = false;
   if (!v.ok) {
-    $('rAnim').onclick = () => { const svg = $('ans'), gg = document.createElementNS(NS, 'g'); svg.appendChild(gg); animate(gg, QC, QC.d.map((_, i) => i), 650); };
+    $('rAnim').onclick = playAns;
     $('rRetry').onclick = () => { qlog.pop(); $('res').hidden = true; qReset(); };
   }
   $('rNext').onclick = () => { $('res').hidden = true; if (last) qFinal(); else { qi++; qOpen(); } };
@@ -997,12 +1086,12 @@ function qFinal() {
   if (ng.length) $('fRetry').onclick = () => qStart(shuffle(ng.map(x => ({s: x.s, i: x.i}))));
   $('fHome').onclick = qClose;
 }
-function qClose() { $('qz').hidden = true; $('fin').hidden = true; $('res').hidden = true; document.body.style.overflow = ''; location.hash = 'test'; route(); }
+function qClose() { const v = QD ? 'home' : 'test'; closeAll(); location.hash = v; route(); }
 $('qzQuit').onclick = qClose;
 $('qzUndo').onclick = () => { if (qStrokes.length) { qStrokes.pop(); qB.redraw(); qUpd(); } };
 $('qzClear').onclick = qReset;
-$('qzFin').onclick = () => { if (qStrokes.length) qFinish(); else toast($('qzToast'), 'まだ なにも かいていないよ'); };
-$('qzGive').onclick = () => qFinish(true);
+$('qzFin').onclick = () => { if (qStrokes.length) QD ? dFinish() : qFinish(); else toast($('qzToast'), 'まだ なにも かいていないよ'); };
+$('qzGive').onclick = () => QD ? dFinish(true) : qFinish(true);
 
 // ================= シールちょう =================
 function renderKiroku() {
@@ -1016,16 +1105,18 @@ function renderKiroku() {
   $('cal').innerHTML = h;
   let total = 0, all = '';
   for (const s of Object.keys(SEC)) {
-    const got = D[s].filter(e => cnt(e.c) >= ROUNDS).length; total += got;
-    all += `<h3 style="font-size:17px;color:${SEC[s].c};margin:10px 0 6px">${SEC[s].name} ${got} / ${D[s].length}</h3><div class="stk">${D[s].map((e, i) => cnt(e.c) >= ROUNDS ? `<div class="on">${ONE.sticker(i, SEC[s].c)}<span class="kt">${esc(e.c)}</span></div>` : `<div><span class="kt">${esc(e.c)}</span></div>`).join('')}</div>`;
+    const got = D[s].filter(e => st().stk[e.c]).length; total += got;
+    all += `<h3 style="font-size:17px;color:${SEC[s].c};margin:10px 0 6px">${SEC[s].name} ${got} / ${D[s].length}</h3><div class="stk">${D[s].map((e, i) => st().stk[e.c] ? `<div class="on">${ONE.sticker(i, SEC[s].c)}<span class="kt">${esc(e.c)}</span></div>` : `<div><span class="kt">${esc(e.c)}</span></div>`).join('')}</div>`;
   }
-  $('stkSum').textContent = `7かい かけた もじに シールが はられるよ。いま ${total}まい。`;
+  $('stkSum').textContent = `ばんごうなしの テストで せいかいした もじに シールが はられるよ。いま ${total}まい。`;
   $('stkAll').innerHTML = all;
   $('limC').innerHTML = LIMS.map(n => `<button class="chip" data-n="${n}" aria-pressed="${st().lim === n}">${n}文字</button>`).join('');
-  const lf = left(); $('limS').textContent = `1文字につき7回書くので、${st().lim}文字なら1日${st().lim * 7}回です。` + (lf ? `残り${lf}文字は、あと約${Math.ceil(lf / st().lim)}日分です。` : '172文字ぜんぶ書き終えました。これからは、復習を1日' + st().lim + '文字すると1日分になります。') + '書き終えた文字の復習とテストに制限はありません。きょうの文字が終わった日を1日と数え、6日ごとに着せ替えアイテムがもらえます。休んだ日があっても、数は減りません。';
+  const lf = left(); $('limS').textContent = `お子さんが選んだ${st().lim}文字を、1文字ずつ番号なしでテストします。正解ならシール、間違えたら書き順を見ながら${DRILL}回書いて再テストです。` + (lf ? `シールのない文字は残り${lf}文字で、あと約${Math.ceil(lf / st().lim)}日分です。` : '172文字ぜんぶにシールが付きました。これからは好きな文字で復習テストをします。') + '「じゆう れんしゅう」は、いつでも何文字でもできます（テストとシールはなし）。選んだ文字がぜんぶ正解になった日を1日と数え、6日ごとに着せ替えアイテムがもらえます。休んだ日があっても、数は減りません。';
+  $('swTr').setAttribute('aria-checked', st().t.mode === 'trace');
   $('swVoice').setAttribute('aria-checked', st().voice); $('swPen').setAttribute('aria-checked', st().pen);
 }
-$('limC').onclick = e => { const b = e.target.closest('[data-n]'); if (!b) return; st().lim = +b.dataset.n; const r = checkDay(); ST.save(); renderKiroku(); if (r && r.item) gift(r.item); };
+$('limC').onclick = e => { const b = e.target.closest('[data-n]'); if (!b) return; st().lim = +b.dataset.n; const t = T(), ok = t.ids.filter(id => t.ok.includes(id)); t.ids = [...ok, ...t.ids.filter(id => !t.ok.includes(id)).slice(0, Math.max(0, st().lim - ok.length))]; const r = checkDay(); ST.save(); renderKiroku(); if (r && r.item) gift(r.item); };
+$('swTr').onclick = () => { st().t.mode = st().t.mode === 'trace' ? 'free' : 'trace'; ST.save(); renderKiroku(); };
 $('swVoice').onclick = () => { st().voice = !st().voice; ST.save(); renderKiroku(); if (st().voice) say('こえで おしえるよ'); };
 $('swPen').onclick = () => { st().pen = !st().pen; PENCIL.on = st().pen; ST.save(); renderKiroku(); };
 const bkMsg = t => { $('bkMsg').textContent = t; };
@@ -1040,7 +1131,11 @@ function clean() { // きろくが こわれて いても ひらける ように
   const s = st(), O = x => x && typeof x === 'object' && !Array.isArray(x) ? x : {}, N = x => Number.isFinite(x) ? Math.max(0, Math.floor(x)) : 0;
   s.p = Object.fromEntries(Object.entries(O(s.p)).filter(([, n]) => Number.isFinite(n))); s.r = O(s.r); s.days = O(s.days);
   s.lim = LIMS.includes(s.lim) ? s.lim : 3; s.plan = {d: N(O(s.plan).d), last: N(O(s.plan).last)};
-  const t = O(s.today), I = a => Array.isArray(a) ? [...new Set(a)].filter(id => byId[id]) : []; s.today = {d: N(t.d), ids: I(t.ids), ok: I(t.ok), g: !!t.g};
+  if (!(s.v >= 2)) { s.stk = Object.fromEntries(Object.entries(s.p).filter(([, n]) => n >= 7).map(([c]) => [c, 1])); s.v = 2; } // まえの きまり（7かいで シール）の シールは そのまま のこす
+  const known = new Set(ALL.map(x => x.c)); s.stk = Object.fromEntries(Object.keys(O(s.stk)).filter(c => known.has(c)).map(c => [c, 1]));
+  const t = O(s.today), I = a => Array.isArray(a) ? [...new Set(a)].filter(id => byId[id]) : [], ids = I(t.ids), cur = O(t.cur);
+  s.today = {d: N(t.d), ids, ok: I(t.ok).filter(id => ids.includes(id)), cur: Object.fromEntries(ids.filter(id => cur[id]).map(id => { const c = O(cur[id]); return [id, {m: c.m === 'd' ? 'd' : 't', n: Math.min(DRILL - 1, N(c.n)), f: N(c.f)}]; })), g: !!t.g};
+  s.t = Object.assign({sec: 'hira', num: 10, mode: 'trace'}, O(s.t)); s.t.pick = O(s.t.pick); if (!SEC[s.sec]) s.sec = 'hira';
   s.wear = Object.fromEntries(Object.entries(O(s.wear)).filter(([k, v]) => WEAR.some((w, i) => w.id === v && w.s === k && i < items())));
 }
 clean(); route();
